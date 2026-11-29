@@ -8,6 +8,7 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use LogicException;
+use Normalizer;
 
 use function array_diff;
 use function array_fill_keys;
@@ -19,11 +20,13 @@ use function array_map;
 use function array_unique;
 use function array_values;
 use function assert;
+use function basename;
 use function count;
 use function dirname;
 use function explode;
 use function file_get_contents;
 use function file_put_contents;
+use function glob;
 use function implode;
 use function in_array;
 use function is_array;
@@ -32,6 +35,7 @@ use function is_string;
 use function json_decode;
 use function ksort;
 use function ltrim;
+use function mb_strtolower;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
@@ -206,16 +210,33 @@ final class StoryCoverage
      *
      * - unknown: ストーリーの URI にある rel が、ALPS の遷移にない（`<rel>`）
      * - flow: 行が宣言した `flow-*` が、ALPS にない、辿る遷移のタグと合わない、または辿る遷移に `flow-*` があるのに宣言しない（`<ストーリー名>: <理由>`）
-     * - golden: golden を照合する行に golden がない（`<ストーリー名>: no golden; …`）
+     * - golden: golden を照合する行に golden がない（`<ストーリー名>: no golden; …`）、2 つの行が同じ golden に書く、または golden の
+     *   ファイル名が NFC でないか、どの行の golden でもない（`<ファイル名>: …`）
      *
      * @return array{unknown: list<string>, flow: list<string>, golden: list<string>}
      */
     public function drift(): array
     {
         $drift = ['unknown' => [], 'flow' => [], 'golden' => []];
+        $expected = [];
         foreach (array_keys($this->goldenBacked()) as $name) {
-            if (! is_file($this->goldenFile($name))) {
+            $file = $this->goldenFile($name);
+            if (isset($expected[$file])) {
+                $drift['golden'][] = sprintf('%s and %s: both rows write %s; change one of the names', $expected[$file], $name, basename($file));
+            }
+
+            $expected[$file] = $name;
+            if (! is_file($file)) {
                 $drift['golden'][] = sprintf('%s: no golden; record it with UPDATE_GOLDEN=1', $name);
+            }
+        }
+
+        // macOS and Linux keep the name as written, so a decomposed name would match on one and miss on the other
+        foreach (glob($this->root . '/tests/Story/golden/*.stree.txt') ?: [] as $file) {
+            if (! Normalizer::isNormalized(basename($file), Normalizer::FORM_C)) {
+                $drift['golden'][] = sprintf('%s: the file name is not NFC', basename($file));
+            } elseif (! isset($expected[$file])) {
+                $drift['golden'][] = sprintf('%s: no row records this golden; rename it to its row or remove it', basename($file));
             }
         }
 
@@ -329,9 +350,13 @@ final class StoryCoverage
         file_put_contents($this->root . '/' . self::STORIES, $this->linkedStories());
     }
 
+    /** Letters, their marks and digits of any script stay, other runs become `-`, in NFC */
     public function goldenFile(string $name): string
     {
-        return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-'));
+        // Lower-casing a letter can leave its kept mark uncomposed, so normalize after it
+        $normalized = (string) Normalizer::normalize(mb_strtolower($name), Normalizer::FORM_C);
+
+        return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'));
     }
 
     /**

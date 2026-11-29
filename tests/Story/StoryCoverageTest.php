@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Story;
 
+use Normalizer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function basename;
 use function implode;
 use function sprintf;
 
@@ -17,7 +19,7 @@ class StoryCoverageTest extends TestCase
         $this->assertSame(
             ['unknown' => [], 'flow' => [], 'golden' => []],
             StoryCoverage::forRepository()->drift(),
-            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1.',
+            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1; give each row its own golden file name, in NFC.',
         );
     }
 
@@ -31,6 +33,25 @@ class StoryCoverageTest extends TestCase
         $this->assertTrue(StoryCoverage::forRepository()->isFlowsMarkdownCurrent(), 'Run `composer story:flows`.');
     }
 
+    public function testAGoldenFileNameIsTheSameForAComposedAndADecomposedName(): void
+    {
+        $coverage = StoryCoverage::forRepository();
+        $composed = 'カードで支払う 2 回目';
+        $file = basename($coverage->goldenFile($composed));
+
+        $this->assertSame('カードで支払う-2-回目.stree.txt', $file);
+        $this->assertSame($file, basename($coverage->goldenFile((string) Normalizer::normalize($composed, Normalizer::FORM_D))));
+    }
+
+    public function testAGoldenFileNameKeepsTheMarksOfALetterInNfc(): void
+    {
+        $coverage = StoryCoverage::forRepository();
+        // か + U+309A has no composed form, so the mark stays after NFC
+        $this->assertSame('か゚く.stree.txt', basename($coverage->goldenFile('か゚く')));
+        // J + U+030C lower-cases to j + U+030C, which composes to U+01F0
+        $this->assertSame("\u{01F0}ump.stree.txt", basename($coverage->goldenFile("J\u{030C}ump")));
+    }
+
     public function testEachRowLinksToTheDiagramOfItsFlows(): void
     {
         $this->assertTrue(StoryCoverage::forRepository()->isLinkedStoriesCurrent(), 'Run `composer story:flows`.');
@@ -38,7 +59,7 @@ class StoryCoverageTest extends TestCase
 
     public function testAStoryNoFollowedTransitionCarriesIsMismatched(): void
     {
-        $name = 'rejected inquiry stops the chain';
+        $name = '断られた問い合わせで遷移が止まる';
         $coverage = StoryCoverage::forRepository();
         $uri = LinkStories::followable()[$name][0];
 
