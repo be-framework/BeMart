@@ -30,6 +30,7 @@ use function is_file;
 use function is_string;
 use function json_decode;
 use function ksort;
+use function ltrim;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
@@ -71,8 +72,8 @@ final class StoryCoverage
     /** @var array<string, string> the state each transition leads to, by transition id */
     private array $targets = [];
 
-    /** @var array<string, list<string>> the transitions each state offers, by state id */
-    private array $offers = [];
+    /** @var array<string, true> the states some transition leads to */
+    private array $states = [];
 
     /** @var list<string> the transitions that change state (unsafe or idempotent) */
     private array $changes = [];
@@ -87,14 +88,12 @@ final class StoryCoverage
     {
         $alps = json_decode((string) file_get_contents($root . '/alps.json'), true, 512, JSON_THROW_ON_ERROR);
         assert(is_array($alps) && is_array($alps['alps']['descriptor'] ?? null));
-        $hrefs = [];
         foreach ($alps['alps']['descriptor'] as $descriptor) {
             $id = (string) $descriptor['id'];
             $tags = explode(' ', (string) ($descriptor['tag'] ?? ''));
             $this->tags = [...$this->tags, ...array_filter($tags)];
             $flows = array_values(array_filter($tags, static fn (string $tag): bool => str_starts_with($tag, self::TAG_PREFIX)));
             if (! in_array($descriptor['type'] ?? null, self::TRANSITION_TYPES, true)) {
-                $hrefs[$id] = array_map(static fn (array $child): string => ltrim((string) ($child['href'] ?? ''), '#'), $descriptor['descriptor'] ?? []);
                 continue;
             }
 
@@ -105,9 +104,7 @@ final class StoryCoverage
             }
         }
 
-        foreach ($hrefs as $state => $children) {
-            $this->offers[$state] = array_values(array_filter($children, fn (string $child): bool => isset($this->transitions[$child])));
-        }
+        $this->states = array_fill_keys($this->targets, true);
     }
 
     public static function forRepository(): self
@@ -272,7 +269,7 @@ final class StoryCoverage
                 '| `%s` | %s | %s | %s | %s |',
                 $flow,
                 $diagram,
-                $flow === self::NO_FLOW ? '-' : ($endToEnd[$flow] === [] ? '—' : '✓ ' . $this->cell($endToEnd[$flow])),
+                $flow === self::NO_FLOW ? '-' : (($endToEnd[$flow] ?? []) === [] ? '—' : '✓ ' . $this->cell($endToEnd[$flow])),
                 $this->cell($stories[$flow] ?? []),
                 $this->cell($transitions['unfollowed'], '`'),
             );
@@ -347,25 +344,26 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel のうち、着いたもの: そのリクエストと、201・303 なら Location の GET が 4xx・5xx でない。
+     * golden が記録した、辿った順の rel のうち、着いたものと、着いたページの path。着いたのは、そのリクエストと、201・303 なら
+     * Location の GET が 4xx・5xx でないもの。
      *
-     * @return list<string>
+     * @return list<array{string, string}>
      */
-    public function reachedRels(string $golden): array
+    public function reachedSteps(string $golden): array
     {
-        return array_values(array_map(static fn (array $step): string => $step[0], array_filter($this->steps($golden), static fn (array $step): bool => $step[1])));
+        return array_values(array_map(static fn (array $step): array => [$step[0], $step[2]], array_filter($this->steps($golden), static fn (array $step): bool => $step[1])));
     }
 
     /**
      * 行が、ストーリーを始まりの状態から終わりの状態まで通すか。
      *
-     * 始まりに入るのは、行の URI の path が始まりのページ（`data-start-uri`）のときか、始まりの状態に着く rel を辿ったとき。
+     * 始まりに入るのは、始まりのページ（`data-start-uri`）を開いたとき: 行の URI のページか、辿った rel が着いたページ。
      * 入った後、ストーリーの状態を変える遷移（unsafe・idempotent）を 1 つ辿り（ストーリーにそれがあるとき）、終わりの状態に
      * 着けば通す。
      *
-     * @param list<string> $rels the rels the row reached, in order
+     * @param list<array{string, string|null}> $steps the rels the row reached, in order, with the path each landed on (null when unknown)
      */
-    public function walksThrough(string $uri, array $rels, string $flow): bool
+    public function walksThrough(string $uri, array $steps, string $flow): bool
     {
         $story = $this->userStories()[$flow] ?? null;
         if ($story === null) {
@@ -375,13 +373,13 @@ final class StoryCoverage
         $changes = array_filter($this->changes, fn (string $id): bool => in_array($flow, $this->transitions[$id], true));
         $changed = $changes === [];
         $entered = $this->pathOf($uri) === $story['startUri'];
-        foreach ($rels as $rel) {
+        foreach ($steps as [$rel, $path]) {
             $changed = $changed || ($entered && in_array($rel, $changes, true));
             if ($entered && $changed && ($this->targets[$rel] ?? null) === $story['goal']) {
                 return true;
             }
 
-            $entered = $entered || ($this->targets[$rel] ?? null) === $story['start'];
+            $entered = $entered || $path === $story['startUri'];
         }
 
         return false;
@@ -398,10 +396,12 @@ final class StoryCoverage
         $goldenBacked = $this->goldenBacked();
         foreach ($this->followingStories() as $name => [$uri, $flows]) {
             $golden = $this->goldenFile($name);
-            // A row without a golden runs on SQL, where its test asserts the end it reaches
-            $rels = isset($goldenBacked[$name]) && is_file($golden) ? $this->reachedRels((string) file_get_contents($golden)) : $this->relsOf($uri);
+            // A row without a golden asserts the end it reaches in its own test; the pages its links land on are not recorded
+            $steps = isset($goldenBacked[$name]) && is_file($golden)
+                ? $this->reachedSteps((string) file_get_contents($golden))
+                : array_map(static fn (string $rel): array => [$rel, null], $this->relsOf($uri));
             foreach ($flows as $flow) {
-                if ($this->walksThrough($uri, $rels, $flow)) {
+                if ($this->walksThrough($uri, $steps, $flow)) {
                     $walked[$flow][] = $name;
                 }
             }
@@ -450,22 +450,24 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel と、着いたかどうか。
+     * golden が記録した、辿った順の rel、着いたかどうか、着いたページの path（201・303 なら Location の GET の path）。
      *
-     * @return list<array{string, bool}>
+     * @return list<array{string, bool, string}>
      */
     private function steps(string $golden): array
     {
         $links = [];
         $codes = [];
+        $paths = [];
         $inResponse = false;
         foreach (explode("\n", $golden) as $line) {
             if (preg_match('/^├── links\[\d+\]: [a-z]+:(\w+)$/u', $line, $match) === 1) {
                 $links[] = $match[1];
             } elseif (preg_match('/^[├└]── /u', $line) === 1) {
                 $inResponse = false;
-                if (preg_match('/^[├└]── resource_request /u', $line) === 1) {
+                if (preg_match("/^[├└]── resource_request \\w+ '([^']*)'/u", $line, $match) === 1) {
                     $codes[] = null;
+                    $paths[] = $this->pathOf($match[1]);
                 }
             } elseif (preg_match('/^(?:│   |    )└── close resource_response$/u', $line) === 1) {
                 $inResponse = true;
@@ -485,7 +487,8 @@ final class StoryCoverage
 
             if (isset($links[$next])) {
                 $redirects = in_array($code, [201, 303], true);
-                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$i + 1] ?? null))];
+                $landed = $redirects ? $i + 1 : $i;
+                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$landed] ?? null)), $paths[$landed] ?? ''];
             }
 
             $next++;
@@ -544,13 +547,26 @@ final class StoryCoverage
 
         foreach ($this->userStories() as $flow => $story) {
             foreach (['start', 'goal'] as $end) {
-                if (! isset($this->offers[$story[$end]])) {
-                    $mismatch[] = sprintf('the data-%s "%s" of %s is not a state in alps.json', $end, $story[$end], $flow);
+                if (! isset($this->states[$story[$end]])) {
+                    $mismatch[] = sprintf('the data-%s "%s" of %s is not a state any transition of alps.json leads to', $end, $story[$end], $flow);
                 }
+            }
+
+            if (! is_file($this->pageFile($story['startUri']))) {
+                $mismatch[] = sprintf('the data-start-uri "%s" of %s is not a page of src/Resource/Page', $story['startUri'], $flow);
             }
         }
 
         return $mismatch;
+    }
+
+    /** `/admin/order-list` is `src/Resource/Page/Admin/OrderList.php`, `/` is `Index.php` */
+    private function pageFile(string $path): string
+    {
+        $segments = array_filter(explode('/', $path), static fn (string $segment): bool => $segment !== '') ?: ['index'];
+        $classes = array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments);
+
+        return sprintf('%s/src/Resource/Page/%s.php', $this->root, implode('/', $classes));
     }
 
     /** @return list<string> */

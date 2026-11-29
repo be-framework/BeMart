@@ -82,43 +82,47 @@ class StoryCoverageTest extends TestCase
     }
 
     /**
-     * @param list<string>   $links
-     * @param list<int|null> $codes
-     * @param list<string>   $reached
+     * @param list<string>                $links
+     * @param list<int|null>              $codes
+     * @param list<array{string, string}> $reached
      */
     #[DataProvider('reached')]
-    public function testReachedRelsEndWithoutAnError(array $links, array $codes, array $reached): void
+    public function testReachedStepsEndWithoutAnErrorOnThePageTheyLandOn(array $links, array $codes, array $reached): void
     {
-        $this->assertSame($reached, StoryCoverage::forRepository()->reachedRels(self::golden($links, $codes)));
+        $this->assertSame($reached, StoryCoverage::forRepository()->reachedSteps(self::golden($links, $codes)));
     }
 
-    /** @return iterable<string, array{list<string>, list<int|null>, list<string>}> */
+    /** @return iterable<string, array{list<string>, list<int|null>, list<array{string, string}>}> */
     public static function reached(): iterable
     {
-        yield 'every link is reached' => [['self:a', 'self:b'], [200, 303, 200, 200], ['a', 'b']];
-        yield 'a 400 is followed but not reached' => [['self:a', 'self:b'], [200, 200, 400], ['a']];
+        yield 'a 303 lands on its Location' => [['self:a', 'self:b'], [200, 303, 200, 200], [['a', '/step2'], ['b', '/step3']]];
+        yield 'a 400 is followed but not reached' => [['self:a', 'self:b'], [200, 200, 400], [['a', '/step1']]];
         yield 'a 303 whose Location fails is not reached' => [['self:a', 'self:b'], [200, 303, 404], []];
+        yield 'a 201 lands on its Location' => [['self:a'], [200, 201, 200], [['a', '/step2']]];
     }
 
-    /** @param list<string> $rels */
+    /** @param list<array{string, string|null}> $steps */
     #[DataProvider('walks')]
-    public function testAStoryIsWalkedFromItsStartThroughAChangeToItsGoal(string $uri, array $rels, string $flow, bool $walked): void
+    public function testAStoryIsWalkedFromItsStartThroughAChangeToItsGoal(string $uri, array $steps, string $flow, bool $walked): void
     {
-        $this->assertSame($walked, StoryCoverage::forRepository()->walksThrough($uri, $rels, $flow));
+        $this->assertSame($walked, StoryCoverage::forRepository()->walksThrough($uri, $steps, $flow));
     }
 
-    /** @return iterable<string, array{string, list<string>, string, bool}> */
+    /** @return iterable<string, array{string, list<array{string, string|null}>, string, bool}> */
     public static function walks(): iterable
     {
-        $withdraw = ['goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'];
+        $withdraw = [['goMypageWithdraw', null], ['goMypageWithdrawConfirm', null], ['doWithdrawCustomer', null]];
 
         yield 'from the start page to the goal' => ['page://self/mypage#link=', $withdraw, 'flow-customer-withdraw', true];
-        yield 'entering the start on the way' => ['page://self/mypage/history?orderNo=1#link=', ['goMypage', ...$withdraw], 'flow-customer-withdraw', true];
-        yield 'not from the start page' => ['page://self/mypage/withdraw#link=', ['goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', false];
-        yield 'a rel the start page also offers, followed from another page' => ['page://self/mypage/history#link=', ['goProduct'], 'flow-customer-find-product', false];
-        yield 'the goal without a change of the story' => ['page://self/admin/customer-list#link=', ['goCustomer'], 'flow-admin-manage-customer', false];
-        yield 'the goal by a change of the story' => ['page://self/admin/customer-list#link=', ['doCreateCustomer'], 'flow-admin-manage-customer', true];
-        yield 'a story with no change needs only the goal' => ['page://self/#link=', ['goProductList', 'goProduct'], 'flow-customer-find-product', true];
+        yield 'opening the start page on the way' => ['page://self/mypage/history?orderNo=1#link=', [['goMypage', '/mypage'], ...$withdraw], 'flow-customer-withdraw', true];
+        yield 'a rel to the start state that lands on another page' => ['page://self/mypage/history?orderNo=1#link=', [['goMypage', '/mypage/change'], ...$withdraw], 'flow-customer-withdraw', false];
+        yield 'a rel whose landing page is unknown does not enter' => ['page://self/mypage/history?orderNo=1#link=', [['goMypage', null], ...$withdraw], 'flow-customer-withdraw', false];
+        yield 'not from the start page' => ['page://self/mypage/withdraw#link=', [['goMypageWithdrawConfirm', null], ['doWithdrawCustomer', null]], 'flow-customer-withdraw', false];
+        yield 'a rel the start page also offers, followed from another page' => ['page://self/mypage/history#link=', [['goProduct', '/product']], 'flow-customer-find-product', false];
+        yield 'the goal without a change of the story' => ['page://self/admin/customer-list#link=', [['goCustomer', null]], 'flow-admin-manage-customer', false];
+        yield 'the goal by a change of the story' => ['page://self/admin/customer-list#link=', [['doCreateCustomer', null]], 'flow-admin-manage-customer', true];
+        yield 'a story with no change needs only the goal' => ['page://self/#link=', [['goProductList', null], ['goProduct', null]], 'flow-customer-find-product', true];
+        yield 'a story not in tags.html is not walked' => ['page://self/#link=', [['goProductList', null]], 'flow-customer-no-such-story', false];
     }
 
     /**
@@ -132,8 +136,8 @@ class StoryCoverageTest extends TestCase
             $lines[] = sprintf('├── links[%d]: %s', $i, $link);
         }
 
-        foreach ($codes as $code) {
-            $lines[] = "├── resource_request get 'page://self/step'";
+        foreach ($codes as $i => $code) {
+            $lines[] = sprintf("├── resource_request get 'page://self/step%d'", $i);
             $lines[] = '│   ├── method: GET';
             $nested === '' || $lines[] = $nested;
             if ($code !== null) {
