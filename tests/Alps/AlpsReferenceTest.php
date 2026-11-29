@@ -33,7 +33,8 @@ use const PREG_SET_ORDER;
  * log/order-pdf/order-mail-confirm/template-add id renames; and the
  * route-gate/fallback/placeholder ids, which dropped `#[Alps]` since they
  * answer a URL that EC-CUBE has and BeMart deliberately does not model as
- * an application transition). The remaining four are listed below.
+ * an application transition), and #197 added `goShoppingShippingMultipleEdit`
+ * to the profile. The remaining three are listed below.
  */
 final class AlpsReferenceTest extends TestCase
 {
@@ -48,7 +49,6 @@ final class AlpsReferenceTest extends TestCase
         'doCreateMailTemplate',
         'goAdminContentFileManager',
         'goAdminTwoFactorAuthEdit',
-        'goShoppingShippingMultipleEdit',
     ];
 
     public function testEveryAlpsReferenceExistsInTheProfile(): void

@@ -64,7 +64,7 @@ asd -f html -o alps.json.html alps.json
 
 | レイヤー | 数 | 役割 |
 | --- | ---: | --- |
-| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（557 descriptor・217 transition） |
+| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（561 descriptor・219 transition） |
 | ドメイン入力 — Be Input | 159 | 操作の起点（doXxx の意図） |
 | ドメイン出力 — Be Final | 160 | 確定状態（＝完了の証明） |
 | 意味語彙 — Be Semantic | 163 | 制約付き値オブジェクト |
@@ -74,7 +74,7 @@ asd -f html -o alps.json.html alps.json
 | 永続化 — SQL | 168 | .sql ファイル（174 #[DbQuery]） |
 | 入出力契約 — JSON Schema | 240 | request / response 検証 |
 | HTML — Twig | 143 | テンプレート |
-| 検証 — PHPUnit | 2714 | test methods（全スイート緑） |
+| 検証 — PHPUnit | 2716 | test methods（全スイート緑） |
 | 結合試験 — EC-CUBE | 248 | 17 領域 → [implementation-status](https://be-framework.github.io/BeMart/eccube-spec-coverage/implementation-status.html) |
 <!-- stats:end -->
 

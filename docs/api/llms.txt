@@ -848,7 +848,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(goShopping), href(goShoppingShipping) |
+| GET | - | href(goShopping), href(goShoppingShipping), href(goShoppingShippingMultipleEdit) |
 | POST | allocations | href(goShopping) |
 
 ### Page/Shopping/ShippingMultipleEdit

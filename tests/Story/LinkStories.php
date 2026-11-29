@@ -175,11 +175,21 @@ final class LinkStories
                 [],
                 'flow-customer-purchase',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
             '複数お届け先の編集から一覧に戻る' => [
                 'page://self/shopping/shipping-multiple-edit#link=self:goShoppingShippingMultiple',
                 Code::OK,
                 '/shopping/shipping-multiple',
                 [],
+                'flow-customer-purchase',
+            ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
+            '複数お届け先から新しいお届け先を追加し、複数お届け先に戻る' => [
+                uri_template('page://self/shopping/shipping-multiple#link=self:goShoppingShippingMultipleEdit,self:doAddMultipleShippingAddress{?form*}', ['form' => self::form(['name01' => '山田', 'name02' => '花子', 'postalCode' => '1500001', 'pref' => '13', 'addr01' => '渋谷区', 'addr02' => '神南1-1', 'phoneNumber' => '0312345678'])]),
+                Code::OK,
+                '/shopping/shipping-multiple',
+                [],
+                'flow-customer-purchase',
             ],
             '購入エラーからカートに戻る' => [
                 'page://self/shopping/error#link=self:goCart',

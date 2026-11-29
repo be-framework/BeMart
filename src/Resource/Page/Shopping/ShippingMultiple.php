@@ -21,8 +21,8 @@ use BEAR\Resource\Annotation\JsonSchema;
  * Production EC-CUBE distributes cart items across multiple shipping
  * addresses (per-item address selection). Wave 3H exposes the shape
  * only; the cart-item × address allocation form is left as TODO
- * (the rt is `#Shopping` per ALPS, so on submit the flow returns to
- * the main shopping screen).
+ * (its POST is `doSelectShippingAddress`, whose rt is `#Shopping` per
+ * ALPS, so on submit the flow returns to the main shopping screen).
  */
 class ShippingMultiple extends ResourceObject
 {
@@ -34,6 +34,7 @@ class ShippingMultiple extends ResourceObject
      */
     #[Link(rel: 'goShopping', href: 'page://self/shopping')]
     #[Link(rel: 'goShoppingShipping', href: 'page://self/shopping/shipping')]
+    #[Link(rel: 'goShoppingShippingMultipleEdit', href: 'page://self/shopping/shipping-multiple-edit')]
     // BEAR URL routing: `Resource\Page\Shopping\ShippingMultiple` ↔
     // `page://self/shopping/shipping-multiple` (kebab-case, same
     // convention as Mypage\OrderHistory ↔ /mypage/order-history).
