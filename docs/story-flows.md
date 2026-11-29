@@ -720,7 +720,7 @@
 <sub><code>flow-admin-change-design</code></sub>
 
 - 概要: 管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
-- ALPS の図: [TemplateList → TemplateInstall](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
+- ALPS の図: [TemplateList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
 - テスト: [テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L856) — [GET 200 → PUT 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)
 - サンプル URL:
 

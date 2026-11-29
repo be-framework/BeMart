@@ -19,7 +19,6 @@ use function array_key_first;
 use function array_key_last;
 use function array_keys;
 use function array_map;
-use function array_search;
 use function array_unique;
 use function array_values;
 use function assert;
@@ -634,14 +633,13 @@ final class StoryCoverage
 
         $path = [$first];
         foreach ($steps as [$rel, $landed]) {
+            // A story whose goal is its start ends only when a rel brings the row back after it has been there
+            $started = $story['start'] !== $story['goal'] || in_array($story['start'], $path, true);
             $state = $this->landedState($rel, $landed);
             if ($state !== $path[array_key_last($path)]) {
                 $path[] = $state;
             }
 
-            // A story whose goal is its start ends only when the row comes back to it
-            $startAt = array_search($story['start'], $path, true);
-            $started = $story['start'] !== $story['goal'] || ($startAt !== false && $startAt < array_key_last($path));
             if ($state === $story['goal'] && $started) {
                 break;
             }
