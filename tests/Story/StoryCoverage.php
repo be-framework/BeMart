@@ -678,7 +678,7 @@ final class StoryCoverage
 
         $ids = array_map(static fn (ReflectionAttribute $alps): string => (string) $alps->getArguments()[0], (new ReflectionMethod($class, 'onGet'))->getAttributes(Alps::class));
         $safe = array_filter($ids, fn (string $id): bool => isset($this->targets[$id]) && ! in_array($id, $this->changes, true));
-
+        $ids = array_map(static fn (ReflectionAttribute $alps): string => $alps->newInstance()->id, (new ReflectionMethod($class, 'onGet'))->getAttributes(Alps::class));
         return array_values(array_unique(array_map(fn (string $id): string => $this->targets[$id], $safe)));
     }
 
