@@ -897,7 +897,9 @@
       {"id": "CustomerFavoriteProductList", "title": "お気に入り商品一覧","tag": "favorite src-template feature-customer-account-maintenance flow-customer-favorite",
         "descriptor": [
           {"href": "#CustomerFavoriteProduct"},
-          {"href": "#goFavoriteList"}
+          {"href": "#goFavoriteList"},
+          {"href": "#doAddFavorite"},
+          {"href": "#doRemoveFavorite"}
         ]
       },
 
@@ -916,7 +918,8 @@
           {"href": "#email"},
           {"href": "#resetKey"},
           {"href": "#password"},
-          {"href": "#doResetPassword"}
+          {"href": "#doResetPassword"},
+          {"href": "#goLogin"}
         ]
       },
       {"id": "CustomerRegistration", "title": "会員登録","tag": "account src-template feature-customer-registration flow-customer-register",
@@ -1359,7 +1362,8 @@
           {"href": "#goMemberList"},
           {"href": "#goMember"},
           {"href": "#doCreateMember"},
-          {"href": "#doUpdateAuthorityRole"}
+          {"href": "#doUpdateAuthorityRole"},
+          {"href": "#doUpdateMember"}
         ]
       },
 
@@ -1469,7 +1473,8 @@
         "descriptor": [
           {"href": "#Plugin"},
           {"href": "#goPluginList"},
-          {"href": "#doInstallPlugin"}
+          {"href": "#doInstallPlugin"},
+          {"href": "#doEnablePlugin"}
         ]
       },
 
@@ -1510,7 +1515,8 @@
           {"href": "#createDate"},
           {"href": "#updateDate"},
           {"href": "#doUpdateLayout"},
-          {"href": "#goTradeLawList"}
+          {"href": "#goTradeLawList"},
+          {"href": "#goLayoutList"}
         ]
       },
       {"id": "LayoutList", "title": "レイアウト一覧","tag": "cms src-template feature-admin-content-publish flow-admin-publish-page",
@@ -1669,7 +1675,7 @@
         "tag": "cart checkout actor-customer src-router src-controller feature-purchase feature-customer-purchase flow-customer-purchase flow-customer-guest-purchase",
         "doc": {"value": "カートから購入手続きへ入る。匿名カートでも利用できる安定した rel。ログイン状態に応じて購入ログインまたは注文手続きへ進める。"}},
       {"id": "goShopping", "title": "注文手続きを見る", "type": "safe", "rt": "#Shopping",
-        "tag": "checkout actor-customer src-router src-controller feature-purchase feature-customer-purchase",
+        "tag": "checkout actor-customer src-router src-controller feature-purchase feature-customer-purchase flow-customer-purchase",
         "doc": {"value": "ログイン済み会員、または購入者情報が確定した購入フローの注文手続き画面を表示する。カートからの入口は goCheckoutEntry を使う。"}},
       {"id": "goShoppingLogin", "title": "購入ログインを見る", "type": "safe", "rt": "#ShoppingLogin",
         "tag": "checkout actor-customer src-router src-template feature-purchase feature-customer-purchase",
@@ -1906,7 +1912,7 @@
         "tag": "account actor-customer src-router feature-account feature-customer-account-maintenance flow-customer-manage-address",
         "doc": {"value": "会員の追加配送先を登録する。氏名・郵便番号・都道府県・住所・電話番号を指定。最大 20 件まで登録可。"},
         "descriptor": [{"href": "#name01"}, {"href": "#name02"}, {"href": "#postalCode"}, {"href": "#pref"}, {"href": "#addr01"}, {"href": "#addr02"}, {"href": "#phoneNumber"}]},
-      {"id": "doUpdateCustomerAddress", "title": "配送先を更新する", "type": "idempotent", "rt": "#CustomerAddress",
+      {"id": "doUpdateCustomerAddress", "title": "配送先を更新する", "type": "idempotent", "rt": "#CustomerAddressList",
         "tag": "account actor-customer src-router feature-account feature-customer-account-maintenance flow-customer-manage-address",
         "doc": {"value": "登録済みの配送先（住所・氏名・連絡先）を更新する。"}},
       {"id": "doDeleteCustomerAddress", "title": "配送先を削除する", "type": "idempotent", "rt": "#CustomerAddressList",
