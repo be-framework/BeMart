@@ -10,6 +10,7 @@ use DOMXPath;
 use LogicException;
 
 use function array_diff;
+use function array_fill_keys;
 use function array_filter;
 use function array_intersect;
 use function array_key_last;
@@ -38,6 +39,7 @@ use function preg_replace;
 use function preg_replace_callback;
 use function sort;
 use function sprintf;
+use function str_ends_with;
 use function str_starts_with;
 use function strlen;
 use function strstr;
@@ -45,6 +47,7 @@ use function strtolower;
 use function strtok;
 use function str_replace;
 use function trim;
+use function ucwords;
 
 use const JSON_THROW_ON_ERROR;
 use const LIBXML_NOERROR;
@@ -441,12 +444,12 @@ final class StoryCoverage
         return $this->userStories = $stories;
     }
 
-    /** The path of a row's first page: `page://self/mypage?x=1#link=…` is `/mypage` */
+    /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
     private function pathOf(string $uri): string
     {
         $page = (string) preg_replace('/^[a-z]+:\/\/self/', '', (string) strtok($uri, '#?'));
 
-        return $page === '' ? '/' : $page;
+        return in_array($page, ['', '/index'], true) ? '/' : $page;
     }
 
     /**
@@ -552,12 +555,20 @@ final class StoryCoverage
                 }
             }
 
-            if (! is_file($this->pageFile($story['startUri']))) {
-                $mismatch[] = sprintf('the data-start-uri "%s" of %s is not a page of src/Resource/Page', $story['startUri'], $flow);
+            if (! $this->isPagePath($story['startUri'])) {
+                $mismatch[] = sprintf('the data-start-uri "%s" of %s is not the path of a page of src/Resource/Page', $story['startUri'], $flow);
             }
         }
 
         return $mismatch;
+    }
+
+    /** A path as rows write it (`/`, `/admin/order-list`; no trailing slash, no `/index`) whose page class exists */
+    private function isPagePath(string $path): bool
+    {
+        $canonical = $path === '/' || (str_starts_with($path, '/') && ! str_ends_with($path, '/') && $this->pathOf('page://self' . $path) === $path);
+
+        return $canonical && is_file($this->pageFile($path));
     }
 
     /** `/admin/order-list` is `src/Resource/Page/Admin/OrderList.php`, `/` is `Index.php` */

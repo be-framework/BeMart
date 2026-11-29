@@ -92,6 +92,13 @@ class StoryCoverageTest extends TestCase
         $this->assertSame($reached, StoryCoverage::forRepository()->reachedSteps(self::golden($links, $codes)));
     }
 
+    public function testTheIndexPageLandsOnTheTopPath(): void
+    {
+        $golden = str_replace("'page://self/step1'", "'page://self/index'", self::golden(['self:goTop'], [200, 200]));
+
+        $this->assertSame([['goTop', '/']], StoryCoverage::forRepository()->reachedSteps($golden));
+    }
+
     /** @return iterable<string, array{list<string>, list<int|null>, list<array{string, string}>}> */
     public static function reached(): iterable
     {
