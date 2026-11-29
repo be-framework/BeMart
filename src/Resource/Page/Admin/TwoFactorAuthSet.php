@@ -154,9 +154,9 @@ class TwoFactorAuthSet extends ResourceObject
     #[SameOrigin]
     #[Link(rel: 'goTwoFactorAuth', href: 'page://self/admin/two-factor-auth')]
     #[Link(rel: 'goAdminHome', href: 'page://self/admin/index')]
-    public function onPut(#[SensitiveParameter] string $deviceToken, string|null $loginId = null, #[SensitiveParameter] string|null $authKey = null, string|null $mode = null): static
+    public function onPut(#[SensitiveParameter] string $deviceToken, string|null $loginId = null, #[SensitiveParameter] string|null $authKey = null): static
     {
-        unset($loginId, $authKey, $mode);
+        unset($loginId, $authKey);
 
         $challenge = $this->loginChallenge->setupChallenge();
         if ($challenge === null || $challenge->authKey === null) {

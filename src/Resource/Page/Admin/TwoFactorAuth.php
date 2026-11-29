@@ -137,9 +137,9 @@ class TwoFactorAuth extends ResourceObject
     #[SameOrigin]
     #[Link(rel: 'goContentCache', href: 'page://self/admin/content/cache')]
     #[Link(rel: 'goAdminHome', href: 'page://self/admin/index')]
-    public function onPost(#[SensitiveParameter] string $deviceToken, string|null $loginId = null, string|null $mode = null): static
+    public function onPost(#[SensitiveParameter] string $deviceToken, string|null $loginId = null): static
     {
-        unset($loginId, $mode);
+        unset($loginId);
 
         $challenge = $this->loginChallenge->verificationChallenge();
         if ($challenge === null) {

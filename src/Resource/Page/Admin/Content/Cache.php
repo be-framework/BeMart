@@ -62,10 +62,8 @@ class Cache extends ResourceObject
     #[Link(rel: 'goMaintenance', href: 'page://self/admin/content/maintenance')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string|null $mode = null): static
+    public function onPut(): static
     {
-        unset($mode);
-
         $final = ($this->becoming)(new ClearCacheInput());
 
         assert($final instanceof CacheCleared);

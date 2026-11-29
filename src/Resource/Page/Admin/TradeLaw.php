@@ -134,7 +134,6 @@ class TradeLaw extends ResourceObject
     #[SameOrigin]
     public function onPost(
         string|null $tradeLawBody = null,
-        string|null $mode = null,
         string|null $trade_law_1_name = null,
         string|null $trade_law_1_description = null,
         string|null $trade_law_1_displayOrderScreen = null,
@@ -155,7 +154,6 @@ class TradeLaw extends ResourceObject
         string|null $trade_law_6_displayOrderScreen = null,
     ): static {
         unset(
-            $mode,
             $trade_law_1_displayOrderScreen,
             $trade_law_2_displayOrderScreen,
             $trade_law_3_displayOrderScreen,

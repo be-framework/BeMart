@@ -81,10 +81,8 @@ class Css extends ResourceObject
     #[Link(rel: 'goContentJs', href: 'page://self/admin/content/js')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $css = '', string|null $mode = null): static
+    public function onPut(string $css = ''): static
     {
-        unset($mode);
-
         $final = ($this->becoming)(new UpdateContentCssInput(css: $css));
 
         assert($final instanceof ContentCssUpdated);
