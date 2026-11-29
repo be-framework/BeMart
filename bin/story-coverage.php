@@ -39,7 +39,7 @@ if (! in_array('--check', $argv, true)) {
 $messages = [
     'unknown' => 'a story follows it but it is not a transition in alps.json',
     'flow' => 'the story tag a row declares does not match alps.json',
-    'golden' => 'a golden is missing, its file name is not NFC, or no row records it',
+    'golden' => 'a golden is missing, two rows write the same one, its file name is not NFC, or no row records it',
 ];
 $failed = false;
 foreach (array_filter($coverage->drift()) as $kind => $items) {

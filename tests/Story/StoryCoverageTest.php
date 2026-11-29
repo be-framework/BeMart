@@ -43,10 +43,13 @@ class StoryCoverageTest extends TestCase
         $this->assertSame($file, basename($coverage->goldenFile((string) Normalizer::normalize($composed, Normalizer::FORM_D))));
     }
 
-    public function testAGoldenFileNameKeepsTheMarksOfALetter(): void
+    public function testAGoldenFileNameKeepsTheMarksOfALetterInNfc(): void
     {
+        $coverage = StoryCoverage::forRepository();
         // か + U+309A has no composed form, so the mark stays after NFC
-        $this->assertSame('か゚く.stree.txt', basename(StoryCoverage::forRepository()->goldenFile('か゚く')));
+        $this->assertSame('か゚く.stree.txt', basename($coverage->goldenFile('か゚く')));
+        // J + U+030C lower-cases to j + U+030C, which composes to U+01F0
+        $this->assertSame("\u{01F0}ump.stree.txt", basename($coverage->goldenFile("J\u{030C}ump")));
     }
 
     public function testEachRowLinksToTheDiagramOfItsFlows(): void

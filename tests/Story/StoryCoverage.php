@@ -353,7 +353,8 @@ final class StoryCoverage
     /** Letters, their marks and digits of any script stay, other runs become `-`, in NFC */
     public function goldenFile(string $name): string
     {
-        $normalized = mb_strtolower((string) Normalizer::normalize($name, Normalizer::FORM_C));
+        // Lower-casing a letter can leave its kept mark uncomposed, so normalize after it
+        $normalized = (string) Normalizer::normalize(mb_strtolower($name), Normalizer::FORM_C);
 
         return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'));
     }
