@@ -19,7 +19,7 @@ use Ray\InputQuery\Attribute\Input;
  *   GetAdminProductInput → AdminProductFetched  (Direct, safe read)
  *
  * ALPS `goProduct` has a single id that ALPS-tags BOTH customer-side
- * (`feature-customer-purchase`) AND admin-side (`feature-admin-product-publish`). Pilot 1's
+ * (`feature-browse`) AND admin-side (`feature-admin-catalog`). Pilot 1's
  * {@see ProductFetched} covers the customer-side projection (URL
  * `/product`, shallow body, no auth). This admin-side sibling
  * (URL `/admin/product`) requires an admin session and surfaces the

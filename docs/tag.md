@@ -11,7 +11,7 @@ EC-CUBE 4.3 ALPSプロファイルのタグ命名規則。タグ 1 つずつの�
 |---------------|---------|-----|
 | `actor-` | アクター | actor-admin, actor-customer |
 | `flow-` | ユーザーストーリー | flow-customer-purchase, flow-admin-publish-product |
-| `feature-` | 機能領域（図の絞り込み、機能の分類） | feature-customer-purchase, feature-admin-catalog |
+| `feature-` | 機能領域（図の絞り込み、機能の分類） | feature-purchase, feature-admin-catalog |
 | `src-` | 情報源 | src-entity, src-router |
 | `page` / `page-` | HTML画面状態 | page-admin, page-list, page-edit |
 | `route-` | 外部/EC-CUBEルート対応 | route-ec-cube |
@@ -23,7 +23,7 @@ EC-CUBE 4.3 ALPSプロファイルのタグ命名規則。タグ 1 つずつの�
 
 ## 機能領域（`feature-*`）
 
-`feature-*` は、図を絞り込むための機能領域。網羅の対象ではない。もとの `flow-*` 20 種は、同じ接尾辞のまま `feature-*` に改名した（`flow-browse`・`flow-account`・`flow-admin-auth` は、同名の `feature-*` に合わさった）。
+`feature-*` は、図を絞り込むための機能領域で、1 つの機能領域に 1 つのタグを付ける。網羅の対象ではない。ユーザーストーリー（`flow-*`）は、通る機能領域を `tags.html` の `data-spans` に書く。
 
 ドメイン領域は、原則として prefix なしのドメインタグ（例: `catalog`, `order`, `checkout`）と `actor-*` で表す。
 
