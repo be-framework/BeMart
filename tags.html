@@ -15,7 +15,7 @@
 
   <section data-facet="flow">
     <h2>ユーザーストーリー（<code>flow-*</code>）</h2>
-    <p>誰かが目的を果たすまでに辿る遷移のまとまり。<code>data-start</code> と <code>data-goal</code> はストーリーが始まる状態と終わる状態（<code>alps.json</code> の descriptor の id）、<code>data-start-uri</code> は始まりのページの path で、asd の形式に BeMart が足した属性。</p>
+    <p>誰かが目的を果たすまでに辿る遷移のまとまり。<code>data-start</code> と <code>data-goal</code> はストーリーが始まる状態と終わる状態（<code>alps.json</code> の descriptor の id）、<code>data-start-uri</code> は始まりのページの path で、asd の形式に BeMart が足した属性。一覧へ移るだけの遷移はストーリーに含めない。</p>
     <h3>お客さま</h3>
     <dl>
       <dt id="flow-customer-find-product" data-actor="customer" data-spans="feature-browse" data-start="Top" data-start-uri="/" data-goal="Product">商品を見つける</dt>
@@ -96,10 +96,15 @@
         <p data-role="goal">商品に規格が登録されている。</p>
         <p data-role="evidence">商品規格ページに規格が出る。</p>
       </dd>
-      <dt id="flow-admin-import-products" data-actor="admin" data-spans="feature-admin-catalog" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="ProductList">商品を CSV で一括登録する</dt>
-      <dd>管理者が商品を CSV で取り込む。
-        <p data-role="goal">商品が取り込まれている。</p>
-        <p data-role="evidence">商品一覧に戻る。</p>
+      <dt id="flow-admin-organize-catalog" data-actor="admin" data-spans="feature-admin-catalog feature-admin-shop" data-start="CategoryList" data-start-uri="/admin/category/category-list" data-goal="Category">商品の分類を整える</dt>
+      <dd>管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。
+        <p data-role="goal">カテゴリ、タグ、規格が更新されている。</p>
+        <p data-role="evidence">カテゴリの編集ページに更新したカテゴリが出る。</p>
+      </dd>
+      <dt id="flow-admin-exchange-csv" data-actor="admin" data-spans="feature-admin-catalog feature-admin-customer feature-admin-order feature-admin-system" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="ProductList">データを CSV で出し入れする</dt>
+      <dd>管理者が商品、カテゴリ、規格、規格分類、受注、会員を CSV で取り出し、取り込む。
+        <p data-role="goal">取り込んだ商品が登録されている。</p>
+        <p data-role="evidence">商品一覧に取り込んだ商品が出る。</p>
       </dd>
       <dt id="flow-admin-fulfill-order" data-actor="admin" data-spans="feature-admin-order" data-start="OrderList" data-start-uri="/admin/order-list" data-goal="Order">受注を処理して出荷を知らせる</dt>
       <dd>管理者が受注の状態と送り状番号を更新し、出荷を知らせる。
@@ -111,7 +116,7 @@
         <p data-role="goal">受注が登録されている。</p>
         <p data-role="evidence">受注ページに登録した受注が出る。</p>
       </dd>
-      <dt id="flow-admin-mail-customer" data-actor="admin" data-spans="feature-admin-order" data-start="Order" data-start-uri="/admin/order" data-goal="MailHistory">受注について客にメールを送る</dt>
+      <dt id="flow-admin-mail-customer" data-actor="admin" data-spans="feature-admin-mail feature-admin-order" data-start="Order" data-start-uri="/admin/order" data-goal="MailHistory">受注について客にメールを送る</dt>
       <dd>管理者が受注のメールを作り、確認して送る。
         <p data-role="goal">メールを送っている。</p>
         <p data-role="evidence">送信の結果が表示される。</p>
@@ -136,10 +141,20 @@
         <p data-role="goal">レイアウトが更新されている。</p>
         <p data-role="evidence">レイアウト一覧に戻る。</p>
       </dd>
+      <dt id="flow-admin-edit-site-parts" data-actor="admin" data-spans="feature-admin-cms" data-start="BlockList" data-start-uri="/admin/block/block-list" data-goal="Block">サイトの部品を直す</dt>
+      <dd>管理者がブロック、レイアウト、CSS、JavaScript を直す。
+        <p data-role="goal">直した部品が保存されている。</p>
+        <p data-role="evidence">ブロックの編集ページに直したブロックが出る。</p>
+      </dd>
       <dt id="flow-admin-open-shop" data-actor="admin" data-spans="feature-admin-shop" data-start="BaseInfo" data-start-uri="/admin/base-info" data-goal="TaxRuleList">売れる状態に店を設定する</dt>
       <dd>管理者が基本情報、支払方法、配送方法、税率を設定する。
         <p data-role="goal">店の設定が保存されている。</p>
         <p data-role="evidence">税率一覧が表示される。</p>
+      </dd>
+      <dt id="flow-admin-change-shop-terms" data-actor="admin" data-spans="feature-admin-shop feature-admin-system" data-start="DeliveryList" data-start-uri="/admin/delivery/delivery-list" data-goal="Delivery">売り方の条件を変える</dt>
+      <dd>店を開いたあとで、管理者が支払方法、配送方法、税率、営業日を変える。最初の設定は「売れる状態に店を設定する」。
+        <p data-role="goal">変えた条件が保存されている。</p>
+        <p data-role="evidence">配送方法の編集ページに変えた内容が出る。</p>
       </dd>
       <dt id="flow-admin-manage-staff" data-actor="admin" data-spans="feature-admin-system" data-start="MemberList" data-start-uri="/admin/member-list" data-goal="AuthorityRole">管理者メンバーと権限を整える</dt>
       <dd>管理者がメンバーを登録・更新し、権限を変える。
