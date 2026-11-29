@@ -564,7 +564,6 @@
           {"href": "#point"},
           {"href": "#goShoppingShipping"},
           {"href": "#goShoppingShippingEdit"},
-          {"href": "#goShoppingShippingMultiple"},
           {"href": "#doShoppingRedirectTo"},
           {"href": "#doConfirmOrder"},
           {"href": "#goShoppingError"}
@@ -580,7 +579,8 @@
           {"href": "#addr01"},
           {"href": "#addr02"},
           {"href": "#phoneNumber"},
-          {"href": "#doSelectShippingAddress"}
+          {"href": "#doSelectShippingAddress"},
+          {"href": "#goShoppingShippingMultiple"}
         ]
       },
       {"id": "ShoppingShippingEdit", "title": "お届け先変更","tag": "checkout src-router src-template feature-purchase flow-customer-purchase",
@@ -599,7 +599,7 @@
           {"href": "#doUpdateShippingAddress"}
         ]
       },
-      {"id": "ShoppingShippingMultiple", "title": "複数配送先設定","tag": "checkout src-template feature-purchase flow-customer-purchase",
+      {"id": "ShoppingShippingMultiple", "title": "複数配送先設定","tag": "checkout src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "カートの商品を複数のお届け先に振り分ける画面。"},
         "descriptor": [
           {"href": "#goShopping"},
@@ -607,9 +607,19 @@
           {"href": "#goShoppingShippingMultipleEdit"}
         ]
       },
-      {"id": "ShoppingShippingMultipleEdit", "title": "複数配送のお届け先追加","tag": "checkout src-template feature-purchase flow-customer-purchase",
+      {"id": "ShoppingShippingMultipleEdit", "title": "複数配送のお届け先追加","tag": "checkout src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "複数配送で使う新しいお届け先を入力する画面。"},
         "descriptor": [
+          {"href": "#name01"},
+          {"href": "#name02"},
+          {"href": "#kana01"},
+          {"href": "#kana02"},
+          {"href": "#companyName"},
+          {"href": "#postalCode"},
+          {"href": "#pref"},
+          {"href": "#addr01"},
+          {"href": "#addr02"},
+          {"href": "#phoneNumber"},
           {"href": "#doUpdateMultipleShippingAddress"},
           {"href": "#goShoppingShippingMultiple"}
         ]

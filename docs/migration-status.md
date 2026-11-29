@@ -61,7 +61,7 @@ Counts are ALPS transitions per flow. `✓` done · `~` partial · `✗` pending
 
 Layer-specific notes:
 
-- **ALPS: 217 transitions** — the older 144-transition snapshot has been superseded by route-gate additions and several behavioral descriptors that make route/fallback decisions explicit.
+- **ALPS: 219 transitions** — the older 144-transition snapshot has been superseded by route-gate additions and several behavioral descriptors that make route/fallback decisions explicit.
 - **SQL: 150/150** — every `#[DbQuery]` id has a matching SQL file under `var/sql/`, and the smoke coverage test enforces this pairing.
 - **HTML: storefront ✓ / admin ✓ (in scope)** — `var/templates` holds **133 `.html.twig` files**: 43 storefront/non-admin pages, 72 admin pages/partials, 15 Block widgets, and 3 frames (`base.html.twig`, `admin-base.html.twig`, `admin-login-base.html.twig`). The remaining admin Store/Plugin install/search subtree is out of scope because the plugin runtime is excluded. The render-diff fidelity tests (`tests/Resource/*HtmlRenderTest.php`) activate only when the gitignored `tools/ec-cube-source/` 4.3 clone is present.
 - **flow-manage-cms Resource** — `Admin/Template/TemplateList.php` + `TemplateAdd` exist for the CMS template feature; layout/block resources are present but the CMS template-management surface is partial — *unverified* in full.
@@ -106,20 +106,18 @@ longer dead. The other 121 POST forms resolve to a resource that writes.
 `alps.json` is the SSOT and `#[Alps('id')]` is a resource claiming to implement
 one of its transitions. Nothing checked that the id exists — `asd --validate`
 validates the profile, not the references into it — and 19 had drifted; 15 were
-resolved for #143. `tests/Alps/AlpsReferenceTest.php` now holds the remaining
-list and fails on a fifth as well as on an entry that has since been resolved.
+resolved for #143 and one more (`goShoppingShippingMultipleEdit`) for #197.
+`tests/Alps/AlpsReferenceTest.php` now holds the remaining list and fails on a
+fourth as well as on an entry that has since been resolved.
 
 | Group | Count | What it needs |
 |---|---|---|
-| Screens and actions absent from the profile | 4 | A descriptor each |
+| Screens and actions absent from the profile | 3 | A descriptor each |
 
-The four: `doCreateMailTemplate`, `goAdminContentFileManager`,
-`goAdminTwoFactorAuthEdit`, `goShoppingShippingMultipleEdit`.
+The three: `doCreateMailTemplate`, `goAdminContentFileManager`,
+`goAdminTwoFactorAuthEdit`.
 
-`goShoppingShippingMultipleEdit` is not a rename — it is an editor screen
-distinct from the `goShoppingShippingMultiple` (list) transition it links to.
-
-Two of the four are also the two remaining §2.1 dead forms
+Two of the three are also the two remaining §2.1 dead forms
 (`goAdminContentFileManager` / `goAdminTwoFactorAuthEdit`), so for those the
 read descriptor, the write descriptor and the handler land together.
 

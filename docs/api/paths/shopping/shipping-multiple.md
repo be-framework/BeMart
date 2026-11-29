@@ -9,8 +9,8 @@ Maps to `page://self/shopping/shipping-multiple`.
 Production EC-CUBE distributes cart items across multiple shipping
 addresses (per-item address selection). Wave 3H exposes the shape
 only; the cart-item × address allocation form is left as TODO
-(the rt is `#Shopping` per ALPS, so on submit the flow returns to
-the main shopping screen).
+(its POST is `doSelectShippingAddress`, whose rt is `#Shopping` per
+ALPS, so on submit the flow returns to the main shopping screen).
 
 
 
