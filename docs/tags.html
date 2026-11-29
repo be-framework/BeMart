@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>BeMart タグ語彙</title></head>
+<body>
+  <h1>BeMart タグ語彙</h1>
+  <p><code>alps.json</code> の <code>tag</code> に使うタグの定義。形式は asd の <a href="https://github.com/alps-asd/app-state-diagram/blob/master/docs/tag-vocabulary.md">ALPS Tag Vocabulary</a> で、各タグは <code>&lt;dt&gt;</code> の <code>id</code>。</p>
+
+  <section data-facet="actor">
+    <h2>アクター（<code>actor-*</code>）</h2>
+    <dl>
+      <dt id="actor-admin">管理者</dt><dd>管理画面から操作する。</dd>
+      <dt id="actor-customer">お客さま</dt><dd>フロント画面から操作する。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="feature">
+    <h2>機能領域（<code>feature-*</code>）</h2>
+    <p>図の絞り込みと機能の分類に使う。ユーザーストーリーではない。</p>
+    <dl>
+      <dt id="feature-account">マイページ・アカウント</dt><dd>会員のマイページと、パスワードの再発行。</dd>
+      <dt id="feature-browse">商品閲覧</dt><dd>トップ、商品一覧、商品詳細、カテゴリ。</dd>
+      <dt id="feature-customer-account-maintenance">マイページの管理</dt><dd>ログイン、会員情報、お届け先、お気に入り、注文履歴、退会。</dd>
+      <dt id="feature-customer-inquiry">お問い合わせの画面</dt><dd>問い合わせの入力と完了。</dd>
+      <dt id="feature-customer-purchase">購入の画面</dt><dd>商品、カート、注文手続き、購入完了。</dd>
+      <dt id="feature-customer-registration">会員登録の画面</dt><dd>会員登録の入力、確認、完了、本登録。</dd>
+      <dt id="feature-favorite">お気に入り</dt><dd>お気に入りの追加、削除、一覧。</dd>
+      <dt id="feature-inquiry">お問い合わせ</dt><dd>問い合わせの送信。</dd>
+      <dt id="feature-purchase">購入</dt><dd>カート、注文手続き、確認、確定。</dd>
+      <dt id="feature-register">会員登録</dt><dd>会員登録とメール認証。</dd>
+      <dt id="feature-admin-auth">管理画面の認証</dt><dd>管理者のログイン、2 段階認証、ログアウト、管理画面トップ。</dd>
+      <dt id="feature-admin-catalog">管理：商品</dt><dd>商品、カテゴリ、タグ、規格。</dd>
+      <dt id="feature-admin-cms">管理：CMS</dt><dd>レイアウト、ブロック、特定商取引法。</dd>
+      <dt id="feature-admin-content">管理：コンテンツ</dt><dd>新着情報、ページ。</dd>
+      <dt id="feature-admin-content-publish">コンテンツの公開</dt><dd>新着情報、ページ、ブロック、レイアウト、特定商取引法の画面。</dd>
+      <dt id="feature-admin-csv-exchange">CSV の入出力</dt><dd>CSV の出力設定と、商品・カテゴリ・規格・受注・出荷・会員の CSV 入出力。</dd>
+      <dt id="feature-admin-customer">管理：会員</dt><dd>会員の作成、編集、削除、CSV 出力。</dd>
+      <dt id="feature-admin-mail">管理：メール</dt><dd>メールテンプレートの編集。</dd>
+      <dt id="feature-admin-mail-template-maintenance">メールテンプレートと受注メール</dt><dd>メールテンプレートの編集と、受注メールの作成・確認・送信。</dd>
+      <dt id="feature-admin-master-data-update">マスタデータの更新</dt><dd>マスタデータの選択と更新。</dd>
+      <dt id="feature-admin-order">管理：受注</dt><dd>受注の一覧、編集、ステータス、CSV、帳票、メール。</dd>
+      <dt id="feature-admin-order-fulfillment">受注処理</dt><dd>受注の確認、編集、ステータス、配送、通知、帳票の画面。</dd>
+      <dt id="feature-admin-plugin">管理：プラグイン</dt><dd>プラグインとデザインテンプレート。</dd>
+      <dt id="feature-admin-product-publish">商品の登録</dt><dd>商品の一覧、作成、編集、規格の割り当て。</dd>
+      <dt id="feature-admin-shop">管理：店舗設定</dt><dd>基本情報、支払方法、配送方法、税率。</dd>
+      <dt id="feature-admin-shop-configuration">店舗設定の画面</dt><dd>基本情報、支払方法、配送方法、税率、営業日など。</dd>
+      <dt id="feature-admin-system">管理：システム</dt><dd>メンバー、権限、ログイン履歴、CSV 設定、マスタデータ。</dd>
+      <dt id="feature-admin-system-operation">システム運用</dt><dd>メンバー、権限、ログイン履歴、2 段階認証、セキュリティの画面。</dd>
+      <dt id="feature-admin-template-lifecycle">デザインテンプレート</dt><dd>テンプレートの追加、選択、取得、削除。</dd>
+      <dt id="feature-manage-customer">会員管理</dt><dd>会員とお届け先の作成、編集、削除。</dd>
+      <dt id="feature-manage-order">受注管理</dt><dd>受注の登録、一括削除、帳票。</dd>
+      <dt id="feature-manage-plugin">プラグイン</dt><dd>プラグインの導入、有効化、無効化、削除。</dd>
+      <dt id="feature-manage-product">商品管理</dt><dd>商品の削除・複製・一括更新、カテゴリ、タグ、規格。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="src">
+    <h2>情報源（<code>src-*</code>）</h2>
+    <dl>
+      <dt id="src-controller">コントローラ</dt><dd>EC-CUBE のコントローラから取った処理。</dd>
+      <dt id="src-entity">エンティティ</dt><dd>EC-CUBE の Doctrine エンティティから取ったデータ項目。</dd>
+      <dt id="src-router">ルーター</dt><dd>EC-CUBE の Symfony ルーターから取った遷移。</dd>
+      <dt id="src-template">テンプレート</dt><dd>EC-CUBE の Twig テンプレートから取った画面の構造。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="page">
+    <h2>画面の状態（<code>page</code>、<code>page-*</code>）</h2>
+    <dl>
+      <dt id="page">画面</dt><dd>ブラウザで到達する HTML の画面。共有部品やデータ項目には付けない。</dd>
+      <dt id="page-admin">管理画面</dt><dd>管理画面の画面。</dd>
+      <dt id="page-dashboard">トップ</dt><dd>トップ、ダッシュボードの画面。</dd>
+      <dt id="page-detail">詳細画面</dt><dd>1 件を見る画面。</dd>
+      <dt id="page-edit">編集画面</dt><dd>1 件を編集する画面。</dd>
+      <dt id="page-list">一覧画面</dt><dd>一覧の画面。</dd>
+      <dt id="page-login">ログイン画面</dt><dd>ログインの画面。</dd>
+      <dt id="page-storefront">フロント画面</dt><dd>お客さまの画面。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="route">
+    <h2>EC-CUBE との対応（<code>route-*</code>）</h2>
+    <dl>
+      <dt id="route-ec-cube">EC-CUBE の route</dt><dd>EC-CUBE の route 名とテンプレートに対応する画面。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="domain">
+    <h2>ドメイン（接頭辞なし）</h2>
+    <dl>
+      <dt id="account">アカウント</dt><dd>会員、ログイン、マイページ（履歴・情報変更・退会）。</dd>
+      <dt id="admin-system">システム管理</dt><dd>メンバー、権限、ログイン履歴、CSV 設定。</dd>
+      <dt id="alps-route-gate">route の入口</dt><dd>EC-CUBE の route から到達できる遷移。互換の境界として追跡する。</dd>
+      <dt id="cart">カート</dt><dd>カートへの追加、数量の変更、削除。</dd>
+      <dt id="catalog">商品情報</dt><dd>商品、カテゴリ、規格、タグ。</dd>
+      <dt id="checkout">注文手続き</dt><dd>お届け先、支払方法、確認、確定。</dd>
+      <dt id="cms">CMS</dt><dd>レイアウト、ブロック、特定商取引法。</dd>
+      <dt id="contact">お問い合わせ</dt><dd>問い合わせの機能。</dd>
+      <dt id="content">コンテンツ</dt><dd>新着情報、ページ。</dd>
+      <dt id="favorite">お気に入り</dt><dd>お気に入りの機能。</dd>
+      <dt id="front">フロント共通</dt><dd>トップ、一覧、共通テンプレート。</dd>
+      <dt id="help">ヘルプ</dt><dd>ヘルプとガイドのページ。</dd>
+      <dt id="mail">メール</dt><dd>メールテンプレートとメール送信。</dd>
+      <dt id="migration-target">移植対象</dt><dd>移植を追跡する descriptor。未実装でも 501 や記録した残差として扱う。</dd>
+      <dt id="order">受注</dt><dd>受注の一覧、編集、ステータス、CSV、帳票。</dd>
+      <dt id="plugin">プラグイン</dt><dd>プラグインの管理。</dd>
+      <dt id="shop">店舗設定</dt><dd>基本情報、支払方法、配送方法、税率。</dd>
+    </dl>
+  </section>
+</body>
+</html>
