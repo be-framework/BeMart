@@ -17,7 +17,7 @@ class StoryCoverageTest extends TestCase
         $this->assertSame(
             ['unknown' => [], 'flow' => [], 'golden' => []],
             StoryCoverage::forRepository()->drift(),
-            'Fix the feature tag of the row, or the feature-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1.',
+            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1.',
         );
     }
 
@@ -36,16 +36,16 @@ class StoryCoverageTest extends TestCase
         $this->assertTrue(StoryCoverage::forRepository()->isLinkedStoriesCurrent(), 'Run `composer story:flows`.');
     }
 
-    public function testAFlowCarriedOnlyByARelAfterTheStopIsMismatched(): void
+    public function testAStoryNoFollowedTransitionCarriesIsMismatched(): void
     {
         $name = 'rejected inquiry stops the chain';
         $coverage = StoryCoverage::forRepository();
         $uri = LinkStories::followable()[$name][0];
 
-        $this->assertSame([], $coverage->flowMismatch($name, $uri, ['feature-customer-inquiry']));
+        $this->assertSame([], $coverage->flowMismatch($name, $uri, ['flow-customer-inquiry']));
         $this->assertSame(
-            ['feature-customer-purchase is carried by none of the followed transitions'],
-            $coverage->flowMismatch($name, $uri, ['feature-customer-inquiry', 'feature-customer-purchase']),
+            ['flow-customer-purchase is carried by none of the followed transitions'],
+            $coverage->flowMismatch($name, $uri, ['flow-customer-inquiry', 'flow-customer-purchase']),
         );
     }
 

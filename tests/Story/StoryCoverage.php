@@ -43,10 +43,10 @@ use function trim;
 
 use const JSON_THROW_ON_ERROR;
 
-/** ストーリーの行が宣言する `feature-*` と、ALPS の遷移のタグの突き合わせ。ALPS はテストを知らない。 */
+/** ストーリーの行が宣言する `flow-*`（ユーザーストーリー）と、ALPS の遷移のタグの突き合わせ。ALPS はテストを知らない。 */
 final class StoryCoverage
 {
-    public const NO_FLOW = '(no feature tag)';
+    public const NO_FLOW = '(no story)';
     public const FLOWS_MARKDOWN = 'docs/story-flows.md';
     public const STORIES = 'tests/Story/LinkStories.php';
     /** The tag vocabulary next to alps.json, in the form of asd's tag-vocabulary.md: each tag is the id of a `<dt>` */
@@ -54,12 +54,12 @@ final class StoryCoverage
 
     private const TRANSITION_TYPES = ['safe', 'unsafe', 'idempotent'];
     /** The tags a row declares and the checks compare */
-    private const TAG_PREFIX = 'feature-';
+    private const TAG_PREFIX = 'flow-';
     private const DIAGRAM_URL = 'alps.json.html?tag=%s&tagOnly=1&label=title';
     /** The comment above a row: GitHub Pages publishes `docs/` there */
     private const ROW_LINK = '// @see https://be-framework.github.io/BeMart/' . self::DIAGRAM_URL;
 
-    /** @var array<string, list<string>> feature tags by transition id */
+    /** @var array<string, list<string>> user-story tags by transition id */
     private array $transitions = [];
 
     /** @var list<string> every tag of any descriptor */
@@ -72,12 +72,12 @@ final class StoryCoverage
         foreach ($alps['alps']['descriptor'] as $descriptor) {
             $tags = explode(' ', (string) ($descriptor['tag'] ?? ''));
             $this->tags = [...$this->tags, ...array_filter($tags)];
-            $features = array_values(array_filter($tags, static fn (string $tag): bool => str_starts_with($tag, self::TAG_PREFIX)));
+            $flows = array_values(array_filter($tags, static fn (string $tag): bool => str_starts_with($tag, self::TAG_PREFIX)));
             if (! in_array($descriptor['type'] ?? null, self::TRANSITION_TYPES, true)) {
                 continue;
             }
 
-            $this->transitions[(string) $descriptor['id']] = $features;
+            $this->transitions[(string) $descriptor['id']] = $flows;
         }
     }
 
@@ -87,8 +87,8 @@ final class StoryCoverage
     }
 
     /**
-     * `feature-*` タグごとに、そのタグの遷移を、その機能領域を宣言したストーリーが辿るかどうか。
-     * 機能領域のタグのない遷移は `(no feature tag)` にまとめ、どれかのストーリーが辿るかで分ける。
+     * `flow-*` タグごとに、そのタグの遷移を、そのストーリーを宣言した行が辿るかどうか。
+     * ストーリーのタグのない遷移は `(no story)` にまとめ、どれかの行が辿るかで分ける。
      *
      * @return array<string, array{followed: list<string>, unfollowed: list<string>}>
      */
@@ -120,7 +120,7 @@ final class StoryCoverage
     }
 
     /**
-     * 行が宣言した `feature-*` と、行が辿る遷移のタグの食い違い。宣言のない行は、ALPS にない rel だけを見る。
+     * 行が宣言した `flow-*` と、行が辿る遷移のタグの食い違い。宣言のない行は、ALPS にない rel だけを見る。
      * 辿る遷移は、golden のある行は golden が記録したもの、ない行は `#link=` のもの。
      *
      * @param list<string> $flows
@@ -142,7 +142,7 @@ final class StoryCoverage
     {
         $mismatch = [];
         foreach (array_diff($flows, $this->flowTags()) as $flow) {
-            $mismatch[] = sprintf('%s is not a feature tag in alps.json', $flow);
+            $mismatch[] = sprintf('%s is not a story tag in alps.json', $flow);
         }
 
         $carried = [];
@@ -152,7 +152,7 @@ final class StoryCoverage
                 continue;
             }
 
-            // A transition in no feature area cannot contradict the row's feature areas
+            // A transition in no story cannot contradict the row's stories
             if ($this->transitions[$rel] === []) {
                 continue;
             }
@@ -176,7 +176,7 @@ final class StoryCoverage
      * ストーリーと ALPS の食い違い。どれかが空でなければ食い違っている。
      *
      * - unknown: ストーリーの URI にある rel が、ALPS の遷移にない（`<rel>`）
-     * - flow: 行が宣言した `feature-*` が、ALPS にない、辿る遷移のタグと合わない、または辿る遷移に `feature-*` があるのに宣言しない（`<ストーリー名>: <理由>`）
+     * - flow: 行が宣言した `flow-*` が、ALPS にない、辿る遷移のタグと合わない、または辿る遷移に `flow-*` があるのに宣言しない（`<ストーリー名>: <理由>`）
      * - golden: golden を照合する行に golden がない（`<ストーリー名>: no golden; …`）
      *
      * @return array{unknown: list<string>, flow: list<string>, golden: list<string>}
@@ -199,7 +199,7 @@ final class StoryCoverage
 
             foreach ($rels as $rel) {
                 if ($flows === [] && ($this->transitions[$rel] ?? []) !== []) {
-                    $drift['flow'][] = sprintf('%s: follows %s of %s but declares no feature', $name, $rel, implode(' ', $this->transitions[$rel]));
+                    $drift['flow'][] = sprintf('%s: follows %s of %s but declares no story', $name, $rel, implode(' ', $this->transitions[$rel]));
                 }
             }
 
@@ -214,7 +214,7 @@ final class StoryCoverage
     }
 
     /**
-     * `feature-*` タグごとの、公開の ALPS 図の URL・その機能領域を宣言したストーリーの行・その機能領域を宣言したストーリーが辿らない遷移。
+     * `flow-*` タグごとの、公開の ALPS 図の URL・そのストーリーを宣言した行・そのストーリーを宣言した行が辿らない遷移。
      * `docs/` に置くので、図へのリンクは相対にする。
      */
     public function flowsMarkdown(): string
@@ -227,13 +227,13 @@ final class StoryCoverage
         }
 
         $lines = [
-            '# 機能領域とストーリー',
+            '# ユーザーストーリーと行',
             '',
             '`composer story:flows` が生成する。手で編集しない。',
             '',
-            'ストーリーは `tests/Story/LinkStories.php` の行で、末尾の `feature-*` が、その行が辿る ALPS の機能領域を示す。',
+            '行は `tests/Story/LinkStories.php` にあり、末尾の `flow-*` が、その行が辿るユーザーストーリーを示す。ストーリーの定義は [`tags.html`](tags.html) にある。',
             '',
-            '| 機能領域 | ALPS の図 | ストーリー | 宣言したストーリーが辿らない遷移 |',
+            '| ストーリー | ALPS の図 | 行 | 宣言した行が辿らない遷移 |',
             '|---|---|---|---|',
         ];
         foreach ($this->flowCoverage() as $flow => $transitions) {
@@ -261,7 +261,7 @@ final class StoryCoverage
     }
 
     /**
-     * `LinkStories.php` に、`feature-*` を宣言した行ごとに、その行の機能領域で絞った公開の ALPS 図へのリンクを書いたもの。
+     * `LinkStories.php` に、`flow-*` を宣言した行ごとに、その行のストーリーで絞った公開の ALPS 図へのリンクを書いたもの。
      * 行は `'<ストーリー名>' => [` の形で 1 つだけ書く。
      *
      * @throws LogicException 行がその形で 1 つだけ書かれていない
@@ -354,7 +354,7 @@ final class StoryCoverage
     }
 
     /**
-     * 辿るストーリーに、`feature-*` を宣言しない行しかない遷移。
+     * 辿る行に、`flow-*` を宣言しない行しかない遷移。
      *
      * @return list<string>
      */
@@ -420,7 +420,7 @@ final class StoryCoverage
     }
 
     /**
-     * 辿るストーリーの URI・`feature-*`・辿った rel。golden を照合する行の rel は golden が記録した順、SQL で流す行とファイルを送る行は URI のとおり。
+     * 辿る行の URI・`flow-*`・辿った rel。golden を照合する行の rel は golden が記録した順、SQL で流す行とファイルを送る行は URI のとおり。
      *
      * @return array<string, array{string, list<string>, list<string>}>
      */
@@ -457,7 +457,7 @@ final class StoryCoverage
     }
 
     /**
-     * 辿るストーリーと、辿れないことを示すストーリーの URI・`feature-*`・辿る rel（辿れないストーリーは URI のとおり）。
+     * 辿る行と、辿れないことを示す行の URI・`flow-*`・辿る rel（辿れない行は URI のとおり）。
      *
      * @return array<string, array{string, list<string>, list<string>}>
      */
