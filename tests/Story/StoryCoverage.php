@@ -529,8 +529,8 @@ final class StoryCoverage
     }
 
     /**
-     * `alps.json` で使うのに語彙にないタグ、語彙にあるのにどの descriptor も使わないタグ、始まりか終わりの状態が
-     * `alps.json` にないストーリー。
+     * `alps.json` で使うのに語彙にないタグ、語彙にあるのにどの descriptor も使わないタグ、状態を変えるのにどのストーリーにも
+     * 入らない遷移、始まりか終わりが `alps.json` にないストーリー。
      *
      * @return list<string>
      */
@@ -546,6 +546,12 @@ final class StoryCoverage
 
         foreach (array_diff($defined, $used) as $tag) {
             $mismatch[] = sprintf('%s is defined in %s but no descriptor of alps.json uses it', $tag, self::VOCABULARY);
+        }
+
+        foreach ($this->changes as $id) {
+            if ($this->transitions[$id] === []) {
+                $mismatch[] = sprintf('%s changes state but is in no story', $id);
+            }
         }
 
         foreach ($this->userStories() as $flow => $story) {

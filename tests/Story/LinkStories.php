@@ -86,7 +86,7 @@ final class LinkStories
                 [],
                 'flow-customer-guest-purchase',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product,flow-customer-guest-purchase&tagOnly=1&label=title
             'guest finds a product in the list and puts it in the cart' => [
                 uri_template(
                     'page://self/#link=self:goProductList{?nameKeyword},self:goProduct{?productCode},self:doAddCartItem{?item*}',
@@ -95,7 +95,7 @@ final class LinkStories
                 Code::OK,
                 '/cart',
                 [],
-                'flow-customer-find-product',
+                ['flow-customer-find-product', 'flow-customer-guest-purchase'],
             ],
         ];
     }
@@ -238,6 +238,7 @@ final class LinkStories
                 ['productCode' => 'admin-active-001'],
                 'flow-admin-publish-product',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title
             'deleted product leaves the list' => [
                 uri_template($product . 'self:doDeleteProduct{?form*}', [
                     'productCode' => 'admin-active-001',
@@ -246,6 +247,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/product-list',
                 [],
+                'flow-admin-publish-product',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
             'link query fills the href template' => [
@@ -263,12 +265,15 @@ final class LinkStories
                 ['goClassCategoryList.classNameId' => 'cn-color', 'goClassCategoryList.count' => 2],
                 'flow-admin-define-variations',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'deleted payment method returns to the list' => [
                 uri_template($payment . 'self:doDeletePayment{?form*}', ['paymentId' => 'pay-cod', 'form' => self::form(['paymentId' => 'pay-cod'])]),
                 Code::OK,
                 '/admin/payment/payment-list',
                 [],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'updated payment method is shown again' => [
                 uri_template($payment . 'self:doUpdatePayment{?form*}', [
                     'paymentId' => 'pay-cod',
@@ -277,20 +282,25 @@ final class LinkStories
                 Code::OK,
                 '/admin/payment/payment',
                 ['paymentId' => 'pay-cod'],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'deleted delivery leaves the list' => [
                 uri_template('page://self/admin/delivery/delivery-list#link=self:doDeleteDelivery{?form*}', ['form' => self::form(['deliveryId' => 'del-yamato'])]),
                 Code::OK,
                 '/admin/delivery/delivery-list',
                 [],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
             'page is updated from the list' => [
                 uri_template('page://self/admin/page/page-list#link=self:doUpdatePage{?form*}', ['form' => self::form(['pageId' => 'pg-company', 'pageName' => 'Story Page'])]),
                 Code::OK,
                 '/admin/page/page',
                 [],
+                'flow-admin-publish-page',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'layout list opens a layout and updates it' => [
                 uri_template('page://self/admin/layout/layout-list#link=self:goLayout{?layoutId},self:doUpdateLayout{?form*}', [
                     'layoutId' => 'lo-pc-default',
@@ -299,16 +309,17 @@ final class LinkStories
                 Code::OK,
                 '/admin/layout/layout-list',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'a GET chain goes around the layout list and back' => [
                 uri_template('page://self/admin/layout/layout-list#link=self:goLayout{?layoutId},self:goLayoutList,self:goLayout{?layoutId}', ['layoutId' => 'lo-pc-default']),
                 Code::OK,
                 '/admin/layout/layout',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'unknown payment method stops the chain' => [
                 uri_template('page://self/admin/payment/payment-list#link=self:goPayment{?paymentId},self:doDeletePayment{?form*}', [
                     'paymentId' => 'nope',
@@ -317,6 +328,7 @@ final class LinkStories
                 Code::NOT_FOUND,
                 '/admin/payment/payment',
                 [],
+                'flow-admin-change-shop-terms',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title
             'bulk status change sends every product code' => [
@@ -367,12 +379,15 @@ final class LinkStories
                 '/admin/page/page-list',
                 [],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
             'deleted page leaves the list' => [
                 uri_template('page://self/admin/page/page-list#link=self:doDeletePage{?form*}', ['form' => self::form(['pageId' => 'pg-foo'])]),
                 Code::OK,
                 '/admin/page/page-list',
                 [],
+                'flow-admin-publish-page',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'updated block returns to the block list' => [
                 uri_template($block . 'self:doUpdateBlock{?form*}', [
                     'blockId' => 'bk-user',
@@ -381,13 +396,17 @@ final class LinkStories
                 Code::OK,
                 '/admin/block/block-list',
                 [],
+                'flow-admin-edit-site-parts',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'deleted block leaves the list' => [
                 uri_template($block . 'self:doDeleteBlock{?form*}', ['blockId' => 'bk-user', 'form' => self::form(['blockId' => 'bk-user'])]),
                 Code::OK,
                 '/admin/block/block-list',
                 [],
+                'flow-admin-edit-site-parts',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'trade law is updated' => [
                 uri_template('page://self/admin/trade-law#link=self:doUpdateTradeLaw{?form*}', [
                     'form' => self::form(['tradeLawBody' => "販売業者: Story Company\n所在地: Story City\n連絡先: 03-1234-5678"]),
@@ -395,6 +414,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/trade-law',
                 [],
+                'flow-admin-edit-site-parts',
             ],
         ];
     }
@@ -431,14 +451,15 @@ final class LinkStories
                 ['shopName' => 'Story Shop'],
                 'flow-admin-open-shop',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'base info leads to a payment method through the list' => [
                 uri_template('page://self/admin/base-info#link=self:goPaymentList,self:goPayment{?paymentId}', ['paymentId' => 'pay-cod']),
                 Code::OK,
                 '/admin/payment/payment',
                 ['paymentId' => 'pay-cod'],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'delivery opened from the list is updated' => [
                 uri_template('page://self/admin/delivery/delivery-list#link=self:goDelivery{?deliveryId},self:doUpdateDelivery{?form*}', [
                     'deliveryId' => 'del-yamato',
@@ -447,13 +468,17 @@ final class LinkStories
                 Code::OK,
                 '/admin/delivery/delivery',
                 ['deliveryId' => 'del-yamato'],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'deleted tax rule leaves the list' => [
                 uri_template('page://self/admin/tax-rule/tax-rule-list#link=self:doDeleteTaxRule{?form*}', ['form' => self::form(['taxRuleId' => 'tax-8'])]),
                 Code::OK,
                 '/admin/tax-rule/tax-rule-list',
                 [],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'holiday is added to the calendar' => [
                 uri_template($calendar . 'self:doCreateCalendarHoliday{?form*}', [
                     'form' => self::form(['operation' => 'create', 'title' => 'Story Holiday', 'holiday' => '2027-02-11']),
@@ -461,7 +486,9 @@ final class LinkStories
                 Code::OK,
                 '/admin/calendar',
                 [],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'holiday is updated in the calendar' => [
                 uri_template($calendar . 'self:doUpdateCalendar{?form*}', [
                     'form' => self::form(['operation' => 'update', 'calendarId' => '1', 'title' => 'Story Holiday', 'holiday' => '2027-02-12']),
@@ -469,12 +496,15 @@ final class LinkStories
                 Code::OK,
                 '/admin/calendar',
                 [],
+                'flow-admin-change-shop-terms',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'holiday is deleted from the calendar' => [
                 uri_template($calendar . 'self:doDeleteCalendarHoliday{?form*}', ['form' => self::form(['calendarId' => '1'])]),
                 Code::OK,
                 '/admin/calendar',
                 [],
+                'flow-admin-change-shop-terms',
             ],
         ];
     }
@@ -490,6 +520,7 @@ final class LinkStories
         $customerId = '0123456789abcdef0123456789abcdef';
 
         return [
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'class name is updated from the list' => [
                 uri_template('page://self/admin/class-name/class-name-list#link=self:doUpdateClassName{?form*}', [
                     'form' => self::form(['classNameId' => 'cn-color', 'classNameLabel' => 'Story Color']),
@@ -497,21 +528,25 @@ final class LinkStories
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'deleted class name leaves the list' => [
                 uri_template('page://self/admin/class-name/class-name-list#link=self:doDeleteClassName{?form*}', ['form' => self::form(['classNameId' => 'cn-color'])]),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-organize-catalog&tagOnly=1&label=title
             'class categories are opened and the class names are shown again' => [
                 uri_template('page://self/admin/class-name/class-name-list#link=self:goClassCategoryList{?classNameId},self:goClassNameList', ['classNameId' => 'cn-color']),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
-                'flow-admin-define-variations',
+                ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'class category is updated from the list' => [
                 uri_template('page://self/admin/class-category/class-category-list{?classNameId}#link=self:doUpdateClassCategory{?form*}', [
                     'classNameId' => 'cn-color',
@@ -520,7 +555,9 @@ final class LinkStories
                 Code::OK,
                 '/admin/class-category/class-category-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'deleted class category leaves the list' => [
                 uri_template('page://self/admin/class-category/class-category-list{?classNameId}#link=self:doDeleteClassCategory{?form*}', [
                     'classNameId' => 'cn-color',
@@ -529,19 +566,25 @@ final class LinkStories
                 Code::OK,
                 '/admin/class-category/class-category-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'class category list leads back to the class names' => [
                 uri_template('page://self/admin/class-category/class-category-list{?classNameId}#link=self:goClassNameList', ['classNameId' => 'cn-color']),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'category is opened from the list' => [
                 uri_template($category, ['categoryId' => 'cat-food']),
                 Code::OK,
                 '/admin/category/category',
                 ['categoryId' => 'cat-food'],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'category opened from the list is updated' => [
                 uri_template($category . ',self:doUpdateCategory{?form*}', [
                     'categoryId' => 'cat-food',
@@ -550,25 +593,33 @@ final class LinkStories
                 Code::OK,
                 '/admin/category/category',
                 ['categoryId' => 'cat-food'],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'category opened from the list is deleted' => [
                 uri_template($category . ',self:doDeleteCategory{?form*}', ['categoryId' => 'cat-food', 'form' => self::form(['categoryId' => 'cat-food'])]),
                 Code::OK,
                 '/admin/category/category-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'categories are exported' => [
                 'page://self/admin/category/category-list#link=self:goExportCategory',
                 Code::OK,
                 '/admin/category/csv',
                 ['rowCount' => 2],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'deleted tag leaves the list' => [
                 uri_template('page://self/admin/tag/tag-list#link=self:doDeleteTag{?form*}', ['form' => self::form(['tagId' => 'tg-new'])]),
                 Code::OK,
                 '/admin/tag/tag-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title
             'mail template subject is updated' => [
                 uri_template('page://self/admin/mail-template#link=self:doUpdateMailTemplate{?form*}', [
                     'form' => self::form(['mailTemplateId' => '1', 'mailSubject' => 'Story subject']),
@@ -576,12 +627,15 @@ final class LinkStories
                 Code::OK,
                 '/admin/mail-template',
                 [],
+                'flow-admin-mail-customer',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title
             'deleted mail template leaves the page' => [
                 uri_template('page://self/admin/mail-template#link=self:doDeleteMailTemplate{?form*}', ['form' => self::form(['mailTemplateId' => '1'])]),
                 Code::OK,
                 '/admin/mail-template',
                 [],
+                'flow-admin-mail-customer',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'mail template leads to the payment methods' => [
@@ -610,11 +664,13 @@ final class LinkStories
                 ['customerId' => $customerId],
                 'flow-admin-manage-customer',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title
             'deleted customer leaves the list' => [
                 uri_template('page://self/admin/customer-list#link=self:doDeleteCustomer{?form*}', ['form' => self::form(['customerId' => $customerId])]),
                 Code::OK,
                 '/admin/customer-list',
                 [],
+                'flow-admin-manage-customer',
             ],
             'delivery address editor leads back to the customer list' => [
                 uri_template('page://self/admin/customer-delivery-edit{?customerId}#link=self:goCustomerList', ['customerId' => $customerId]),
@@ -671,11 +727,13 @@ final class LinkStories
                 [],
                 'flow-admin-sign-in',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title
             'admin logs out from the top page' => [
                 uri_template('page://self/admin/index#link=self:doAdminLogout{?form*}', ['form' => self::form([])]),
                 Code::OK,
                 '/admin/login',
                 [],
+                'flow-admin-sign-in',
             ],
             'second factor pages lead back to the login' => [
                 'page://self/admin/two-factor-auth#link=self:goAdminLogin',
@@ -717,11 +775,13 @@ final class LinkStories
                 ['loginId' => $owner],
                 'flow-admin-manage-staff',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title
             'member is deleted from the list' => [
                 uri_template($members . 'self:doDeleteMember{?form*}', ['form' => self::form(['loginId' => $owner])]),
                 Code::OK,
                 '/admin/member',
                 ['loginId' => $owner],
+                'flow-admin-manage-staff',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title
             'login history leads to the security page which is updated' => [
@@ -776,17 +836,21 @@ final class LinkStories
                 [],
                 'flow-admin-publish-news',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'css is updated' => [
                 uri_template('page://self/admin/content/css#link=self:doUpdateContentCss{?form*}', ['form' => self::form(['css' => 'body { color: red; }'])]),
                 Code::OK,
                 '/admin/content/css',
                 [],
+                'flow-admin-edit-site-parts',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'js is updated' => [
                 uri_template('page://self/admin/content/js#link=self:doUpdateContentJs{?form*}', ['form' => self::form(['js' => 'console.log(1);'])]),
                 Code::OK,
                 '/admin/content/js',
                 [],
+                'flow-admin-edit-site-parts',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title
             'template is selected and the install page is opened' => [
@@ -796,11 +860,13 @@ final class LinkStories
                 [],
                 'flow-admin-change-design',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title
             'template is deleted from the list' => [
                 uri_template($templates . 'self:doDeleteTemplate{?form*}', ['form' => self::form(['templateId' => 'tp-default-sp'])]),
                 Code::OK,
                 '/admin/template/template-list',
                 [],
+                'flow-admin-change-design',
             ],
             'install page leads back to the template list' => [
                 'page://self/admin/template/template-add#link=self:goTemplateList',
@@ -808,6 +874,7 @@ final class LinkStories
                 '/admin/template/template-list',
                 [],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms,flow-admin-organize-catalog&tagOnly=1&label=title
             'master data is selected and updated' => [
                 uri_template('page://self/admin/master-data#link=self:doSelectMasterData{?select*},self:doUpdateMasterData{?update*}', [
                     'select' => self::form(['masterType' => 'tag']),
@@ -816,32 +883,39 @@ final class LinkStories
                 Code::OK,
                 '/admin/master-data',
                 [],
+                ['flow-admin-change-shop-terms', 'flow-admin-organize-catalog'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'class names are imported from the exported csv' => [
                 uri_template('page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv{?form*}', ['form' => self::form(['csv' => "規格名ID,規格名\r\ncn-color,Color\r\n"])]),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'class categories are imported from the exported csv' => [
                 uri_template('page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv{?form*}', ['form' => self::form(['csv' => "規格分類ID,規格ID,規格分類名\r\ncc-red,cn-color,Red\r\n"])]),
                 Code::OK,
                 '/admin/class-category/class-category-list',
                 [],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'customer csv leads to the class name csv' => [
                 'page://self/admin/customer-csv#link=self:goExportClassName',
                 Code::OK,
                 '/admin/class-name/class-name-export',
                 [],
+                'flow-admin-exchange-csv',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'product list leads to the product csv' => [
                 'page://self/admin/product-list#link=self:goExportProduct',
                 Code::OK,
                 '/admin/product-csv',
                 [],
-                'flow-admin-import-products',
+                'flow-admin-exchange-csv',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product,flow-customer-find-product&tagOnly=1&label=title
             'product class page leads to the product and the list' => [
@@ -873,19 +947,21 @@ final class LinkStories
 
         return [
             'admin top leads to the shop settings' => [$top . 'goBaseInfo', Code::OK, '/admin/base-info', []],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
-            'admin top leads to the block list' => [$top . 'goBlockList', Code::OK, '/admin/block/block-list', [], 'flow-admin-publish-page'],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the block list' => [$top . 'goBlockList', Code::OK, '/admin/block/block-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
             'admin top leads to the class category list' => [$top . 'goClassCategoryList', Code::OK, '/admin/class-category/class-category-list', [], 'flow-admin-define-variations'],
-            'admin top leads to the class name list' => [$top . 'goClassNameList', Code::OK, '/admin/class-name/class-name-list', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
+            'admin top leads to the class name list' => [$top . 'goClassNameList', Code::OK, '/admin/class-name/class-name-list', [], 'flow-admin-organize-catalog'],
             'admin top leads to the customer list' => [$top . 'goCustomerList', Code::OK, '/admin/customer-list', []],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'admin top leads to the delivery list' => [$top . 'goDeliveryList', Code::OK, '/admin/delivery/delivery-list', [], 'flow-admin-open-shop'],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
-            'admin top leads to the layout list' => [$top . 'goLayoutList', Code::OK, '/admin/layout/layout-list', [], 'flow-admin-publish-page'],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the layout list' => [$top . 'goLayoutList', Code::OK, '/admin/layout/layout-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title
             'admin top leads to the login history' => [$top . 'goLoginHistoryList', Code::OK, '/admin/login-history', [], 'flow-admin-secure-shop'],
-            'admin top leads to the mail template list' => [$top . 'goMailTemplateList', Code::OK, '/admin/mail-template', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title
+            'admin top leads to the mail template list' => [$top . 'goMailTemplateList', Code::OK, '/admin/mail-template', [], 'flow-admin-mail-customer'],
             'admin top leads to the news list' => [$top . 'goNewsList', Code::OK, '/admin/news/news-list', []],
             'admin top leads to the order list' => [$top . 'goOrderList', Code::OK, '/admin/order-list', []],
             'admin top leads to the page list' => [$top . 'goPageList', Code::OK, '/admin/page/page-list', []],
@@ -894,16 +970,20 @@ final class LinkStories
             'admin top leads to the plugin list' => [$top . 'goPluginList', Code::OK, '/admin/plugin-list', []],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title
             'admin top leads to the product list' => [$top . 'goProductList', Code::OK, '/admin/product-list', [], 'flow-customer-find-product'],
-            'admin top leads to the tag list' => [$top . 'goTagList', Code::OK, '/admin/tag/tag-list', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
+            'admin top leads to the tag list' => [$top . 'goTagList', Code::OK, '/admin/tag/tag-list', [], 'flow-admin-organize-catalog'],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'admin top leads to the tax rule list' => [$top . 'goTaxRuleList', Code::OK, '/admin/tax-rule/tax-rule-list', [], 'flow-admin-open-shop'],
             'admin top leads to the template list' => [$top . 'goTemplateList', Code::OK, '/admin/template/template-list', []],
-            'admin top leads to the trade law page' => [$top . 'goTradeLawList', Code::OK, '/admin/trade-law', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the trade law page' => [$top . 'goTradeLawList', Code::OK, '/admin/trade-law', [], 'flow-admin-edit-site-parts'],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog,flow-admin-exchange-csv&tagOnly=1&label=title
             'product list leads to the category list and its csv' => [
                 'page://self/admin/product-list#link=self:goCategoryList,self:goExportCategory',
                 Code::OK,
                 '/admin/category/csv',
                 [],
+                ['flow-admin-organize-catalog', 'flow-admin-exchange-csv'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title
             'category edit leads to the product list' => [
@@ -913,51 +993,61 @@ final class LinkStories
                 [],
                 'flow-customer-find-product',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'category list leads to the order csv' => [
                 'page://self/admin/category/category-list#link=self:goExportOrder',
                 Code::OK,
                 '/admin/order/export-order',
                 [],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'class name list leads to the class category csv' => [
                 'page://self/admin/class-name/class-name-list#link=self:goExportClassCategory',
                 Code::OK,
                 '/admin/class-category/class-category-export',
                 [],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'order list leads to the customer csv' => [
                 'page://self/admin/order-list#link=self:goExportCustomer',
                 Code::OK,
                 '/admin/customer-csv',
                 [],
+                'flow-admin-exchange-csv',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'customer list leads to the class name csv' => [
                 'page://self/admin/customer-list#link=self:goExportClassName',
                 Code::OK,
                 '/admin/class-name/class-name-export',
                 [],
+                'flow-admin-exchange-csv',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'payment, delivery and tax rule lists follow one another to the calendar' => [
                 'page://self/admin/payment/payment-list#link=self:goDeliveryList,self:goTaxRuleList,self:goCalendar',
                 Code::OK,
                 '/admin/calendar',
                 [],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'news, page, block and layout lists follow one another' => [
                 'page://self/admin/news/news-list#link=self:goPageList,self:goBlockList,self:goLayoutList',
                 Code::OK,
                 '/admin/layout/layout-list',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'trade law leads to the css page and the js page' => [
                 'page://self/admin/trade-law#link=self:goContentCss,self:goContentJs',
                 Code::OK,
                 '/admin/content/js',
                 [],
+                'flow-admin-edit-site-parts',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title
             'cache leads to maintenance and the system information' => [
@@ -994,31 +1084,45 @@ final class LinkStories
         $plugin = self::form(['pluginCode' => 'Sample/DisabledPlugin']);
 
         return [
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'tag is moved in the sort order' => [
                 uri_template('page://self/admin/tag/tag-list#link=self:doSortNoMove{?form*}', ['form' => self::form(['masterType' => 'tag', 'rowId' => 'tg-new', 'sortNo' => '2'])]),
                 Code::OK,
                 '/admin/sort-no-move',
                 [],
+                'flow-admin-organize-catalog',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'delivery is hidden from the list' => [
                 uri_template('page://self/admin/delivery/delivery-list#link=self:doToggleVisible{?form*}', ['form' => self::form(['masterType' => 'delivery', 'rowId' => 'del-yamato', 'visible' => '0'])]),
                 Code::OK,
                 '/admin/toggle-visible',
                 [],
+                'flow-admin-change-shop-terms',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-organize-catalog&tagOnly=1&label=title
             'class category is added to the class' => [
                 uri_template('page://self/admin/class-category/class-category-list#link=self:doCreateClassCategory{?form*}', ['form' => self::form(['classNameId' => 'cn-color', 'classCategoryName' => 'Blue'])]),
                 Code::OK,
                 '/admin/class-category/class-category-list',
                 [],
-                'flow-admin-define-variations',
+                ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'categories are imported from csv' => [
                 uri_template('page://self/admin/category/category-list#link=self:doImportCategoryCsv{?form*}', ['form' => self::form(['csv' => "categoryId,categoryName\r\ncat-story,Story\r\n"])]),
                 Code::OK,
                 '/admin/category/category-list',
                 [],
+                'flow-admin-exchange-csv',
+            ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
+            'product list leads to the product csv and products are imported' => [
+                uri_template('page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv{?form*}', ['form' => self::form(['csv' => "productCode,productName,price02\r\nstory-csv-001,Story CSV Product,1200\r\n"])]),
+                Code::OK,
+                '/admin/product-list',
+                [],
+                'flow-admin-exchange-csv',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title
             'plugin is enabled' => [
@@ -1028,17 +1132,21 @@ final class LinkStories
                 [],
                 'flow-admin-extend-with-plugin',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title
             'plugin is disabled' => [
                 uri_template('page://self/admin/plugin-list#link=self:doDisablePlugin{?form*}', ['form' => $plugin]),
                 Code::OK,
                 '/admin/plugin-disable',
                 [],
+                'flow-admin-extend-with-plugin',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title
             'plugin is uninstalled' => [
                 uri_template('page://self/admin/plugin-list#link=self:doUninstallPlugin{?form*}', ['form' => $plugin]),
                 Code::OK,
                 '/admin/plugin',
                 [],
+                'flow-admin-extend-with-plugin',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title
             'shipping csv is imported' => [
@@ -1071,7 +1179,7 @@ final class LinkStories
                 [],
                 'flow-admin-fulfill-order',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order,flow-admin-fulfill-order&tagOnly=1&label=title
             'order is opened in the editor from the list and updated' => [
                 uri_template('page://self/admin/order-list#link=self:goOrderEdit{?orderNo},self:doUpdateOrder{?update*}', [
                     'orderNo' => self::PAST_ORDER,
@@ -1080,7 +1188,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/order',
                 [],
-                'flow-admin-create-order',
+                ['flow-admin-create-order', 'flow-admin-fulfill-order'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title
             'order creation from the blank editor is rejected without a complete item' => [
@@ -1094,7 +1202,7 @@ final class LinkStories
                 ['message' => 'orderItems'],
                 'flow-admin-create-order',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order,flow-admin-mail-customer&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order,flow-admin-mail-customer,flow-admin-exchange-csv&tagOnly=1&label=title
             'tracking number is updated and the order mail is composed, confirmed and sent' => [
                 uri_template('page://self/admin/order{?orderNo}#link=self:doUpdateTrackingNumber{?tracking*},self:goOrderMail{?orderNo},self:goOrderMailConfirm{?orderNo},self:doSendOrderMail{?mail*},self:goExportOrder', [
                     'orderNo' => self::PAST_ORDER,
@@ -1104,13 +1212,15 @@ final class LinkStories
                 Code::OK,
                 '/admin/order/export-order',
                 [],
-                ['flow-admin-fulfill-order', 'flow-admin-mail-customer'],
+                ['flow-admin-fulfill-order', 'flow-admin-mail-customer', 'flow-admin-exchange-csv'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title
             'order pdf is requested from the order page' => [
                 uri_template('page://self/admin/order{?orderNo}#link=self:goExportOrderPdf{?orderNo}', ['orderNo' => self::PAST_ORDER]),
                 501, // the PDF renderer is not implemented
                 '/admin/order/export-order-pdf',
                 [],
+                'flow-admin-fulfill-order',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title
             'shipping notice is sent from the order page' => [
@@ -1123,6 +1233,7 @@ final class LinkStories
                 [],
                 'flow-admin-fulfill-order',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title
             'shipping address is updated' => [
                 uri_template('page://self/admin/order{?orderNo}#link=self:goOrderShippingAddress{?orderNo},self:doUpdateOrderShippingAddress{?form*}', [
                     'orderNo' => self::PAST_ORDER,
@@ -1131,6 +1242,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/order/shipping-address',
                 [],
+                'flow-admin-fulfill-order',
             ],
         ];
     }
@@ -1333,23 +1445,29 @@ final class LinkStories
         $entry = 'page://self/cart#link=self:goCheckoutEntry,';
 
         return [
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
             'dashboard leads to the cart and a product is added' => [
                 uri_template('page://self/mypage#link=self:goCart,self:doAddCartItem{?item*}', ['item' => $item]),
                 Code::OK,
                 '/cart',
                 [],
+                'flow-customer-purchase',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
             'cart quantity is changed' => [
                 uri_template('page://self/cart#link=self:doUpdateCartItemQuantity{?form*}', ['form' => self::form(['productCode' => 'sample-001', 'quantity' => '2'])]),
                 Code::OK,
                 '/cart',
                 [],
+                'flow-customer-purchase',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
             'a cart item is added and removed' => [
                 uri_template('page://self/cart#link=self:doAddCartItem{?item*},self:doRemoveCartItem{?remove*}', ['item' => $item, 'remove' => self::form(['productCode' => 'sample-001'])]),
                 Code::OK,
                 '/cart',
                 [],
+                'flow-customer-purchase',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
             'checkout is confirmed and completed' => [
@@ -1435,15 +1553,17 @@ final class LinkStories
                 LinkRelException::class,
                 'flow-admin-fulfill-order',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title
             'the password form does not declare its submit link' => [
                 uri_template('page://self/admin/change-password#link=self:doChangePassword{?form*}', ['form' => self::form(['currentPassword' => 'a', 'newPassword' => 'b'])]),
                 LinkRelException::class,
-                [],
+                'flow-admin-secure-shop',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'the block list declares the block page only on write methods' => [
                 'page://self/admin/block/block-list#link=self:goBlock',
                 LinkRelException::class,
-                [],
+                'flow-admin-edit-site-parts',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title
             'the delivery address editor declares the customer page only on write methods' => [
@@ -1574,11 +1694,13 @@ final class LinkStories
                 ['pageName' => 'Story Page'],
                 'flow-admin-publish-page',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'created block is shown at its location' => [
                 uri_template('page://self/admin/block/block-list#link=self:doCreateBlock{?form*}', ['form' => self::form(['blockName' => 'Story Block', 'blockFileName' => 'story_block_new'])]),
                 Code::OK,
                 '/admin/block/block',
                 ['blockName' => 'Story Block'],
+                'flow-admin-edit-site-parts',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title
             'created product is shown at its location' => [
@@ -1599,41 +1721,45 @@ final class LinkStories
                 ['productCode' => 'story-product.copy', 'productName' => '(コピー) Story Product'],
                 'flow-admin-publish-product',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'created category is shown at its location' => [
                 uri_template('page://self/admin/category/category-list#link=self:doCreateCategory{?form*}', ['form' => self::form(['categoryName' => 'Story Category', 'sortNo' => '90'])]),
                 Code::OK,
                 '/admin/category/category',
                 ['categoryName' => 'Story Category'],
+                'flow-admin-organize-catalog',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-organize-catalog&tagOnly=1&label=title
             'created class name is shown at its location' => [
                 uri_template('page://self/admin/class-name/class-name-list#link=self:doCreateClassName{?form*}', ['form' => self::form(['classNameLabel' => 'Story Class'])]),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
-                'flow-admin-define-variations',
+                ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'created payment method is shown at its location' => [
                 uri_template('page://self/admin/payment/payment-list#link=self:doCreatePayment{?form*}', ['form' => self::form(['paymentMethodName' => 'Story Pay', 'charge' => '220', 'ruleMin' => '0', 'ruleMax' => '999999', 'visible' => '1'])]),
                 Code::OK,
                 '/admin/payment/payment',
                 ['payment.paymentMethodName' => 'Story Pay'],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'created delivery is shown at its location' => [
                 uri_template('page://self/admin/delivery/delivery-list#link=self:doCreateDelivery{?form*}', ['form' => self::form(['deliveryName' => 'Story Delivery', 'visible' => '1'])]),
                 Code::OK,
                 '/admin/delivery/delivery',
                 ['delivery.deliveryName' => 'Story Delivery'],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'created tag is shown at its location' => [
                 uri_template('page://self/admin/tag/tag-list#link=self:doCreateTag{?form*}', ['form' => self::form(['tagName' => 'Story Tag'])]),
                 Code::OK,
                 '/admin/tag/tag-list',
                 [],
+                'flow-admin-organize-catalog',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title
             'created customer is shown at its location' => [
