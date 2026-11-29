@@ -1,21 +1,21 @@
 openapi: 3.1.0
 info:
-  title: EC-CUBE 4.3 フロントAPI
+  title: BeMart フロント API
   version: 4.3.0
   description: >
-    EC-CUBE 4.3 顧客向けフロントエンドAPI。
-    Symfony 6.4 ベースの日本語ECオープンプラットフォームのフロント操作を定義する。
+    BeMart の顧客向けフロントエンド API。
+    Be Framework と BEAR.Sunday で作った EC アプリケーションのフロント操作を定義する。EC-CUBE 4.3 から移植した。
     本仕様は ALPS アプリケーションプロファイル (alps.json) から生成された。
   contact:
-    name: EC-CUBE
-    url: https://www.ec-cube.net
+    name: BeMart
+    url: https://github.com/be-framework/BeMart
   license:
     name: GPL-2.0-only
     url: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 servers:
   - url: https://example.com
-    description: EC-CUBE フロント
+    description: BeMart フロント
 
 tags:
   - name: top
