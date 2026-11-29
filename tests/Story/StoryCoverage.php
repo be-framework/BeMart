@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Story;
 
+use BEAR\ApiDoc\Annotation\Alps;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use LogicException;
 use Normalizer;
+use ReflectionAttribute;
+use ReflectionMethod;
 
+use function array_column;
 use function array_diff;
 use function array_fill_keys;
 use function array_filter;
 use function array_intersect;
+use function array_key_first;
 use function array_key_last;
 use function array_keys;
 use function array_map;
@@ -21,6 +26,7 @@ use function array_unique;
 use function array_values;
 use function assert;
 use function basename;
+use function class_exists;
 use function count;
 use function dirname;
 use function explode;
@@ -36,6 +42,7 @@ use function json_decode;
 use function ksort;
 use function ltrim;
 use function mb_strtolower;
+use function method_exists;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
@@ -43,6 +50,7 @@ use function preg_replace;
 use function preg_replace_callback;
 use function sort;
 use function sprintf;
+use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
 use function strlen;
@@ -50,7 +58,10 @@ use function strstr;
 use function strtolower;
 use function strtok;
 use function str_replace;
+use function strtoupper;
+use function substr;
 use function trim;
+use function uasort;
 use function ucwords;
 
 use const JSON_THROW_ON_ERROR;
@@ -69,9 +80,14 @@ final class StoryCoverage
     private const TRANSITION_TYPES = ['safe', 'unsafe', 'idempotent'];
     /** The tags a row declares and the checks compare */
     private const TAG_PREFIX = 'flow-';
-    private const DIAGRAM_URL = 'alps.json.html?tag=%s&tagOnly=1&label=title';
-    /** The comment above a row: GitHub Pages publishes `docs/` there */
-    private const ROW_LINK = '// @see https://be-framework.github.io/BeMart/' . self::DIAGRAM_URL;
+    /** GitHub Pages publishes `docs/` there, so the diagram links work from the repository and from the site alike */
+    private const DIAGRAM_URL = 'https://be-framework.github.io/BeMart/alps.json.html?tag=%s&tagOnly=1&label=title';
+    /** The comment above a row */
+    private const ROW_LINK = '// @see ' . self::DIAGRAM_URL;
+    /** The test code and goldens are not published with `docs/`, so the story index links them on GitHub */
+    private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
+    private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
+    private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
 
     /** @var array<string, list<string>> user-story tags by transition id */
     private array $transitions = [];
@@ -264,39 +280,124 @@ final class StoryCoverage
     }
 
     /**
-     * `flow-*` タグごとの、公開の ALPS 図の URL・そのストーリーを宣言した行・そのストーリーを宣言した行が辿らない遷移。
-     * `docs/` に置くので、図へのリンクは相対にする。
+     * ユーザーストーリーの索引。先頭に一覧（✓ は始まりから終わりまで通す行があるもの）、続いてストーリーごとの節: `tags.html` の
+     * 概要、ALPS の図、代表の行（始まりから終わりまで通す行、なければいちばん長い行）のテストコードと golden とサンプルの URL、
+     * ほかの行。最後に網羅と機能領域。図へのリンクは GitHub Pages、テストコードと golden へのリンクは GitHub の `1.x` に向ける。
      */
     public function flowsMarkdown(): string
     {
-        $stories = [];
-        foreach ($this->followingStories() as $name => [, $flows]) {
+        $rows = [];
+        foreach ($this->followingStories() as $name => [$uri, $flows, $rels]) {
+            // A golden gives the rels in order with the page each landed on, repeats kept and failed requests left out;
+            // the URI rels are all a row without one has
+            $golden = $this->goldenFile($name);
+            $recorded = is_file($golden) ? (string) file_get_contents($golden) : null;
+            $steps = $recorded === null ? array_map(static fn (string $rel): array => [$rel, null], $rels) : $this->reachedSteps($recorded);
+            $reached = array_unique(array_column($steps, 0));
             foreach ($flows as $flow) {
-                $stories[$flow][] = $name;
+                $rows[$flow][$name] = [$uri, $steps, count($reached), $recorded === null ? 0 : count($this->requests($recorded))];
+            }
+        }
+
+        $endToEnd = $this->endToEnd();
+        $lineOf = $this->rowLines();
+        $lines = [
+            '# ユーザーストーリー',
+            '',
+            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。',
+        ];
+        foreach (self::ACTORS as $actor => $heading) {
+            $lines = [...$lines, '', '## ' . $heading, ''];
+            foreach ($this->userStories() as $flow => $story) {
+                if ($story['actor'] === $actor) {
+                    $lines[] = sprintf('- [%s](#%s) %s', $story['title'], $flow, $endToEnd[$flow] === [] ? '—' : '✓');
+                }
+            }
+        }
+
+        foreach (self::ACTORS as $actor => $heading) {
+            $lines = [...$lines, '', '## ' . $heading . 'のストーリー'];
+            foreach ($this->userStories() as $flow => $story) {
+                if ($story['actor'] !== $actor) {
+                    continue;
+                }
+
+                $walking = $rows[$flow] ?? [];
+                // The longest row by distinct reached rels, then by requests, so a tie goes to the row that does more
+                uasort($walking, static fn (array $a, array $b): int => [$b[2], $b[3]] <=> [$a[2], $a[3]]);
+                $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
+                $lines = [
+                    ...$lines,
+                    '',
+                    sprintf('<a id="%s"></a>', $flow),
+                    '',
+                    '### ' . $story['title'],
+                    '',
+                    sprintf('<sub><code>%s</code></sub>', $flow),
+                    '',
+                    '- 概要: ' . $story['summary'],
+                ];
+                if ($representative === null) {
+                    $lines = [
+                        ...$lines,
+                        sprintf('- ALPS の図: [図](' . self::DIAGRAM_URL . ')', $flow),
+                        '- テスト: —',
+                    ];
+                    continue;
+                }
+
+                $lines = [
+                    ...$lines,
+                    sprintf('- ALPS の図: [%s](' . self::DIAGRAM_URL . ')', implode(' → ', $this->statePath($story, $walking[$representative][0], $walking[$representative][1])), $flow),
+                    '- テスト: ' . $this->rowAndGolden($representative, $lineOf),
+                    '- サンプル URL:',
+                    '',
+                    '  ```text',
+                    '  ' . $walking[$representative][0],
+                    '  ```',
+                ];
+                $others = array_values(array_filter(array_keys($walking), static fn (string $name): bool => $name !== $representative));
+                if ($others !== []) {
+                    $lines = [...$lines, '', sprintf('<details markdown="1"><summary>ほかの行（%d）</summary>', count($others)), ''];
+                    foreach ($others as $name) {
+                        $lines[] = '- ' . $this->rowAndGolden($name, $lineOf);
+                    }
+
+                    $lines = [...$lines, '', '</details>'];
+                }
             }
         }
 
         $lines = [
-            '# ユーザーストーリーと行',
+            ...$lines,
             '',
-            '`composer story:flows` が生成する。手で編集しない。',
+            '## 網羅',
             '',
-            '行は `tests/Story/LinkStories.php` にあり、末尾の `flow-*` が、その行が辿るユーザーストーリーを示す。ストーリーの定義は [`tags.html`](tags.html) にある。',
+            '始まりから終わりまで通す行があるかが主な物差し。決まりは [`tests/Story/README.md`](' . self::GITHUB . 'tests/Story/README.md) にある。',
             '',
-            '| ストーリー | ALPS の図 | 始まりから終わりまで通す行 | 行 | 宣言した行が辿らない遷移 |',
-            '|---|---|---|---|---|',
+            '| ストーリー | 通す | 辿った遷移 | 辿っていない遷移 |',
+            '|---|---|---|---|',
         ];
-        $endToEnd = $this->endToEnd();
-        foreach ($this->flowCoverage() as $flow => $transitions) {
-            $diagram = $flow === self::NO_FLOW ? '-' : sprintf('[図](' . self::DIAGRAM_URL . ')', $flow);
+        $coverage = $this->flowCoverage();
+        foreach ($this->userStories() as $flow => $story) {
+            $transitions = $coverage[$flow] ?? ['followed' => [], 'unfollowed' => []];
             $lines[] = sprintf(
-                '| `%s` | %s | %s | %s | %s |',
+                '| [%s](#%s) | %s | %d / %d | %s |',
+                $story['title'],
                 $flow,
-                $diagram,
-                $flow === self::NO_FLOW ? '-' : (($endToEnd[$flow] ?? []) === [] ? '—' : '✓ ' . $this->cell($endToEnd[$flow])),
-                $this->cell($stories[$flow] ?? []),
+                $endToEnd[$flow] === [] ? '—' : '✓',
+                count($transitions['followed']),
+                count($transitions['followed']) + count($transitions['unfollowed']),
                 $this->cell($transitions['unfollowed'], '`'),
             );
+        }
+
+        $untagged = $coverage[self::NO_FLOW]['unfollowed'] ?? [];
+        $lines[] = sprintf('| ストーリーのない遷移 | - | %d / %d | %s |', count($coverage[self::NO_FLOW]['followed'] ?? []), count($coverage[self::NO_FLOW]['followed'] ?? []) + count($untagged), $this->cell($untagged, '`'));
+
+        $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、網羅の対象ではない。', ''];
+        foreach ($this->definitions('feature-') as $tag => $definition) {
+            $lines[] = sprintf('- [%s](' . self::DIAGRAM_URL . ') <sub><code>%s</code></sub>', $definition['title'], $tag, $tag);
         }
 
         return implode("\n", $lines) . "\n";
@@ -372,10 +473,10 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel のうち、着いたものと、着いたページの path。着いたのは、そのリクエストと、201・303 なら
-     * Location の GET が 4xx・5xx でないもの。
+     * golden が記録した、辿った順の rel のうち、着いたものと、着いたページの path（GET で着いたときだけ。POST などの応答は
+     * そのページの状態とは限らないので null）。着いたのは、そのリクエストと、201・303 なら Location の GET が 4xx・5xx でないもの。
      *
-     * @return list<array{string, string}>
+     * @return list<array{string, string|null}>
      */
     public function reachedSteps(string $golden): array
     {
@@ -446,17 +547,23 @@ final class StoryCoverage
      */
     public function userStories(): array
     {
-        if ($this->userStories !== null) {
-            return $this->userStories;
-        }
+        return $this->userStories ??= $this->definitions(self::TAG_PREFIX);
+    }
 
+    /**
+     * `tags.html` で、`$prefix` で始まるタグの定義。
+     *
+     * @return array<string, array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string}>
+     */
+    private function definitions(string $prefix): array
+    {
         $dom = new DOMDocument();
         $dom->loadHTML((string) file_get_contents($this->root . '/' . self::VOCABULARY), LIBXML_NOERROR | LIBXML_NOWARNING);
-        $stories = [];
-        foreach ((new DOMXPath($dom))->query('//dt[starts-with(@id, "' . self::TAG_PREFIX . '")]') ?: [] as $dt) {
+        $definitions = [];
+        foreach ((new DOMXPath($dom))->query('//dt[starts-with(@id, "' . $prefix . '")]') ?: [] as $dt) {
             assert($dt instanceof DOMElement);
             $dd = $dt->nextElementSibling;
-            $stories[$dt->getAttribute('id')] = [
+            $definitions[$dt->getAttribute('id')] = [
                 'title' => trim($dt->textContent),
                 'summary' => $dd instanceof DOMElement && $dd->firstChild !== null ? trim((string) $dd->firstChild->textContent) : '',
                 'actor' => $dt->getAttribute('data-actor'),
@@ -466,7 +573,113 @@ final class StoryCoverage
             ];
         }
 
-        return $this->userStories = $stories;
+        return $definitions;
+    }
+
+    /**
+     * 行ごとの、`LinkStories.php` の行番号（`'<ストーリー名>' => [` の行）。
+     *
+     * @return array<string, int>
+     */
+    private function rowLines(): array
+    {
+        $lineOf = [];
+        $source = explode("\n", (string) file_get_contents($this->root . '/' . self::STORIES));
+        foreach (array_keys($this->stories()) as $name) {
+            $key = sprintf("'%s' => [", str_replace(['\\', "'"], ['\\\\', "\\'"], $name));
+            foreach ($source as $i => $line) {
+                if (str_contains($line, $key)) {
+                    $lineOf[$name] = $i + 1;
+                    break;
+                }
+            }
+        }
+
+        return $lineOf;
+    }
+
+    /**
+     * 行の名前を `LinkStories.php` の行へのリンクにし、golden があれば、最上位のリクエストの method と code を並べたものを
+     * golden へのリンクにする（`GET 200 → POST 303 → GET 200`）。
+     *
+     * @param array<string, int> $lineOf
+     */
+    private function rowAndGolden(string $name, array $lineOf): string
+    {
+        $row = sprintf('[%s](%s#L%d)', $name, self::GITHUB . self::STORIES, $lineOf[$name]);
+        $golden = $this->goldenFile($name);
+        if (! is_file($golden)) {
+            return $row;
+        }
+
+        $skeleton = array_map(static fn (array $request): string => trim($request[0] . ' ' . $request[2]), $this->requests((string) file_get_contents($golden)));
+
+        return sprintf('%s — [%s](%s%s)', $row, implode(' → ', $skeleton), self::GITHUB, substr($golden, strlen($this->root) + 1));
+    }
+
+    /**
+     * 行が実際に通った状態の並び: 最初のページの状態から、辿った rel が着いたページの状態を順に。続けて同じ状態は 1 つにし、
+     * 始まりの状態を通ったあとで終わりの状態に着いたら止める（その先は別のストーリー）。
+     *
+     * @param array{start: string, startUri: string, goal: string} $story
+     * @param list<array{string, string|null}>                     $steps the reached rels with the page each landed on (null when unknown)
+     *
+     * @return list<string>
+     *
+     * @throws LogicException when the row's first page shows no state.
+     */
+    private function statePath(array $story, string $uri, array $steps): array
+    {
+        $page = $this->pathOf($uri);
+        $shown = $this->statesOfPage($page);
+        $first = $page === $story['startUri'] ? $story['start'] : (count($shown) === 1 ? $shown[0] : null);
+        if ($first === null) {
+            throw new LogicException(sprintf('%s shows no single ALPS state: give the onGet of its page one #[Alps] safe transition that alps.json has', $page));
+        }
+
+        $path = [$first];
+        foreach ($steps as [$rel, $landed]) {
+            // A story whose goal is its start ends only when a rel brings the row back after it has been there
+            $started = $story['start'] !== $story['goal'] || in_array($story['start'], $path, true);
+            $state = $this->landedState($rel, $landed);
+            if ($state !== $path[array_key_last($path)]) {
+                $path[] = $state;
+            }
+
+            if ($state === $story['goal'] && $started) {
+                break;
+            }
+        }
+
+        return $path;
+    }
+
+    /** The state of the page a rel landed on; the rel's `rt` when the page does not tell, or tells it among others */
+    private function landedState(string $rel, string|null $landed): string
+    {
+        $rt = $this->targets[$rel] ?? $rel;
+        $shown = $landed === null ? [] : $this->statesOfPage($landed);
+
+        return count($shown) === 1 && ! in_array($rt, $shown, true) ? $shown[0] : $rt;
+    }
+
+    /**
+     * The states a page shows: the `rt` of each safe transition its `onGet` carries in `#[Alps]`. A page whose `onGet`
+     * names only an unsafe or idempotent transition shows no state of its own here.
+     *
+     * @return list<string>
+     */
+    private function statesOfPage(string $path): array
+    {
+        $class = self::PAGE_NAMESPACE . implode('\\', $this->pageSegments($path));
+        if (! class_exists($class) || ! method_exists($class, 'onGet')) {
+            return [];
+        }
+
+        $ids = array_map(static fn (ReflectionAttribute $alps): string => $alps->newInstance()->id, (new ReflectionMethod($class, 'onGet'))->getAttributes(Alps::class));
+        $safe = array_filter($ids, fn (string $id): bool => isset($this->targets[$id]) && ! in_array($id, $this->changes, true));
+
+        return array_values(array_unique(array_map(fn (string $id): string => $this->targets[$id], $safe)));
     }
 
     /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
@@ -478,31 +691,23 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel、着いたかどうか、着いたページの path（201・303 なら Location の GET の path）。
+     * golden が記録した、辿った順の rel、着いたかどうか、GET で着いたページの path（201・303 なら Location の GET の path、
+     * GET でない応答で終わったら null）。
      *
-     * @return list<array{string, bool, string}>
+     * @return list<array{string, bool, string|null}>
      */
     private function steps(string $golden): array
     {
         $links = [];
-        $codes = [];
-        $paths = [];
-        $inResponse = false;
         foreach (explode("\n", $golden) as $line) {
             if (preg_match('/^├── links\[\d+\]: [a-z]+:(\w+)$/u', $line, $match) === 1) {
                 $links[] = $match[1];
-            } elseif (preg_match('/^[├└]── /u', $line) === 1) {
-                $inResponse = false;
-                if (preg_match("/^[├└]── resource_request \\w+ '([^']*)'/u", $line, $match) === 1) {
-                    $codes[] = null;
-                    $paths[] = $this->pathOf($match[1]);
-                }
-            } elseif (preg_match('/^(?:│   |    )└── close resource_response$/u', $line) === 1) {
-                $inResponse = true;
-            } elseif ($inResponse && preg_match('/^(?:│   |    )    [├└]── code: (\d+)$/u', $line, $match) === 1) {
-                $codes[array_key_last($codes)] = (int) $match[1];
             }
         }
+
+        $requests = $this->requests($golden);
+        $codes = array_column($requests, 2);
+        $paths = array_map(static fn (array $request): string|null => $request[0] === 'GET' ? $request[1] : null, $requests);
 
         $ok = static fn (int|null $code): bool => $code !== null && $code < 400;
         $steps = [];
@@ -516,13 +721,38 @@ final class StoryCoverage
             if (isset($links[$next])) {
                 $redirects = in_array($code, [201, 303], true);
                 $landed = $redirects ? $i + 1 : $i;
-                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$landed] ?? null)), $paths[$landed] ?? ''];
+                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$landed] ?? null)), $paths[$landed] ?? null];
             }
 
             $next++;
         }
 
         return $steps;
+    }
+
+    /**
+     * golden の最上位のリクエスト: method、path、code（応答のないものは null）。
+     *
+     * @return list<array{string, string, int|null}>
+     */
+    private function requests(string $golden): array
+    {
+        $requests = [];
+        $inResponse = false;
+        foreach (explode("\n", $golden) as $line) {
+            if (preg_match('/^[├└]── /u', $line) === 1) {
+                $inResponse = false;
+                if (preg_match("/^[├└]── resource_request (\\w+) '([^']*)'/u", $line, $match) === 1) {
+                    $requests[] = [strtoupper($match[1]), $this->pathOf($match[2]), null];
+                }
+            } elseif (preg_match('/^(?:│   |    )└── close resource_response$/u', $line) === 1) {
+                $inResponse = true;
+            } elseif ($inResponse && $requests !== [] && preg_match('/^(?:│   |    )    [├└]── code: (\d+)$/u', $line, $match) === 1) {
+                $requests[array_key_last($requests)][2] = (int) $match[1];
+            }
+        }
+
+        return $requests;
     }
 
     public function transitionCount(): int
@@ -605,10 +835,19 @@ final class StoryCoverage
     /** `/admin/order-list` is `src/Resource/Page/Admin/OrderList.php`, `/` is `Index.php` */
     private function pageFile(string $path): string
     {
-        $segments = array_filter(explode('/', $path), static fn (string $segment): bool => $segment !== '') ?: ['index'];
-        $classes = array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments);
+        return sprintf('%s/src/Resource/Page/%s.php', $this->root, implode('/', $this->pageSegments($path)));
+    }
 
-        return sprintf('%s/src/Resource/Page/%s.php', $this->root, implode('/', $classes));
+    /**
+     * `/admin/order-list` is `Admin`, `OrderList`; `/` is `Index`
+     *
+     * @return list<string>
+     */
+    private function pageSegments(string $path): array
+    {
+        $segments = array_filter(explode('/', $path), static fn (string $segment): bool => $segment !== '') ?: ['index'];
+
+        return array_values(array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments));
     }
 
     /** @return list<string> */
@@ -623,7 +862,7 @@ final class StoryCoverage
     }
 
     /** @param list<string> $items */
-    private function cell(array $items, string $quote = ''): string
+    private function cell(array $items, string $quote): string
     {
         if ($items === []) {
             return '-';

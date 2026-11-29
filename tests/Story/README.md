@@ -67,13 +67,13 @@ composer story:uncovered   # ストーリーごとに、始まりから終わり
 composer story:flows       # docs/story-flows.md と、行の上の図のリンクを作り直す
 ```
 
-[`docs/story-flows.md`](../../docs/story-flows.md) は、`flow-*` ごとの ALPS の図の URL、始まりから終わりまで通す行、そのストーリーを宣言した行、そのストーリーを宣言した行が辿らない遷移の表（別のストーリーを宣言した行が辿る遷移も載る）。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この表かリンクが古いか、リンクが無いと失敗する。
+[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要、ALPS の図、代表の行（通す行、なければいちばん長い行）のテストコードと golden とサンプルの URL、ほかの行を載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この索引かリンクが古いか、リンクが無いと失敗する。
 
 ## 網羅の物差し
 
 主な物差しは、ストーリーごとに、始まりから終わりまで通す行があるか。行が通すのは、そのストーリーを宣言し、辿った rel（golden のある行は、4xx・5xx で終わらなかったものだけ）が次を満たすとき。
 
-- 始まりのページ（`tags.html` の `data-start-uri`）を開く: 行の最初のページか、辿った rel が着いたページ（golden のない行は最初のページだけ）
+- 始まりのページ（`tags.html` の `data-start-uri`）を開く: 行の最初のページか、辿った rel が GET で着いたページ（201・303 の Location の GET を含む。golden のない行は最初のページだけ）
 - 入った後に、ストーリーの状態を変える遷移（そのストーリーの `unsafe`・`idempotent` の遷移）を 1 つ辿る。ストーリーにそれがなければ要らない
 - 終わりの状態（`data-goal`）に着く rel を辿る
 
