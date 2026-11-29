@@ -270,14 +270,14 @@ final class StoryCoverage
     /**
      * ユーザーストーリーの索引。先頭に一覧（✓ は始まりから終わりまで通す行があるもの）、続いてストーリーごとの節: `tags.html` の
      * 概要、ALPS の図、代表の行（始まりから終わりまで通す行、なければいちばん長い行）のテストコードと golden とサンプルの URL、
-     * ほかの行。最後に網羅と機能領域。`docs/` に置くので、図へのリンクは相対、テストコードと golden へのリンクは GitHub の `1.x`。
+     * ほかの行。最後に網羅と機能領域。図へのリンクは GitHub Pages、テストコードと golden へのリンクは GitHub の `1.x` に向ける。
      */
     public function flowsMarkdown(): string
     {
         $rows = [];
         foreach ($this->followingStories() as $name => [$uri, $flows, $rels]) {
             foreach ($flows as $flow) {
-                $rows[$flow][$name] = [$uri, count($rels)];
+                $rows[$flow][$name] = [$uri, $rels];
             }
         }
 
@@ -305,7 +305,7 @@ final class StoryCoverage
                 }
 
                 $walking = $rows[$flow] ?? [];
-                uasort($walking, static fn (array $a, array $b): int => $b[1] <=> $a[1]);
+                uasort($walking, static fn (array $a, array $b): int => count($b[1]) <=> count($a[1]));
                 $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
                 $lines = [
                     ...$lines,
@@ -317,17 +317,20 @@ final class StoryCoverage
                     sprintf('<sub><code>%s</code></sub>', $flow),
                     '',
                     '- 概要: ' . $story['summary'],
-                    sprintf('- ALPS の図: [図](' . self::DIAGRAM_URL . ')', $flow),
                 ];
                 if ($representative === null) {
-                    $lines[] = '- テスト: —';
+                    $lines = [
+                        ...$lines,
+                        sprintf('- ALPS の図: [%s → … → %s](' . self::DIAGRAM_URL . ')', $story['start'], $story['goal'], $flow),
+                        '- テスト: —',
+                    ];
                     continue;
                 }
 
                 $lines = [
                     ...$lines,
-                    '- テスト: ' . $this->rowLink($representative, $lineOf),
-                    '- golden: ' . $this->goldenLink($representative),
+                    sprintf('- ALPS の図: [%s](' . self::DIAGRAM_URL . ')', implode(' → ', $this->statePath($story['start'], $walking[$representative][1])), $flow),
+                    '- テスト: ' . $this->rowAndGolden($representative, $lineOf),
                     '- サンプル URL:',
                     '',
                     '  ```text',
@@ -338,7 +341,7 @@ final class StoryCoverage
                 if ($others !== []) {
                     $lines = [...$lines, '', sprintf('<details><summary>ほかの行（%d）</summary>', count($others)), ''];
                     foreach ($others as $name) {
-                        $lines[] = sprintf('- %s %s', $this->rowLink($name, $lineOf), $this->goldenLink($name));
+                        $lines[] = '- ' . $this->rowAndGolden($name, $lineOf);
                     }
 
                     $lines = [...$lines, '', '</details>'];
@@ -573,17 +576,43 @@ final class StoryCoverage
         return $lineOf;
     }
 
-    /** @param array<string, int> $lineOf */
-    private function rowLink(string $name, array $lineOf): string
+    /**
+     * 行の名前を `LinkStories.php` の行へのリンクにし、golden があれば、最上位のリクエストの method と code を並べたものを
+     * golden へのリンクにする（`GET 200 → POST 303 → GET 200`）。
+     *
+     * @param array<string, int> $lineOf
+     */
+    private function rowAndGolden(string $name, array $lineOf): string
     {
-        return sprintf('[LinkStories.php:%1$d](%2$s#L%1$d)', $lineOf[$name], self::GITHUB . self::STORIES);
+        $row = sprintf('[%s](%s#L%d)', $name, self::GITHUB . self::STORIES, $lineOf[$name]);
+        $golden = $this->goldenFile($name);
+        if (! is_file($golden)) {
+            return $row;
+        }
+
+        $skeleton = array_map(static fn (array $request): string => trim($request[0] . ' ' . $request[2]), $this->requests((string) file_get_contents($golden)));
+
+        return sprintf('%s — [%s](%s%s)', $row, implode(' → ', $skeleton), self::GITHUB, substr($golden, strlen($this->root) + 1));
     }
 
-    private function goldenLink(string $name): string
+    /**
+     * 始まりの状態と、辿った rel が着く状態を順に並べる。続けて同じ状態は 1 つにする。
+     *
+     * @param list<string> $rels
+     *
+     * @return list<string>
+     */
+    private function statePath(string $start, array $rels): array
     {
-        $golden = $this->goldenFile($name);
+        $path = [$start];
+        foreach ($rels as $rel) {
+            $state = $this->targets[$rel] ?? $rel;
+            if ($state !== $path[array_key_last($path)]) {
+                $path[] = $state;
+            }
+        }
 
-        return is_file($golden) ? sprintf('[golden](%s%s)', self::GITHUB, substr($golden, strlen($this->root) + 1)) : '—';
+        return $path;
     }
 
     /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
@@ -602,24 +631,15 @@ final class StoryCoverage
     private function steps(string $golden): array
     {
         $links = [];
-        $codes = [];
-        $paths = [];
-        $inResponse = false;
         foreach (explode("\n", $golden) as $line) {
             if (preg_match('/^├── links\[\d+\]: [a-z]+:(\w+)$/u', $line, $match) === 1) {
                 $links[] = $match[1];
-            } elseif (preg_match('/^[├└]── /u', $line) === 1) {
-                $inResponse = false;
-                if (preg_match("/^[├└]── resource_request \\w+ '([^']*)'/u", $line, $match) === 1) {
-                    $codes[] = null;
-                    $paths[] = $this->pathOf($match[1]);
-                }
-            } elseif (preg_match('/^(?:│   |    )└── close resource_response$/u', $line) === 1) {
-                $inResponse = true;
-            } elseif ($inResponse && preg_match('/^(?:│   |    )    [├└]── code: (\d+)$/u', $line, $match) === 1) {
-                $codes[array_key_last($codes)] = (int) $match[1];
             }
         }
+
+        $requests = $this->requests($golden);
+        $codes = array_column($requests, 2);
+        $paths = array_column($requests, 1);
 
         $ok = static fn (int|null $code): bool => $code !== null && $code < 400;
         $steps = [];
@@ -640,6 +660,31 @@ final class StoryCoverage
         }
 
         return $steps;
+    }
+
+    /**
+     * golden の最上位のリクエスト: method、path、code（応答のないものは null）。
+     *
+     * @return list<array{string, string, int|null}>
+     */
+    private function requests(string $golden): array
+    {
+        $requests = [];
+        $inResponse = false;
+        foreach (explode("\n", $golden) as $line) {
+            if (preg_match('/^[├└]── /u', $line) === 1) {
+                $inResponse = false;
+                if (preg_match("/^[├└]── resource_request (\\w+) '([^']*)'/u", $line, $match) === 1) {
+                    $requests[] = [strtoupper($match[1]), $this->pathOf($match[2]), null];
+                }
+            } elseif (preg_match('/^(?:│   |    )└── close resource_response$/u', $line) === 1) {
+                $inResponse = true;
+            } elseif ($inResponse && $requests !== [] && preg_match('/^(?:│   |    )    [├└]── code: (\d+)$/u', $line, $match) === 1) {
+                $requests[array_key_last($requests)][2] = (int) $match[1];
+            }
+        }
+
+        return $requests;
     }
 
     public function transitionCount(): int
