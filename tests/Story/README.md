@@ -73,7 +73,7 @@ composer story:flows       # docs/story-flows.md と、行の上の図のリン�
 
 主な物差しは、ストーリーごとに、始まりから終わりまで通す行があるか。行が通すのは、そのストーリーを宣言し、辿った rel（golden のある行は、4xx・5xx で終わらなかったものだけ）が次を満たすとき。
 
-- 始まりのページ（`tags.html` の `data-start-uri`）を開く: 行の最初のページか、辿った rel が着いたページ（golden のない行は最初のページだけ）
+- 始まりのページ（`tags.html` の `data-start-uri`）を開く: 行の最初のページか、辿った rel が GET で着いたページ（201・303 の Location の GET を含む。golden のない行は最初のページだけ）
 - 入った後に、ストーリーの状態を変える遷移（そのストーリーの `unsafe`・`idempotent` の遷移）を 1 つ辿る。ストーリーにそれがなければ要らない
 - 終わりの状態（`data-goal`）に着く rel を辿る
 

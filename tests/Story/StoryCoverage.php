@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Story;
 
+use BEAR\ApiDoc\Annotation\Alps;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use LogicException;
 use Normalizer;
+use ReflectionAttribute;
+use ReflectionMethod;
 
 use function array_column;
 use function array_diff;
@@ -23,6 +26,7 @@ use function array_unique;
 use function array_values;
 use function assert;
 use function basename;
+use function class_exists;
 use function count;
 use function dirname;
 use function explode;
@@ -38,6 +42,7 @@ use function json_decode;
 use function ksort;
 use function ltrim;
 use function mb_strtolower;
+use function method_exists;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
@@ -81,6 +86,7 @@ final class StoryCoverage
     private const ROW_LINK = '// @see ' . self::DIAGRAM_URL;
     /** The test code and goldens are not published with `docs/`, so the story index links them on GitHub */
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
+    private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
     private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
 
     /** @var array<string, list<string>> user-story tags by transition id */
@@ -665,15 +671,13 @@ final class StoryCoverage
      */
     private function statesOfPage(string $path): array
     {
-        $file = $this->pageFile($path);
-        $source = is_file($file) ? (string) file_get_contents($file) : '';
-        // The attributes between the previous method (or the class) and onGet belong to onGet
-        if (preg_match('/(?:\{|\}|;)\s*((?:\s*(?:#\[[^\n]*\]|\/\*\*.*?\*\/))*)\s*public function onGet\(/s', $source, $match) !== 1) {
+        $class = self::PAGE_NAMESPACE . implode('\\', $this->pageSegments($path));
+        if (! class_exists($class) || ! method_exists($class, 'onGet')) {
             return [];
         }
 
-        preg_match_all("/#\\[Alps\\('(\\w+)'\\)\\]/", $match[1], $ids);
-        $safe = array_filter($ids[1], fn (string $id): bool => isset($this->targets[$id]) && ! in_array($id, $this->changes, true));
+        $ids = array_map(static fn (ReflectionAttribute $alps): string => (string) $alps->getArguments()[0], (new ReflectionMethod($class, 'onGet'))->getAttributes(Alps::class));
+        $safe = array_filter($ids, fn (string $id): bool => isset($this->targets[$id]) && ! in_array($id, $this->changes, true));
 
         return array_values(array_unique(array_map(fn (string $id): string => $this->targets[$id], $safe)));
     }
@@ -831,10 +835,19 @@ final class StoryCoverage
     /** `/admin/order-list` is `src/Resource/Page/Admin/OrderList.php`, `/` is `Index.php` */
     private function pageFile(string $path): string
     {
-        $segments = array_filter(explode('/', $path), static fn (string $segment): bool => $segment !== '') ?: ['index'];
-        $classes = array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments);
+        return sprintf('%s/src/Resource/Page/%s.php', $this->root, implode('/', $this->pageSegments($path)));
+    }
 
-        return sprintf('%s/src/Resource/Page/%s.php', $this->root, implode('/', $classes));
+    /**
+     * `/admin/order-list` is `Admin`, `OrderList`; `/` is `Index`
+     *
+     * @return list<string>
+     */
+    private function pageSegments(string $path): array
+    {
+        $segments = array_filter(explode('/', $path), static fn (string $segment): bool => $segment !== '') ?: ['index'];
+
+        return array_values(array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments));
     }
 
     /** @return list<string> */
