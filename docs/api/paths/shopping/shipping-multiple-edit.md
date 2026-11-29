@@ -60,7 +60,7 @@ _No parameters required_
 
 | Relation | URL |
 |----------|-----|
-| doAddMultipleShippingAddress | [<code>page://self/shopping/shipping-multiple-edit</code>](/shopping/shipping-multiple-edit.md) |
+| doUpdateShippingAddress | [<code>page://self/shopping/shipping-multiple-edit</code>](/shopping/shipping-multiple-edit.md) |
 | goShoppingShippingMultiple | [<code>page://self/shopping/shipping-multiple</code>](/shopping/shipping-multiple.md) |
 ## POST
 EC-CUBE doUpdateShippingAddress — add/update an address for the

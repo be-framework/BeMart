@@ -59,7 +59,7 @@ class ShippingMultipleEdit extends ResourceObject
      */
     #[Alps('goShoppingShippingMultipleEdit')]
     #[JsonSchema(schema: 'get-shopping-shipping-multiple-edit.json')]
-    #[Link(rel: 'doAddMultipleShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
+    #[Link(rel: 'doUpdateShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
     #[Link(rel: 'goShoppingShippingMultiple', href: 'page://self/shopping/shipping-multiple')]
     public function onGet(): static
     {

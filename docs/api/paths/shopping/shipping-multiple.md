@@ -45,6 +45,7 @@ _No parameters required_
 |----------|-----|
 | goShopping | [<code>page://self/shopping</code>](/shopping.md) |
 | goShoppingShipping | [<code>page://self/shopping/shipping</code>](/shopping/shipping.md) |
+| goShoppingShippingMultipleEdit | [<code>page://self/shopping/shipping-multiple-edit</code>](/shopping/shipping-multiple-edit.md) |
 ## POST
 EC-CUBE doSelectShippingAddress — accept the multi-shipping allocation.
 

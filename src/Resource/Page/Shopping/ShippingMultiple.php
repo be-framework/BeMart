@@ -34,6 +34,7 @@ class ShippingMultiple extends ResourceObject
      */
     #[Link(rel: 'goShopping', href: 'page://self/shopping')]
     #[Link(rel: 'goShoppingShipping', href: 'page://self/shopping/shipping')]
+    #[Link(rel: 'goShoppingShippingMultipleEdit', href: 'page://self/shopping/shipping-multiple-edit')]
     // BEAR URL routing: `Resource\Page\Shopping\ShippingMultiple` ↔
     // `page://self/shopping/shipping-multiple` (kebab-case, same
     // convention as Mypage\OrderHistory ↔ /mypage/order-history).

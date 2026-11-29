@@ -599,6 +599,21 @@
           {"href": "#doUpdateShippingAddress"}
         ]
       },
+      {"id": "ShoppingShippingMultiple", "title": "複数配送先設定","tag": "checkout src-template feature-purchase flow-customer-purchase",
+        "doc": {"value": "カートの商品を複数のお届け先に振り分ける画面。"},
+        "descriptor": [
+          {"href": "#goShopping"},
+          {"href": "#goShoppingShipping"},
+          {"href": "#goShoppingShippingMultipleEdit"}
+        ]
+      },
+      {"id": "ShoppingShippingMultipleEdit", "title": "複数配送のお届け先追加","tag": "checkout src-template feature-purchase flow-customer-purchase",
+        "doc": {"value": "複数配送で使う新しいお届け先を入力する画面。"},
+        "descriptor": [
+          {"href": "#doUpdateShippingAddress"},
+          {"href": "#goShoppingShippingMultiple"}
+        ]
+      },
       {"id": "ShoppingConfirm", "title": "注文確認","tag": "checkout src-router src-template feature-purchase flow-customer-purchase flow-customer-guest-purchase",
         "doc": {"value": "注文内容の最終確認画面。特定商取引法の表示を含む"},
         "descriptor": [
@@ -1693,9 +1708,12 @@
       {"id": "goShoppingShippingEdit", "title": "お届け先変更画面を見る", "type": "safe", "rt": "#ShoppingShippingEdit",
         "tag": "checkout actor-customer src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "注文手続き中のお届け先を編集する画面。住所・氏名・連絡先を変更。"}},
-      {"id": "goShoppingShippingMultiple", "title": "複数配送先設定画面を見る", "type": "safe", "rt": "#Shopping",
-        "tag": "checkout actor-customer src-router src-template feature-purchase",
+      {"id": "goShoppingShippingMultiple", "title": "複数配送先設定画面を見る", "type": "safe", "rt": "#ShoppingShippingMultiple",
+        "tag": "checkout actor-customer src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "複数のお届け先に商品を振り分ける画面。"}},
+      {"id": "goShoppingShippingMultipleEdit", "title": "複数配送のお届け先追加画面を見る", "type": "safe", "rt": "#ShoppingShippingMultipleEdit",
+        "tag": "checkout actor-customer src-router src-template feature-purchase flow-customer-purchase",
+        "doc": {"value": "複数配送で使う新しいお届け先を入力する画面。"}},
       {"id": "doSelectShippingAddress", "title": "お届け先を選択する", "type": "unsafe", "rt": "#Shopping",
         "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
         "doc": {"value": "注文手続き中の配送先を確定する。会員の登録済みお届け先または新規入力から1件を選択。"}},
