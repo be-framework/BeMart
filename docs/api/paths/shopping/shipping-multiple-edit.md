@@ -60,7 +60,7 @@ _No parameters required_
 
 | Relation | URL |
 |----------|-----|
-| doUpdateMultipleShippingAddress | [<code>page://self/shopping/shipping-multiple-edit</code>](/shopping/shipping-multiple-edit.md) |
+| doAddMultipleShippingAddress | [<code>page://self/shopping/shipping-multiple-edit</code>](/shopping/shipping-multiple-edit.md) |
 | goShoppingShippingMultiple | [<code>page://self/shopping/shipping-multiple</code>](/shopping/shipping-multiple.md) |
 ## POST
 EC-CUBE doUpdateShippingAddress (multiple shipping branch) — add/update an address for the
@@ -69,7 +69,7 @@ multi-destination checkout branch.
 This mirrors {@see \ShippingEdit::onPost()} but returns to the
 multi-shipping screen instead of the main shopping screen.
 
-**ALPS**: `doUpdateMultipleShippingAddress`
+**ALPS**: `doAddMultipleShippingAddress`
 
 
 

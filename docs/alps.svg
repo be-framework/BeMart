@@ -1577,9 +1577,9 @@
 <text xml:space="preserve" text-anchor="start" x="4217.25" y="-81.65" font-family="Times,serif" font-size="13.00"> goShoppingShippingMultiple</text>
 </a>
 </g>
-<g id="a_edge57_85"><a xlink:href="#doUpdateMultipleShippingAddress" xlink:title="複数配送のお届け先を追加する (unsafe)">
+<g id="a_edge57_85"><a xlink:href="#doAddMultipleShippingAddress" xlink:title="複数配送のお届け先を追加する (unsafe)">
 <text xml:space="preserve" text-anchor="start" x="4209.75" y="-66.65" font-family="Times,serif" font-size="13.00" fill="#ff4136">■</text>
-<text xml:space="preserve" text-anchor="start" x="4217.25" y="-66.65" font-family="Times,serif" font-size="13.00"> doUpdateMultipleShippingAddress</text>
+<text xml:space="preserve" text-anchor="start" x="4217.25" y="-66.65" font-family="Times,serif" font-size="13.00"> doAddMultipleShippingAddress</text>
 </a>
 </g>
 </a>

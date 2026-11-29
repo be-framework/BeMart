@@ -7435,7 +7435,7 @@
                 }
             },
             "post": {
-                "operationId": "doUpdateMultipleShippingAddress",
+                "operationId": "doAddMultipleShippingAddress",
                 "summary": "EC-CUBE doUpdateShippingAddress (multiple shipping branch) \u2014 add/update an address for the\nmulti-destination checkout branch.",
                 "description": "This mirrors {@see \\ShippingEdit::onPost()} but returns to the\nmulti-shipping screen instead of the main shopping screen.",
                 "requestBody": {

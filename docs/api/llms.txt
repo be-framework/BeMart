@@ -856,7 +856,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(doUpdateMultipleShippingAddress), href(goShoppingShippingMultiple) |
+| GET | - | href(doAddMultipleShippingAddress), href(goShoppingShippingMultiple) |
 | POST | name01, name02, kana01, kana02, companyName, postalCode, pref, addr01, addr02, phoneNumber | href(goShoppingShippingMultiple) |
 
 ### Page/Admin/Block/Block

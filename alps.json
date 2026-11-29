@@ -622,7 +622,7 @@
           {"href": "#addr01"},
           {"href": "#addr02"},
           {"href": "#phoneNumber"},
-          {"href": "#doUpdateMultipleShippingAddress"},
+          {"href": "#doAddMultipleShippingAddress"},
           {"href": "#goShoppingShippingMultiple"}
         ]
       },
@@ -1732,7 +1732,7 @@
       {"id": "doUpdateShippingAddress", "title": "お届け先を更新する", "type": "unsafe", "rt": "#Shopping",
         "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
         "doc": {"value": "注文手続き中のお届け先情報（住所・氏名・連絡先）を更新する。"}},
-      {"id": "doUpdateMultipleShippingAddress", "title": "複数配送のお届け先を追加する", "type": "unsafe", "rt": "#ShoppingShippingMultiple",
+      {"id": "doAddMultipleShippingAddress", "title": "複数配送のお届け先を追加する", "type": "unsafe", "rt": "#ShoppingShippingMultiple",
         "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
         "doc": {"value": "複数配送で使うお届け先（住所・氏名・連絡先）を追加し、複数配送先設定の画面に戻る。"}},
       {"id": "doConfirmOrder", "title": "注文内容を確認する", "type": "unsafe", "rt": "#ShoppingConfirm",
