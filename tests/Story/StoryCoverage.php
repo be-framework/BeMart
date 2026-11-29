@@ -41,6 +41,7 @@ use function str_starts_with;
 use function strlen;
 use function strstr;
 use function strtolower;
+use function strtok;
 use function str_replace;
 use function trim;
 
@@ -79,7 +80,7 @@ final class StoryCoverage
     /** @var list<string> every tag of any descriptor */
     private array $tags = [];
 
-    /** @var array<string, array{title: string, summary: string, actor: string, start: string, goal: string}>|null */
+    /** @var array<string, array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string}>|null */
     private array|null $userStories = null;
 
     public function __construct(private readonly string $root)
@@ -356,14 +357,15 @@ final class StoryCoverage
     }
 
     /**
-     * 行が辿った rel の並びが、ストーリーを始まりの状態から終わりの状態まで通すか。
+     * 行が、ストーリーを始まりの状態から終わりの状態まで通すか。
      *
-     * 始まりに入るのは、最初の rel を始まりの状態が出すときか、始まりの状態に着く rel を辿ったとき。入った後、ストーリーの
-     * 状態を変える遷移（unsafe・idempotent）を 1 つ辿り（ストーリーにそれがあるとき）、終わりの状態に着けば通す。
+     * 始まりに入るのは、行の URI の path が始まりのページ（`data-start-uri`）のときか、始まりの状態に着く rel を辿ったとき。
+     * 入った後、ストーリーの状態を変える遷移（unsafe・idempotent）を 1 つ辿り（ストーリーにそれがあるとき）、終わりの状態に
+     * 着けば通す。
      *
-     * @param list<string> $rels
+     * @param list<string> $rels the rels the row reached, in order
      */
-    public function walksThrough(array $rels, string $flow): bool
+    public function walksThrough(string $uri, array $rels, string $flow): bool
     {
         $story = $this->userStories()[$flow] ?? null;
         if ($story === null) {
@@ -372,7 +374,7 @@ final class StoryCoverage
 
         $changes = array_filter($this->changes, fn (string $id): bool => in_array($flow, $this->transitions[$id], true));
         $changed = $changes === [];
-        $entered = $rels !== [] && in_array($rels[0], $this->offers[$story['start']] ?? [], true);
+        $entered = $this->pathOf($uri) === $story['startUri'];
         foreach ($rels as $rel) {
             $changed = $changed || ($entered && in_array($rel, $changes, true));
             if ($entered && $changed && ($this->targets[$rel] ?? null) === $story['goal']) {
@@ -399,7 +401,7 @@ final class StoryCoverage
             // A row without a golden runs on SQL, where its test asserts the end it reaches
             $rels = isset($goldenBacked[$name]) && is_file($golden) ? $this->reachedRels((string) file_get_contents($golden)) : $this->relsOf($uri);
             foreach ($flows as $flow) {
-                if ($this->walksThrough($rels, $flow)) {
+                if ($this->walksThrough($uri, $rels, $flow)) {
                     $walked[$flow][] = $name;
                 }
             }
@@ -409,9 +411,10 @@ final class StoryCoverage
     }
 
     /**
-     * `tags.html` の `flow-*` の定義。タイトルは `<dt>` の文、概要は `<dd>` の最初の文、始まりと終わりは `data-start`・`data-goal`。
+     * `tags.html` の `flow-*` の定義。タイトルは `<dt>` の文、概要は `<dd>` の最初の文、始まりと終わりは `data-start`・
+     * `data-goal`、始まりのページの path は `data-start-uri`。
      *
-     * @return array<string, array{title: string, summary: string, actor: string, start: string, goal: string}>
+     * @return array<string, array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string}>
      */
     public function userStories(): array
     {
@@ -430,11 +433,20 @@ final class StoryCoverage
                 'summary' => $dd instanceof DOMElement && $dd->firstChild !== null ? trim((string) $dd->firstChild->textContent) : '',
                 'actor' => $dt->getAttribute('data-actor'),
                 'start' => $dt->getAttribute('data-start'),
+                'startUri' => $dt->getAttribute('data-start-uri'),
                 'goal' => $dt->getAttribute('data-goal'),
             ];
         }
 
         return $this->userStories = $stories;
+    }
+
+    /** The path of a row's first page: `page://self/mypage?x=1#link=…` is `/mypage` */
+    private function pathOf(string $uri): string
+    {
+        $page = (string) preg_replace('/^[a-z]+:\/\/self/', '', (string) strtok($uri, '#?'));
+
+        return $page === '' ? '/' : $page;
     }
 
     /**

@@ -102,20 +102,23 @@ class StoryCoverageTest extends TestCase
 
     /** @param list<string> $rels */
     #[DataProvider('walks')]
-    public function testAStoryIsWalkedFromItsStartThroughAChangeToItsGoal(array $rels, string $flow, bool $walked): void
+    public function testAStoryIsWalkedFromItsStartThroughAChangeToItsGoal(string $uri, array $rels, string $flow, bool $walked): void
     {
-        $this->assertSame($walked, StoryCoverage::forRepository()->walksThrough($rels, $flow));
+        $this->assertSame($walked, StoryCoverage::forRepository()->walksThrough($uri, $rels, $flow));
     }
 
-    /** @return iterable<string, array{list<string>, string, bool}> */
+    /** @return iterable<string, array{string, list<string>, string, bool}> */
     public static function walks(): iterable
     {
-        yield 'from the start to the goal' => [['goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', true];
-        yield 'entering the start on the way' => [['goMypage', 'goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', true];
-        yield 'not from the start' => [['goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', false];
-        yield 'the goal without a change of the story' => [['goCustomer'], 'flow-admin-manage-customer', false];
-        yield 'the goal by a change of the story' => [['doCreateCustomer'], 'flow-admin-manage-customer', true];
-        yield 'a story with no change needs only the goal' => [['goProductList', 'goProduct'], 'flow-customer-find-product', true];
+        $withdraw = ['goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'];
+
+        yield 'from the start page to the goal' => ['page://self/mypage#link=', $withdraw, 'flow-customer-withdraw', true];
+        yield 'entering the start on the way' => ['page://self/mypage/history?orderNo=1#link=', ['goMypage', ...$withdraw], 'flow-customer-withdraw', true];
+        yield 'not from the start page' => ['page://self/mypage/withdraw#link=', ['goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', false];
+        yield 'a rel the start page also offers, followed from another page' => ['page://self/mypage/history#link=', ['goProduct'], 'flow-customer-find-product', false];
+        yield 'the goal without a change of the story' => ['page://self/admin/customer-list#link=', ['goCustomer'], 'flow-admin-manage-customer', false];
+        yield 'the goal by a change of the story' => ['page://self/admin/customer-list#link=', ['doCreateCustomer'], 'flow-admin-manage-customer', true];
+        yield 'a story with no change needs only the goal' => ['page://self/#link=', ['goProductList', 'goProduct'], 'flow-customer-find-product', true];
     }
 
     /**
