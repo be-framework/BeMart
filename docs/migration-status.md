@@ -18,7 +18,7 @@ route-gate coverage, and the explicit residual boundary, not optimistically.
 
 | Layer | Done | State |
 |---|---|---|
-| 1. ALPS spec (`alps.json`) | 534 descriptors, 207 transition descriptors | Complete as current contract. 207 transitions = 97 safe + 46 unsafe + 64 idempotent descriptors. Route connection / safety-retreat decisions are explicit instead of implicit controller behavior. |
+| 1. ALPS spec (`alps.json`) | 557 descriptors, 217 transition descriptors | Complete as current contract. 217 transitions = 102 safe + 49 unsafe + 66 idempotent descriptors. Route connection / safety-retreat decisions are explicit instead of implicit controller behavior. |
 | 2. Be domain (`be/src`) | 147 Input / 148 Final / 157 Semantic / 14 Being / 39 Reason Entity | Complete for the migrated behavioral contract and connected hard-route surfaces. Remaining work is not unknown domain coverage; it is named compatibility residuals (target-engine SQL verification, product CSV import, plugin lifecycle, export fidelity). |
 | 3. BEAR Resource | 146 Page resource files | Aura route extras map EC-CUBE route name ↔ URL path ↔ resource URI. Resource files include storefront, admin, fallback/action, and support-style page resources, so this metric is broader than older "139 page resource" snapshots. |
 | 4. SQL persistence (`var/sql` + Ray.MediaQuery) | 54 query interfaces, 150 `#[DbQuery]`, 150 SQL files | Phase 2 has been cut over from concrete `Sql*` adapter classes to Ray.MediaQuery direct proxies. Prod SQL binding is `SqlModule` → `MediaQueryRuntimeModule`; reproducible prod DB seed script exists. |

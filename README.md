@@ -64,17 +64,17 @@ asd -f html -o alps.json.html alps.json
 
 | レイヤー | 数 | 役割 |
 | --- | ---: | --- |
-| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（536 descriptor・208 transition） |
-| ドメイン入力 — Be Input | 154 | 操作の起点（doXxx の意図） |
-| ドメイン出力 — Be Final | 155 | 確定状態（＝完了の証明） |
+| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（557 descriptor・217 transition） |
+| ドメイン入力 — Be Input | 159 | 操作の起点（doXxx の意図） |
+| ドメイン出力 — Be Final | 160 | 確定状態（＝完了の証明） |
 | 意味語彙 — Be Semantic | 163 | 制約付き値オブジェクト |
-| ドメイン作用 — Be Reason | 179 | 注入される問い合わせ／コマンド |
-| 中間状態 — Be Being | 14 | becoming の途中相 |
-| HTTP リソース — BEAR | 149 | page:// / app:// の JSON 表現 |
-| 永続化 — SQL | 161 | .sql ファイル（166 #[DbQuery]） |
-| 入出力契約 — JSON Schema | 236 | request / response 検証 |
+| ドメイン作用 — Be Reason | 201 | 注入される問い合わせ／コマンド |
+| 中間状態 — Be Being | 15 | becoming の途中相 |
+| HTTP リソース — BEAR | 154 | page:// / app:// の JSON 表現 |
+| 永続化 — SQL | 168 | .sql ファイル（174 #[DbQuery]） |
+| 入出力契約 — JSON Schema | 240 | request / response 検証 |
 | HTML — Twig | 143 | テンプレート |
-| 検証 — PHPUnit | 2516 | test methods（全スイート緑） |
+| 検証 — PHPUnit | 2714 | test methods（全スイート緑） |
 | 結合試験 — EC-CUBE | 248 | 17 領域 → [implementation-status](https://be-framework.github.io/BeMart/eccube-spec-coverage/implementation-status.html) |
 <!-- stats:end -->
 
