@@ -69,9 +69,13 @@ final class StoryCoverage
     private const TRANSITION_TYPES = ['safe', 'unsafe', 'idempotent'];
     /** The tags a row declares and the checks compare */
     private const TAG_PREFIX = 'flow-';
-    private const DIAGRAM_URL = 'alps.json.html?tag=%s&tagOnly=1&label=title';
-    /** The comment above a row: GitHub Pages publishes `docs/` there */
-    private const ROW_LINK = '// @see https://be-framework.github.io/BeMart/' . self::DIAGRAM_URL;
+    /** GitHub Pages publishes `docs/` there, so the diagram links work from the repository and from the site alike */
+    private const DIAGRAM_URL = 'https://be-framework.github.io/BeMart/alps.json.html?tag=%s&tagOnly=1&label=title';
+    /** The comment above a row */
+    private const ROW_LINK = '// @see ' . self::DIAGRAM_URL;
+    /** The test code and goldens are not published with `docs/`, so the story index links them on GitHub */
+    private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
+    private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
 
     /** @var array<string, list<string>> user-story tags by transition id */
     private array $transitions = [];
@@ -264,39 +268,111 @@ final class StoryCoverage
     }
 
     /**
-     * `flow-*` タグごとの、公開の ALPS 図の URL・そのストーリーを宣言した行・そのストーリーを宣言した行が辿らない遷移。
-     * `docs/` に置くので、図へのリンクは相対にする。
+     * ユーザーストーリーの索引。先頭に一覧（✓ は始まりから終わりまで通す行があるもの）、続いてストーリーごとの節: `tags.html` の
+     * 概要、ALPS の図、代表の行（始まりから終わりまで通す行、なければいちばん長い行）のテストコードと golden とサンプルの URL、
+     * ほかの行。最後に網羅と機能領域。`docs/` に置くので、図へのリンクは相対、テストコードと golden へのリンクは GitHub の `1.x`。
      */
     public function flowsMarkdown(): string
     {
-        $stories = [];
-        foreach ($this->followingStories() as $name => [, $flows]) {
+        $rows = [];
+        foreach ($this->followingStories() as $name => [$uri, $flows, $rels]) {
             foreach ($flows as $flow) {
-                $stories[$flow][] = $name;
+                $rows[$flow][$name] = [$uri, count($rels)];
+            }
+        }
+
+        $endToEnd = $this->endToEnd();
+        $lineOf = $this->rowLines();
+        $lines = [
+            '# ユーザーストーリー',
+            '',
+            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。',
+        ];
+        foreach (self::ACTORS as $actor => $heading) {
+            $lines = [...$lines, '', '## ' . $heading, ''];
+            foreach ($this->userStories() as $flow => $story) {
+                if ($story['actor'] === $actor) {
+                    $lines[] = sprintf('- [%s](#%s) %s', $story['title'], $flow, $endToEnd[$flow] === [] ? '—' : '✓');
+                }
+            }
+        }
+
+        foreach (self::ACTORS as $actor => $heading) {
+            $lines = [...$lines, '', '## ' . $heading . 'のストーリー'];
+            foreach ($this->userStories() as $flow => $story) {
+                if ($story['actor'] !== $actor) {
+                    continue;
+                }
+
+                $walking = $rows[$flow] ?? [];
+                uasort($walking, static fn (array $a, array $b): int => $b[1] <=> $a[1]);
+                $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
+                $lines = [
+                    ...$lines,
+                    '',
+                    sprintf('<a id="%s"></a>', $flow),
+                    '',
+                    '### ' . $story['title'],
+                    '',
+                    sprintf('<sub><code>%s</code></sub>', $flow),
+                    '',
+                    '- 概要: ' . $story['summary'],
+                    sprintf('- ALPS の図: [図](' . self::DIAGRAM_URL . ')', $flow),
+                ];
+                if ($representative === null) {
+                    $lines[] = '- テスト: —';
+                    continue;
+                }
+
+                $lines = [
+                    ...$lines,
+                    '- テスト: ' . $this->rowLink($representative, $lineOf),
+                    '- golden: ' . $this->goldenLink($representative),
+                    '- サンプル URL:',
+                    '',
+                    '  ```text',
+                    '  ' . $walking[$representative][0],
+                    '  ```',
+                ];
+                $others = array_values(array_filter(array_keys($walking), static fn (string $name): bool => $name !== $representative));
+                if ($others !== []) {
+                    $lines = [...$lines, '', sprintf('<details><summary>ほかの行（%d）</summary>', count($others)), ''];
+                    foreach ($others as $name) {
+                        $lines[] = sprintf('- %s %s', $this->rowLink($name, $lineOf), $this->goldenLink($name));
+                    }
+
+                    $lines = [...$lines, '', '</details>'];
+                }
             }
         }
 
         $lines = [
-            '# ユーザーストーリーと行',
+            ...$lines,
             '',
-            '`composer story:flows` が生成する。手で編集しない。',
+            '## 網羅',
             '',
-            '行は `tests/Story/LinkStories.php` にあり、末尾の `flow-*` が、その行が辿るユーザーストーリーを示す。ストーリーの定義は [`tags.html`](tags.html) にある。',
+            '始まりから終わりまで通す行があるかが主な物差し。決まりは [`tests/Story/README.md`](' . self::GITHUB . 'tests/Story/README.md) にある。',
             '',
-            '| ストーリー | ALPS の図 | 始まりから終わりまで通す行 | 行 | 宣言した行が辿らない遷移 |',
-            '|---|---|---|---|---|',
+            '| ストーリー | 通す | 辿った遷移 | 辿っていない遷移 |',
+            '|---|---|---|---|',
         ];
-        $endToEnd = $this->endToEnd();
-        foreach ($this->flowCoverage() as $flow => $transitions) {
-            $diagram = $flow === self::NO_FLOW ? '-' : sprintf('[図](' . self::DIAGRAM_URL . ')', $flow);
+        $coverage = $this->flowCoverage();
+        foreach ($this->userStories() as $flow => $story) {
+            $transitions = $coverage[$flow] ?? ['followed' => [], 'unfollowed' => []];
             $lines[] = sprintf(
-                '| `%s` | %s | %s | %s | %s |',
+                '| [%s](#%s) | %s | %d / %d | %s |',
+                $story['title'],
                 $flow,
-                $diagram,
-                $flow === self::NO_FLOW ? '-' : (($endToEnd[$flow] ?? []) === [] ? '—' : '✓ ' . $this->cell($endToEnd[$flow])),
-                $this->cell($stories[$flow] ?? []),
+                $endToEnd[$flow] === [] ? '—' : '✓',
+                count($transitions['followed']),
+                count($transitions['followed']) + count($transitions['unfollowed']),
                 $this->cell($transitions['unfollowed'], '`'),
             );
+        }
+
+        $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、網羅の対象ではない。', ''];
+        foreach ($this->definitions('feature-') as $tag => $definition) {
+            $lines[] = sprintf('- [%s](' . self::DIAGRAM_URL . ') <sub><code>%s</code></sub>', $definition['title'], $tag, $tag);
         }
 
         return implode("\n", $lines) . "\n";
@@ -446,17 +522,23 @@ final class StoryCoverage
      */
     public function userStories(): array
     {
-        if ($this->userStories !== null) {
-            return $this->userStories;
-        }
+        return $this->userStories ??= $this->definitions(self::TAG_PREFIX);
+    }
 
+    /**
+     * `tags.html` で、`$prefix` で始まるタグの定義。
+     *
+     * @return array<string, array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string}>
+     */
+    private function definitions(string $prefix): array
+    {
         $dom = new DOMDocument();
         $dom->loadHTML((string) file_get_contents($this->root . '/' . self::VOCABULARY), LIBXML_NOERROR | LIBXML_NOWARNING);
-        $stories = [];
-        foreach ((new DOMXPath($dom))->query('//dt[starts-with(@id, "' . self::TAG_PREFIX . '")]') ?: [] as $dt) {
+        $definitions = [];
+        foreach ((new DOMXPath($dom))->query('//dt[starts-with(@id, "' . $prefix . '")]') ?: [] as $dt) {
             assert($dt instanceof DOMElement);
             $dd = $dt->nextElementSibling;
-            $stories[$dt->getAttribute('id')] = [
+            $definitions[$dt->getAttribute('id')] = [
                 'title' => trim($dt->textContent),
                 'summary' => $dd instanceof DOMElement && $dd->firstChild !== null ? trim((string) $dd->firstChild->textContent) : '',
                 'actor' => $dt->getAttribute('data-actor'),
@@ -466,7 +548,42 @@ final class StoryCoverage
             ];
         }
 
-        return $this->userStories = $stories;
+        return $definitions;
+    }
+
+    /**
+     * 行ごとの、`LinkStories.php` の行番号（`'<ストーリー名>' => [` の行）。
+     *
+     * @return array<string, int>
+     */
+    private function rowLines(): array
+    {
+        $lineOf = [];
+        $source = explode("\n", (string) file_get_contents($this->root . '/' . self::STORIES));
+        foreach (array_keys($this->stories()) as $name) {
+            $key = sprintf("'%s' => [", str_replace(['\\', "'"], ['\\\\', "\\'"], $name));
+            foreach ($source as $i => $line) {
+                if (str_contains($line, $key)) {
+                    $lineOf[$name] = $i + 1;
+                    break;
+                }
+            }
+        }
+
+        return $lineOf;
+    }
+
+    /** @param array<string, int> $lineOf */
+    private function rowLink(string $name, array $lineOf): string
+    {
+        return sprintf('[LinkStories.php:%1$d](%2$s#L%1$d)', $lineOf[$name], self::GITHUB . self::STORIES);
+    }
+
+    private function goldenLink(string $name): string
+    {
+        $golden = $this->goldenFile($name);
+
+        return is_file($golden) ? sprintf('[golden](%s%s)', self::GITHUB, substr($golden, strlen($this->root) + 1)) : '—';
     }
 
     /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
