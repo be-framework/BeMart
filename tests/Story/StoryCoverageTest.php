@@ -19,7 +19,7 @@ class StoryCoverageTest extends TestCase
         $this->assertSame(
             ['unknown' => [], 'flow' => [], 'golden' => []],
             StoryCoverage::forRepository()->drift(),
-            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1.',
+            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1; give each row its own golden file name, in NFC.',
         );
     }
 
@@ -41,6 +41,12 @@ class StoryCoverageTest extends TestCase
 
         $this->assertSame('カードで支払う-2-回目.stree.txt', $file);
         $this->assertSame($file, basename($coverage->goldenFile((string) Normalizer::normalize($composed, Normalizer::FORM_D))));
+    }
+
+    public function testAGoldenFileNameKeepsTheMarksOfALetter(): void
+    {
+        // か + U+309A has no composed form, so the mark stays after NFC
+        $this->assertSame('か゚く.stree.txt', basename(StoryCoverage::forRepository()->goldenFile('か゚く')));
     }
 
     public function testEachRowLinksToTheDiagramOfItsFlows(): void

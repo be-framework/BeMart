@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "40fff9011d652fbde51d9e8e9474905b",
+    "content-hash": "567ce9f5ee10dffa6502e4a8e9026d89",
     "packages": [
         {
             "name": "aura/cli",
@@ -9670,10 +9670,9 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3"
-    },
-    "platform-dev": {
+        "php": "^8.3",
         "ext-intl": "*"
     },
+    "platform-dev": {},
     "plugin-api-version": "2.11.0"
 }

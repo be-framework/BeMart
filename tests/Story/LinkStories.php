@@ -690,7 +690,7 @@ final class LinkStories
     {
         return [
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title
-            '受注のエクスポート画面を行き来して一覧に戻る' => [
+            '受注 CSV から出荷 CSV へ進み、受注一覧に戻る' => [
                 'page://self/admin/order/export-order#link=self:goExportShipping,self:goOrderList',
                 Code::OK,
                 '/admin/order-list',
@@ -946,7 +946,7 @@ final class LinkStories
         $top = 'page://self/admin/index#link=self:';
 
         return [
-            '管理画面トップから店舗設定へ進む' => [$top . 'goBaseInfo', Code::OK, '/admin/base-info', []],
+            '管理画面トップから基本情報へ進む' => [$top . 'goBaseInfo', Code::OK, '/admin/base-info', []],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             '管理画面トップからブロック一覧へ進む' => [$top . 'goBlockList', Code::OK, '/admin/block/block-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
@@ -1057,7 +1057,7 @@ final class LinkStories
                 [],
                 'flow-admin-maintain-site',
             ],
-            'セキュリティ設定から 2 段階認証の設定へ進み、認証に戻る' => [
+            'セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る' => [
                 'page://self/admin/security#link=self:goTwoFactorAuthSet,self:goTwoFactorAuth',
                 Code::OK,
                 '/admin/two-factor-auth',
@@ -1215,7 +1215,7 @@ final class LinkStories
                 ['flow-admin-fulfill-order', 'flow-admin-mail-customer', 'flow-admin-exchange-csv'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title
-            '受注ページから帳票 PDF を要求する' => [
+            '受注ページから帳票 PDF を要求すると、未実装（501）が返る' => [
                 uri_template('page://self/admin/order{?orderNo}#link=self:goExportOrderPdf{?orderNo}', ['orderNo' => self::PAST_ORDER]),
                 501, // the PDF renderer is not implemented
                 '/admin/order/export-order-pdf',
@@ -1486,7 +1486,7 @@ final class LinkStories
                 'flow-customer-purchase',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
-            'お届け先を選ぶ' => [
+            '注文手続きでお届け先を選ぶ' => [
                 uri_template($entry . 'self:goShoppingShipping,self:doSelectShippingAddress{?form*}', ['form' => self::form(['shippingAddressId' => self::MEMBER_ADDRESS])]),
                 Code::OK,
                 '/shopping',
@@ -1494,7 +1494,7 @@ final class LinkStories
                 'flow-customer-purchase',
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title
-            'お届け先を編集する' => [
+            '注文手続きでお届け先を編集する' => [
                 uri_template($entry . 'self:goShoppingShippingEdit,self:doUpdateShippingAddress{?form*}', ['form' => self::form(['name01' => '山田', 'name02' => '花子', 'postalCode' => '1500001', 'pref' => '13', 'addr01' => '渋谷区', 'addr02' => '神南1-1', 'phoneNumber' => '0312345678'])]),
                 Code::OK,
                 '/shopping',

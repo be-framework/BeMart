@@ -26,6 +26,7 @@
     ],
     "require": {
         "php": "^8.3",
+        "ext-intl": "*",
         "be-framework/be": "0.x-dev as 0.1.0",
         "bear/devtools": "^1.6",
         "bear/package": "^1.27",
@@ -50,7 +51,6 @@
         "bear/event-sourcing": "^0.4",
         "cweagans/composer-patches": "^1.7",
         "doctrine/sql-formatter": "^1.5",
-        "ext-intl": "*",
         "koriym/php-server": "^1.0",
         "koriym/sql-quality": "^0.2.0",
         "phpunit/phpunit": "^10.0",
