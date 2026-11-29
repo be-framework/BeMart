@@ -1401,7 +1401,7 @@
         ]
       },
 
-      {"id": "MailHistory", "title": "メール送信履歴","tag": "mail src-template feature-admin-order feature-admin-mail flow-admin-mail-customer",
+      {"id": "MailHistory", "title": "メール送信履歴","tag": "mail src-template feature-admin-order flow-admin-mail-customer",
         "descriptor": [
           {"href": "#mailSubject"},
           {"href": "#mailBody"},

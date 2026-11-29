@@ -7,7 +7,7 @@ title: "フローオントロジー（Flow Ontology）"
 
 Last updated: 2026-06-04
 
-> この文書の `flow-*` は、`alps.json` では `feature-*` に改名した（機能領域）。`flow-*` はユーザーストーリーに使う（[`tag.md`](tag.md)）。
+> この文書の `flow-*` は、`alps.json` では機能領域の `feature-*` になった（[`tags.html`](tags.html) の機能領域）。`flow-*` はユーザーストーリーに使う（[`tag.md`](tag.md)）。
 
 この文書は、BeMart / EC-CUBE semantic migration における **本来の flow** を自然言語で定義するためのオントロジーである。
 
