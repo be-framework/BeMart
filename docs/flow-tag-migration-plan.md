@@ -7,7 +7,7 @@ title: "フロータグ移行計画（Flow Tag Migration Plan）"
 
 Last updated: 2026-06-04
 
-> 旧 `flow-*` 20 種は、同じ接尾辞のまま `feature-*` に改名した。`flow-*` はユーザーストーリーに使う（[`tag.md`](tag.md)）。
+> **履歴として残す計画（2026-06-04 時点）。** 以下の「Current ALPS status」と対応表は当時のもので、現行のタグ構成ではない。旧 `flow-*` 20 種は、同じ接尾辞のまま `feature-*` に改名した。`flow-*` はユーザーストーリーに使う。現行の構成は [`tag.md`](tag.md) と [`tags.html`](tags.html) にある。
 
 この計画は、現行 `flow-*` タグを破壊せずに、Feature matrix 用の機能領域タグと、自然言語で定義された本来の flow タグを分離するための移行方針である。
 
