@@ -264,7 +264,7 @@
       {"id": "updateDate", "title": "更新日時","def": "https://schema.org/dateModified", "tag": "src-entity", "doc": {"value": "最終更新日時"}},
 
 
-      {"id": "Top", "title": "トップページ","tag": "front src-router src-template page page-storefront page-dashboard feature-browse flow-customer-find-product flow-customer-register",
+      {"id": "Top", "title": "トップページ","tag": "front src-router src-template page page-storefront page-dashboard feature-browse flow-customer-find-product flow-customer-register flow-customer-sign-in",
         "doc": {"value": "ショップのトップページ。ニュース一覧、新着商品、カテゴリナビゲーション等を表示"},
         "descriptor": [
           {"href": "#shopMessage"},
@@ -583,7 +583,7 @@
           {"href": "#doSelectShippingAddress"}
         ]
       },
-      {"id": "ShoppingShippingEdit", "title": "お届け先変更","tag": "checkout src-router src-template feature-purchase",
+      {"id": "ShoppingShippingEdit", "title": "お届け先変更","tag": "checkout src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "新しいお届け先を入力する、または非会員のお届け先を編集する画面"},
         "descriptor": [
           {"href": "#name01"},
@@ -902,7 +902,7 @@
         ]
       },
 
-      {"id": "Login", "title": "ログイン","tag": "account src-template feature-account flow-customer-sign-in flow-customer-reset-password",
+      {"id": "Login", "title": "ログイン","tag": "account src-template feature-account flow-customer-sign-in flow-customer-reset-password flow-customer-register",
         "descriptor": [
           {"href": "#email"},
           {"href": "#password"},
@@ -1692,7 +1692,7 @@
         "tag": "checkout actor-customer src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "登録済みのお届け先一覧から配送先を選択する画面。新規追加・複数配送先指定への導線を含む。"}},
       {"id": "goShoppingShippingEdit", "title": "お届け先変更画面を見る", "type": "safe", "rt": "#ShoppingShippingEdit",
-        "tag": "checkout actor-customer src-router src-template feature-purchase",
+        "tag": "checkout actor-customer src-router src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "注文手続き中のお届け先を編集する画面。住所・氏名・連絡先を変更。"}},
       {"id": "goShoppingShippingMultiple", "title": "複数配送先設定画面を見る", "type": "safe", "rt": "#Shopping",
         "tag": "checkout actor-customer src-router src-template feature-purchase",
@@ -1799,7 +1799,7 @@
         "tag": "account actor-customer src-router src-controller feature-register flow-customer-register",
         "doc": {"value": "会員メール認証オプション有効時は仮会員として登録し認証メールを送信。無効時は即座に本会員。"},
         "descriptor": [{"href": "#email"}, {"href": "#password"}, {"href": "#name01"}, {"href": "#name02"}]},
-      {"id": "doActivateCustomer", "title": "会員を有効化する", "type": "idempotent", "rt": "#Customer",
+      {"id": "doActivateCustomer", "title": "会員を有効化する", "type": "idempotent", "rt": "#Login",
         "tag": "account actor-customer src-router src-controller feature-register flow-customer-register",
         "doc": {"value": "メール認証リンクのsecretKeyを検証し仮会員から本会員に変更。"},
         "descriptor": [{"href": "#secretKey"}]},
@@ -1891,7 +1891,7 @@
           {"href": "#doDeleteCustomerDeliveryAddress"}
         ]},
       {"id": "goCustomerDeliveryEdit", "title": "お届け先編集を見る", "type": "safe", "rt": "#CustomerDeliveryEdit",
-        "tag": "account feature-admin-customer actor-admin src-router",
+        "tag": "account feature-admin-customer actor-admin src-router flow-admin-manage-customer",
         "doc": {"value": "会員のお届け先編集フォームを表示する（管理画面）。"}},
       {"id": "doCreateCustomerDeliveryAddress", "title": "お届け先を追加する", "type": "unsafe", "rt": "#Customer",
         "tag": "account feature-admin-customer actor-admin src-router flow-admin-manage-customer",
@@ -2060,7 +2060,7 @@
         "descriptor": [{"href": "#denyUrl"}, {"href": "#authority"}, {"href": "#goLoginHistoryList"}]},
 
       {"id": "goMailTemplateList", "title": "メールテンプレート一覧を見る", "type": "safe", "rt": "#MailTemplateList",
-        "tag": "mail actor-admin src-router feature-admin-mail",
+        "tag": "mail actor-admin src-router feature-admin-mail flow-admin-mail-customer",
         "doc": {"value": "通知メールテンプレートの一覧を表示する。会員登録・注文確認・出荷通知・パスワード再発行等の各テンプレート。"},
         "descriptor": [{"href": "#goOrderMail"}]},
       {"id": "doUpdateMailTemplate", "title": "メールテンプレートを更新する", "type": "idempotent", "rt": "#MailTemplate",
@@ -2115,7 +2115,7 @@
         "doc": {"value": "ブロックを論理削除する。レイアウトでの参照は事前に解除が必要。"},
         "descriptor": [{"href": "#blockName"}, {"href": "#goLayoutList"}]},
       {"id": "goTradeLawList", "title": "特定商取引法一覧を見る", "type": "safe", "rt": "#TradeLawList",
-        "tag": "cms actor-admin src-router feature-admin-cms",
+        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
         "doc": {"value": "特定商取引法の表示項目一覧（事業者名・住所・返品ポリシー等の各項目）を表示する。"}},
       {"id": "doUpdateTradeLaw", "title": "特定商取引法を更新する", "type": "idempotent", "rt": "#TradeLawList",
         "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
@@ -2432,7 +2432,7 @@
         "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goOrderStatusList", "title": "対応状況一覧を見る", "type": "safe", "rt": "#OrderStatusList",
-        "tag": "src-router alps-route-gate feature-admin-order",
+        "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goPasswordReset", "title": "パスワード再設定を見る", "type": "safe", "rt": "#PasswordReset",
         "tag": "src-router alps-route-gate",

@@ -33,12 +33,12 @@
         <p data-role="goal">注文が確定している。</p>
         <p data-role="evidence">購入完了ページに注文番号が出る。</p>
       </dd>
-      <dt id="flow-customer-register" data-actor="customer" data-spans="feature-browse feature-register" data-start="Top" data-start-uri="/" data-goal="CustomerRegistrationComplete">会員になる</dt>
+      <dt id="flow-customer-register" data-actor="customer" data-spans="feature-account feature-browse feature-register" data-start="Top" data-start-uri="/" data-goal="CustomerRegistrationComplete">会員になる</dt>
       <dd>客が会員登録をし、メールのリンクで本登録する。
         <p data-role="goal">会員登録を受け付けている。</p>
         <p data-role="evidence">会員登録完了ページが表示される。</p>
       </dd>
-      <dt id="flow-customer-sign-in" data-actor="customer" data-spans="feature-account" data-start="Login" data-start-uri="/login" data-goal="Mypage">ログインする</dt>
+      <dt id="flow-customer-sign-in" data-actor="customer" data-spans="feature-account feature-browse" data-start="Login" data-start-uri="/login" data-goal="Mypage">ログインする</dt>
       <dd>会員がログインし、終わればログアウトする。
         <p data-role="goal">ログインしている。</p>
         <p data-role="evidence">マイページが表示される。</p>

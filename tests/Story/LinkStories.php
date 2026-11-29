@@ -874,7 +874,7 @@ final class LinkStories
                 '/admin/template/template-list',
                 [],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms,flow-admin-organize-catalog&tagOnly=1&label=title
             'master data is selected and updated' => [
                 uri_template('page://self/admin/master-data#link=self:doSelectMasterData{?select*},self:doUpdateMasterData{?update*}', [
                     'select' => self::form(['masterType' => 'tag']),
@@ -883,7 +883,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/master-data',
                 [],
-                'flow-admin-change-shop-terms',
+                ['flow-admin-change-shop-terms', 'flow-admin-organize-catalog'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'class names are imported from the exported csv' => [
@@ -947,8 +947,8 @@ final class LinkStories
 
         return [
             'admin top leads to the shop settings' => [$top . 'goBaseInfo', Code::OK, '/admin/base-info', []],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
-            'admin top leads to the block list' => [$top . 'goBlockList', Code::OK, '/admin/block/block-list', [], 'flow-admin-publish-page'],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the block list' => [$top . 'goBlockList', Code::OK, '/admin/block/block-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
             'admin top leads to the class category list' => [$top . 'goClassCategoryList', Code::OK, '/admin/class-category/class-category-list', [], 'flow-admin-define-variations'],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
@@ -960,7 +960,8 @@ final class LinkStories
             'admin top leads to the layout list' => [$top . 'goLayoutList', Code::OK, '/admin/layout/layout-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title
             'admin top leads to the login history' => [$top . 'goLoginHistoryList', Code::OK, '/admin/login-history', [], 'flow-admin-secure-shop'],
-            'admin top leads to the mail template list' => [$top . 'goMailTemplateList', Code::OK, '/admin/mail-template', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title
+            'admin top leads to the mail template list' => [$top . 'goMailTemplateList', Code::OK, '/admin/mail-template', [], 'flow-admin-mail-customer'],
             'admin top leads to the news list' => [$top . 'goNewsList', Code::OK, '/admin/news/news-list', []],
             'admin top leads to the order list' => [$top . 'goOrderList', Code::OK, '/admin/order-list', []],
             'admin top leads to the page list' => [$top . 'goPageList', Code::OK, '/admin/page/page-list', []],
@@ -974,7 +975,8 @@ final class LinkStories
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'admin top leads to the tax rule list' => [$top . 'goTaxRuleList', Code::OK, '/admin/tax-rule/tax-rule-list', [], 'flow-admin-open-shop'],
             'admin top leads to the template list' => [$top . 'goTemplateList', Code::OK, '/admin/template/template-list', []],
-            'admin top leads to the trade law page' => [$top . 'goTradeLawList', Code::OK, '/admin/trade-law', []],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the trade law page' => [$top . 'goTradeLawList', Code::OK, '/admin/trade-law', [], 'flow-admin-edit-site-parts'],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog,flow-admin-exchange-csv&tagOnly=1&label=title
             'product list leads to the category list and its csv' => [
                 'page://self/admin/product-list#link=self:goCategoryList,self:goExportCategory',
@@ -1735,21 +1737,21 @@ final class LinkStories
                 [],
                 ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'created payment method is shown at its location' => [
                 uri_template('page://self/admin/payment/payment-list#link=self:doCreatePayment{?form*}', ['form' => self::form(['paymentMethodName' => 'Story Pay', 'charge' => '220', 'ruleMin' => '0', 'ruleMax' => '999999', 'visible' => '1'])]),
                 Code::OK,
                 '/admin/payment/payment',
                 ['payment.paymentMethodName' => 'Story Pay'],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop,flow-admin-change-shop-terms&tagOnly=1&label=title
             'created delivery is shown at its location' => [
                 uri_template('page://self/admin/delivery/delivery-list#link=self:doCreateDelivery{?form*}', ['form' => self::form(['deliveryName' => 'Story Delivery', 'visible' => '1'])]),
                 Code::OK,
                 '/admin/delivery/delivery',
                 ['delivery.deliveryName' => 'Story Delivery'],
-                'flow-admin-open-shop',
+                ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title
             'created tag is shown at its location' => [
