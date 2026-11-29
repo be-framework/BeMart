@@ -452,8 +452,8 @@
 - [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1206) — [GET 200 → PUT 200 → GET 200 → GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)
 - [受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1183) — [GET 200 → GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)
 - [受注のお届け先を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1237) — [GET 200 → GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注のお届け先を更新する.stree.txt)
-- [受注ページから帳票 PDF を要求すると、未実装（501）が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1218) — [GET 200 → GET 501](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから帳票-pdf-を要求すると-未実装-501-が返る.stree.txt)
 - [受注ページから出荷通知を送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1226) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから出荷通知を送る.stree.txt)
+- [受注ページから帳票 PDF を要求すると、未実装（501）が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1218) — [GET 200 → GET 501](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから帳票-pdf-を要求すると-未実装-501-が返る.stree.txt)
 
 </details>
 
@@ -684,10 +684,10 @@
 - [営業日カレンダーに休日を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L482) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーに休日を追加する.stree.txt)
 - [営業日カレンダーの休日を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L492) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーの休日を更新する.stree.txt)
 - [営業日カレンダーから休日を削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L502) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーから休日を削除する.stree.txt)
-- [存在しない支払方法で遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L323) — [GET 200 → GET 404](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/存在しない支払方法で遷移が止まる.stree.txt)
 - [配送方法を一覧で非表示にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1096) — [GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/配送方法を一覧で非表示にする.stree.txt)
 - [作成した支払方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1741)
 - [作成した配送方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1749)
+- [存在しない支払方法で遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L323) — [GET 200 → GET 404](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/存在しない支払方法で遷移が止まる.stree.txt)
 
 </details>
 

@@ -287,7 +287,7 @@ final class StoryCoverage
             $recorded = is_file($golden) ? (string) file_get_contents($golden) : null;
             $path = $recorded === null ? $rels : array_column($this->reachedSteps($recorded), 0);
             foreach ($flows as $flow) {
-                $rows[$flow][$name] = [$uri, $path, count($rels), $recorded === null ? 0 : count($this->requests($recorded))];
+                $rows[$flow][$name] = [$uri, $path, count(array_unique($path)), $recorded === null ? 0 : count($this->requests($recorded))];
             }
         }
 
@@ -315,7 +315,7 @@ final class StoryCoverage
                 }
 
                 $walking = $rows[$flow] ?? [];
-                // The longest row by distinct rels, then by requests, so a tie goes to the row that does more
+                // The longest row by distinct reached rels, then by requests, so a tie goes to the row that does more
                 uasort($walking, static fn (array $a, array $b): int => [$b[2], $b[3]] <=> [$a[2], $a[3]]);
                 $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
                 $lines = [
