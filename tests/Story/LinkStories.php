@@ -300,7 +300,7 @@ final class LinkStories
                 [],
                 'flow-admin-publish-page',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'layout list opens a layout and updates it' => [
                 uri_template('page://self/admin/layout/layout-list#link=self:goLayout{?layoutId},self:doUpdateLayout{?form*}', [
                     'layoutId' => 'lo-pc-default',
@@ -309,15 +309,15 @@ final class LinkStories
                 Code::OK,
                 '/admin/layout/layout-list',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'a GET chain goes around the layout list and back' => [
                 uri_template('page://self/admin/layout/layout-list#link=self:goLayout{?layoutId},self:goLayoutList,self:goLayout{?layoutId}', ['layoutId' => 'lo-pc-default']),
                 Code::OK,
                 '/admin/layout/layout',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title
             'unknown payment method stops the chain' => [
@@ -956,8 +956,8 @@ final class LinkStories
             'admin top leads to the customer list' => [$top . 'goCustomerList', Code::OK, '/admin/customer-list', []],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'admin top leads to the delivery list' => [$top . 'goDeliveryList', Code::OK, '/admin/delivery/delivery-list', [], 'flow-admin-open-shop'],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
-            'admin top leads to the layout list' => [$top . 'goLayoutList', Code::OK, '/admin/layout/layout-list', [], 'flow-admin-publish-page'],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
+            'admin top leads to the layout list' => [$top . 'goLayoutList', Code::OK, '/admin/layout/layout-list', [], ['flow-admin-publish-page', 'flow-admin-edit-site-parts']],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title
             'admin top leads to the login history' => [$top . 'goLoginHistoryList', Code::OK, '/admin/login-history', [], 'flow-admin-secure-shop'],
             'admin top leads to the mail template list' => [$top . 'goMailTemplateList', Code::OK, '/admin/mail-template', []],
@@ -1031,13 +1031,13 @@ final class LinkStories
                 [],
                 ['flow-admin-open-shop', 'flow-admin-change-shop-terms'],
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page,flow-admin-edit-site-parts&tagOnly=1&label=title
             'news, page, block and layout lists follow one another' => [
                 'page://self/admin/news/news-list#link=self:goPageList,self:goBlockList,self:goLayoutList',
                 Code::OK,
                 '/admin/layout/layout-list',
                 [],
-                'flow-admin-publish-page',
+                ['flow-admin-publish-page', 'flow-admin-edit-site-parts'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title
             'trade law leads to the css page and the js page' => [
@@ -1098,13 +1098,13 @@ final class LinkStories
                 [],
                 'flow-admin-change-shop-terms',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-organize-catalog&tagOnly=1&label=title
             'class category is added to the class' => [
                 uri_template('page://self/admin/class-category/class-category-list#link=self:doCreateClassCategory{?form*}', ['form' => self::form(['classNameId' => 'cn-color', 'classCategoryName' => 'Blue'])]),
                 Code::OK,
                 '/admin/class-category/class-category-list',
                 [],
-                'flow-admin-define-variations',
+                ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title
             'categories are imported from csv' => [
@@ -1177,7 +1177,7 @@ final class LinkStories
                 [],
                 'flow-admin-fulfill-order',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order,flow-admin-fulfill-order&tagOnly=1&label=title
             'order is opened in the editor from the list and updated' => [
                 uri_template('page://self/admin/order-list#link=self:goOrderEdit{?orderNo},self:doUpdateOrder{?update*}', [
                     'orderNo' => self::PAST_ORDER,
@@ -1186,7 +1186,7 @@ final class LinkStories
                 Code::OK,
                 '/admin/order',
                 [],
-                'flow-admin-create-order',
+                ['flow-admin-create-order', 'flow-admin-fulfill-order'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title
             'order creation from the blank editor is rejected without a complete item' => [
@@ -1727,13 +1727,13 @@ final class LinkStories
                 ['categoryName' => 'Story Category'],
                 'flow-admin-organize-catalog',
             ],
-            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-organize-catalog&tagOnly=1&label=title
             'created class name is shown at its location' => [
                 uri_template('page://self/admin/class-name/class-name-list#link=self:doCreateClassName{?form*}', ['form' => self::form(['classNameLabel' => 'Story Class'])]),
                 Code::OK,
                 '/admin/class-name/class-name-list',
                 [],
-                'flow-admin-define-variations',
+                ['flow-admin-define-variations', 'flow-admin-organize-catalog'],
             ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title
             'created payment method is shown at its location' => [

@@ -15,7 +15,7 @@
 
   <section data-facet="flow">
     <h2>ユーザーストーリー（<code>flow-*</code>）</h2>
-    <p>誰かが目的を果たすまでに辿る遷移のまとまり。<code>data-start</code> と <code>data-goal</code> はストーリーが始まる状態と終わる状態（<code>alps.json</code> の descriptor の id）、<code>data-start-uri</code> は始まりのページの path で、asd の形式に BeMart が足した属性。一覧へ移るだけの遷移はストーリーに含めない。</p>
+    <p>誰かが目的を果たすまでに辿る遷移のまとまり。<code>data-start</code> と <code>data-goal</code> はストーリーが始まる状態と終わる状態（<code>alps.json</code> の descriptor の id）、<code>data-start-uri</code> は始まりのページの path で、asd の形式に BeMart が足した属性。状態を変える遷移はどれかのストーリーに入る。ページを移るだけの遷移は、ストーリーの道筋にあるものだけを含める。</p>
     <h3>お客さま</h3>
     <dl>
       <dt id="flow-customer-find-product" data-actor="customer" data-spans="feature-browse" data-start="Top" data-start-uri="/" data-goal="Product">商品を見つける</dt>
@@ -24,22 +24,22 @@
         <p data-role="evidence">商品詳細ページが表示される。</p>
       </dd>
       <dt id="flow-customer-purchase" data-actor="customer" data-spans="feature-purchase" data-start="Cart" data-start-uri="/cart" data-goal="ShoppingComplete">会員が買い物を終える</dt>
-      <dd>ログインした会員がカートの商品を注文する。
+      <dd>ログインした会員がカートの商品を注文する。カートの中身とお届け先を直してから注文できる。
         <p data-role="goal">注文が確定している。</p>
         <p data-role="evidence">購入完了ページに注文番号が出る。</p>
       </dd>
       <dt id="flow-customer-guest-purchase" data-actor="customer" data-spans="feature-purchase" data-start="Cart" data-start-uri="/cart" data-goal="ShoppingComplete">会員でない客が買い物を終える</dt>
-      <dd>会員登録をしない客が、お届け先を入力して注文する。
+      <dd>会員登録をしない客が、お届け先を入力して注文する。カートの中身を直してから注文できる。
         <p data-role="goal">注文が確定している。</p>
         <p data-role="evidence">購入完了ページに注文番号が出る。</p>
       </dd>
       <dt id="flow-customer-register" data-actor="customer" data-spans="feature-browse feature-register" data-start="Top" data-start-uri="/" data-goal="CustomerRegistrationComplete">会員になる</dt>
-      <dd>客が会員登録をする。
+      <dd>客が会員登録をし、メールのリンクで本登録する。
         <p data-role="goal">会員登録を受け付けている。</p>
         <p data-role="evidence">会員登録完了ページが表示される。</p>
       </dd>
       <dt id="flow-customer-sign-in" data-actor="customer" data-spans="feature-account" data-start="Login" data-start-uri="/login" data-goal="Mypage">ログインする</dt>
-      <dd>会員がログインする。
+      <dd>会員がログインし、終わればログアウトする。
         <p data-role="goal">ログインしている。</p>
         <p data-role="evidence">マイページが表示される。</p>
       </dd>
@@ -82,12 +82,12 @@
     <h3>管理者</h3>
     <dl>
       <dt id="flow-admin-sign-in" data-actor="admin" data-spans="feature-admin-auth" data-start="AdminLogin" data-start-uri="/admin/login" data-goal="AdminTop">管理画面にログインする</dt>
-      <dd>管理者が 2 段階認証を含めてログインする。
+      <dd>管理者が 2 段階認証を含めてログインし、作業が終わればログアウトする。
         <p data-role="goal">管理画面にログインしている。</p>
         <p data-role="evidence">管理画面トップが表示される。</p>
       </dd>
       <dt id="flow-admin-publish-product" data-actor="admin" data-spans="feature-admin-catalog" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="Product">商品を登録して売り場に出す</dt>
-      <dd>管理者が商品を登録・編集し、公開する。
+      <dd>管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
         <p data-role="goal">商品が登録されている。</p>
         <p data-role="evidence">商品の編集ページに登録した商品が出る。</p>
       </dd>
@@ -96,18 +96,18 @@
         <p data-role="goal">商品に規格が登録されている。</p>
         <p data-role="evidence">商品規格ページに規格が出る。</p>
       </dd>
-      <dt id="flow-admin-organize-catalog" data-actor="admin" data-spans="feature-admin-catalog feature-admin-shop" data-start="CategoryList" data-start-uri="/admin/category/category-list" data-goal="Category">商品の分類を整える</dt>
-      <dd>管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。
+      <dt id="flow-admin-organize-catalog" data-actor="admin" data-spans="feature-admin-catalog feature-admin-shop feature-admin-system" data-start="CategoryList" data-start-uri="/admin/category/category-list" data-goal="Category">商品の分類を整える</dt>
+      <dd>管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。マスタデータの名前も整える。
         <p data-role="goal">カテゴリ、タグ、規格が更新されている。</p>
         <p data-role="evidence">カテゴリの編集ページに更新したカテゴリが出る。</p>
       </dd>
       <dt id="flow-admin-exchange-csv" data-actor="admin" data-spans="feature-admin-catalog feature-admin-customer feature-admin-order feature-admin-system" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="ProductList">データを CSV で出し入れする</dt>
-      <dd>管理者が商品、カテゴリ、規格、規格分類、受注、会員を CSV で取り出し、取り込む。
+      <dd>管理者が商品、カテゴリ、規格、規格分類を CSV で取り出して取り込み、受注と会員を CSV で取り出す。
         <p data-role="goal">取り込んだ商品が登録されている。</p>
-        <p data-role="evidence">商品一覧に取り込んだ商品が出る。</p>
+        <p data-role="evidence">商品一覧に戻る。</p>
       </dd>
       <dt id="flow-admin-fulfill-order" data-actor="admin" data-spans="feature-admin-order" data-start="OrderList" data-start-uri="/admin/order-list" data-goal="Order">受注を処理して出荷を知らせる</dt>
-      <dd>管理者が受注の状態と送り状番号を更新し、出荷を知らせる。
+      <dd>管理者が受注を編集し、状態と送り状番号を更新して、出荷を知らせる。帳票を出し、要らない受注は削除する。
         <p data-role="goal">受注が処理されている。</p>
         <p data-role="evidence">受注ページに更新した状態が出る。</p>
       </dd>
@@ -127,12 +127,12 @@
         <p data-role="evidence">出荷 CSV の取り込み結果が表示される。</p>
       </dd>
       <dt id="flow-admin-manage-customer" data-actor="admin" data-spans="feature-admin-customer" data-start="CustomerList" data-start-uri="/admin/customer-list" data-goal="Customer">会員を登録・修正する</dt>
-      <dd>管理者が会員を登録し、登録情報を直す。
+      <dd>管理者が会員を登録し、登録情報とお届け先を直す。要らなくなった会員は削除する。
         <p data-role="goal">会員が登録・更新されている。</p>
         <p data-role="evidence">会員ページに登録情報が出る。</p>
       </dd>
-      <dt id="flow-admin-publish-news" data-actor="admin" data-spans="feature-admin-content" data-start="NewsList" data-start-uri="/admin/news/news-list" data-goal="News">お知らせを出す</dt>
-      <dd>管理者が新着情報を作り、更新する。
+      <dt id="flow-admin-publish-news" data-actor="admin" data-spans="feature-admin-content feature-admin-shop" data-start="NewsList" data-start-uri="/admin/news/news-list" data-goal="News">お知らせを出す</dt>
+      <dd>管理者が新着情報を作り、更新し、表示を切り替え、削除する。
         <p data-role="goal">新着情報が登録されている。</p>
         <p data-role="evidence">新着情報ページに内容が出る。</p>
       </dd>
@@ -142,9 +142,9 @@
         <p data-role="evidence">レイアウト一覧に戻る。</p>
       </dd>
       <dt id="flow-admin-edit-site-parts" data-actor="admin" data-spans="feature-admin-cms" data-start="BlockList" data-start-uri="/admin/block/block-list" data-goal="Block">サイトの部品を直す</dt>
-      <dd>管理者がブロック、レイアウト、CSS、JavaScript を直す。
-        <p data-role="goal">直した部品が保存されている。</p>
-        <p data-role="evidence">ブロックの編集ページに直したブロックが出る。</p>
+      <dd>管理者がブロックを作り、ブロック、レイアウト、特定商取引法、CSS、JavaScript を直す。
+        <p data-role="goal">作ったブロックが保存されている。</p>
+        <p data-role="evidence">ブロックの編集ページに作ったブロックが出る。</p>
       </dd>
       <dt id="flow-admin-open-shop" data-actor="admin" data-spans="feature-admin-shop" data-start="BaseInfo" data-start-uri="/admin/base-info" data-goal="TaxRuleList">売れる状態に店を設定する</dt>
       <dd>管理者が基本情報、支払方法、配送方法、税率を設定する。
@@ -152,7 +152,7 @@
         <p data-role="evidence">税率一覧が表示される。</p>
       </dd>
       <dt id="flow-admin-change-shop-terms" data-actor="admin" data-spans="feature-admin-shop feature-admin-system" data-start="DeliveryList" data-start-uri="/admin/delivery/delivery-list" data-goal="Delivery">売り方の条件を変える</dt>
-      <dd>店を開いたあとで、管理者が支払方法、配送方法、税率、営業日を変える。最初の設定は「売れる状態に店を設定する」。
+      <dd>店を開いたあとで、管理者が支払方法、配送方法、税率、営業日、マスタデータを変える。最初の設定は「売れる状態に店を設定する」。
         <p data-role="goal">変えた条件が保存されている。</p>
         <p data-role="evidence">配送方法の編集ページに変えた内容が出る。</p>
       </dd>
@@ -162,17 +162,17 @@
         <p data-role="evidence">権限ページが表示される。</p>
       </dd>
       <dt id="flow-admin-change-design" data-actor="admin" data-spans="feature-admin-plugin" data-start="TemplateList" data-start-uri="/admin/template/template-list" data-goal="TemplateList">デザインテンプレートを入れ替える</dt>
-      <dd>管理者がテンプレートを追加し、使うものを選ぶ。
-        <p data-role="goal">使うテンプレートが選ばれている。</p>
-        <p data-role="evidence">テンプレート一覧に選んだものが出る。</p>
+      <dd>管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
+        <p data-role="goal">テンプレート一覧に変更が反映されている。</p>
+        <p data-role="evidence">テンプレート一覧が表示される。</p>
       </dd>
       <dt id="flow-admin-extend-with-plugin" data-actor="admin" data-spans="feature-admin-plugin" data-start="PluginList" data-start-uri="/admin/plugin-list" data-goal="Plugin">プラグインで機能を足す</dt>
-      <dd>管理者がプラグインを入れて有効にする。
-        <p data-role="goal">プラグインが有効になっている。</p>
-        <p data-role="evidence">有効化の結果が表示される。</p>
+      <dd>管理者がプラグインを入れて有効にし、要らなくなれば無効にして外す。
+        <p data-role="goal">プラグインの導入と有効・無効が反映されている。</p>
+        <p data-role="evidence">操作の結果が表示される。</p>
       </dd>
       <dt id="flow-admin-secure-shop" data-actor="admin" data-spans="feature-admin-auth feature-admin-system" data-start="TwoFactorAuthSet" data-start-uri="/admin/two-factor-auth-set" data-goal="Security">管理画面の守りを固める</dt>
-      <dd>管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定を変える。
+      <dd>管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
         <p data-role="goal">セキュリティ設定が保存されている。</p>
         <p data-role="evidence">セキュリティページに設定が出る。</p>
       </dd>
