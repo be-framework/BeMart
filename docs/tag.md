@@ -10,7 +10,7 @@ EC-CUBE 4.3 ALPSプロファイルのタグ命名規則。タグ 1 つずつの�
 | プレフィックス | カテゴリ | 例 |
 |---------------|---------|-----|
 | `actor-` | アクター | actor-admin, actor-customer |
-| `flow-` | ユーザーストーリー | （未定義） |
+| `flow-` | ユーザーストーリー | flow-customer-purchase, flow-admin-publish-product |
 | `feature-` | 機能領域（図の絞り込み、機能の分類） | feature-customer-purchase, feature-admin-catalog |
 | `src-` | 情報源 | src-entity, src-router |
 | `page` / `page-` | HTML画面状態 | page-admin, page-list, page-edit |
@@ -19,7 +19,7 @@ EC-CUBE 4.3 ALPSプロファイルのタグ命名規則。タグ 1 つずつの�
 
 ## ユーザーストーリー（`flow-*`）
 
-`flow-*` は、誰かが目的を果たすまでに辿る遷移のまとまり（ユーザーストーリー）だけに使う。
+`flow-*` は、誰かが目的を果たすまでに辿る遷移のまとまり（ユーザーストーリー）だけに使う。ストーリーの定義（誰が・何のために・始まりと終わりの状態）は [`tags.html`](tags.html) にあり、`data-start`・`data-goal` に始まりと終わりの状態の id を書く。この 2 つの属性は、asd の ALPS Tag Vocabulary に BeMart が足したもの。
 
 ## 機能領域（`feature-*`）
 

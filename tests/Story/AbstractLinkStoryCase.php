@@ -17,7 +17,7 @@ use function is_string;
  */
 abstract class AbstractLinkStoryCase extends TestCase
 {
-    /** @param string|list<string> $flow the `feature-*` tags of alps.json the story walks; empty when the row declares none */
+    /** @param string|list<string> $flow the `flow-*` user stories the row walks; empty when the row declares none */
     protected function assertFlow(string $uri, string|array $flow): void
     {
         // The golden being recorded is not written yet, and the one on disk may be the old one
@@ -26,7 +26,7 @@ abstract class AbstractLinkStoryCase extends TestCase
         }
 
         $flows = is_string($flow) ? [$flow] : $flow;
-        $this->assertSame([], StoryCoverage::forRepository()->flowMismatch((string) $this->dataName(), $uri, $flows), 'The feature tags of the row and of alps.json disagree.');
+        $this->assertSame([], StoryCoverage::forRepository()->flowMismatch((string) $this->dataName(), $uri, $flows), 'The story tags of the row and of alps.json disagree.');
     }
 
     /** @param array<string, mixed> $body values the end body holds; a dot in a key reaches into a nested array */

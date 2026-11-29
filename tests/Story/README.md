@@ -47,27 +47,27 @@ list や入れ子の値（`productCodes[]` など）を含むリンクは、そ�
 
 `forMembers()` は `StoryModule::MEMBER_ID`（プロフィール・住所・カート・購入前の注文がある会員）、`forBuyers()` は `StoryModule::BUYER_ID`（注文履歴だけがある会員。プロフィールがないので `/mypage` には入れず、履歴のページから始める）としてログインして辿る。`LinkStoryTest` と `HttpLinkStoryTest` は、どの行も宣言した顧客（ほかはゲスト）として流す。
 
-辿れないことを示すストーリーは `unfollowable()`（URI、例外、`feature-*`）に、最初のリクエストでファイルを送るストーリーは `uploads()`（URI、query、ファイル、code、path、`feature-*`）に書く。作ったものを読み戻すストーリー（201 の Location など）は Fake では保存されないので `persisted()` に書く（DB が付ける ID が毎回変わるので、ツリーは照合しない）。
+辿れないことを示すストーリーは `unfollowable()`（URI、例外、`flow-*`）に、最初のリクエストでファイルを送るストーリーは `uploads()`（URI、query、ファイル、code、path、`flow-*`）に書く。作ったものを読み戻すストーリー（201 の Location など）は Fake では保存されないので `persisted()` に書く（DB が付ける ID が毎回変わるので、ツリーは照合しない）。
 
 ## ALPS との突き合わせ
 
-行の最後の要素は、そのストーリーが辿る機能領域の `feature-*` タグ（`alps.json` の遷移の `tag` にある）。どの機能領域の、どの遷移をそのストーリーが見せるのかを、読む人に伝える。`alps.json` はテストを知らず、ストーリーが `feature-*` で ALPS を指す。タグの定義は [`tags.html`](../../tags.html) にある。
+行の最後の要素は、その行が辿るユーザーストーリーの `flow-*` タグ（`alps.json` の遷移の `tag` にある）。行はストーリーの全部でも一部でもよい。ストーリーの定義（誰が・何のために・始まりと終わりの状態）は [`tags.html`](../../tags.html) にある。`alps.json` と `tags.html` はテストを知らず、行が `flow-*` でストーリーを指す。
 
 テストは次を確かめる。`composer cs:story` はすべての行を、`testFollows*`・`testRefuses`・`testUploads` は流す行の上の 3 つを見る。
 
 - 宣言したタグが `alps.json` にある
-- 行が辿る rel（golden のある行は golden が記録したもの、ない行は URI の `#link=`）のうち `feature-*` タグを持つものはすべて、宣言したタグのどれかを持つ（複数宣言したときは、宣言したタグのどれもが、どれかの rel に付いている）
-- `feature-*` タグを持たない遷移（`goHelp*` など）はどの機能領域にも属さないので、照合では中立に扱う
-- 辿る遷移に `feature-*` タグがあれば、行は機能領域を宣言する。機能領域を宣言しない（図のリンクも付かない）のは、辿る遷移のどれにも `feature-*` タグがない行だけ
+- 行が辿る rel（golden のある行は golden が記録したもの、ない行は URI の `#link=`）のうち `flow-*` タグを持つものはすべて、宣言したタグのどれかを持つ（複数宣言したときは、宣言したタグのどれもが、どれかの rel に付いている）
+- `flow-*` タグを持たない遷移（`goHelp*` など）はどのストーリーにも属さないので、照合では中立に扱う
+- 辿る遷移に `flow-*` タグがあれば、行はストーリーを宣言する。ストーリーを宣言しない（図のリンクも付かない）のは、辿る遷移のどれにも `flow-*` タグがない行だけ
 
 食い違えば、行か `alps.json` のタグの正しい方を直す。
 
 ```bash
-composer story:uncovered   # feature タグごとに、その機能領域を宣言したストーリーが辿らない遷移を列挙し、食い違えば失敗する
+composer story:uncovered   # ストーリーごとに、そのストーリーを宣言した行が辿らない遷移を列挙し、食い違えば失敗する
 composer story:flows       # docs/story-flows.md と、行の上の図のリンクを作り直す
 ```
 
-[`docs/story-flows.md`](../../docs/story-flows.md) は、`feature-*` ごとの ALPS の図の URL、その機能領域を宣言した行、その機能領域を宣言した行が辿らない遷移の表（別の機能領域を宣言した行が辿る遷移も載る）。`feature-*` を宣言した行には、その行の機能領域で絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この表かリンクが古いか、リンクが無いと失敗する。
+[`docs/story-flows.md`](../../docs/story-flows.md) は、`flow-*` ごとの ALPS の図の URL、そのストーリーを宣言した行、そのストーリーを宣言した行が辿らない遷移の表（別のストーリーを宣言した行が辿る遷移も載る）。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この表かリンクが古いか、リンクが無いと失敗する。
 
 ## 書けないとき
 

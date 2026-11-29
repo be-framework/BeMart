@@ -17,19 +17,19 @@ if (in_array('--write', $argv, true)) {
 }
 
 if (! in_array('--check', $argv, true)) {
-    echo "Transitions by feature tag, and whether a story declaring that feature follows them:\n";
+    echo "Transitions by user story, and whether a row declaring that story follows them:\n";
     foreach ($coverage->flowCoverage() as $flow => $transitions) {
         $followed = count($transitions['followed']);
         echo sprintf("  %s: %d of %d followed. Not followed: %s\n", $flow, $followed, $followed + count($transitions['unfollowed']), implode(' ', $transitions['unfollowed']) ?: '-');
     }
 
     $withoutFlow = $coverage->followedWithoutFlow();
-    echo sprintf("Followed only by a story that declares no feature (%d): %s\n", count($withoutFlow), implode(' ', $withoutFlow));
+    echo sprintf("Followed only by a row that declares no story (%d): %s\n", count($withoutFlow), implode(' ', $withoutFlow));
 }
 
 $messages = [
     'unknown' => 'a story follows it but it is not a transition in alps.json',
-    'flow' => 'the feature tag a story declares does not match alps.json',
+    'flow' => 'the story tag a row declares does not match alps.json',
     'golden' => 'rows with no recorded golden',
 ];
 $failed = false;
