@@ -10,10 +10,12 @@ use DOMXPath;
 use LogicException;
 use Normalizer;
 
+use function array_column;
 use function array_diff;
 use function array_fill_keys;
 use function array_filter;
 use function array_intersect;
+use function array_key_first;
 use function array_key_last;
 use function array_keys;
 use function array_map;
@@ -43,6 +45,7 @@ use function preg_replace;
 use function preg_replace_callback;
 use function sort;
 use function sprintf;
+use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
 use function strlen;
@@ -50,7 +53,10 @@ use function strstr;
 use function strtolower;
 use function strtok;
 use function str_replace;
+use function strtoupper;
+use function substr;
 use function trim;
+use function uasort;
 use function ucwords;
 
 use const JSON_THROW_ON_ERROR;
@@ -276,8 +282,12 @@ final class StoryCoverage
     {
         $rows = [];
         foreach ($this->followingStories() as $name => [$uri, $flows, $rels]) {
+            // A golden gives the rels in order, repeats kept and failed requests left out; the URI is all a row without one has
+            $golden = $this->goldenFile($name);
+            $recorded = is_file($golden) ? (string) file_get_contents($golden) : null;
+            $path = $recorded === null ? $rels : array_column($this->reachedSteps($recorded), 0);
             foreach ($flows as $flow) {
-                $rows[$flow][$name] = [$uri, $rels];
+                $rows[$flow][$name] = [$uri, $path, count($rels), $recorded === null ? 0 : count($this->requests($recorded))];
             }
         }
 
@@ -305,7 +315,8 @@ final class StoryCoverage
                 }
 
                 $walking = $rows[$flow] ?? [];
-                uasort($walking, static fn (array $a, array $b): int => count($b[1]) <=> count($a[1]));
+                // The longest row by distinct rels, then by requests, so a tie goes to the row that does more
+                uasort($walking, static fn (array $a, array $b): int => [$b[2], $b[3]] <=> [$a[2], $a[3]]);
                 $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
                 $lines = [
                     ...$lines,
@@ -339,7 +350,7 @@ final class StoryCoverage
                 ];
                 $others = array_values(array_filter(array_keys($walking), static fn (string $name): bool => $name !== $representative));
                 if ($others !== []) {
-                    $lines = [...$lines, '', sprintf('<details><summary>ほかの行（%d）</summary>', count($others)), ''];
+                    $lines = [...$lines, '', sprintf('<details markdown="1"><summary>ほかの行（%d）</summary>', count($others)), ''];
                     foreach ($others as $name) {
                         $lines[] = '- ' . $this->rowAndGolden($name, $lineOf);
                     }
@@ -372,6 +383,9 @@ final class StoryCoverage
                 $this->cell($transitions['unfollowed'], '`'),
             );
         }
+
+        $untagged = $coverage[self::NO_FLOW]['unfollowed'] ?? [];
+        $lines[] = sprintf('| ストーリーのない遷移 | - | %d / %d | %s |', count($coverage[self::NO_FLOW]['followed'] ?? []), count($coverage[self::NO_FLOW]['followed'] ?? []) + count($untagged), $this->cell($untagged, '`'));
 
         $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、網羅の対象ではない。', ''];
         foreach ($this->definitions('feature-') as $tag => $definition) {
@@ -785,7 +799,7 @@ final class StoryCoverage
     }
 
     /** @param list<string> $items */
-    private function cell(array $items, string $quote = ''): string
+    private function cell(array $items, string $quote): string
     {
         if ($items === []) {
             return '-';

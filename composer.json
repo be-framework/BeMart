@@ -168,7 +168,7 @@
         "cs:alps": "Validate the canonical ALPS profile with asd.",
         "cs:story": "Fail when the story tags of the link stories and alps.json disagree, tags.html and the tags of alps.json disagree, an unsafe or idempotent transition is in no story, or docs/story-flows.md or the diagram links in tests/Story/LinkStories.php are stale.",
         "story:uncovered": "List, per user story (flow-*), the rows that walk it from its start state to its goal state and the transitions no row declaring it follows; fail when the rows and alps.json disagree.",
-        "story:flows": "Regenerate docs/story-flows.md, the table of user stories, their rows and the transitions no row follows, and the diagram link above each row of tests/Story/LinkStories.php.",
+        "story:flows": "Regenerate docs/story-flows.md, the index of user stories with their rows, goldens and the transitions no row follows, and the diagram link above each row of tests/Story/LinkStories.php.",
         "psalm": "Run Psalm without cache/progress output.",
         "psalm-taint": "Run Psalm taint analysis.",
         "sql:quality": "Analyze var/sql SELECT queries with Koriym.SqlQuality (standalone, on-demand; requires a live MySQL prepared by sql/setup-db.sh + sql/seed/analysis-sample.sql). Not part of sa/tests/build.",
