@@ -622,7 +622,11 @@ final class StoryCoverage
     {
         $page = $this->pathOf($uri);
         $first = $page === $story['startUri'] ? $story['start'] : $this->stateOfPage($page);
-        $path = $first === null ? [] : [$first];
+        if ($first === null) {
+            throw new LogicException(sprintf('%s shows no ALPS state: give the onGet of its page an #[Alps] transition that alps.json has', $page));
+        }
+
+        $path = [$first];
         foreach ($rels as $rel) {
             $state = $this->targets[$rel] ?? $rel;
             if ($state !== ($path[array_key_last($path)] ?? null)) {
