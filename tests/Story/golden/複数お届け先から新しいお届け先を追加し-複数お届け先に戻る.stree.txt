@@ -1,8 +1,8 @@
-link_request get 'page://self/shopping/shipping-multiple#link=self:goShoppingShippingMultipleEdit,self:doUpdateShippingAddress'
+link_request get 'page://self/shopping/shipping-multiple#link=self:goShoppingShippingMultipleEdit,self:doUpdateMultipleShippingAddress'
 ├── uri: page://self/shopping/shipping-multiple
 ├── method: GET
 ├── links[0]: self:goShoppingShippingMultipleEdit
-├── links[1]: self:doUpdateShippingAddress
+├── links[1]: self:doUpdateMultipleShippingAddress
 ├── resource_request get 'page://self/shopping/shipping-multiple'
 │   ├── uri: page://self/shopping/shipping-multiple
 │   ├── method: GET

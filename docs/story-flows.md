@@ -810,7 +810,7 @@
 | ストーリー | 通す | 辿った遷移 | 辿っていない遷移 |
 |---|---|---|---|
 | [商品を見つける](#flow-customer-find-product) | ✓ | 2 / 2 | - |
-| [会員が買い物を終える](#flow-customer-purchase) | ✓ | 13 / 15 | `doSelectCartForCheckout`<br>`doShoppingRedirectTo` |
+| [会員が買い物を終える](#flow-customer-purchase) | ✓ | 14 / 16 | `doSelectCartForCheckout`<br>`doShoppingRedirectTo` |
 | [会員でない客が買い物を終える](#flow-customer-guest-purchase) | — | 3 / 10 | `doUpdateCartItemQuantity`<br>`doRemoveCartItem`<br>`doSelectCartForCheckout`<br>`doSubmitNonMember`<br>`doShoppingRedirectTo`<br>`doConfirmOrder`<br>`doCheckout` |
 | [会員になる](#flow-customer-register) | ✓ | 3 / 4 | `doActivateCustomer` |
 | [ログインする](#flow-customer-sign-in) | — | 0 / 2 | `doLogin`<br>`doLogout` |

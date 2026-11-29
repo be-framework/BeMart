@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * HTML render verification for the Shopping shipping-multiple-edit page
- * (goShoppingShippingMultipleEdit / ALPS doUpdateShippingAddress).
+ * (goShoppingShippingMultipleEdit / ALPS doUpdateMultipleShippingAddress).
  *
  * This is the "新規お届け先を追加する" form linked from the multi-destination
  * shipping screen. The resource (src/Resource/Page/Shopping/ShippingMultipleEdit.php)
@@ -91,8 +91,8 @@ final class ShoppingShippingMultipleEditHtmlRenderTest extends TestCase
     // -------------------------------------------------------------------------
 
     /**
-     * The form must POST to the resource URI that handles doUpdateShippingAddress.
-     * Source: #[Link(rel: 'doUpdateShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
+     * The form must POST to the resource URI that handles doUpdateMultipleShippingAddress.
+     * Source: #[Link(rel: 'doUpdateMultipleShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
      */
     public function testShippingMultipleEditFormPostsToCorrectEndpoint(): void
     {

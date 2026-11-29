@@ -31,11 +31,11 @@
 </div>
 
 <section class="idea-container idea-section">
-  {# rel=doUpdateShippingAddress → page://self/shopping/shipping-multiple-edit POST #}
+  {# rel=doUpdateMultipleShippingAddress → page://self/shopping/shipping-multiple-edit POST #}
   <form class="idea-checkout-panel idea-address-form h-adr"
         method="post"
         action="/shopping/shipping-multiple-edit"
-        rel="doUpdateShippingAddress"
+        rel="doUpdateMultipleShippingAddress"
         novalidate>
     <span class="p-country-name" aria-hidden="true">Japan</span>
     {{ csrf_field() }}

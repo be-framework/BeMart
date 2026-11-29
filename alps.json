@@ -610,7 +610,7 @@
       {"id": "ShoppingShippingMultipleEdit", "title": "複数配送のお届け先追加","tag": "checkout src-template feature-purchase flow-customer-purchase",
         "doc": {"value": "複数配送で使う新しいお届け先を入力する画面。"},
         "descriptor": [
-          {"href": "#doUpdateShippingAddress"},
+          {"href": "#doUpdateMultipleShippingAddress"},
           {"href": "#goShoppingShippingMultiple"}
         ]
       },
@@ -1720,6 +1720,9 @@
       {"id": "doUpdateShippingAddress", "title": "お届け先を更新する", "type": "unsafe", "rt": "#Shopping",
         "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
         "doc": {"value": "注文手続き中のお届け先情報（住所・氏名・連絡先）を更新する。"}},
+      {"id": "doUpdateMultipleShippingAddress", "title": "複数配送のお届け先を追加する", "type": "unsafe", "rt": "#ShoppingShippingMultiple",
+        "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
+        "doc": {"value": "複数配送で使うお届け先（住所・氏名・連絡先）を追加し、複数配送先設定の画面に戻る。"}},
       {"id": "doConfirmOrder", "title": "注文内容を確認する", "type": "unsafe", "rt": "#ShoppingConfirm",
         "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase flow-customer-guest-purchase",
         "doc": {"value": "PurchaseFlow(shoppingフロー)で集計後、PaymentMethod::verify()による決済検証を実行。決済検証失敗時はShoppingErrorへリダイレクト。"},

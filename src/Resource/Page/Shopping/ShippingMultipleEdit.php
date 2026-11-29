@@ -59,7 +59,7 @@ class ShippingMultipleEdit extends ResourceObject
      */
     #[Alps('goShoppingShippingMultipleEdit')]
     #[JsonSchema(schema: 'get-shopping-shipping-multiple-edit.json')]
-    #[Link(rel: 'doUpdateShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
+    #[Link(rel: 'doUpdateMultipleShippingAddress', href: 'page://self/shopping/shipping-multiple-edit', method: 'post')]
     #[Link(rel: 'goShoppingShippingMultiple', href: 'page://self/shopping/shipping-multiple')]
     public function onGet(): static
     {
@@ -93,7 +93,7 @@ class ShippingMultipleEdit extends ResourceObject
     }
 
     /**
-     * EC-CUBE doUpdateShippingAddress — add/update an address for the
+     * EC-CUBE doUpdateShippingAddress (multiple shipping branch) — add/update an address for the
      * multi-destination checkout branch.
      *
      * This mirrors {@see ShippingEdit::onPost()} but returns to the
@@ -110,7 +110,7 @@ class ShippingMultipleEdit extends ResourceObject
      * @psalm-taint-source input $addr02
      * @psalm-taint-source input $phoneNumber
      */
-    #[Alps('doUpdateShippingAddress')]
+    #[Alps('doUpdateMultipleShippingAddress')]
     #[JsonSchema(schema: 'post-shopping-shipping-multiple-edit.json', params: 'post-shopping-shipping-multiple-edit.param.json')]
     #[Link(rel: 'goShoppingShippingMultiple', href: 'page://self/shopping/shipping-multiple')]
     #[CsrfToken]
@@ -130,7 +130,7 @@ class ShippingMultipleEdit extends ResourceObject
         $this->code = Code::SEE_OTHER;
         $this->headers['Location'] = '/shopping/shipping-multiple';
         $this->body = [
-            'transitionId' => 'doUpdateShippingAddress',
+            'transitionId' => 'doUpdateMultipleShippingAddress',
             'name01' => $name01,
             'name02' => $name02,
             'kana01' => $kana01,

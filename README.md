@@ -64,7 +64,7 @@ asd -f html -o alps.json.html alps.json
 
 | レイヤー | 数 | 役割 |
 | --- | ---: | --- |
-| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（560 descriptor・218 transition） |
+| 契約 — ALPS profile | 1 | 全実装の基準となる唯一の契約（561 descriptor・219 transition） |
 | ドメイン入力 — Be Input | 159 | 操作の起点（doXxx の意図） |
 | ドメイン出力 — Be Final | 160 | 確定状態（＝完了の証明） |
 | 意味語彙 — Be Semantic | 163 | 制約付き値オブジェクト |
