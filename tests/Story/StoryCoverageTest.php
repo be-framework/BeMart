@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Story;
 
+use Normalizer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function basename;
 use function implode;
 use function sprintf;
 
@@ -31,6 +33,16 @@ class StoryCoverageTest extends TestCase
         $this->assertTrue(StoryCoverage::forRepository()->isFlowsMarkdownCurrent(), 'Run `composer story:flows`.');
     }
 
+    public function testAGoldenFileNameIsTheSameForAComposedAndADecomposedName(): void
+    {
+        $coverage = StoryCoverage::forRepository();
+        $composed = 'カードで支払う 2 回目';
+        $file = basename($coverage->goldenFile($composed));
+
+        $this->assertSame('カードで支払う-2-回目.stree.txt', $file);
+        $this->assertSame($file, basename($coverage->goldenFile((string) Normalizer::normalize($composed, Normalizer::FORM_D))));
+    }
+
     public function testEachRowLinksToTheDiagramOfItsFlows(): void
     {
         $this->assertTrue(StoryCoverage::forRepository()->isLinkedStoriesCurrent(), 'Run `composer story:flows`.');
@@ -38,7 +50,7 @@ class StoryCoverageTest extends TestCase
 
     public function testAStoryNoFollowedTransitionCarriesIsMismatched(): void
     {
-        $name = 'rejected inquiry stops the chain';
+        $name = '断られた問い合わせで遷移が止まる';
         $coverage = StoryCoverage::forRepository();
         $uri = LinkStories::followable()[$name][0];
 
