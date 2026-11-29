@@ -49,7 +49,7 @@
 <sub><code>flow-customer-find-product</code></sub>
 
 - 概要: 客が欲しい商品を見つける。
-- ALPS の図: [Top → ProductList → Product → Cart](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title)
+- ALPS の図: [Top → ProductList → Product](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title)
 - テスト: [客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90) — [GET 200 → GET 200 → GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)
 - サンプル URL:
 
@@ -76,7 +76,7 @@
 <sub><code>flow-customer-purchase</code></sub>
 
 - 概要: ログインした会員がカートの商品を注文する。カートの中身とお届け先を直してから注文できる。
-- ALPS の図: [Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title)
+- ALPS の図: [Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title)
 - テスト: [注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1473) — [GET 200 → GET 200 → GET 200 → POST 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)
 - サンプル URL:
 
@@ -149,7 +149,7 @@
 <sub><code>flow-customer-sign-in</code></sub>
 
 - 概要: 会員がログインし、終わればログアウトする。
-- ALPS の図: [Login → … → Mypage](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
+- ALPS の図: [図](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
 - テスト: —
 
 <a id="flow-customer-reset-password"></a>
@@ -174,7 +174,7 @@
 <sub><code>flow-customer-change-profile</code></sub>
 
 - 概要: 会員が自分の登録情報を変える。
-- ALPS の図: [Mypage → MypageChange → MypageChangeComplete → Mypage](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title)
+- ALPS の図: [Mypage → MypageChange → MypageChangeComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title)
 - テスト: [会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1337) — [GET 200 → GET 200 → POST 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)
 - サンプル URL:
 
@@ -189,7 +189,7 @@
 <sub><code>flow-customer-manage-address</code></sub>
 
 - 概要: 会員がお届け先を追加・変更・削除する。
-- ALPS の図: [Mypage → CustomerAddressList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title)
+- ALPS の図: [CustomerAddressList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title)
 - テスト: [お届け先一覧でお届け先を更新して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1405) — [GET 200 → PUT 303 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)
 - サンプル URL:
 
@@ -211,7 +211,7 @@
 <sub><code>flow-customer-favorite</code></sub>
 
 - 概要: 会員が商品をお気に入りに入れ、一覧で見る。
-- ALPS の図: [Product → CustomerFavoriteProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title)
+- ALPS の図: [Mypage → CustomerFavoriteProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title)
 - テスト: [お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1351) — [GET 200 → GET 200 → POST 201 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)
 - サンプル URL:
 
@@ -232,7 +232,7 @@
 <sub><code>flow-customer-reorder</code></sub>
 
 - 概要: 会員が過去の注文の商品をカートに入れ直す。
-- ALPS の図: [Mypage → Cart](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title)
+- ALPS の図: [MypageHistory → Cart](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title)
 - テスト: [過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1290) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)
 - サンプル URL:
 
@@ -274,7 +274,7 @@
 <sub><code>flow-customer-inquiry</code></sub>
 
 - 概要: 客が店に問い合わせる。
-- ALPS の図: [ContactForm → ContactComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title)
+- ALPS の図: [Top → ContactForm → ContactComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title)
 - テスト: [問い合わせに受付番号が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L66) — [GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/問い合わせに受付番号が返る.stree.txt)
 - サンプル URL:
 
@@ -318,7 +318,7 @@
 <sub><code>flow-admin-publish-product</code></sub>
 
 - 概要: 管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
-- ALPS の図: [ProductList → Product → ProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title)
+- ALPS の図: [ProductClass → Product](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title)
 - テスト: [商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L921) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)
 - サンプル URL:
 
@@ -343,7 +343,7 @@
 <sub><code>flow-admin-define-variations</code></sub>
 
 - 概要: 管理者が規格と規格分類を作り、商品の規格を登録する。
-- ALPS の図: [ClassNameList → ProductClass → ProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title)
+- ALPS の図: [ProductClass](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title)
 - テスト: [商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L929) — [GET 200 → POST 201 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)
 - サンプル URL:
 
@@ -485,7 +485,7 @@
 <sub><code>flow-admin-mail-customer</code></sub>
 
 - 概要: 管理者が受注のメールを作り、確認して送る。
-- ALPS の図: [Order → OrderMail → OrderMailConfirm → MailHistory → OrderCsv](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title)
+- ALPS の図: [Order → OrderMail → OrderMailConfirm → MailHistory](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title)
 - テスト: [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1206) — [GET 200 → PUT 200 → GET 200 → GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)
 - サンプル URL:
 
@@ -508,7 +508,7 @@
 <sub><code>flow-admin-import-shipping</code></sub>
 
 - 概要: 管理者が出荷の結果を CSV で取り込む。
-- ALPS の図: [OrderList → ShippingCsv → OrderList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)
+- ALPS の図: [OrderCsv → ShippingCsv → OrderList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)
 - テスト: [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L693) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)
 - サンプル URL:
 
@@ -577,7 +577,7 @@
 <sub><code>flow-admin-publish-page</code></sub>
 
 - 概要: 管理者がページを作り、レイアウトに配置する。
-- ALPS の図: [PageList → BlockList → LayoutList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title)
+- ALPS の図: [NewsList → PageList → BlockList → LayoutList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title)
 - テスト: [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1037) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)
 - サンプル URL:
 
@@ -636,7 +636,7 @@
 <sub><code>flow-admin-open-shop</code></sub>
 
 - 概要: 管理者が基本情報、支払方法、配送方法、税率を設定する。
-- ALPS の図: [BaseInfo → DeliveryList → TaxRuleList → Calendar](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title)
+- ALPS の図: [PaymentList → DeliveryList → TaxRuleList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title)
 - テスト: [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1029) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)
 - サンプル URL:
 
@@ -720,7 +720,7 @@
 <sub><code>flow-admin-change-design</code></sub>
 
 - 概要: 管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
-- ALPS の図: [TemplateList → TemplateInstall](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
+- ALPS の図: [TemplateList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
 - テスト: [テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L856) — [GET 200 → PUT 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)
 - サンプル URL:
 
@@ -764,7 +764,7 @@
 <sub><code>flow-admin-secure-shop</code></sub>
 
 - 概要: 管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
-- ALPS の図: [TwoFactorAuthSet → Security](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title)
+- ALPS の図: [LoginHistoryList → Security](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title)
 - テスト: [ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L787) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)
 - サンプル URL:
 
@@ -786,7 +786,7 @@
 <sub><code>flow-admin-maintain-site</code></sub>
 
 - 概要: 管理者がキャッシュを消し、メンテナンスモードを切り替える。
-- ALPS の図: [ContentCache → Maintenance → SystemInfo](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title)
+- ALPS の図: [ContentCache → Maintenance](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title)
 - テスト: [キャッシュ管理からメンテナンスとシステム情報へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1053) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)
 - サンプル URL:
 

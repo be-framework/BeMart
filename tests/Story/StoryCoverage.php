@@ -332,7 +332,7 @@ final class StoryCoverage
                 if ($representative === null) {
                     $lines = [
                         ...$lines,
-                        sprintf('- ALPS の図: [%s → … → %s](' . self::DIAGRAM_URL . ')', $story['start'], $story['goal'], $flow),
+                        sprintf('- ALPS の図: [図](' . self::DIAGRAM_URL . ')', $flow),
                         '- テスト: —',
                     ];
                     continue;
@@ -340,7 +340,7 @@ final class StoryCoverage
 
                 $lines = [
                     ...$lines,
-                    sprintf('- ALPS の図: [%s](' . self::DIAGRAM_URL . ')', implode(' → ', $this->statePath($story['start'], $walking[$representative][1])), $flow),
+                    sprintf('- ALPS の図: [%s](' . self::DIAGRAM_URL . ')', implode(' → ', $this->statePath($story, $walking[$representative][0], $walking[$representative][1])), $flow),
                     '- テスト: ' . $this->rowAndGolden($representative, $lineOf),
                     '- サンプル URL:',
                     '',
@@ -610,23 +610,42 @@ final class StoryCoverage
     }
 
     /**
-     * 始まりの状態と、辿った rel が着く状態を順に並べる。続けて同じ状態は 1 つにする。
+     * 行が実際に通った状態の並び: 最初のページの状態から、辿った rel が着く状態を順に。続けて同じ状態は 1 つにし、rel が
+     * ストーリーの終わりの状態に着いたらそこで止める（その先は別のストーリー）。
      *
-     * @param list<string> $rels
+     * @param array{start: string, startUri: string, goal: string} $story
+     * @param list<string>                                         $rels
      *
      * @return list<string>
      */
-    private function statePath(string $start, array $rels): array
+    private function statePath(array $story, string $uri, array $rels): array
     {
-        $path = [$start];
+        $page = $this->pathOf($uri);
+        $first = $page === $story['startUri'] ? $story['start'] : $this->stateOfPage($page);
+        $path = $first === null ? [] : [$first];
         foreach ($rels as $rel) {
             $state = $this->targets[$rel] ?? $rel;
-            if ($state !== $path[array_key_last($path)]) {
+            if ($state !== ($path[array_key_last($path)] ?? null)) {
                 $path[] = $state;
+            }
+
+            if ($state === $story['goal']) {
+                break;
             }
         }
 
         return $path;
+    }
+
+    /** The state a page shows: the `rt` of the transition its `onGet` carries in `#[Alps]`, or null when the page has none */
+    private function stateOfPage(string $path): string|null
+    {
+        $file = $this->pageFile($path);
+        if (! is_file($file) || preg_match("/#\\[Alps\\('(\\w+)'\\)\\](?:(?!#\\[Alps).)*?public function onGet\\(/s", (string) file_get_contents($file), $match) !== 1) {
+            return null;
+        }
+
+        return $this->targets[$match[1]] ?? null;
     }
 
     /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
