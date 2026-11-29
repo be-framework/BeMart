@@ -32,14 +32,15 @@ title: "docs/ — ドキュメント索引"
 | [`feature-evidence.md`](feature-evidence.md) | **証拠入口**。ALPS、Resource、SQL、API、HTML、Web E2E screenshot の規模とリンクをまとめる。外部読者にはまずここを見せる。 |
 | [`migration-goal-review.md`](migration-goal-review.md) | **ゴール再確認**。BeMart を semantic overhaul として再定義し、達成証拠・残差分類・実証結論・次フェーズ計画を整理する。 |
 | [`complete-replacement-residuals.md`](complete-replacement-residuals.md) | **完全代替残差台帳**。カバー率ではなく互換 fidelity と production verification として残っている項目を詳細化する。 |
-| [`flow-ontology.md`](flow-ontology.md) | **Flow ontology**。自然言語で定義された業務導線としての新しい `flow-*` 語彙を整理する。 |
-| [`flow-tag-migration-plan.md`](flow-tag-migration-plan.md) | **Flow tag 移行計画**。現行 `flow-*` を feature-area usage として扱い、`feature-*` と新しい `flow-*` に分離する手順。 |
+| [`flow-ontology.md`](flow-ontology.md) | **Flow ontology**。業務導線として整理した旧 `flow-*` 語彙（`alps.json` ではいま `feature-*`）。 |
+| [`flow-tag-migration-plan.md`](flow-tag-migration-plan.md) | **Flow tag 移行計画**。旧 `flow-*` を `feature-*` と新しい `flow-*` に分ける手順。 |
 | [`PROJECT-REPORT.md`](PROJECT-REPORT.md) | **実証総括**。何を学び、何を成し遂げ、どこに限界を引いたかを一枚に束ねた documentary。各論への入口。 |
 | [`migration-status.md`](migration-status.md) | **移植ステータスの正**。ALPS / Be / Resource / Ray.MediaQuery / HTML のレイヤ別マトリクスと残作業 punch-list。「今どこまで出来ているか」はここが正。 |
 | [`eccube-feature-alps-status.html`](eccube-feature-alps-status.html) | EC-CUBE route/function ↔ ALPS ID ↔ BeMart実装状態 ↔ 移植難易度のHTML表（2026-05-29 のスナップショット。再生成しない）。 |
 | [`HANDOVER.md`](HANDOVER.md) | 構築プロセスの記録。Phase A / Phase 2 / Phase 3 の決定ログ、Pilot/Wave 報告、skill gap 発見の経緯。 |
 | [`HOW_TO_CONTINUE.md`](HOW_TO_CONTINUE.md) | 引き継ぎ手順。再開時に読むファイル順・次にやること・リポジトリ構造。`migration-status.md` を正として読む。 |
-| [`tag.md`](tag.md) | タグ分類体系（`flow-*` / `src-*` 等、ワークフロー・ドメイン・アクター・情報源の命名規則）。 |
+| [`tag.md`](tag.md) | タグ分類体系（`actor-*` / `flow-*` / `feature-*` / `src-*` 等の命名規則）。 |
+| [`tags.html`](tags.html) | タグ語彙。`alps.json` が使うタグ 1 つずつの定義（asd の tag vocabulary の形式。`composer doc:alps` がリポジトリ直下から写す）。 |
 | [`event-sourcing-observation.md`](event-sourcing-observation.md) | **event-sourcing 観測ログの credential 契約の正**。`SensitiveParamsFilter`(`[FILTERED]` placeholder、BeMart は `resetKey`/`authKey` を追加)/`ExcludedResponseBodyStore`/`#[SensitiveParameter]` の redaction 範囲と、`replayable:false` の event も `Event::$replayable` 付きで抽出される契約。 |
 | [`demo-operation.md`](demo-operation.md) | 公開デモの運用。資格情報を環境変数で与える方法と、seed 状態へ戻す定期リセット（systemd timer）。 |
 | [`html-link-audit.md`](html-link-audit.md) | HTML Link Audit の reason / classification の定義と、`tests/Html/html-link-audit-ledger.json`（未実装・要修正 affordance の台帳）の読み方。 |

@@ -121,7 +121,8 @@
         ],
         "doc:sync-alps": [
             "cp alps.json.html docs/alps.json.html",
-            "cp alps.svg docs/alps.svg"
+            "cp alps.svg docs/alps.svg",
+            "cp tags.html docs/tags.html"
         ],
         "doc:normalize": "perl -pi -e 's/[ \\t]+$//' docs/api/index.html",
         "apidoc": "./vendor/bin/apidoc",
@@ -164,9 +165,9 @@
         "sa": "Run static analysis.",
         "cs": "Run lightweight consistency checks.",
         "cs:alps": "Validate the canonical ALPS profile with asd.",
-        "cs:story": "Fail when the flow tags of the link stories and alps.json disagree, or docs/story-flows.md or the diagram links in tests/Story/LinkStories.php are stale.",
-        "story:uncovered": "List the transitions of each flow-* tag that no story declaring that flow follows, and fail when the stories and alps.json disagree.",
-        "story:flows": "Regenerate docs/story-flows.md, the table of flows, their stories and the transitions no story follows, and the diagram link above each row of tests/Story/LinkStories.php.",
+        "cs:story": "Fail when the feature tags of the link stories and alps.json disagree, tags.html and the tags of alps.json disagree, or docs/story-flows.md or the diagram links in tests/Story/LinkStories.php are stale.",
+        "story:uncovered": "List the transitions of each feature-* tag that no story declaring that feature follows, and fail when the stories and alps.json disagree.",
+        "story:flows": "Regenerate docs/story-flows.md, the table of feature areas, their stories and the transitions no story follows, and the diagram link above each row of tests/Story/LinkStories.php.",
         "psalm": "Run Psalm without cache/progress output.",
         "psalm-taint": "Run Psalm taint analysis.",
         "sql:quality": "Analyze var/sql SELECT queries with Koriym.SqlQuality (standalone, on-demand; requires a live MySQL prepared by sql/setup-db.sh + sql/seed/analysis-sample.sql). Not part of sa/tests/build.",

@@ -35,7 +35,7 @@ explicit MariaDB 10.11 verification where noted in §4.
 
 ## 2. Feature matrix
 
-Rows = `flow-*` feature areas (see `docs/tag.md` for the tag taxonomy). Columns = the 5 layers.
+Rows = feature areas under their old `flow-*` names (historical; `alps.json` now tags feature areas `feature-*`, defined in `tags.html`). Columns = the 5 layers.
 Counts are ALPS transitions per flow. `✓` done · `~` partial · `✗` pending.
 
 | Feature area (flow) | ALPS | Be domain | BEAR Resource (JSON) | SQL | HTML |
@@ -171,7 +171,7 @@ Punch-list, roughly highest-effort first:
 | You want… | Look at |
 |---|---|
 | The feature list (source of truth) | `alps.json` · `docs/alps.json.html` · `docs/alps.svg` |
-| Tag taxonomy (`flow-*`, `src-*`) | `docs/tag.md` |
+| Tag taxonomy (`actor-*`, `flow-*`, `feature-*`, `src-*`) and each tag's definition | `docs/tag.md`, `tags.html` |
 | Phase A detail (Be domain + JSON) | `docs/HANDOVER.md` |
 | Phase 2 detail (SQL) | `sql/diff/entity-vs-eccube.md` · `var/sql/` · `src/Module/MediaQueryRuntimeModule.php` |
 | Phase 3 detail (HTML) | `docs/phases/alps-audit-phase3.md` · `var/templates/README.md` |

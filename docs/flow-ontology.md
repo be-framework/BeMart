@@ -7,6 +7,8 @@ title: "フローオントロジー（Flow Ontology）"
 
 Last updated: 2026-06-04
 
+> この文書の `flow-*` は、`alps.json` では `feature-*` に改名した（機能領域）。`flow-*` はユーザーストーリーに使う（[`tag.md`](tag.md)）。
+
 この文書は、BeMart / EC-CUBE semantic migration における **本来の flow** を自然言語で定義するためのオントロジーである。
 
 旧 `flow-*` は、主に Feature matrix 用の機能領域タグとして使われてきた。これはカバー率を把握するには有効だったが、ハイパーメディアとして意味のある長い遷移、つまり「業務導線として通るか」を検証するには粒度が粗い。
