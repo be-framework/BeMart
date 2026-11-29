@@ -19,6 +19,7 @@ use function array_key_first;
 use function array_key_last;
 use function array_keys;
 use function array_map;
+use function array_search;
 use function array_unique;
 use function array_values;
 use function assert;
@@ -282,12 +283,14 @@ final class StoryCoverage
     {
         $rows = [];
         foreach ($this->followingStories() as $name => [$uri, $flows, $rels]) {
-            // A golden gives the rels in order, repeats kept and failed requests left out; the URI is all a row without one has
+            // A golden gives the rels in order with the page each landed on, repeats kept and failed requests left out;
+            // the URI rels are all a row without one has
             $golden = $this->goldenFile($name);
             $recorded = is_file($golden) ? (string) file_get_contents($golden) : null;
-            $path = $recorded === null ? $rels : array_column($this->reachedSteps($recorded), 0);
+            $steps = $recorded === null ? array_map(static fn (string $rel): array => [$rel, null], $rels) : $this->reachedSteps($recorded);
+            $reached = array_unique(array_column($steps, 0));
             foreach ($flows as $flow) {
-                $rows[$flow][$name] = [$uri, $path, count(array_unique($path)), $recorded === null ? 0 : count($this->requests($recorded))];
+                $rows[$flow][$name] = [$uri, $steps, count($reached), $recorded === null ? 0 : count($this->requests($recorded))];
             }
         }
 
@@ -465,10 +468,10 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel のうち、着いたものと、着いたページの path。着いたのは、そのリクエストと、201・303 なら
-     * Location の GET が 4xx・5xx でないもの。
+     * golden が記録した、辿った順の rel のうち、着いたものと、着いたページの path（GET で着いたときだけ。POST などの応答は
+     * そのページの状態とは限らないので null）。着いたのは、そのリクエストと、201・303 なら Location の GET が 4xx・5xx でないもの。
      *
-     * @return list<array{string, string}>
+     * @return list<array{string, string|null}>
      */
     public function reachedSteps(string $golden): array
     {
@@ -610,30 +613,36 @@ final class StoryCoverage
     }
 
     /**
-     * 行が実際に通った状態の並び: 最初のページの状態から、辿った rel が着く状態を順に。続けて同じ状態は 1 つにし、rel が
-     * ストーリーの終わりの状態に着いたらそこで止める（その先は別のストーリー）。
+     * 行が実際に通った状態の並び: 最初のページの状態から、辿った rel が着いたページの状態を順に。続けて同じ状態は 1 つにし、
+     * 始まりの状態を通ったあとで終わりの状態に着いたら止める（その先は別のストーリー）。
      *
      * @param array{start: string, startUri: string, goal: string} $story
-     * @param list<string>                                         $rels
+     * @param list<array{string, string|null}>                     $steps the reached rels with the page each landed on (null when unknown)
      *
      * @return list<string>
+     *
+     * @throws LogicException when the row's first page shows no state.
      */
-    private function statePath(array $story, string $uri, array $rels): array
+    private function statePath(array $story, string $uri, array $steps): array
     {
         $page = $this->pathOf($uri);
-        $first = $page === $story['startUri'] ? $story['start'] : $this->stateOfPage($page);
+        $shown = $this->statesOfPage($page);
+        $first = $page === $story['startUri'] ? $story['start'] : (count($shown) === 1 ? $shown[0] : null);
         if ($first === null) {
-            throw new LogicException(sprintf('%s shows no ALPS state: give the onGet of its page an #[Alps] transition that alps.json has', $page));
+            throw new LogicException(sprintf('%s shows no single ALPS state: give the onGet of its page one #[Alps] safe transition that alps.json has', $page));
         }
 
         $path = [$first];
-        foreach ($rels as $rel) {
-            $state = $this->targets[$rel] ?? $rel;
-            if ($state !== ($path[array_key_last($path)] ?? null)) {
+        foreach ($steps as [$rel, $landed]) {
+            $state = $this->landedState($rel, $landed);
+            if ($state !== $path[array_key_last($path)]) {
                 $path[] = $state;
             }
 
-            if ($state === $story['goal']) {
+            // A story whose goal is its start ends only when the row comes back to it
+            $startAt = array_search($story['start'], $path, true);
+            $started = $story['start'] !== $story['goal'] || ($startAt !== false && $startAt < array_key_last($path));
+            if ($state === $story['goal'] && $started) {
                 break;
             }
         }
@@ -641,15 +650,34 @@ final class StoryCoverage
         return $path;
     }
 
-    /** The state a page shows: the `rt` of the transition its `onGet` carries in `#[Alps]`, or null when the page has none */
-    private function stateOfPage(string $path): string|null
+    /** The state of the page a rel landed on; the rel's `rt` when the page does not tell, or tells it among others */
+    private function landedState(string $rel, string|null $landed): string
+    {
+        $rt = $this->targets[$rel] ?? $rel;
+        $shown = $landed === null ? [] : $this->statesOfPage($landed);
+
+        return count($shown) === 1 && ! in_array($rt, $shown, true) ? $shown[0] : $rt;
+    }
+
+    /**
+     * The states a page shows: the `rt` of each safe transition its `onGet` carries in `#[Alps]`. A page whose `onGet`
+     * names only an unsafe or idempotent transition shows no state of its own here.
+     *
+     * @return list<string>
+     */
+    private function statesOfPage(string $path): array
     {
         $file = $this->pageFile($path);
-        if (! is_file($file) || preg_match("/#\\[Alps\\('(\\w+)'\\)\\](?:(?!#\\[Alps).)*?public function onGet\\(/s", (string) file_get_contents($file), $match) !== 1) {
-            return null;
+        $source = is_file($file) ? (string) file_get_contents($file) : '';
+        // The attributes between the previous method (or the class) and onGet belong to onGet
+        if (preg_match('/(?:\{|\}|;)\s*((?:\s*(?:#\[[^\n]*\]|\/\*\*.*?\*\/))*)\s*public function onGet\(/s', $source, $match) !== 1) {
+            return [];
         }
 
-        return $this->targets[$match[1]] ?? null;
+        preg_match_all("/#\\[Alps\\('(\\w+)'\\)\\]/", $match[1], $ids);
+        $safe = array_filter($ids[1], fn (string $id): bool => isset($this->targets[$id]) && ! in_array($id, $this->changes, true));
+
+        return array_values(array_unique(array_map(fn (string $id): string => $this->targets[$id], $safe)));
     }
 
     /** The path of a page: `page://self/mypage?x=1#link=…` is `/mypage`, and `page://self/index` is `/` */
@@ -661,9 +689,10 @@ final class StoryCoverage
     }
 
     /**
-     * golden が記録した、辿った順の rel、着いたかどうか、着いたページの path（201・303 なら Location の GET の path）。
+     * golden が記録した、辿った順の rel、着いたかどうか、GET で着いたページの path（201・303 なら Location の GET の path、
+     * GET でない応答で終わったら null）。
      *
-     * @return list<array{string, bool, string}>
+     * @return list<array{string, bool, string|null}>
      */
     private function steps(string $golden): array
     {
@@ -676,7 +705,7 @@ final class StoryCoverage
 
         $requests = $this->requests($golden);
         $codes = array_column($requests, 2);
-        $paths = array_column($requests, 1);
+        $paths = array_map(static fn (array $request): string|null => $request[0] === 'GET' ? $request[1] : null, $requests);
 
         $ok = static fn (int|null $code): bool => $code !== null && $code < 400;
         $steps = [];
@@ -690,7 +719,7 @@ final class StoryCoverage
             if (isset($links[$next])) {
                 $redirects = in_array($code, [201, 303], true);
                 $landed = $redirects ? $i + 1 : $i;
-                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$landed] ?? null)), $paths[$landed] ?? ''];
+                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$landed] ?? null)), $paths[$landed] ?? null];
             }
 
             $next++;

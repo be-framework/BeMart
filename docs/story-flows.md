@@ -105,7 +105,7 @@
 <sub><code>flow-customer-guest-purchase</code></sub>
 
 - 概要: 会員登録をしない客が、お届け先を入力して注文する。カートの中身を直してから注文できる。
-- ALPS の図: [Cart → CheckoutEntry → ShoppingNonMember](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title)
+- ALPS の図: [Cart → ShoppingLogin → ShoppingNonMember](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title)
 - テスト: [客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82) — [GET 200 → POST 201 → GET 200 → GET 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)
 - サンプル URL:
 
@@ -720,7 +720,7 @@
 <sub><code>flow-admin-change-design</code></sub>
 
 - 概要: 管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
-- ALPS の図: [TemplateList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
+- ALPS の図: [TemplateList → TemplateInstall](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
 - テスト: [テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L856) — [GET 200 → PUT 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)
 - サンプル URL:
 
