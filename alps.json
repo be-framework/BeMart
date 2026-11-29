@@ -580,6 +580,7 @@
           {"href": "#addr02"},
           {"href": "#phoneNumber"},
           {"href": "#doSelectShippingAddress"},
+          {"href": "#goShoppingShippingEdit"},
           {"href": "#goShoppingShippingMultiple"}
         ]
       },
@@ -596,7 +597,8 @@
           {"href": "#addr01"},
           {"href": "#addr02"},
           {"href": "#phoneNumber"},
-          {"href": "#doUpdateShippingAddress"}
+          {"href": "#doUpdateShippingAddress"},
+          {"href": "#goShoppingShipping"}
         ]
       },
       {"id": "ShoppingShippingMultiple", "title": "複数配送先設定","tag": "checkout src-router src-template feature-purchase flow-customer-purchase",
