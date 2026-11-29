@@ -17,10 +17,19 @@ if (in_array('--write', $argv, true)) {
 }
 
 if (! in_array('--check', $argv, true)) {
-    echo "Transitions by user story, and whether a row declaring that story follows them:\n";
+    $endToEnd = $coverage->endToEnd();
+    echo sprintf("User stories walked from their start state to their goal state by a row: %d of %d\n", count(array_filter($endToEnd)), count($endToEnd));
     foreach ($coverage->flowCoverage() as $flow => $transitions) {
         $followed = count($transitions['followed']);
-        echo sprintf("  %s: %d of %d followed. Not followed: %s\n", $flow, $followed, $followed + count($transitions['unfollowed']), implode(' ', $transitions['unfollowed']) ?: '-');
+        $walked = $endToEnd[$flow] ?? null;
+        echo sprintf(
+            "  %s: %s. %d of %d transitions followed. Not followed: %s\n",
+            $flow,
+            $walked === null ? 'no story' : ($walked === [] ? 'not end to end' : 'end to end by ' . implode(' | ', $walked)),
+            $followed,
+            $followed + count($transitions['unfollowed']),
+            implode(' ', $transitions['unfollowed']) ?: '-',
+        );
     }
 
     $withoutFlow = $coverage->followedWithoutFlow();

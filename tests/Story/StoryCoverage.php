@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Story;
 
+use DOMDocument;
+use DOMElement;
+use DOMXPath;
 use LogicException;
 
 use function array_diff;
@@ -42,6 +45,8 @@ use function str_replace;
 use function trim;
 
 use const JSON_THROW_ON_ERROR;
+use const LIBXML_NOERROR;
+use const LIBXML_NOWARNING;
 
 /** ストーリーの行が宣言する `flow-*`（ユーザーストーリー）と、ALPS の遷移のタグの突き合わせ。ALPS はテストを知らない。 */
 final class StoryCoverage
@@ -62,22 +67,45 @@ final class StoryCoverage
     /** @var array<string, list<string>> user-story tags by transition id */
     private array $transitions = [];
 
+    /** @var array<string, string> the state each transition leads to, by transition id */
+    private array $targets = [];
+
+    /** @var array<string, list<string>> the transitions each state offers, by state id */
+    private array $offers = [];
+
+    /** @var list<string> the transitions that change state (unsafe or idempotent) */
+    private array $changes = [];
+
     /** @var list<string> every tag of any descriptor */
     private array $tags = [];
+
+    /** @var array<string, array{title: string, summary: string, actor: string, start: string, goal: string}>|null */
+    private array|null $userStories = null;
 
     public function __construct(private readonly string $root)
     {
         $alps = json_decode((string) file_get_contents($root . '/alps.json'), true, 512, JSON_THROW_ON_ERROR);
         assert(is_array($alps) && is_array($alps['alps']['descriptor'] ?? null));
+        $hrefs = [];
         foreach ($alps['alps']['descriptor'] as $descriptor) {
+            $id = (string) $descriptor['id'];
             $tags = explode(' ', (string) ($descriptor['tag'] ?? ''));
             $this->tags = [...$this->tags, ...array_filter($tags)];
             $flows = array_values(array_filter($tags, static fn (string $tag): bool => str_starts_with($tag, self::TAG_PREFIX)));
             if (! in_array($descriptor['type'] ?? null, self::TRANSITION_TYPES, true)) {
+                $hrefs[$id] = array_map(static fn (array $child): string => ltrim((string) ($child['href'] ?? ''), '#'), $descriptor['descriptor'] ?? []);
                 continue;
             }
 
-            $this->transitions[(string) $descriptor['id']] = $flows;
+            $this->transitions[$id] = $flows;
+            $this->targets[$id] = ltrim((string) ($descriptor['rt'] ?? ''), '#');
+            if (($descriptor['type'] ?? null) !== 'safe') {
+                $this->changes[] = $id;
+            }
+        }
+
+        foreach ($hrefs as $state => $children) {
+            $this->offers[$state] = array_values(array_filter($children, fn (string $child): bool => isset($this->transitions[$child])));
         }
     }
 
@@ -233,15 +261,17 @@ final class StoryCoverage
             '',
             '行は `tests/Story/LinkStories.php` にあり、末尾の `flow-*` が、その行が辿るユーザーストーリーを示す。ストーリーの定義は [`tags.html`](tags.html) にある。',
             '',
-            '| ストーリー | ALPS の図 | 行 | 宣言した行が辿らない遷移 |',
-            '|---|---|---|---|',
+            '| ストーリー | ALPS の図 | 始まりから終わりまで通す行 | 行 | 宣言した行が辿らない遷移 |',
+            '|---|---|---|---|---|',
         ];
+        $endToEnd = $this->endToEnd();
         foreach ($this->flowCoverage() as $flow => $transitions) {
             $diagram = $flow === self::NO_FLOW ? '-' : sprintf('[図](' . self::DIAGRAM_URL . ')', $flow);
             $lines[] = sprintf(
-                '| `%s` | %s | %s | %s |',
+                '| `%s` | %s | %s | %s | %s |',
                 $flow,
                 $diagram,
+                $flow === self::NO_FLOW ? '-' : ($endToEnd[$flow] === [] ? '—' : '✓ ' . $this->cell($endToEnd[$flow])),
                 $this->cell($stories[$flow] ?? []),
                 $this->cell($transitions['unfollowed'], '`'),
             );
@@ -312,6 +342,108 @@ final class StoryCoverage
      */
     public function followedRels(string $golden): array
     {
+        return array_map(static fn (array $step): string => $step[0], $this->steps($golden));
+    }
+
+    /**
+     * golden が記録した、辿った順の rel のうち、着いたもの: そのリクエストと、201・303 なら Location の GET が 4xx・5xx でない。
+     *
+     * @return list<string>
+     */
+    public function reachedRels(string $golden): array
+    {
+        return array_values(array_map(static fn (array $step): string => $step[0], array_filter($this->steps($golden), static fn (array $step): bool => $step[1])));
+    }
+
+    /**
+     * 行が辿った rel の並びが、ストーリーを始まりの状態から終わりの状態まで通すか。
+     *
+     * 始まりに入るのは、最初の rel を始まりの状態が出すときか、始まりの状態に着く rel を辿ったとき。入った後、ストーリーの
+     * 状態を変える遷移（unsafe・idempotent）を 1 つ辿り（ストーリーにそれがあるとき）、終わりの状態に着けば通す。
+     *
+     * @param list<string> $rels
+     */
+    public function walksThrough(array $rels, string $flow): bool
+    {
+        $story = $this->userStories()[$flow] ?? null;
+        if ($story === null) {
+            return false;
+        }
+
+        $changes = array_filter($this->changes, fn (string $id): bool => in_array($flow, $this->transitions[$id], true));
+        $changed = $changes === [];
+        $entered = $rels !== [] && in_array($rels[0], $this->offers[$story['start']] ?? [], true);
+        foreach ($rels as $rel) {
+            $changed = $changed || ($entered && in_array($rel, $changes, true));
+            if ($entered && $changed && ($this->targets[$rel] ?? null) === $story['goal']) {
+                return true;
+            }
+
+            $entered = $entered || ($this->targets[$rel] ?? null) === $story['start'];
+        }
+
+        return false;
+    }
+
+    /**
+     * ストーリーごとに、始まりの状態から終わりの状態まで通す行。どの行も通さないストーリーは空。
+     *
+     * @return array<string, list<string>>
+     */
+    public function endToEnd(): array
+    {
+        $walked = array_map(static fn (): array => [], $this->userStories());
+        $goldenBacked = $this->goldenBacked();
+        foreach ($this->followingStories() as $name => [$uri, $flows]) {
+            $golden = $this->goldenFile($name);
+            // A row without a golden runs on SQL, where its test asserts the end it reaches
+            $rels = isset($goldenBacked[$name]) && is_file($golden) ? $this->reachedRels((string) file_get_contents($golden)) : $this->relsOf($uri);
+            foreach ($flows as $flow) {
+                if ($this->walksThrough($rels, $flow)) {
+                    $walked[$flow][] = $name;
+                }
+            }
+        }
+
+        return $walked;
+    }
+
+    /**
+     * `tags.html` の `flow-*` の定義。タイトルは `<dt>` の文、概要は `<dd>` の最初の文、始まりと終わりは `data-start`・`data-goal`。
+     *
+     * @return array<string, array{title: string, summary: string, actor: string, start: string, goal: string}>
+     */
+    public function userStories(): array
+    {
+        if ($this->userStories !== null) {
+            return $this->userStories;
+        }
+
+        $dom = new DOMDocument();
+        $dom->loadHTML((string) file_get_contents($this->root . '/' . self::VOCABULARY), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $stories = [];
+        foreach ((new DOMXPath($dom))->query('//dt[starts-with(@id, "' . self::TAG_PREFIX . '")]') ?: [] as $dt) {
+            assert($dt instanceof DOMElement);
+            $dd = $dt->nextElementSibling;
+            $stories[$dt->getAttribute('id')] = [
+                'title' => trim($dt->textContent),
+                'summary' => $dd instanceof DOMElement && $dd->firstChild !== null ? trim((string) $dd->firstChild->textContent) : '',
+                'actor' => $dt->getAttribute('data-actor'),
+                'start' => $dt->getAttribute('data-start'),
+                'goal' => $dt->getAttribute('data-goal'),
+            ];
+        }
+
+        return $this->userStories = $stories;
+    }
+
+    /**
+     * golden が記録した、辿った順の rel と、着いたかどうか。
+     *
+     * @return list<array{string, bool}>
+     */
+    private function steps(string $golden): array
+    {
         $links = [];
         $codes = [];
         $inResponse = false;
@@ -330,7 +462,8 @@ final class StoryCoverage
             }
         }
 
-        $followed = [];
+        $ok = static fn (int|null $code): bool => $code !== null && $code < 400;
+        $steps = [];
         $next = 0;
         foreach ($codes as $i => $code) {
             $isLocation = $i > 0 && in_array($codes[$i - 1], [201, 303], true);
@@ -339,13 +472,14 @@ final class StoryCoverage
             }
 
             if (isset($links[$next])) {
-                $followed[] = $links[$next];
+                $redirects = in_array($code, [201, 303], true);
+                $steps[] = [$links[$next], $ok($code) && (! $redirects || $ok($codes[$i + 1] ?? null))];
             }
 
             $next++;
         }
 
-        return $followed;
+        return $steps;
     }
 
     public function transitionCount(): int
@@ -377,7 +511,8 @@ final class StoryCoverage
     }
 
     /**
-     * `alps.json` で使うのに語彙にないタグと、語彙にあるのにどの descriptor も使わないタグ。
+     * `alps.json` で使うのに語彙にないタグ、語彙にあるのにどの descriptor も使わないタグ、始まりか終わりの状態が
+     * `alps.json` にないストーリー。
      *
      * @return list<string>
      */
@@ -393,6 +528,14 @@ final class StoryCoverage
 
         foreach (array_diff($defined, $used) as $tag) {
             $mismatch[] = sprintf('%s is defined in %s but no descriptor of alps.json uses it', $tag, self::VOCABULARY);
+        }
+
+        foreach ($this->userStories() as $flow => $story) {
+            foreach (['start', 'goal'] as $end) {
+                if (! isset($this->offers[$story[$end]])) {
+                    $mismatch[] = sprintf('the data-%s "%s" of %s is not a state in alps.json', $end, $story[$end], $flow);
+                }
+            }
         }
 
         return $mismatch;

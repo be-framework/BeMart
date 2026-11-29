@@ -84,6 +84,43 @@ class StoryCoverageTest extends TestCase
     /**
      * @param list<string>   $links
      * @param list<int|null> $codes
+     * @param list<string>   $reached
+     */
+    #[DataProvider('reached')]
+    public function testReachedRelsEndWithoutAnError(array $links, array $codes, array $reached): void
+    {
+        $this->assertSame($reached, StoryCoverage::forRepository()->reachedRels(self::golden($links, $codes)));
+    }
+
+    /** @return iterable<string, array{list<string>, list<int|null>, list<string>}> */
+    public static function reached(): iterable
+    {
+        yield 'every link is reached' => [['self:a', 'self:b'], [200, 303, 200, 200], ['a', 'b']];
+        yield 'a 400 is followed but not reached' => [['self:a', 'self:b'], [200, 200, 400], ['a']];
+        yield 'a 303 whose Location fails is not reached' => [['self:a', 'self:b'], [200, 303, 404], []];
+    }
+
+    /** @param list<string> $rels */
+    #[DataProvider('walks')]
+    public function testAStoryIsWalkedFromItsStartThroughAChangeToItsGoal(array $rels, string $flow, bool $walked): void
+    {
+        $this->assertSame($walked, StoryCoverage::forRepository()->walksThrough($rels, $flow));
+    }
+
+    /** @return iterable<string, array{list<string>, string, bool}> */
+    public static function walks(): iterable
+    {
+        yield 'from the start to the goal' => [['goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', true];
+        yield 'entering the start on the way' => [['goMypage', 'goMypageWithdraw', 'goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', true];
+        yield 'not from the start' => [['goMypageWithdrawConfirm', 'doWithdrawCustomer'], 'flow-customer-withdraw', false];
+        yield 'the goal without a change of the story' => [['goCustomer'], 'flow-admin-manage-customer', false];
+        yield 'the goal by a change of the story' => [['doCreateCustomer'], 'flow-admin-manage-customer', true];
+        yield 'a story with no change needs only the goal' => [['goProductList', 'goProduct'], 'flow-customer-find-product', true];
+    }
+
+    /**
+     * @param list<string>   $links
+     * @param list<int|null> $codes
      */
     private static function golden(array $links, array $codes, string $nested = ''): string
     {

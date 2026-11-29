@@ -63,11 +63,21 @@ list や入れ子の値（`productCodes[]` など）を含むリンクは、そ�
 食い違えば、行か `alps.json` のタグの正しい方を直す。
 
 ```bash
-composer story:uncovered   # ストーリーごとに、そのストーリーを宣言した行が辿らない遷移を列挙し、食い違えば失敗する
+composer story:uncovered   # ストーリーごとに、始まりから終わりまで通す行と、宣言した行が辿らない遷移を列挙し、食い違えば失敗する
 composer story:flows       # docs/story-flows.md と、行の上の図のリンクを作り直す
 ```
 
-[`docs/story-flows.md`](../../docs/story-flows.md) は、`flow-*` ごとの ALPS の図の URL、そのストーリーを宣言した行、そのストーリーを宣言した行が辿らない遷移の表（別のストーリーを宣言した行が辿る遷移も載る）。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この表かリンクが古いか、リンクが無いと失敗する。
+[`docs/story-flows.md`](../../docs/story-flows.md) は、`flow-*` ごとの ALPS の図の URL、始まりから終わりまで通す行、そのストーリーを宣言した行、そのストーリーを宣言した行が辿らない遷移の表（別のストーリーを宣言した行が辿る遷移も載る）。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この表かリンクが古いか、リンクが無いと失敗する。
+
+## 網羅の物差し
+
+主な物差しは、ストーリーごとに、始まりから終わりまで通す行があるか。行が通すのは、そのストーリーを宣言し、辿った rel（golden のある行は、4xx・5xx で終わらなかったものだけ）が次を満たすとき。
+
+- 始まりの状態（`tags.html` の `data-start`）に入る: 最初の rel を始まりの状態が出すか、始まりの状態に着く rel を辿る
+- 入った後に、ストーリーの状態を変える遷移（そのストーリーの `unsafe`・`idempotent` の遷移）を 1 つ辿る。ストーリーにそれがなければ要らない
+- 終わりの状態（`data-goal`）に着く rel を辿る
+
+状態は `alps.json` の遷移の `rt` で読む。ストーリーのタグを付けた遷移のうち、どれだけを行が辿ったかの割合は補助に残す。
 
 ## 書けないとき
 
