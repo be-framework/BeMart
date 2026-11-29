@@ -19,7 +19,7 @@ EC-CUBE 4.3 ALPSプロファイルのタグ命名規則。タグ 1 つずつの�
 
 ## ユーザーストーリー（`flow-*`）
 
-`flow-*` は、誰かが目的を果たすまでに辿る遷移のまとまり（ユーザーストーリー）だけに使う。ストーリーの定義（誰が・何のために・始まりと終わりの状態）は [`tags.html`](tags.html) にあり、`data-start`・`data-goal` に始まりと終わりの状態の id を書く。この 2 つの属性は、asd の ALPS Tag Vocabulary に BeMart が足したもの。
+`flow-*` は、誰かが目的を果たすまでに辿る遷移のまとまり（ユーザーストーリー）だけに使う。ストーリーの定義（誰が・何のために・始まりと終わりの状態）は [`tags.html`](tags.html) にあり、`data-start`・`data-goal` に始まりと終わりの状態の id を、`data-start-uri` に始まりのページの path を書く。この 3 つの属性は、asd の ALPS Tag Vocabulary に BeMart が足したもの。
 
 ## 機能領域（`feature-*`）
 
