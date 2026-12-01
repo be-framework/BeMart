@@ -708,7 +708,7 @@ final class StoryCoverage
     }
 
     /**
-     * 代表の行が通さないわけ。終わりの状態に着かないか、着くが始まりから入らないか、状態を変える遷移を通らないか（walk() の判定）。
+     * 代表の行が通さないわけ。終わりの状態に着かないか、着くが始まりから入らないか、入ってから着くまでに状態を変える遷移を通らないか（walk() の判定）。
      *
      * @param UserStory                                                         $story
      * @param array{goal: int|null, reached: bool, entered: bool, changes: bool, passed: bool} $verdict
@@ -724,7 +724,7 @@ final class StoryCoverage
         // 始まり（トップページ、`/`）, or 始まりのマイページ（注文履歴一覧、`/mypage`） for a title that ends in its own note
         $start = str_ends_with($title, '）') ? '始まりの' . self::placed($title, $story['startUri']) : sprintf('始まり（%s、`%s`）', $title, $story['startUri']);
         $why = match (true) {
-            $verdict['entered'] => '状態を変える遷移を通らない',
+            $verdict['entered'] => '始まりから入ったあと、終わりの画面に着くまでに状態を変える遷移を通らない',
             $verdict['changes'] && ! $verdict['passed'] => $start . 'から入らず、状態を変える遷移も通らない',
             default => $start . 'から入らない',
         };
