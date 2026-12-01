@@ -537,7 +537,7 @@
 
 - 終わりの状態: 商品に規格が登録されている。
 - 確かめ方: 商品規格ページに規格が出る。
-- 保留: 始まりの規格名一覧と規格分類一覧が、商品・商品一覧・管理画面トップへのリンクを宣言せず、始まりから商品規格に進めない。
+- 保留: 規格名一覧と規格分類一覧から商品の側へのリンクがなく、商品の側から規格名一覧へ戻るリンクもないので、始まりから商品規格に進めない。商品から規格設定へは goProductClass で進める。
 - 遷移図: [商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ProductClass")
 
 テスト「[商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L993)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
