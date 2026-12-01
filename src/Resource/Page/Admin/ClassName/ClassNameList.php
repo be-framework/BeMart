@@ -53,6 +53,7 @@ class ClassNameList extends ResourceObject
     #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list{?classNameId}')]
     #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'put')]
     #[Link(rel: 'goExportClassCategory', href: 'page://self/admin/class-category/class-category-export')]
+    #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     public function onGet(): static
     {
         $final = ($this->becoming)(new GetAdminClassNameListInput());
