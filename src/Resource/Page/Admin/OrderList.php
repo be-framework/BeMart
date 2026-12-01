@@ -61,6 +61,8 @@ class OrderList extends ResourceObject
     #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
     #[Link(rel: 'goOrderEdit', href: 'page://self/admin/order/edit{?orderNo}', method: 'get')]
     #[Link(rel: 'goExportCustomer', href: 'page://self/admin/customer-csv')]
+    #[Link(rel: 'goExportOrder', href: 'page://self/admin/order/export-order')]
+    #[Link(rel: 'goExportShipping', href: 'page://self/admin/order/export-shipping')]
     public function onGet(int $limit = 50, int $offset = 0): static
     {
         $final = ($this->becoming)(new GetAdminOrderListInput(

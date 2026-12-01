@@ -772,7 +772,9 @@
           {"href": "#goOrder"},
           {"href": "#goOrderList"},
           {"href": "#doBulkDeleteOrder"},
-          {"href": "#goOrderEdit"}
+          {"href": "#goOrderEdit"},
+          {"href": "#goExportOrder"},
+          {"href": "#goExportShipping"}
         ]
       },
       {"id": "AdminOrderEditPage", "title": "管理受注編集画面","tag": "order feature-admin-order actor-admin src-template src-router page page-admin page-detail page-edit route-ec-cube migration-target flow-admin-create-order",
