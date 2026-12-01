@@ -67,7 +67,7 @@ composer story:uncovered   # ストーリーごとに、始まりから終わり
 composer story:flows       # docs/story-flows.md と、行の上の図のリンクを作り直す
 ```
 
-[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要、ALPS の図、代表の行（通す行、なければいちばん長い行）のテストコードと golden とサンプルの URL、ほかの行を載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この索引かリンクが古いか、リンクが無いと失敗する。
+[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図へのリンク（`// @see https://be-framework.github.io/BeMart/alps.json.html?tag=…`）が真上に付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この索引かリンクが古いか、リンクが無いと失敗する。
 
 ## 網羅の物差し
 

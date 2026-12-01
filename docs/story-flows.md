@@ -46,26 +46,41 @@
 
 ### 商品を見つける
 
-<sub><code>flow-customer-find-product</code></sub>
+客が欲しい商品を見つける。
 
-- 概要: 客が欲しい商品を見つける。
-- ALPS の図: [Top → ProductList → Product](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title)
-- テスト: [客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90) — [GET 200 → GET 200 → GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)
-- サンプル URL:
+- 終わりの状態: 商品の詳細を見ている。
+- 確かめ方: 商品詳細ページが表示される。
+- 図: [トップページ → 商品一覧 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title "Top → ProductList → Product")
+
+テスト「[客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）は、トップページ（`/`）から次の順に進む。
+
+1. 商品一覧を見る（`nameKeyword` = sample）
+2. 商品詳細を見る（商品コード = sample-001）。ここで終わりの状態に着く ✓
+
+このあとテストは[会員でない客が買い物を終える](#flow-customer-guest-purchase)に入り、カートに追加して（商品コード = sample-001、数量 = 1、`POST 201`）カートに移る。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-find-product`
+- rel: `goProductList` → `goProduct` → `doAddCartItem`
+- Be の記録: `GetProductInput` → `ProductFetched`、`AddCartItemInput` → `QuantityAdjusted` → `CartMerged` → `CartItemAdded`
+- テストが辿る URI:
 
   ```text
   page://self/#link=self:goProductList?nameKeyword=sample,self:goProduct?productCode=sample-001,self:doAddCartItem?productCode=sample-001&quantity=1&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（7）</summary>
 
-- [商品詳細から一覧に戻り、カートへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L155) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品詳細から一覧に戻り-カートへ進む.stree.txt)
-- [商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L939) — [GET 200 → POST 201 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)
-- [商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L931) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)
-- [管理画面トップから商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L982) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから商品一覧へ進む.stree.txt)
-- [カテゴリの編集から商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L999) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリの編集から商品一覧へ進む.stree.txt)
-- [マイページから商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1339) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページから商品一覧へ進む.stree.txt)
-- [過去の注文からその商品へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1292) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文からその商品へ進む.stree.txt)
+- [商品詳細から一覧に戻り、カートへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L155)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品詳細から一覧に戻り-カートへ進む.stree.txt)）
+- [商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L939)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）
+- [商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L931)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)）
+- [管理画面トップから商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L982)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから商品一覧へ進む.stree.txt)）
+- [カテゴリの編集から商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L999)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリの編集から商品一覧へ進む.stree.txt)）
+- [マイページから商品一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1339)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページから商品一覧へ進む.stree.txt)）
+- [過去の注文からその商品へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1292)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文からその商品へ進む.stree.txt)）
 
 </details>
 
@@ -73,30 +88,45 @@
 
 ### 会員が買い物を終える
 
-<sub><code>flow-customer-purchase</code></sub>
+ログインした会員がカートの商品を注文する。カートの中身とお届け先を直してから注文できる。
 
-- 概要: ログインした会員がカートの商品を注文する。カートの中身とお届け先を直してから注文できる。
-- ALPS の図: [Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title)
-- テスト: [注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1483) — [GET 200 → GET 200 → GET 200 → POST 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 注文が確定している。
+- 確かめ方: 購入完了ページに注文番号が出る。
+- 図: [マイページ（注文履歴一覧） → カート → 購入手続き入口 → 注文確認 → 注文完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title "Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete")
+
+テスト「[注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1483)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+
+1. カートを見る
+2. 購入手続き入口へ進む
+3. 注文内容を確認する（仮注文ID = aceface00000…、`payment` = 2、`POST 200`）
+4. 注文を確定する（仮注文ID = aceface00000…、`POST 201`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-purchase`
+- rel: `goCart` → `goCheckoutEntry` → `doConfirmOrder` → `doCheckout`
+- Be の記録: `GetCartsInput` → `CartsFetched`、`GetShoppingInput` → `ShoppingFetched`、`ConfirmOrderInput` → `PreOrderResolved` → `PurchaseFlowApplied` → `PaymentVerified` → `OrderConfirming` → `OrderConfirmed`、`CheckoutInput` → `CheckoutPrepared` → `CheckoutSettled` → `CheckoutCompleted`
+- テストが辿る URI:
 
   ```text
   page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?preOrderId=aceface0000000000000000000000000000a11ce&payment=2&csrfToken=fake-csrf-token-bemart-2026,self:doCheckout?preOrderId=aceface0000000000000000000000000000a11ce&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（11）</summary>
 
-- [購入完了からマイページへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1491) — [GET 200 → GET 200 → GET 200 → POST 200 → POST 201 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/購入完了からマイページへ進む.stree.txt)
-- [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1515) — [GET 200 → GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.stree.txt)
-- [注文手続きでお届け先を選ぶ](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1499) — [GET 200 → GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を選ぶ.stree.txt)
-- [注文手続きでお届け先を編集する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1507) — [GET 200 → GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を編集する.stree.txt)
-- [お届け先の画面どうしを行き来する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L171) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の画面どうしを行き来する.stree.txt)
-- [カートに商品を入れて外す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1475) — [GET 200 → POST 201 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートに商品を入れて外す.stree.txt)
-- [複数お届け先から新しいお届け先を追加し、複数お届け先に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L187) — [GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.stree.txt)
-- [マイページからカートへ進み、商品を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1459) — [GET 200 → GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページからカートへ進み-商品を追加する.stree.txt)
-- [カートの数量を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1467) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートの数量を変える.stree.txt)
-- [複数お届け先の編集から一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L179) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先の編集から一覧に戻る.stree.txt)
-- [お届け先の変更からお届け先の選択に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L213) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の変更からお届け先の選択に戻る.stree.txt)
+- [購入完了からマイページへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1491)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/購入完了からマイページへ進む.stree.txt)）
+- [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1515)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.stree.txt)）
+- [注文手続きでお届け先を選ぶ](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1499)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を選ぶ.stree.txt)）
+- [注文手続きでお届け先を編集する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1507)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を編集する.stree.txt)）
+- [お届け先の画面どうしを行き来する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L171)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の画面どうしを行き来する.stree.txt)）
+- [カートに商品を入れて外す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1475)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートに商品を入れて外す.stree.txt)）
+- [複数お届け先から新しいお届け先を追加し、複数お届け先に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L187)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.stree.txt)）
+- [マイページからカートへ進み、商品を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1459)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページからカートへ進み-商品を追加する.stree.txt)）
+- [カートの数量を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1467)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートの数量を変える.stree.txt)）
+- [複数お届け先の編集から一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L179)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先の編集から一覧に戻る.stree.txt)）
+- [お届け先の変更からお届け先の選択に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L213)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の変更からお届け先の選択に戻る.stree.txt)）
 
 </details>
 
@@ -104,20 +134,36 @@
 
 ### 会員でない客が買い物を終える
 
-<sub><code>flow-customer-guest-purchase</code></sub>
+会員登録をしない客が、お届け先を入力して注文する。カートの中身を直してから注文できる。
 
-- 概要: 会員登録をしない客が、お届け先を入力して注文する。カートの中身を直してから注文できる。
-- ALPS の図: [Cart → ShoppingLogin → ShoppingNonMember](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title)
-- テスト: [客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82) — [GET 200 → POST 201 → GET 200 → GET 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)
-- サンプル URL:
+- 終わりの状態: 注文が確定している。
+- 確かめ方: 購入完了ページに注文番号が出る。
+- 図: [カート → 購入ログイン → 非会員購入情報入力](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "Cart → ShoppingLogin → ShoppingNonMember")
+
+テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
+
+1. カートに追加する（商品コード = sample-001、数量 = 1、`POST 201`）
+2. 購入手続き入口へ進む（`GET 303` で購入ログインに移る）
+3. 非会員購入情報入力へ進む
+
+この行は終わりの状態（注文完了）まで着かない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-guest-purchase`
+- rel: `doAddCartItem` → `goCheckoutEntry` → `goShoppingNonMember`
+- Be の記録: `AddCartItemInput` → `QuantityAdjusted` → `CartMerged` → `CartItemAdded`、`GetShoppingInput` → `ShoppingFetched`
+- テストが辿る URI:
 
   ```text
   page://self/cart#link=self:doAddCartItem?productCode=sample-001&quantity=1&csrfToken=fake-csrf-token-bemart-2026,self:goCheckoutEntry,self:goShoppingNonMember
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90) — [GET 200 → GET 200 → GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)
+- [客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）
 
 </details>
 
@@ -125,22 +171,34 @@
 
 ### 会員になる
 
-<sub><code>flow-customer-register</code></sub>
+客が会員登録をし、メールのリンクで本登録する。
 
-- 概要: 客が会員登録をし、メールのリンクで本登録する。
-- ALPS の図: [Top → CustomerRegistration → CustomerRegistrationComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title)
-- テスト: [客がトップページから会員登録する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1665)
-- サンプル URL:
+- 終わりの状態: 会員登録を受け付けている。
+- 確かめ方: 会員登録完了ページが表示される。
+- 図: [トップページ → 会員登録 → 会員登録完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title "Top → CustomerRegistration → CustomerRegistrationComplete")
+
+テスト「[客がトップページから会員登録する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1665)」は、トップページ（`/`）から次の順に進む。
+
+1. 会員登録フォームを見る
+2. 会員登録する（メールアドレス = story@example.com、`email_confirm` = story@example.com、パスワード = Story-pass-2026、`password_confirm` = Story-pass-2026、姓 = 物語、名 = 太郎、セイ = モノガタリ、メイ = タロウ、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 千代田1-1）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-register`
+- rel: `goCustomerRegistration` → `doRegisterCustomer`
+- テストが辿る URI:
 
   ```text
   page://self/#link=self:goCustomerRegistration,self:doRegisterCustomer?email=story%40example.com&email_confirm=story%40example.com&password=Story-pass-2026&password_confirm=Story-pass-2026&name01=%E7%89%A9%E8%AA%9E&name02=%E5%A4%AA%E9%83%8E&kana01=%E3%83%A2%E3%83%8E%E3%82%AC%E3%82%BF%E3%83%AA&kana02=%E3%82%BF%E3%83%AD%E3%82%A6&phoneNumber=0312345678&postalCode=1000001&pref=13&addr01=%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA&addr02=%E5%8D%83%E4%BB%A3%E7%94%B01-1&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [会員登録確認からトップに戻り、ログインへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L120) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員登録確認からトップに戻り-ログインへ進む.stree.txt)
-- [ログイン画面から会員登録フォームへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L128) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面から会員登録フォームへ進む.stree.txt)
-- [注文手続きのログインから会員登録フォームへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L163) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きのログインから会員登録フォームへ進む.stree.txt)
+- [会員登録確認からトップに戻り、ログインへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L120)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員登録確認からトップに戻り-ログインへ進む.stree.txt)）
+- [ログイン画面から会員登録フォームへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L128)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面から会員登録フォームへ進む.stree.txt)）
+- [注文手続きのログインから会員登録フォームへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L163)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きのログインから会員登録フォームへ進む.stree.txt)）
 
 </details>
 
@@ -148,61 +206,109 @@
 
 ### ログインする
 
-<sub><code>flow-customer-sign-in</code></sub>
+会員がログインし、終わればログアウトする。
 
-- 概要: 会員がログインし、終わればログアウトする。
-- ALPS の図: [図](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
-- テスト: —
+- 終わりの状態: ログインしている。
+- 確かめ方: マイページが表示される。
+- 図: [図を開く](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
+
+このストーリーを辿るテストの行はない。
 
 <a id="flow-customer-reset-password"></a>
 
 ### パスワードを再発行する
 
-<sub><code>flow-customer-reset-password</code></sub>
+会員が忘れたパスワードを新しくする。
 
-- 概要: 会員が忘れたパスワードを新しくする。
-- ALPS の図: [Login → PasswordResetRequest → Login](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title)
-- テスト: [ログイン画面からパスワードの再発行を依頼する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L136) — [GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 新しいパスワードが登録されている。
+- 確かめ方: パスワード再設定の完了が表示され、ログインへのリンクが出る。
+- 図: [ログイン → パスワード再発行依頼 → ログイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "Login → PasswordResetRequest → Login")
+
+テスト「[ログイン画面からパスワードの再発行を依頼する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L136)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)）は、ログイン（`/login`）から次の順に進む。
+
+1. パスワードリセットを依頼する（メールアドレス = alice@example.com、`POST 200`）
+2. ログイン画面を見る
+
+この行は終わりの状態（パスワードリセット）まで着かない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-reset-password`
+- rel: `doRequestPasswordReset` → `goLogin`
+- Be の記録: `RequestPasswordResetInput` → `PasswordResetRequested`
+- テストが辿る URI:
 
   ```text
   page://self/login#link=self:doRequestPasswordReset?email=alice%40example.com&csrfToken=fake-csrf-token-bemart-2026,self:goLogin
   ```
 
+</details>
+
 <a id="flow-customer-change-profile"></a>
 
 ### 登録情報を変える
 
-<sub><code>flow-customer-change-profile</code></sub>
+会員が自分の登録情報を変える。
 
-- 概要: 会員が自分の登録情報を変える。
-- ALPS の図: [Mypage → MypageChange → MypageChangeComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title)
-- テスト: [会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1347) — [GET 200 → GET 200 → POST 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)
-- サンプル URL:
+- 終わりの状態: 登録情報が更新されている。
+- 確かめ方: 会員情報変更の完了ページが表示される。
+- 図: [マイページ（注文履歴一覧） → 会員情報変更 → 会員情報変更完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "Mypage → MypageChange → MypageChangeComplete")
+
+テスト「[会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1347)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+
+1. 会員情報変更画面を見る
+2. 会員情報を更新する（メールアドレス = alice@example.com、姓 = 山田、名 = アリス、セイ = ヤマダ、メイ = アリス、電話番号 = 0312345678、郵便番号 = 1500001、都道府県 = 13、市区町村 = 渋谷区、番地・建物名 = 神南1-1、`POST 200`）
+3. 会員情報変更完了を見る。ここで終わりの状態に着く ✓
+
+このあとテストは続けて、マイページを見てマイページ（注文履歴一覧）に移る。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-change-profile`
+- rel: `goMypageChange` → `doUpdateCustomer` → `goMypageChangeComplete` → `goMypage`
+- Be の記録: `GetMypageChangeInput` → `MypageChangeFormFetched`、`UpdateCustomerInput` → `CustomerUpdated`、`GetMypageInput` → `MypageFetched`
+- テストが辿る URI:
 
   ```text
   page://self/mypage#link=self:goMypageChange,self:doUpdateCustomer?email=alice%40example.com&name01=%E5%B1%B1%E7%94%B0&name02=%E3%82%A2%E3%83%AA%E3%82%B9&kana01=%E3%83%A4%E3%83%9E%E3%83%80&kana02=%E3%82%A2%E3%83%AA%E3%82%B9&phoneNumber=0312345678&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&csrfToken=fake-csrf-token-bemart-2026,self:goMypageChangeComplete,self:goMypage
   ```
 
+</details>
+
 <a id="flow-customer-manage-address"></a>
 
 ### お届け先を管理する
 
-<sub><code>flow-customer-manage-address</code></sub>
+会員がお届け先を追加・変更・削除する。
 
-- 概要: 会員がお届け先を追加・変更・削除する。
-- ALPS の図: [CustomerAddressList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title)
-- テスト: [お届け先一覧でお届け先を更新して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1415) — [GET 200 → PUT 303 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)
-- サンプル URL:
+- 終わりの状態: お届け先の一覧が更新されている。
+- 確かめ方: お届け先一覧に変更が出る。
+- 図: [配送先住所一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title "CustomerAddressList")
+
+テスト「[お届け先一覧でお届け先を更新して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1415)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)）は、配送先住所一覧（`/mypage/address-list`）から次の順に進む。
+
+1. 配送先を更新する（配送先住所ID = addr00000000…、市区町村 = 港区、`PUT 303` で配送先住所一覧に移る）
+2. 配送先を削除する（配送先住所ID = addr00000000…、`DELETE 303` で配送先住所一覧に移る）
+
+この行は終わりの状態の画面（配送先住所一覧）まで進むが、始まりのマイページ（注文履歴一覧、`/mypage`）から入らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-manage-address`
+- rel: `doUpdateCustomerAddress` → `doDeleteCustomerAddress`
+- Be の記録: `UpdateCustomerAddressInput` → `CustomerAddressUpdated`、`DeleteCustomerAddressInput` → `CustomerAddressDeleted`
+- テストが辿る URI:
 
   ```text
   page://self/mypage/address-list#link=self:doUpdateCustomerAddress?addressId=addr00000000000000000000000000a1&addr01=%E6%B8%AF%E5%8C%BA&csrfToken=fake-csrf-token-bemart-2026,self:doDeleteCustomerAddress?addressId=addr00000000000000000000000000a1&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [会員情報変更からお届け先一覧へ進み、お届け先を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1404) — [GET 200 → GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報変更からお届け先一覧へ進み-お届け先を追加する.stree.txt)
-- [お届け先画面からお届け先一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1426) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先画面からお届け先一覧に戻る.stree.txt)
+- [会員情報変更からお届け先一覧へ進み、お届け先を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1404)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報変更からお届け先一覧へ進み-お届け先を追加する.stree.txt)）
+- [お届け先画面からお届け先一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1426)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先画面からお届け先一覧に戻る.stree.txt)）
 
 </details>
 
@@ -210,20 +316,36 @@
 
 ### 気になる商品を取っておく
 
-<sub><code>flow-customer-favorite</code></sub>
+会員が商品をお気に入りに入れ、一覧で見る。
 
-- 概要: 会員が商品をお気に入りに入れ、一覧で見る。
-- ALPS の図: [Mypage → CustomerFavoriteProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title)
-- テスト: [お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1361) — [GET 200 → GET 200 → POST 201 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 商品がお気に入りに入っている。
+- 確かめ方: お気に入り一覧に商品が出る。
+- 図: [マイページ（注文履歴一覧） → お気に入り商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "Mypage → CustomerFavoriteProductList")
+
+テスト「[お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1361)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+
+1. お気に入り一覧を見る
+2. お気に入りに追加する（商品コード = sample-001、`POST 201`）
+3. お気に入りから削除する（商品コード = sample-001、`DELETE 303` でお気に入り商品一覧に移る）
+
+この行は終わりの状態の画面（お気に入り商品一覧）まで進むが、始まり（商品、`/product`）から入らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-favorite`
+- rel: `goFavoriteList` → `doAddFavorite` → `doRemoveFavorite`
+- Be の記録: `GetFavoriteListInput` → `FavoriteListFetched`、`AddFavoriteInput` → `FavoriteAdded`、`RemoveFavoriteInput` → `FavoriteRemoved`
+- テストが辿る URI:
 
   ```text
   page://self/mypage#link=self:goFavoriteList,self:doAddFavorite?productCode=sample-001&csrfToken=fake-csrf-token-bemart-2026,self:doRemoveFavorite?productCode=sample-001&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [お届け先一覧からマイページを経てお気に入りへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1434) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧からマイページを経てお気に入りへ進む.stree.txt)
+- [お届け先一覧からマイページを経てお気に入りへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1434)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧からマイページを経てお気に入りへ進む.stree.txt)）
 
 </details>
 
@@ -231,20 +353,34 @@
 
 ### 前と同じものを買い直す
 
-<sub><code>flow-customer-reorder</code></sub>
+会員が過去の注文の商品をカートに入れ直す。
 
-- 概要: 会員が過去の注文の商品をカートに入れ直す。
-- ALPS の図: [MypageHistory → Cart](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title)
-- テスト: [過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1300) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)
-- サンプル URL:
+- 終わりの状態: 過去の注文の商品がカートに入っている。
+- 確かめ方: カートに商品が出る。
+- 図: [注文履歴詳細 → カート](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "MypageHistory → Cart")
+
+テスト「[過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1300)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
+
+1. 再注文する（注文番号 = past00000000…、`POST 201`）
+
+この行は終わりの状態の画面（カート）まで進むが、始まりのマイページ（注文履歴一覧、`/mypage`）から入らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-reorder`
+- rel: `doReorder`
+- Be の記録: `ReorderInput` → `ReorderResolving` → `Reordered`
+- テストが辿る URI:
 
   ```text
   page://self/mypage/history?orderNo=past0000000000000000000000000001#link=self:doReorder?orderNo=past0000000000000000000000000001&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [注文履歴から過去の注文を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1284) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文履歴から過去の注文を開く.stree.txt)
+- [注文履歴から過去の注文を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1284)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文履歴から過去の注文を開く.stree.txt)）
 
 </details>
 
@@ -252,20 +388,34 @@
 
 ### 退会する
 
-<sub><code>flow-customer-withdraw</code></sub>
+会員が退会する。
 
-- 概要: 会員が退会する。
-- ALPS の図: [Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title)
-- テスト: [退会を確認して完了する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1369) — [GET 200 → GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 会員が退会している。
+- 確かめ方: 退会完了ページが表示される。
+- 図: [マイページ（注文履歴一覧） → 退会 → 退会実行確認 → 退会完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete")
+
+テスト「[退会を確認して完了する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1369)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+
+1. 退会画面を見る
+2. 退会実行確認を見る
+3. 退会する（`POST 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-withdraw`
+- rel: `goMypageWithdraw` → `goMypageWithdrawConfirm` → `doWithdrawCustomer`
+- Be の記録: `WithdrawCustomerInput` → `CustomerWithdrawn`
+- テストが辿る URI:
 
   ```text
   page://self/mypage#link=self:goMypageWithdraw,self:goMypageWithdrawConfirm,self:doWithdrawCustomer?csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [お気に入り一覧から退会へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1383) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧から退会へ進む.stree.txt)
+- [お気に入り一覧から退会へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1383)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧から退会へ進む.stree.txt)）
 
 </details>
 
@@ -273,20 +423,33 @@
 
 ### 問い合わせる
 
-<sub><code>flow-customer-inquiry</code></sub>
+客が店に問い合わせる。
 
-- 概要: 客が店に問い合わせる。
-- ALPS の図: [Top → ContactForm → ContactComplete](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title)
-- テスト: [問い合わせに受付番号が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L66) — [GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/問い合わせに受付番号が返る.stree.txt)
-- サンプル URL:
+- 終わりの状態: 問い合わせを受け付けている。
+- 確かめ方: 問い合わせ完了ページに受付番号が出る。
+- 図: [トップページ → お問い合わせフォーム → お問い合わせ完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title "Top → ContactForm → ContactComplete")
+
+テスト「[問い合わせに受付番号が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L66)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/問い合わせに受付番号が返る.stree.txt)）は、トップページ（`/`）から次の順に進む。
+
+1. お問い合わせフォームを見る
+2. お問い合わせを送信する（お問い合わせ姓 = 山田、お問い合わせ名 = 太郎、お問い合わせメール = yamada@example.com、お問い合わせ内容 = A story asks a question.、`POST 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-customer-inquiry`
+- rel: `goContactForm` → `doSubmitContact`
+- Be の記録: `SubmitContactInput` → `ContactSubmitted`
+- テストが辿る URI:
 
   ```text
   page://self/#link=self:goContactForm,self:doSubmitContact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=yamada%40example.com&contactContents=A%20story%20asks%20a%20question.&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [断られた問い合わせで遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L74) — [GET 200 → GET 200 → POST 400](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/断られた問い合わせで遷移が止まる.stree.txt)
+- [断られた問い合わせで遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L74)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/断られた問い合わせで遷移が止まる.stree.txt)）
 
 </details>
 
@@ -296,20 +459,34 @@
 
 ### 管理画面にログインする
 
-<sub><code>flow-admin-sign-in</code></sub>
+管理者が 2 段階認証を含めてログインし、作業が終わればログアウトする。
 
-- 概要: 管理者が 2 段階認証を含めてログインし、作業が終わればログアウトする。
-- ALPS の図: [AdminLogin → TwoFactorAuth](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title)
-- テスト: [管理者がログインし、2 段階認証を求められる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L731) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)
-- サンプル URL:
+- 終わりの状態: 管理画面にログインしている。
+- 確かめ方: 管理画面トップが表示される。
+- 図: [管理画面ログイン → 二要素認証](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "AdminLogin → TwoFactorAuth")
+
+テスト「[管理者がログインし、2 段階認証を求められる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L731)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
+
+1. 管理者ログインする（ログインID = test-admin、`POST 303` で二要素認証に移る）
+
+この行は終わりの状態（管理画面トップ）まで着かない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-sign-in`
+- rel: `doAdminLogin`
+- Be の記録: `AdminLoginInput` → `AdminAuthenticated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/login#link=self:doAdminLogin?loginId=test-admin&password=local-dev-admin-password&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [管理者が管理画面トップからログアウトする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L741) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者が管理画面トップからログアウトする.stree.txt)
+- [管理者が管理画面トップからログアウトする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L741)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者が管理画面トップからログアウトする.stree.txt)）
 
 </details>
 
@@ -317,23 +494,38 @@
 
 ### 商品を登録して売り場に出す
 
-<sub><code>flow-admin-publish-product</code></sub>
+管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
 
-- 概要: 管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
-- ALPS の図: [ProductClass → Product](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title)
-- テスト: [商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L931) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)
-- サンプル URL:
+- 終わりの状態: 商品が登録されている。
+- 確かめ方: 商品の編集ページに登録した商品が出る。
+- 図: [商品規格 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ProductClass → Product")
+
+テスト「[商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L931)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
+
+1. 商品詳細を見る（商品コード = admin-active-001）
+2. 商品一覧を見る
+
+この行は終わりの状態の画面（商品）まで進むが、始まり（商品一覧、`/admin/product-list`）から入らず、状態を変える遷移も通らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-publish-product`
+- rel: `goProduct` → `goProductList`
+- Be の記録: `GetAdminProductInput` → `AdminProductFetched`、`GetProductListInput` → `ProductListFetched`
+- テストが辿る URI:
 
   ```text
   page://self/admin/product/product-class?productCode=admin-active-001#link=self:goProduct?productCode=admin-active-001,self:goProductList
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（5）</summary>
 
 - [作成した商品をコピーし、コピーがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1724)
-- [更新した商品が表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L241) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した商品が表示される.stree.txt)
-- [削除した商品が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L252) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した商品が一覧から消える.stree.txt)
-- [ステータスの一括変更ですべての商品コードを送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L344) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ステータスの一括変更ですべての商品コードを送る.stree.txt)
+- [更新した商品が表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L241)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した商品が表示される.stree.txt)）
+- [削除した商品が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L252)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した商品が一覧から消える.stree.txt)）
+- [ステータスの一括変更ですべての商品コードを送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L344)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ステータスの一括変更ですべての商品コードを送る.stree.txt)）
 - [作成した商品がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1716)
 
 </details>
@@ -342,24 +534,39 @@
 
 ### 規格を作り商品に割り当てる
 
-<sub><code>flow-admin-define-variations</code></sub>
+管理者が規格と規格分類を作り、商品の規格を登録する。
 
-- 概要: 管理者が規格と規格分類を作り、商品の規格を登録する。
-- ALPS の図: [ProductClass](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title)
-- テスト: [商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L939) — [GET 200 → POST 201 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 商品に規格が登録されている。
+- 確かめ方: 商品規格ページに規格が出る。
+- 図: [商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ProductClass")
+
+テスト「[商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L939)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
+
+1. 商品規格を登録する（商品コード = admin-active-001、販売価格 = 1000、在庫数 = 5、`POST 201`）
+2. 商品一覧を見る
+
+この行は終わりの状態の画面（商品規格）まで進むが、始まり（規格名一覧、`/admin/class-name/class-name-list`）から入らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-define-variations`
+- rel: `doRegisterProductClass` → `goProductList`
+- Be の記録: `AdminRegisterProductClassInput` → `AdminProductClassRegistered`、`GetProductListInput` → `ProductListFetched`
+- テストが辿る URI:
 
   ```text
   page://self/admin/product/product-class?productCode=admin-active-001#link=self:doRegisterProductClass?productCode=admin-active-001&price02=1000&stock=5&csrfToken=fake-csrf-token-bemart-2026,self:goProductList
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（6）</summary>
 
-- [規格分類一覧を開き、また規格一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L552) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)
-- [規格に規格分類を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1114) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)
-- [リンクのクエリで href テンプレートが埋まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L263) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/リンクのクエリで-href-テンプレートが埋まる.stree.txt)
-- [new リンクで規格一覧の横に規格分類一覧が並ぶ](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L271) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/new-リンクで規格一覧の横に規格分類一覧が並ぶ.stree.txt)
-- [管理画面トップから規格分類一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L963) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格分類一覧へ進む.stree.txt)
+- [規格分類一覧を開き、また規格一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L552)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)）
+- [規格に規格分類を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1114)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)）
+- [リンクのクエリで href テンプレートが埋まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L263)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/リンクのクエリで-href-テンプレートが埋まる.stree.txt)）
+- [new リンクで規格一覧の横に規格分類一覧が並ぶ](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L271)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/new-リンクで規格一覧の横に規格分類一覧が並ぶ.stree.txt)）
+- [管理画面トップから規格分類一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L963)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格分類一覧へ進む.stree.txt)）
 - [作成した規格がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1743)
 
 </details>
@@ -368,34 +575,47 @@
 
 ### 商品の分類を整える
 
-<sub><code>flow-admin-organize-catalog</code></sub>
+管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。マスタデータの名前も整える。
 
-- 概要: 管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。マスタデータの名前も整える。
-- ALPS の図: [CategoryList → Category](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title)
-- テスト: [一覧から開いたカテゴリを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L598) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いたカテゴリを更新する.stree.txt)
-- サンプル URL:
+- 終わりの状態: カテゴリ、タグ、規格が更新されている。
+- 確かめ方: カテゴリの編集ページに更新したカテゴリが出る。
+- 図: [カテゴリ一覧 → カテゴリ](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title "CategoryList → Category")
+
+テスト「[一覧から開いたカテゴリを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L598)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いたカテゴリを更新する.stree.txt)）は、カテゴリ一覧（`/admin/category/category-list`）から次の順に進む。
+
+1. カテゴリ詳細を見る（カテゴリID = cat-food）
+2. カテゴリを更新する（カテゴリID = cat-food、カテゴリ名 = Story Food、`PUT 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-organize-catalog`
+- rel: `goCategory` → `doUpdateCategory`
+- Be の記録: `GetAdminCategoryInput` → `AdminCategoryFetched`、`UpdateCategoryInput` → `CategoryUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/category/category-list#link=self:goCategory?categoryId=cat-food,self:doUpdateCategory?categoryId=cat-food&categoryName=Story%20Food&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（18）</summary>
 
-- [一覧から開いたカテゴリを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L609) — [GET 200 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いたカテゴリを削除する.stree.txt)
-- [マスタデータを選んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L888) — [GET 200 → PUT 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マスタデータを選んで更新する.stree.txt)
-- [規格分類一覧を開き、また規格一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L552) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)
-- [商品一覧からカテゴリ一覧とその CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L991) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧からカテゴリ一覧とその-csv-へ進む.stree.txt)
-- [一覧から規格を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L534) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から規格を更新する.stree.txt)
-- [削除した規格が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L544) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した規格が一覧から消える.stree.txt)
-- [一覧から規格分類を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L560) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から規格分類を更新する.stree.txt)
-- [削除した規格分類が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L571) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した規格分類が一覧から消える.stree.txt)
-- [削除したタグが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L625) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したタグが一覧から消える.stree.txt)
-- [規格に規格分類を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1114) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)
-- [規格分類一覧から規格一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L582) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧から規格一覧に戻る.stree.txt)
-- [一覧からカテゴリを開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L590) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からカテゴリを開く.stree.txt)
-- [管理画面トップから規格一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L965) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格一覧へ進む.stree.txt)
-- [管理画面トップからタグ一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L984) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからタグ一覧へ進む.stree.txt)
-- [タグの並び順を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1098) — [GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/タグの並び順を変える.stree.txt)
+- [一覧から開いたカテゴリを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L609)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いたカテゴリを削除する.stree.txt)）
+- [マスタデータを選んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L888)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マスタデータを選んで更新する.stree.txt)）
+- [規格分類一覧を開き、また規格一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L552)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)）
+- [商品一覧からカテゴリ一覧とその CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L991)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧からカテゴリ一覧とその-csv-へ進む.stree.txt)）
+- [一覧から規格を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L534)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から規格を更新する.stree.txt)）
+- [削除した規格が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L544)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した規格が一覧から消える.stree.txt)）
+- [一覧から規格分類を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L560)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から規格分類を更新する.stree.txt)）
+- [削除した規格分類が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L571)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した規格分類が一覧から消える.stree.txt)）
+- [削除したタグが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L625)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したタグが一覧から消える.stree.txt)）
+- [規格に規格分類を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1114)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)）
+- [規格分類一覧から規格一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L582)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧から規格一覧に戻る.stree.txt)）
+- [一覧からカテゴリを開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L590)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からカテゴリを開く.stree.txt)）
+- [管理画面トップから規格一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L965)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格一覧へ進む.stree.txt)）
+- [管理画面トップからタグ一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L984)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからタグ一覧へ進む.stree.txt)）
+- [タグの並び順を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1098)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/タグの並び順を変える.stree.txt)）
 - [作成したカテゴリがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1735)
 - [作成した規格がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1743)
 - [作成したタグがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1767)
@@ -406,31 +626,44 @@
 
 ### データを CSV で出し入れする
 
-<sub><code>flow-admin-exchange-csv</code></sub>
+管理者が商品、カテゴリ、規格、規格分類を CSV で取り出して取り込み、受注と会員を CSV で取り出す。
 
-- 概要: 管理者が商品、カテゴリ、規格、規格分類を CSV で取り出して取り込み、受注と会員を CSV で取り出す。
-- ALPS の図: [ProductList → ProductCsv → ProductList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title)
-- テスト: [商品一覧から商品 CSV へ進み、商品をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1130) — [GET 200 → GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)
-- サンプル URL:
+- 終わりの状態: 取り込んだ商品が登録されている。
+- 確かめ方: 商品一覧に戻る。
+- 図: [商品一覧 → 商品CSV → 商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title "ProductList → ProductCsv → ProductList")
+
+テスト「[商品一覧から商品 CSV へ進み、商品をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1130)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
+
+1. 商品CSVをエクスポートする
+2. 商品CSVをインポートする（`csv` = productCode,…、`POST 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-exchange-csv`
+- rel: `goExportProduct` → `doImportProductCsv`
+- Be の記録: `AdminExportProductInput` → `AdminProductCsvExported`、`AdminCreateProductInput` → `AdminProductCreating` → `AdminProductCreated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（12）</summary>
 
-- [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216) — [GET 200 → PUT 200 → GET 200 → GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)
-- [商品一覧からカテゴリ一覧とその CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L991) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧からカテゴリ一覧とその-csv-へ進む.stree.txt)
-- [エクスポートした CSV から規格をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L899) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/エクスポートした-csv-から規格をインポートする.stree.txt)
-- [エクスポートした CSV から規格分類をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L907) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/エクスポートした-csv-から規格分類をインポートする.stree.txt)
-- [CSV からカテゴリをインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1122) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/csv-からカテゴリをインポートする.stree.txt)
-- [カテゴリをエクスポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L617) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリをエクスポートする.stree.txt)
-- [会員 CSV から規格 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L915) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員-csv-から規格-csv-へ進む.stree.txt)
-- [商品一覧から商品 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L923) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進む.stree.txt)
-- [カテゴリ一覧から受注 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1007) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリ一覧から受注-csv-へ進む.stree.txt)
-- [規格一覧から規格分類 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1015) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格一覧から規格分類-csv-へ進む.stree.txt)
-- [受注一覧から会員 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1023) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注一覧から会員-csv-へ進む.stree.txt)
-- [会員一覧から規格 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1031) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員一覧から規格-csv-へ進む.stree.txt)
+- [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)）
+- [商品一覧からカテゴリ一覧とその CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L991)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧からカテゴリ一覧とその-csv-へ進む.stree.txt)）
+- [エクスポートした CSV から規格をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L899)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/エクスポートした-csv-から規格をインポートする.stree.txt)）
+- [エクスポートした CSV から規格分類をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L907)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/エクスポートした-csv-から規格分類をインポートする.stree.txt)）
+- [CSV からカテゴリをインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1122)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/csv-からカテゴリをインポートする.stree.txt)）
+- [カテゴリをエクスポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L617)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリをエクスポートする.stree.txt)）
+- [会員 CSV から規格 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L915)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員-csv-から規格-csv-へ進む.stree.txt)）
+- [商品一覧から商品 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L923)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進む.stree.txt)）
+- [カテゴリ一覧から受注 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1007)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリ一覧から受注-csv-へ進む.stree.txt)）
+- [規格一覧から規格分類 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1015)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格一覧から規格分類-csv-へ進む.stree.txt)）
+- [受注一覧から会員 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1023)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注一覧から会員-csv-へ進む.stree.txt)）
+- [会員一覧から規格 CSV へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1031)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員一覧から規格-csv-へ進む.stree.txt)）
 
 </details>
 
@@ -438,24 +671,39 @@
 
 ### 受注を処理して出荷を知らせる
 
-<sub><code>flow-admin-fulfill-order</code></sub>
+管理者が受注を編集し、状態と送り状番号を更新して、出荷を知らせる。帳票を出し、要らない受注は削除する。
 
-- 概要: 管理者が受注を編集し、状態と送り状番号を更新して、出荷を知らせる。帳票を出し、要らない受注は削除する。
-- ALPS の図: [OrderList → Order](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title)
-- テスト: [受注を一覧から選んで編集し、ステータスを変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1181) — [GET 200 → GET 200 → PUT 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)
-- サンプル URL:
+- 終わりの状態: 受注が処理されている。
+- 確かめ方: 受注ページに更新した状態が出る。
+- 図: [受注一覧 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "OrderList → Order")
+
+テスト「[受注を一覧から選んで編集し、ステータスを変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1181)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
+
+1. 受注詳細を見る（注文番号 = past00000000…）
+2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）。ここで終わりの状態に着く ✓
+
+このあとテストは続けて、受注ステータスを変更して（注文番号 = past00000000…、受注ステータス = 5、`POST 200`）受注に移る。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-fulfill-order`
+- rel: `goOrder` → `doUpdateOrder` → `doUpdateOrderStatus`
+- Be の記録: `GetAdminOrderInput` → `AdminOrderFetched`、`AdminUpdateOrderInput` → `AdminOrderUpdated`、`AdminUpdateOrderStatusInput` → `AdminOrderStatusUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/order-list#link=self:goOrder?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100&csrfToken=fake-csrf-token-bemart-2026,self:doUpdateOrderStatus?orderNo=past0000000000000000000000000001&orderStatus=5&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（5）</summary>
 
-- [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216) — [GET 200 → PUT 200 → GET 200 → GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)
-- [受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193) — [GET 200 → GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)
-- [受注のお届け先を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1247) — [GET 200 → GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注のお届け先を更新する.stree.txt)
-- [受注ページから出荷通知を送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1236) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから出荷通知を送る.stree.txt)
-- [受注ページから帳票 PDF を要求すると、未実装（501）が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1228) — [GET 200 → GET 501](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから帳票-pdf-を要求すると-未実装-501-が返る.stree.txt)
+- [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)）
+- [受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）
+- [受注のお届け先を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1247)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注のお届け先を更新する.stree.txt)）
+- [受注ページから出荷通知を送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1236)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから出荷通知を送る.stree.txt)）
+- [受注ページから帳票 PDF を要求すると、未実装（501）が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1228)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから帳票-pdf-を要求すると-未実装-501-が返る.stree.txt)）
 
 </details>
 
@@ -463,20 +711,35 @@
 
 ### 電話などの注文を代わりに登録する
 
-<sub><code>flow-admin-create-order</code></sub>
+管理者が客に代わって受注を登録する。
 
-- 概要: 管理者が客に代わって受注を登録する。
-- ALPS の図: [OrderList → AdminOrderEditPage → Order](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title)
-- テスト: [受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193) — [GET 200 → GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 受注が登録されている。
+- 確かめ方: 受注ページに登録した受注が出る。
+- 図: [受注一覧 → 管理受注編集画面 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "OrderList → AdminOrderEditPage → Order")
+
+テスト「[受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
+
+1. 受注編集を見る（注文番号 = past00000000…）
+2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）
+
+この行は終わりの状態の画面（受注）まで進むが、始まりから入ったあと、終わりの画面に着くまでに状態を変える遷移を通らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-create-order`
+- rel: `goOrderEdit` → `doUpdateOrder`
+- Be の記録: `GetAdminOrderInput` → `AdminOrderFetched`、`AdminUpdateOrderInput` → `AdminOrderUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/order-list#link=self:goOrderEdit?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [空の編集画面からの受注作成は、明細が不完全なので断られる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1204) — [GET 200 → GET 200 → POST 400](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/空の編集画面からの受注作成は-明細が不完全なので断られる.stree.txt)
+- [空の編集画面からの受注作成は、明細が不完全なので断られる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1204)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/空の編集画面からの受注作成は-明細が不完全なので断られる.stree.txt)）
 
 </details>
 
@@ -484,22 +747,39 @@
 
 ### 受注について客にメールを送る
 
-<sub><code>flow-admin-mail-customer</code></sub>
+管理者が受注のメールを作り、確認して送る。
 
-- 概要: 管理者が受注のメールを作り、確認して送る。
-- ALPS の図: [Order → OrderMail → OrderMailConfirm → MailHistory](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title)
-- テスト: [送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216) — [GET 200 → PUT 200 → GET 200 → GET 200 → POST 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)
-- サンプル URL:
+- 終わりの状態: メールを送っている。
+- 確かめ方: 送信の結果が表示される。
+- 図: [受注 → 受注メール作成 → 受注メール確認 → メール送信履歴](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title "Order → OrderMail → OrderMailConfirm → MailHistory")
+
+テスト「[送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)）は、受注（`/admin/order`）から次の順に進む。
+
+1. 伝票番号を更新する（注文番号 = past00000000…、追跡番号 = TRK0001、`PUT 200`）
+2. 受注メール作成を見る（注文番号 = past00000000…）
+3. 受注メール確認を見る（注文番号 = past00000000…）
+4. 受注メールを送信する（注文番号 = past00000000…、`POST 200`）。ここで終わりの状態に着く ✓
+
+このあとテストは[データを CSV で出し入れする](#flow-admin-exchange-csv)に入り、受注CSVをエクスポートして受注CSVに移る。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-mail-customer`
+- rel: `doUpdateTrackingNumber` → `goOrderMail` → `goOrderMailConfirm` → `doSendOrderMail` → `goExportOrder`
+- Be の記録: `UpdateTrackingNumberInput` → `TrackingNumberUpdated`、`AdminSendOrderMailInput` → `AdminOrderMailSent`、`AdminExportOrderInput` → `AdminOrderCsvExported`
+- テストが辿る URI:
 
   ```text
   page://self/admin/order?orderNo=past0000000000000000000000000001#link=self:doUpdateTrackingNumber?orderNo=past0000000000000000000000000001&trackingNumber=TRK0001&csrfToken=fake-csrf-token-bemart-2026,self:goOrderMail?orderNo=past0000000000000000000000000001,self:goOrderMailConfirm?orderNo=past0000000000000000000000000001,self:doSendOrderMail?orderNo=past0000000000000000000000000001&csrfToken=fake-csrf-token-bemart-2026,self:goExportOrder
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [メールテンプレートの件名を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L633) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートの件名を更新する.stree.txt)
-- [削除したメールテンプレートが画面から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L643) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したメールテンプレートが画面から消える.stree.txt)
-- [管理画面トップからメールテンプレート一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L974) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからメールテンプレート一覧へ進む.stree.txt)
+- [メールテンプレートの件名を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L633)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートの件名を更新する.stree.txt)）
+- [削除したメールテンプレートが画面から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L643)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したメールテンプレートが画面から消える.stree.txt)）
+- [管理画面トップからメールテンプレート一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L974)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからメールテンプレート一覧へ進む.stree.txt)）
 
 </details>
 
@@ -507,20 +787,35 @@
 
 ### 出荷結果を CSV で取り込む
 
-<sub><code>flow-admin-import-shipping</code></sub>
+管理者が出荷の結果を CSV で取り込む。
 
-- 概要: 管理者が出荷の結果を CSV で取り込む。
-- ALPS の図: [OrderCsv → ShippingCsv → OrderList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)
-- テスト: [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L703) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)
-- サンプル URL:
+- 終わりの状態: 出荷の結果が取り込まれている。
+- 確かめ方: 出荷 CSV の取り込み結果が表示される。
+- 図: [受注CSV → 配送CSV → 受注一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "OrderCsv → ShippingCsv → OrderList")
+
+テスト「[受注 CSV から出荷 CSV へ進み、受注一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L703)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)）は、受注CSV（`/admin/order/export-order`）から次の順に進む。
+
+1. 配送CSVをエクスポートする
+2. 受注一覧を見る
+
+この行は終わりの状態（出荷CSV取込）まで着かない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-import-shipping`
+- rel: `goExportShipping` → `goOrderList`
+- Be の記録: `AdminExportShippingInput` → `AdminShippingCsvExported`、`GetAdminOrderListInput` → `AdminOrderListFetched`
+- テストが辿る URI:
 
   ```text
   page://self/admin/order/export-order#link=self:goExportShipping,self:goOrderList
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [出荷 CSV をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1162) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/出荷-csv-をインポートする.stree.txt)
+- [出荷 CSV をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1162)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/出荷-csv-をインポートする.stree.txt)）
 
 </details>
 
@@ -528,22 +823,33 @@
 
 ### 会員を登録・修正する
 
-<sub><code>flow-admin-manage-customer</code></sub>
+管理者が会員を登録し、登録情報とお届け先を直す。要らなくなった会員は削除する。
 
-- 概要: 管理者が会員を登録し、登録情報とお届け先を直す。要らなくなった会員は削除する。
-- ALPS の図: [CustomerList → Customer](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title)
-- テスト: [作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1775)
-- サンプル URL:
+- 終わりの状態: 会員が登録・更新されている。
+- 確かめ方: 会員ページに登録情報が出る。
+- 図: [会員一覧 → 会員](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title "CustomerList → Customer")
+
+テスト「[作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1775)」は、会員一覧（`/admin/customer-list`）から次の順に進む。
+
+1. 会員を作成する（メールアドレス = story-custom…、パスワード = Story-pass-2026、姓 = 管理、名 = 顧客、セイ = カンリ、メイ = コキャク、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 管理1-1）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-manage-customer`
+- rel: `doCreateCustomer`
+- テストが辿る URI:
 
   ```text
   page://self/admin/customer-list#link=self:doCreateCustomer?email=story-customer%40example.com&password=Story-pass-2026&name01=%E7%AE%A1%E7%90%86&name02=%E9%A1%A7%E5%AE%A2&kana01=%E3%82%AB%E3%83%B3%E3%83%AA&kana02=%E3%82%B3%E3%82%AD%E3%83%A3%E3%82%AF&phoneNumber=0312345678&postalCode=1000001&pref=13&addr01=%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA&addr02=%E7%AE%A1%E7%90%861-1&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [会員を一覧から開き、また一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L659) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員を一覧から開き-また一覧を表示する.stree.txt)
-- [会員の登録情報を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L667) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員の登録情報を更新する.stree.txt)
-- [削除した会員が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L678) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した会員が一覧から消える.stree.txt)
+- [会員を一覧から開き、また一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L659)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員を一覧から開き-また一覧を表示する.stree.txt)）
+- [会員の登録情報を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L667)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員の登録情報を更新する.stree.txt)）
+- [削除した会員が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L678)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した会員が一覧から消える.stree.txt)）
 
 </details>
 
@@ -551,22 +857,35 @@
 
 ### お知らせを出す
 
-<sub><code>flow-admin-publish-news</code></sub>
+管理者が新着情報を作り、更新し、表示を切り替え、削除する。
 
-- 概要: 管理者が新着情報を作り、更新し、表示を切り替え、削除する。
-- ALPS の図: [NewsList → News](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title)
-- テスト: [新着情報を一覧から開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L368) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開いて更新する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 新着情報が登録されている。
+- 確かめ方: 新着情報ページに内容が出る。
+- 図: [ニュース一覧 → ニュース](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title "NewsList → News")
+
+テスト「[新着情報を一覧から開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L368)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開いて更新する.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
+
+1. ニュース詳細を見る（ニュースID = nw-welcome）
+2. ニュースを更新する（ニュースID = nw-welcome、ニュースタイトル = Story News、公開日 = 2027-03-02 00:00:00、ニュース本文 = Updated by a story.、新規ウィンドウで開く = 0、`PUT 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-publish-news`
+- rel: `goNews` → `doUpdateNews`
+- Be の記録: `GetAdminNewsInput` → `AdminNewsFetched`、`UpdateNewsInput` → `NewsUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/news/news-list#link=self:goNews?newsId=nw-welcome,self:doUpdateNews?newsTitle=Story%20News&publishDate=2027-03-02%2000%3A00%3A00&newsDescription=Updated%20by%20a%20story.&linkMethod=0&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（5）</summary>
 
 - [削除した新着情報が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1657)
-- [一覧から開いた新着情報を削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L379) — [GET 200 → GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた新着情報を削除する.stree.txt)
-- [新着情報を一覧から開き、また一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L842) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開き-また一覧を表示する.stree.txt)
+- [一覧から開いた新着情報を削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L379)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた新着情報を削除する.stree.txt)）
+- [新着情報を一覧から開き、また一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L842)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開き-また一覧を表示する.stree.txt)）
 - [新着情報の ID で次のリンクの href テンプレートが埋まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1655)
 - [作成した新着情報がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1653)
 
@@ -576,25 +895,41 @@
 
 ### ページを作って画面に配置する
 
-<sub><code>flow-admin-publish-page</code></sub>
+管理者がページを作り、レイアウトに配置する。
 
-- 概要: 管理者がページを作り、レイアウトに配置する。
-- ALPS の図: [NewsList → PageList → BlockList → LayoutList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title)
-- テスト: [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1047) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)
-- サンプル URL:
+- 終わりの状態: レイアウトが更新されている。
+- 確かめ方: レイアウト一覧に戻る。
+- 図: [ニュース一覧 → ページ一覧 → ブロック一覧 → レイアウト一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title "NewsList → PageList → BlockList → LayoutList")
+
+テスト「[新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1047)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
+
+1. ページ一覧を見る
+2. ブロック一覧を見る
+3. レイアウト一覧を見る
+
+この行は終わりの状態の画面（レイアウト一覧）まで進むが、始まりから入ったあと、終わりの画面に着くまでに状態を変える遷移を通らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-publish-page`
+- rel: `goPageList` → `goBlockList` → `goLayoutList`
+- Be の記録: `GetAdminPageListInput` → `AdminPageListFetched`、`GetAdminBlockListInput` → `AdminBlockListFetched`、`GetAdminLayoutListInput` → `AdminLayoutListFetched`
+- テストが辿る URI:
 
   ```text
   page://self/admin/news/news-list#link=self:goPageList,self:goBlockList,self:goLayoutList
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（7）</summary>
 
-- [レイアウト一覧からレイアウトを開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L314) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)
-- [GET の連鎖でレイアウト一覧を回って戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L325) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)
-- [一覧からページを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L306) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からページを更新する.stree.txt)
-- [削除したページが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L393) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したページが一覧から消える.stree.txt)
-- [管理画面トップからブロック一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L961) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)
-- [管理画面トップからレイアウト一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L970) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)
+- [レイアウト一覧からレイアウトを開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L314)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)）
+- [GET の連鎖でレイアウト一覧を回って戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L325)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)）
+- [一覧からページを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L306)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からページを更新する.stree.txt)）
+- [削除したページが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L393)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したページが一覧から消える.stree.txt)）
+- [管理画面トップからブロック一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L961)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)）
+- [管理画面トップからレイアウト一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L970)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)）
 - [作成したページがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1700)
 
 </details>
@@ -603,31 +938,42 @@
 
 ### サイトの部品を直す
 
-<sub><code>flow-admin-edit-site-parts</code></sub>
+管理者がブロックを作り、ブロック、レイアウト、特定商取引法、CSS、JavaScript を直す。
 
-- 概要: 管理者がブロックを作り、ブロック、レイアウト、特定商取引法、CSS、JavaScript を直す。
-- ALPS の図: [BlockList → Block](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title)
-- テスト: [作成したブロックがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1708)
-- サンプル URL:
+- 終わりの状態: 作ったブロックが保存されている。
+- 確かめ方: ブロックの編集ページに作ったブロックが出る。
+- 図: [ブロック一覧 → ブロック](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title "BlockList → Block")
+
+テスト「[作成したブロックがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1708)」は、ブロック一覧（`/admin/block/block-list`）から次の順に進む。
+
+1. ブロックを作成する（ブロック名 = Story Block、ブロックファイル名 = story_block_new）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-edit-site-parts`
+- rel: `doCreateBlock`
+- テストが辿る URI:
 
   ```text
   page://self/admin/block/block-list#link=self:doCreateBlock?blockName=Story%20Block&blockFileName=story_block_new&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（12）</summary>
 
-- [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1047) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)
-- [レイアウト一覧からレイアウトを開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L314) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)
-- [GET の連鎖でレイアウト一覧を回って戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L325) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)
-- [特定商取引法から CSS の画面と JS の画面へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1055) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/特定商取引法から-css-の画面と-js-の画面へ進む.stree.txt)
-- [ブロックを更新してブロック一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L401) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ブロックを更新してブロック一覧に戻る.stree.txt)
-- [削除したブロックが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L412) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したブロックが一覧から消える.stree.txt)
-- [特定商取引法を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L420) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/特定商取引法を更新する.stree.txt)
-- [CSS を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L850) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/css-を更新する.stree.txt)
-- [JS を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L858) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/js-を更新する.stree.txt)
-- [管理画面トップからブロック一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L961) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)
-- [管理画面トップからレイアウト一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L970) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)
-- [管理画面トップから特定商取引法の画面へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L989) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから特定商取引法の画面へ進む.stree.txt)
+- [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1047)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)）
+- [レイアウト一覧からレイアウトを開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L314)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)）
+- [GET の連鎖でレイアウト一覧を回って戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L325)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)）
+- [特定商取引法から CSS の画面と JS の画面へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1055)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/特定商取引法から-css-の画面と-js-の画面へ進む.stree.txt)）
+- [ブロックを更新してブロック一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L401)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ブロックを更新してブロック一覧に戻る.stree.txt)）
+- [削除したブロックが一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L412)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除したブロックが一覧から消える.stree.txt)）
+- [特定商取引法を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L420)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/特定商取引法を更新する.stree.txt)）
+- [CSS を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L850)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/css-を更新する.stree.txt)）
+- [JS を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L858)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/js-を更新する.stree.txt)）
+- [管理画面トップからブロック一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L961)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)）
+- [管理画面トップからレイアウト一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L970)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)）
+- [管理画面トップから特定商取引法の画面へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L989)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから特定商取引法の画面へ進む.stree.txt)）
 
 </details>
 
@@ -635,25 +981,41 @@
 
 ### 売れる状態に店を設定する
 
-<sub><code>flow-admin-open-shop</code></sub>
+管理者が基本情報、支払方法、配送方法、税率を設定する。
 
-- 概要: 管理者が基本情報、支払方法、配送方法、税率を設定する。
-- ALPS の図: [PaymentList → DeliveryList → TaxRuleList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title)
-- テスト: [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1039) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)
-- サンプル URL:
+- 終わりの状態: 店の設定が保存されている。
+- 確かめ方: 税率一覧が表示される。
+- 図: [支払方法一覧 → 配送方法一覧 → 税率ルール一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title "PaymentList → DeliveryList → TaxRuleList")
+
+テスト「[支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1039)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)）は、支払方法一覧（`/admin/payment/payment-list`）から次の順に進む。
+
+1. 配送方法一覧を見る
+2. 税率ルール一覧を見る
+3. 営業日カレンダーを見る
+
+この行は終わりの状態の画面（税率ルール一覧）まで進むが、始まり（基本情報、`/admin/base-info`）から入らず、状態を変える遷移も通らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-open-shop`
+- rel: `goDeliveryList` → `goTaxRuleList` → `goCalendar`
+- Be の記録: `GetAdminDeliveryListInput` → `AdminDeliveryListFetched`、`GetAdminTaxRuleListInput` → `AdminTaxRuleListFetched`、`GetAdminCalendarInput` → `AdminCalendarFetched`
+- テストが辿る URI:
 
   ```text
   page://self/admin/payment/payment-list#link=self:goDeliveryList,self:goTaxRuleList,self:goCalendar
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（8）</summary>
 
-- [基本情報から一覧を経て支払方法へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L465) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)
-- [基本情報を更新し、もう一度表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L443) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-もう一度表示する.stree.txt)
-- [メールテンプレートから支払方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L651) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートから支払方法一覧へ進む.stree.txt)
-- [管理画面トップから配送方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L968) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから配送方法一覧へ進む.stree.txt)
-- [管理画面トップから支払方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L979) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから支払方法一覧へ進む.stree.txt)
-- [管理画面トップから税率一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L986) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから税率一覧へ進む.stree.txt)
+- [基本情報から一覧を経て支払方法へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L465)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)）
+- [基本情報を更新し、もう一度表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L443)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-もう一度表示する.stree.txt)）
+- [メールテンプレートから支払方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L651)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートから支払方法一覧へ進む.stree.txt)）
+- [管理画面トップから配送方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L968)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから配送方法一覧へ進む.stree.txt)）
+- [管理画面トップから支払方法一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L979)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから支払方法一覧へ進む.stree.txt)）
+- [管理画面トップから税率一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L986)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから税率一覧へ進む.stree.txt)）
 - [作成した支払方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1751)
 - [作成した配送方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1759)
 
@@ -663,33 +1025,46 @@
 
 ### 売り方の条件を変える
 
-<sub><code>flow-admin-change-shop-terms</code></sub>
+店を開いたあとで、管理者が支払方法、配送方法、税率、営業日、マスタデータを変える。最初の設定は「売れる状態に店を設定する」。
 
-- 概要: 店を開いたあとで、管理者が支払方法、配送方法、税率、営業日、マスタデータを変える。最初の設定は「売れる状態に店を設定する」。
-- ALPS の図: [DeliveryList → Delivery](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title)
-- テスト: [一覧から開いた配送方法を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L473) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた配送方法を更新する.stree.txt)
-- サンプル URL:
+- 終わりの状態: 変えた条件が保存されている。
+- 確かめ方: 配送方法の編集ページに変えた内容が出る。
+- 図: [配送方法一覧 → 配送方法](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title "DeliveryList → Delivery")
+
+テスト「[一覧から開いた配送方法を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L473)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた配送方法を更新する.stree.txt)）は、配送方法一覧（`/admin/delivery/delivery-list`）から次の順に進む。
+
+1. 配送方法詳細を見る（配送方法ID = del-yamato）
+2. 配送方法を更新する（配送方法ID = del-yamato、配送業者名 = Story Delivery、`visible` = 1、`PUT 303`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-change-shop-terms`
+- rel: `goDelivery` → `doUpdateDelivery`
+- Be の記録: `GetAdminDeliveryListInput` → `AdminDeliveryListFetched`、`UpdateDeliveryInput` → `DeliveryUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/delivery/delivery-list#link=self:goDelivery?deliveryId=del-yamato,self:doUpdateDelivery?deliveryId=del-yamato&deliveryName=Story%20Delivery&visible=1&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（14）</summary>
 
-- [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1039) — [GET 200 → GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)
-- [マスタデータを選んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L888) — [GET 200 → PUT 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マスタデータを選んで更新する.stree.txt)
-- [基本情報から一覧を経て支払方法へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L465) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)
-- [支払方法を削除して一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L279) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法を削除して一覧に戻る.stree.txt)
-- [更新した支払方法がもう一度表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L287) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した支払方法がもう一度表示される.stree.txt)
-- [削除した配送方法が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L298) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した配送方法が一覧から消える.stree.txt)
-- [削除した税率が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L484) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した税率が一覧から消える.stree.txt)
-- [営業日カレンダーに休日を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L492) — [GET 200 → POST 201 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーに休日を追加する.stree.txt)
-- [営業日カレンダーの休日を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L502) — [GET 200 → POST 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーの休日を更新する.stree.txt)
-- [営業日カレンダーから休日を削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L512) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーから休日を削除する.stree.txt)
-- [配送方法を一覧で非表示にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1106) — [GET 200 → PUT 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/配送方法を一覧で非表示にする.stree.txt)
+- [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1039)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)）
+- [マスタデータを選んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L888)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マスタデータを選んで更新する.stree.txt)）
+- [基本情報から一覧を経て支払方法へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L465)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)）
+- [支払方法を削除して一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L279)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法を削除して一覧に戻る.stree.txt)）
+- [更新した支払方法がもう一度表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L287)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した支払方法がもう一度表示される.stree.txt)）
+- [削除した配送方法が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L298)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した配送方法が一覧から消える.stree.txt)）
+- [削除した税率が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L484)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/削除した税率が一覧から消える.stree.txt)）
+- [営業日カレンダーに休日を追加する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L492)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーに休日を追加する.stree.txt)）
+- [営業日カレンダーの休日を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L502)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーの休日を更新する.stree.txt)）
+- [営業日カレンダーから休日を削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L512)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/営業日カレンダーから休日を削除する.stree.txt)）
+- [配送方法を一覧で非表示にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1106)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/配送方法を一覧で非表示にする.stree.txt)）
 - [作成した支払方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1751)
 - [作成した配送方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1759)
-- [存在しない支払方法で遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L333) — [GET 200 → GET 404](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/存在しない支払方法で遷移が止まる.stree.txt)
+- [存在しない支払方法で遷移が止まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L333)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/存在しない支払方法で遷移が止まる.stree.txt)）
 
 </details>
 
@@ -697,21 +1072,33 @@
 
 ### 管理者メンバーと権限を整える
 
-<sub><code>flow-admin-manage-staff</code></sub>
+管理者がメンバーを登録・更新し、権限を変える。
 
-- 概要: 管理者がメンバーを登録・更新し、権限を変える。
-- ALPS の図: [MemberList → AuthorityRole](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title)
-- テスト: [メンバー一覧から権限を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L773) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンバー一覧から権限を変える.stree.txt)
-- サンプル URL:
+- 終わりの状態: 権限が更新されている。
+- 確かめ方: 権限ページが表示される。
+- 図: [管理者メンバー一覧 → 権限ルール](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title "MemberList → AuthorityRole")
+
+テスト「[メンバー一覧から権限を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L773)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンバー一覧から権限を変える.stree.txt)）は、管理者メンバー一覧（`/admin/member-list`）から次の順に進む。
+
+1. 権限ルールを更新する（ログインID = shop-owner、権限 = 0、`POST 200`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-manage-staff`
+- rel: `doUpdateAuthorityRole`
+- Be の記録: `UpdateAuthorityRoleInput` → `AuthorityRoleUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/member-list#link=self:doUpdateAuthorityRole?loginId=shop-owner&authority=0&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [一覧からメンバーを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L781) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを更新する.stree.txt)
-- [一覧からメンバーを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L789) — [GET 200 → DELETE 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを削除する.stree.txt)
+- [一覧からメンバーを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L781)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを更新する.stree.txt)）
+- [一覧からメンバーを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L789)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを削除する.stree.txt)）
 
 </details>
 
@@ -719,20 +1106,34 @@
 
 ### デザインテンプレートを入れ替える
 
-<sub><code>flow-admin-change-design</code></sub>
+管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
 
-- 概要: 管理者がテンプレートを追加・取得し、使うものを選び、要らないものを削除する。
-- ALPS の図: [TemplateList](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title)
-- テスト: [テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L866) — [GET 200 → PUT 303 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)
-- サンプル URL:
+- 終わりの状態: テンプレート一覧に変更が反映されている。
+- 確かめ方: テンプレート一覧が表示される。
+- 図: [デザインテンプレート一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title "TemplateList")
+
+テスト「[テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L866)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)）は、デザインテンプレート一覧（`/admin/template/template-list`）から次の順に進む。
+
+1. テンプレートを選択する（テンプレートID = tp-default-sp、`PUT 303`）。ここで終わりの状態に着く ✓
+
+このあとテストは続けて、テンプレート追加を見てテンプレート追加に移る。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-change-design`
+- rel: `doSelectTemplate` → `goTemplateInstall`
+- Be の記録: `SelectTemplateInput` → `TemplateSelected`
+- テストが辿る URI:
 
   ```text
   page://self/admin/template/template-list#link=self:doSelectTemplate?templateId=tp-default-sp&csrfToken=fake-csrf-token-bemart-2026,self:goTemplateInstall
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [一覧からテンプレートを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L874) — [GET 200 → DELETE 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からテンプレートを削除する.stree.txt)
+- [一覧からテンプレートを削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L874)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からテンプレートを削除する.stree.txt)）
 - [テンプレートを追加すると、また追加フォームが開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1603)
 
 </details>
@@ -741,21 +1142,33 @@
 
 ### プラグインで機能を足す
 
-<sub><code>flow-admin-extend-with-plugin</code></sub>
+管理者がプラグインを入れて有効にし、要らなくなれば無効にして外す。
 
-- 概要: 管理者がプラグインを入れて有効にし、要らなくなれば無効にして外す。
-- ALPS の図: [PluginList → Plugin](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title)
-- テスト: [プラグインを有効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1138) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを有効にする.stree.txt)
-- サンプル URL:
+- 終わりの状態: プラグインの導入と有効・無効が反映されている。
+- 確かめ方: 操作の結果が表示される。
+- 図: [プラグイン一覧 → プラグイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title "PluginList → Plugin")
+
+テスト「[プラグインを有効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1138)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを有効にする.stree.txt)）は、プラグイン一覧（`/admin/plugin-list`）から次の順に進む。
+
+1. プラグインを有効化する（プラグインコード = Sample/DisabledPlugin、`POST 200`）。ここで終わりの状態に着く ✓
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-extend-with-plugin`
+- rel: `doEnablePlugin`
+- Be の記録: `EnablePluginInput` → `PluginEnabled`
+- テストが辿る URI:
 
   ```text
   page://self/admin/plugin-list#link=self:doEnablePlugin?pluginCode=Sample%2FDisabledPlugin&csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [プラグインを無効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1146) — [GET 200 → POST 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを無効にする.stree.txt)
-- [プラグインをアンインストールする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1154) — [GET 200 → DELETE 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインをアンインストールする.stree.txt)
+- [プラグインを無効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1146)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを無効にする.stree.txt)）
+- [プラグインをアンインストールする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1154)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインをアンインストールする.stree.txt)）
 
 </details>
 
@@ -763,21 +1176,36 @@
 
 ### 管理画面の守りを固める
 
-<sub><code>flow-admin-secure-shop</code></sub>
+管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
 
-- 概要: 管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
-- ALPS の図: [LoginHistoryList → Security](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title)
-- テスト: [ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L797) — [GET 200 → GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)
-- サンプル URL:
+- 終わりの状態: セキュリティ設定が保存されている。
+- 確かめ方: セキュリティページに設定が出る。
+- 図: [ログイン履歴一覧 → セキュリティ設定](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title "LoginHistoryList → Security")
+
+テスト「[ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L797)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）は、ログイン履歴一覧（`/admin/login-history`）から次の順に進む。
+
+1. セキュリティ設定を見る
+2. セキュリティ設定を更新する（`PUT 303` でセキュリティ設定に移る）
+
+この行は終わりの状態の画面（セキュリティ設定）まで進むが、始まり（二要素認証設定、`/admin/two-factor-auth-set`）から入らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-secure-shop`
+- rel: `goSecurity` → `doUpdateSecurity`
+- Be の記録: `UpdateSecurityInput` → `SecuritySettingsUpdated`
+- テストが辿る URI:
 
   ```text
   page://self/admin/login-history#link=self:goSecurity,self:doUpdateSecurity?csrfToken=fake-csrf-token-bemart-2026
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [管理画面トップからログイン履歴へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L972) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからログイン履歴へ進む.stree.txt)
-- [権限からログイン履歴へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1077) — [GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/権限からログイン履歴へ進む.stree.txt)
+- [管理画面トップからログイン履歴へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L972)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからログイン履歴へ進む.stree.txt)）
+- [権限からログイン履歴へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1077)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/権限からログイン履歴へ進む.stree.txt)）
 
 </details>
 
@@ -785,21 +1213,35 @@
 
 ### 店を一時停止して作業する
 
-<sub><code>flow-admin-maintain-site</code></sub>
+管理者がキャッシュを消し、メンテナンスモードを切り替える。
 
-- 概要: 管理者がキャッシュを消し、メンテナンスモードを切り替える。
-- ALPS の図: [ContentCache → Maintenance](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title)
-- テスト: [キャッシュ管理からメンテナンスとシステム情報へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1063) — [GET 200 → GET 200 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)
-- サンプル URL:
+- 終わりの状態: メンテナンスモードが切り替わっている。
+- 確かめ方: メンテナンスページに状態が出る。
+- 図: [キャッシュ管理 → メンテナンス管理](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title "ContentCache → Maintenance")
+
+テスト「[キャッシュ管理からメンテナンスとシステム情報へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1063)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)）は、キャッシュ管理（`/admin/content/cache`）から次の順に進む。
+
+1. メンテナンス管理を見る
+2. システム情報を見る
+
+この行は終わりの状態の画面（メンテナンス管理）まで進むが、始まりから入ったあと、終わりの画面に着くまでに状態を変える遷移を通らないので、始まりから終わりまで通す行には数えない。
+
+<details markdown="1"><summary>テストの詳細</summary>
+
+- タグ: `flow-admin-maintain-site`
+- rel: `goMaintenance` → `goSystemInfo`
+- テストが辿る URI:
 
   ```text
   page://self/admin/content/cache#link=self:goMaintenance,self:goSystemInfo
   ```
 
+</details>
+
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [メンテナンスモードを有効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L805) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンテナンスモードを有効にする.stree.txt)
-- [キャッシュを消す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L813) — [GET 200 → PUT 303 → GET 200](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消す.stree.txt)
+- [メンテナンスモードを有効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L805)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンテナンスモードを有効にする.stree.txt)）
+- [キャッシュを消す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L813)（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消す.stree.txt)）
 
 </details>
 
