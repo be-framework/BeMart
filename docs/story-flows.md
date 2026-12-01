@@ -94,12 +94,12 @@
 - 確かめ方: 購入完了ページに注文番号が出る。
 - 図: [マイページ（注文履歴一覧） → カート → 購入手続き入口 → 注文確認 → 注文完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title "Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete")
 
-テスト「[注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1483)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧）（`/mypage`）から次の順に進む。
+テスト「[注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1483)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. カートを見る
 2. 購入手続き入口へ進む
-3. 注文内容を確認する（仮注文ID = aceface0000000000000000000000000000a11ce、`payment` = 2、`POST 200`）
-4. 注文を確定する（仮注文ID = aceface0000000000000000000000000000a11ce、`POST 201`）。ここで終わりの状態に着く ✓
+3. 注文内容を確認する（仮注文ID = aceface00000…、`payment` = 2、`POST 200`）
+4. 注文を確定する（仮注文ID = aceface00000…、`POST 201`）。ここで終わりの状態に着く ✓
 
 <details markdown="1"><summary>テストの詳細</summary>
 
@@ -143,7 +143,7 @@
 テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
 
 1. カートに追加する（商品コード = sample-001、数量 = 1、`POST 201`）
-2. 購入手続き入口へ進む（`GET 303`）
+2. 購入手続き入口へ進む（`GET 303` で購入ログインに移る）
 3. 非会員購入情報入力へ進む
 
 この行は終わりの状態（注文完了）まで着かない。
@@ -254,7 +254,7 @@
 - 確かめ方: 会員情報変更の完了ページが表示される。
 - 図: [マイページ（注文履歴一覧） → 会員情報変更 → 会員情報変更完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "Mypage → MypageChange → MypageChangeComplete")
 
-テスト「[会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1347)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧）（`/mypage`）から次の順に進む。
+テスト「[会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1347)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. 会員情報変更画面を見る
 2. 会員情報を更新する（メールアドレス = alice@example.com、姓 = 山田、名 = アリス、セイ = ヤマダ、メイ = アリス、電話番号 = 0312345678、郵便番号 = 1500001、都道府県 = 13、市区町村 = 渋谷区、番地・建物名 = 神南1-1、`POST 200`）
@@ -287,8 +287,8 @@
 
 テスト「[お届け先一覧でお届け先を更新して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1415)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)）は、配送先住所一覧（`/mypage/address-list`）から次の順に進む。
 
-1. 配送先を更新する（配送先住所ID = addr00000000000000000000000000a1、市区町村 = 港区、`PUT 303`）
-2. 配送先を削除する（配送先住所ID = addr00000000000000000000000000a1、`DELETE 303`）
+1. 配送先を更新する（配送先住所ID = addr00000000…、市区町村 = 港区、`PUT 303` で配送先住所一覧に移る）
+2. 配送先を削除する（配送先住所ID = addr00000000…、`DELETE 303` で配送先住所一覧に移る）
 
 この行は終わりの状態（配送先住所一覧）まで着かない。
 
@@ -322,11 +322,11 @@
 - 確かめ方: お気に入り一覧に商品が出る。
 - 図: [マイページ（注文履歴一覧） → お気に入り商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "Mypage → CustomerFavoriteProductList")
 
-テスト「[お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1361)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）は、マイページ（注文履歴一覧）（`/mypage`）から次の順に進む。
+テスト「[お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1361)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. お気に入り一覧を見る
 2. お気に入りに追加する（商品コード = sample-001、`POST 201`）
-3. お気に入りから削除する（商品コード = sample-001、`DELETE 303`）
+3. お気に入りから削除する（商品コード = sample-001、`DELETE 303` でお気に入り商品一覧に移る）
 
 この行は終わりの状態（お気に入り商品一覧）まで着かない。
 
@@ -361,7 +361,7 @@
 
 テスト「[過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1300)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
 
-1. 再注文する（注文番号 = past0000000000000000000000000001、`POST 201`）
+1. 再注文する（注文番号 = past00000000…、`POST 201`）
 
 この行は終わりの状態（カート）まで着かない。
 
@@ -394,7 +394,7 @@
 - 確かめ方: 退会完了ページが表示される。
 - 図: [マイページ（注文履歴一覧） → 退会 → 退会実行確認 → 退会完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete")
 
-テスト「[退会を確認して完了する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1369)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧）（`/mypage`）から次の順に進む。
+テスト「[退会を確認して完了する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1369)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. 退会画面を見る
 2. 退会実行確認を見る
@@ -467,7 +467,7 @@
 
 テスト「[管理者がログインし、2 段階認証を求められる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L731)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
 
-1. 管理者ログインする（ログインID = test-admin、`POST 303`）
+1. 管理者ログインする（ログインID = test-admin、`POST 303` で二要素認証に移る）
 
 この行は終わりの状態（管理画面トップ）まで着かない。
 
@@ -635,7 +635,7 @@
 テスト「[商品一覧から商品 CSV へ進み、商品をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1130)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
 
 1. 商品CSVをエクスポートする
-2. 商品CSVをインポートする（`csv` = productCode,productName,price02、`POST 303`）。ここで終わりの状態に着く ✓
+2. 商品CSVをインポートする（`csv` = productCode,…、`POST 303`）。ここで終わりの状態に着く ✓
 
 <details markdown="1"><summary>テストの詳細</summary>
 
@@ -679,10 +679,10 @@
 
 テスト「[受注を一覧から選んで編集し、ステータスを変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1181)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
-1. 受注詳細を見る（注文番号 = past0000000000000000000000000001）
-2. 受注を更新する（注文番号 = past0000000000000000000000000001、値引き額 = 100、`PUT 200`）。ここで終わりの状態に着く ✓
+1. 受注詳細を見る（注文番号 = past00000000…）
+2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）。ここで終わりの状態に着く ✓
 
-このあとテストは続けて、受注ステータスを変更して（注文番号 = past0000000000000000000000000001、受注ステータス = 5、`POST 200`）受注に移る。
+このあとテストは続けて、受注ステータスを変更して（注文番号 = past00000000…、受注ステータス = 5、`POST 200`）受注に移る。
 
 <details markdown="1"><summary>テストの詳細</summary>
 
@@ -719,8 +719,8 @@
 
 テスト「[受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
-1. 受注編集を見る（注文番号 = past0000000000000000000000000001）
-2. 受注を更新する（注文番号 = past0000000000000000000000000001、値引き額 = 100、`PUT 200`）
+1. 受注編集を見る（注文番号 = past00000000…）
+2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）
 
 この行は終わりの状態（受注）まで着かない。
 
@@ -755,10 +755,10 @@
 
 テスト「[送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)）は、受注（`/admin/order`）から次の順に進む。
 
-1. 伝票番号を更新する（注文番号 = past0000000000000000000000000001、追跡番号 = TRK0001、`PUT 200`）
-2. 受注メール作成を見る（注文番号 = past0000000000000000000000000001）
-3. 受注メール確認を見る（注文番号 = past0000000000000000000000000001）
-4. 受注メールを送信する（注文番号 = past0000000000000000000000000001、`POST 200`）。ここで終わりの状態に着く ✓
+1. 伝票番号を更新する（注文番号 = past00000000…、追跡番号 = TRK0001、`PUT 200`）
+2. 受注メール作成を見る（注文番号 = past00000000…）
+3. 受注メール確認を見る（注文番号 = past00000000…）
+4. 受注メールを送信する（注文番号 = past00000000…、`POST 200`）。ここで終わりの状態に着く ✓
 
 このあとテストは[データを CSV で出し入れする](#flow-admin-exchange-csv)に入り、受注CSVをエクスポートして受注CSVに移る。
 
@@ -831,7 +831,7 @@
 
 テスト「[作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1775)」は、会員一覧（`/admin/customer-list`）から次の順に進む。
 
-1. 会員を作成する（メールアドレス = story-customer@example.com、パスワード = Story-pass-2026、姓 = 管理、名 = 顧客、セイ = カンリ、メイ = コキャク、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 管理1-1）。ここで終わりの状態に着く ✓
+1. 会員を作成する（メールアドレス = story-custom…、パスワード = Story-pass-2026、姓 = 管理、名 = 顧客、セイ = カンリ、メイ = コキャク、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 管理1-1）。ここで終わりの状態に着く ✓
 
 <details markdown="1"><summary>テストの詳細</summary>
 
@@ -1185,7 +1185,7 @@
 テスト「[ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L797)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）は、ログイン履歴一覧（`/admin/login-history`）から次の順に進む。
 
 1. セキュリティ設定を見る
-2. セキュリティ設定を更新する（`PUT 303`）
+2. セキュリティ設定を更新する（`PUT 303` でセキュリティ設定に移る）
 
 この行は終わりの状態（セキュリティ設定）まで着かない。
 

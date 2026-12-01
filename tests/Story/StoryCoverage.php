@@ -43,7 +43,9 @@ use function is_string;
 use function json_decode;
 use function ksort;
 use function ltrim;
+use function mb_strlen;
 use function mb_strtolower;
+use function mb_substr;
 use function method_exists;
 use function preg_match;
 use function preg_match_all;
@@ -97,6 +99,9 @@ final class StoryCoverage
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
     private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
+    /** A step shows a value longer than VALUE_LIMIT characters as its first VALUE_HEAD and `…`; the URI block keeps it whole */
+    private const VALUE_LIMIT = 24;
+    private const VALUE_HEAD = 12;
 
     /** @var array<string, list<string>> user-story tags by transition id */
     private array $transitions = [];
@@ -646,14 +651,18 @@ final class StoryCoverage
         $reachedSteps = array_map(static fn (array $step): array => [$step['rel'], $step['path']], array_filter($steps, static fn (array $step): bool => $step['reached']));
         $goal = $walked ? $this->goalStep($uri, $reachedSteps, $flow) : null;
         [$row, $record] = $this->rowAndGolden($representative, $lineOf);
-        $opening = sprintf('テスト「%s」%sは、%s（`%s`）', $row, $record, $this->title($states[0]), $this->pathOf($uri));
+        $start = $this->title($states[0]);
+        $page = '`' . $this->pathOf($uri) . '`';
+        // A title that ends in its own note takes the path into it: マイページ（注文履歴一覧、`/mypage`）
+        $at = str_ends_with($start, '）') ? mb_substr($start, 0, -1) . '、' . $page . '）' : $start . '（' . $page . '）';
+        $opening = sprintf('テスト「%s」%sは、%s', $row, $record, $at);
         $lines[] = '';
         if ($steps === []) {
             $lines[] = $opening . 'を開く。';
         } else {
             $lines = [...$lines, $opening . 'から次の順に進む。', ''];
             foreach ($goal === null ? $steps : array_slice($steps, 0, $goal + 1) as $i => $step) {
-                $lines[] = sprintf('%d. %s%s%s', $i + 1, $this->title($step['rel']), $this->stepNotes($step), $i === $goal ? '。ここで終わりの状態に着く ✓' : '');
+                $lines[] = sprintf('%d. %s%s%s', $i + 1, $this->title($step['rel']), $this->stepNotes($step, $i !== $goal), $i === $goal ? '。ここで終わりの状態に着く ✓' : '');
             }
         }
 
@@ -700,8 +709,12 @@ final class StoryCoverage
         $into = $next === []
             ? '続けて、'
             : implode('と', array_map(fn (string $tag): string => sprintf('[%s](#%s)', $this->userStories()[$tag]['title'] ?? $tag, $tag), $next)) . 'に入り、';
-        $done = array_map(fn (array $step): string => self::conjunctive($this->title($step['rel'])) . $this->stepNotes($step), $rest);
         $last = $rest[array_key_last($rest)];
+        $done = array_map(
+            fn (array $step, int $i): string => self::conjunctive($this->title($step['rel'])) . $this->stepNotes($step, $i !== array_key_last($rest)),
+            $rest,
+            array_keys($rest),
+        );
         $end = $last['reached'] ? $this->title($this->landedState($last['rel'], $last['path'])) . 'に移る' : '、そこで止まる';
 
         return 'このあとテストは' . $into . implode('、', $done) . $end . '。';
@@ -740,22 +753,28 @@ final class StoryCoverage
     }
 
     /**
-     * 遷移の括弧書き: 送った値（名前は ALPS の title、なければ id。CSRF トークンと伏せた値は除く）と、状態を変える遷移か 200 で
-     * なかったリクエストの method と code。書くことがなければ空。
+     * 遷移の括弧書き: 送った値（名前は ALPS の title、なければ id。CSRF トークンと伏せた値は除く。長い値は頭だけ）と、状態を変える
+     * 遷移か 200 でなかったリクエストの method と code。3xx で着いた先は、`$sayLanding` のときその状態の title で添える。
+     * 書くことがなければ空。
      *
      * @param Step $step
      */
-    private function stepNotes(array $step): string
+    private function stepNotes(array $step, bool $sayLanding): string
     {
         $notes = [];
         foreach ($step['params'] as $key => $value) {
             if ($key !== 'csrfToken' && $value !== '[FILTERED]') {
-                $notes[] = sprintf('%s = %s', $this->titles[$key] ?? '`' . $key . '`', $value);
+                // One line per step: a value that spans lines (a CSV body) would break the list item
+                $value = (string) preg_replace('/\s*\R\s*/u', ' ', $value);
+                $shown = mb_strlen($value) > self::VALUE_LIMIT ? mb_substr($value, 0, self::VALUE_HEAD) . '…' : $value;
+                $notes[] = sprintf('%s = %s', $this->titles[$key] ?? '`' . $key . '`', $shown);
             }
         }
 
         if ($step['method'] !== null && (in_array($step['rel'], $this->changes, true) || $step['code'] !== 200)) {
-            $notes[] = sprintf('`%s %s`', $step['method'], $step['code'] ?? '—');
+            $status = sprintf('`%s %s`', $step['method'], $step['code'] ?? '—');
+            $redirected = $step['code'] !== null && $step['code'] >= 300 && $step['code'] < 400 && $step['reached'];
+            $notes[] = $sayLanding && $redirected ? sprintf('%s で%sに移る', $status, $this->title($this->landedState($step['rel'], $step['path']))) : $status;
         }
 
         return $notes === [] ? '' : '（' . implode('、', $notes) . '）';
