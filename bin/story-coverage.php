@@ -47,6 +47,12 @@ foreach (array_filter($coverage->drift()) as $kind => $items) {
     $failed = true;
 }
 
+$unwalked = $coverage->pendingMismatch();
+if ($unwalked !== []) {
+    fwrite(STDERR, sprintf("the stories walked end to end and the pending marks of the stories disagree: %s\n", implode('; ', $unwalked)));
+    $failed = true;
+}
+
 $vocabulary = $coverage->vocabularyMismatch();
 if ($vocabulary !== []) {
     fwrite(STDERR, sprintf("the tag vocabulary and alps.json disagree: %s\n", implode('; ', $vocabulary)));

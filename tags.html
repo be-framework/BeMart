@@ -32,6 +32,7 @@
       <dd>会員登録をしない客が、お届け先を入力して注文する。カートの中身を直してから注文できる。
         <p data-role="goal">注文が確定している。</p>
         <p data-role="evidence">購入完了ページに注文番号が出る。</p>
+        <p data-role="pending">doSubmitNonMember の Location（/shopping?preOrderId=…）が、非会員ではさらにログインへ 303 する。リンクは Location を 1 つしか辿らないので、確認と確定に進めない。</p>
       </dd>
       <dt id="flow-customer-register" data-actor="customer" data-spans="feature-account feature-browse feature-register" data-start="Top" data-start-uri="/" data-goal="CustomerRegistrationComplete">会員になる</dt>
       <dd>客が会員登録をし、メールのリンクで本登録する。
@@ -42,11 +43,13 @@
       <dd>会員がログインし、終わればログアウトする。
         <p data-role="goal">ログインしている。</p>
         <p data-role="evidence">マイページが表示される。</p>
+        <p data-role="pending">ログインは成功して /mypage へ 303 するが、リンクを辿るテストにログインのセッションが残らず、Location の GET /mypage が UnauthenticatedException になる。</p>
       </dd>
       <dt id="flow-customer-reset-password" data-actor="customer" data-spans="feature-account" data-start="Login" data-start-uri="/login" data-goal="PasswordReset">パスワードを再発行する</dt>
       <dd>会員が忘れたパスワードを新しくする。
         <p data-role="goal">新しいパスワードが登録されている。</p>
         <p data-role="evidence">パスワード再設定の完了が表示され、ログインへのリンクが出る。</p>
+        <p data-role="pending">パスワード再発行の依頼（ForgotPassword の POST）が宣言するリンクは goLogin だけ。doResetPassword は ForgotComplete と Reset が宣言し、Reset はメールのリンクで開くので、ログインから続けて辿れない。</p>
       </dd>
       <dt id="flow-customer-change-profile" data-actor="customer" data-spans="feature-account" data-start="Mypage" data-start-uri="/mypage" data-goal="MypageChangeComplete">登録情報を変える</dt>
       <dd>会員が自分の登録情報を変える。
@@ -67,6 +70,7 @@
       <dd>会員が過去の注文の商品をカートに入れ直す。
         <p data-role="goal">過去の注文の商品がカートに入っている。</p>
         <p data-role="evidence">カートに商品が出る。</p>
+        <p data-role="pending">注文履歴を持つ会員にプロフィールがなく、始まりの /mypage が UnauthenticatedException になる。</p>
       </dd>
       <dt id="flow-customer-withdraw" data-actor="customer" data-spans="feature-account" data-start="Mypage" data-start-uri="/mypage" data-goal="MypageWithdrawComplete">退会する</dt>
       <dd>会員が退会する。
@@ -85,6 +89,7 @@
       <dd>管理者が 2 段階認証を含めてログインし、作業が終わればログアウトする。
         <p data-role="goal">管理画面にログインしている。</p>
         <p data-role="evidence">管理画面トップが表示される。</p>
+        <p data-role="pending">2 段階認証の確認には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。</p>
       </dd>
       <dt id="flow-admin-publish-product" data-actor="admin" data-spans="feature-admin-catalog" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="Product">商品を登録して売り場に出す</dt>
       <dd>管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
@@ -95,6 +100,7 @@
       <dd>管理者が規格と規格分類を作り、商品の規格を登録する。
         <p data-role="goal">商品に規格が登録されている。</p>
         <p data-role="evidence">商品規格ページに規格が出る。</p>
+        <p data-role="pending">規格名一覧と規格分類一覧から商品の側へのリンクがなく、商品の側から規格名一覧へ戻るリンクもないので、始まりから商品規格に進めない。商品から規格設定へは goProductClass で進める。</p>
       </dd>
       <dt id="flow-admin-organize-catalog" data-actor="admin" data-spans="feature-admin-catalog feature-admin-shop feature-admin-system" data-start="CategoryList" data-start-uri="/admin/category/category-list" data-goal="Category">商品の分類を整える</dt>
       <dd>管理者がカテゴリ、タグ、規格、規格分類を作り、直し、並べ替え、削除する。マスタデータの名前も整える。
@@ -115,6 +121,7 @@
       <dd>管理者が客に代わって受注を登録する。
         <p data-role="goal">受注が登録されている。</p>
         <p data-role="evidence">受注ページに登録した受注が出る。</p>
+        <p data-role="pending">Fake の受注は保存されず、作成の応答が指す受注の取得が OrderNotFoundException になる。MySQL では、テスト用データベースに会員と商品の行がなく、fk_order_customer（1452）で失敗する。</p>
       </dd>
       <dt id="flow-admin-mail-customer" data-actor="admin" data-spans="feature-admin-mail feature-admin-order" data-start="Order" data-start-uri="/admin/order" data-goal="MailHistory">受注について客にメールを送る</dt>
       <dd>管理者が受注のメールを作り、確認して送る。
@@ -125,6 +132,7 @@
       <dd>管理者が出荷の結果を CSV で取り込む。
         <p data-role="goal">出荷の結果が取り込まれている。</p>
         <p data-role="evidence">出荷 CSV の取り込み結果が表示される。</p>
+        <p data-role="pending">始まりの受注一覧が受注 CSV・出荷 CSV へのリンクを宣言しない（HTML には rel のないリンクがある）。出荷 CSV からの取り込みはあるが、受注一覧から入る行を作れない。</p>
       </dd>
       <dt id="flow-admin-manage-customer" data-actor="admin" data-spans="feature-admin-customer" data-start="CustomerList" data-start-uri="/admin/customer-list" data-goal="Customer">会員を登録・修正する</dt>
       <dd>管理者が会員を登録し、登録情報とお届け先を直す。要らなくなった会員は削除する。
@@ -175,6 +183,7 @@
       <dd>管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
         <p data-role="goal">セキュリティ設定が保存されている。</p>
         <p data-role="evidence">セキュリティページに設定が出る。</p>
+        <p data-role="pending">2 段階認証の設定（doSetTwoFactorAuth）には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。</p>
       </dd>
       <dt id="flow-admin-maintain-site" data-actor="admin" data-spans="feature-admin-system" data-start="ContentCache" data-start-uri="/admin/content/cache" data-goal="Maintenance">店を一時停止して作業する</dt>
       <dd>管理者がキャッシュを消し、メンテナンスモードを切り替える。
