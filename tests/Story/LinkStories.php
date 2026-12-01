@@ -783,6 +783,28 @@ final class LinkStories
                 [],
                 'flow-admin-sign-in',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%80%812%20%E6%AE%B5%E9%9A%8E%E8%AA%8D%E8%A8%BC%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%81%A6%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%AB%E7%9D%80%E3%81%8F
+            '管理者がログインし、2 段階認証を確かめて管理画面トップに着く' => [
+                uri_template('page://self/admin/login#link=self:doAdminLogin{?login*},self:doVerifyTwoFactorAuth{?verify*}', [
+                    'login' => self::form(['loginId' => 'test-admin', 'password' => 'local-dev-admin-password']),
+                    'verify' => self::form(['deviceToken' => '123456']),
+                ]),
+                Code::OK,
+                '/admin/index',
+                [],
+                'flow-admin-sign-in',
+            ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title&title=2%20%E6%AE%B5%E9%9A%8E%E8%AA%8D%E8%A8%BC%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%97%E3%80%81%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E5%B1%A5%E6%AD%B4%E3%81%8B%E3%82%89%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E8%A8%AD%E5%AE%9A%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B
+            '2 段階認証を設定し、ログイン履歴からセキュリティ設定を更新する' => [
+                uri_template('page://self/admin/two-factor-auth-set#link=self:doSetTwoFactorAuth{?device*},self:goLoginHistoryList,self:goSecurity,self:doUpdateSecurity{?form*}', [
+                    'device' => self::form(['deviceToken' => '123456']),
+                    'form' => self::form([]),
+                ]),
+                Code::OK,
+                '/admin/security',
+                [],
+                'flow-admin-secure-shop',
+            ],
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E3%83%AD%E3%82%B0%E3%82%A2%E3%82%A6%E3%83%88%E3%81%99%E3%82%8B
             '管理者が管理画面トップからログアウトする' => [
                 uri_template('page://self/admin/index#link=self:doAdminLogout{?form*}', ['form' => self::form([])]),
