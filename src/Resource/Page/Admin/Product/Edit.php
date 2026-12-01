@@ -62,6 +62,7 @@ class Edit extends ResourceObject
     #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product', method: 'put')]
     #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product', method: 'delete')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
+    #[Link(rel: 'goProductClass', href: 'page://self/admin/product/product-class{?productCode}')]
     public function onGet(string $productCode = ''): static
     {
         if ($this->adminSession->adminId === null) {

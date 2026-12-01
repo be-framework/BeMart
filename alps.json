@@ -347,6 +347,7 @@
           {"href": "#doAddFavorite"},
           {"href": "#doRemoveFavorite"},
           {"href": "#goCategory"},
+          {"href": "#goProductClass"},
           {"href": "#doCreateProduct"},
           {"href": "#doUpdateProduct"},
           {"href": "#doDeleteProduct"}
@@ -1632,7 +1633,7 @@
         "doc": {"value": "商品マスタを複製する。基本情報・規格（ProductClass）・画像を新規 Product として複製。タイトルは「(コピー) 」プレフィクス付き。"},
         "descriptor": [{"href": "#productCode"}, {"href": "#newProductCode"}]},
       {"id": "goProductClass", "title": "商品規格編集を見る", "type": "safe", "rt": "#ProductClass",
-        "tag": "catalog actor-admin src-router feature-admin-catalog",
+        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-define-variations",
         "doc": {"value": "商品規格（バリエーション）の登録フォームを表示する（管理画面）。"}},
       {"id": "doRegisterProductClass", "title": "商品規格を登録する", "type": "unsafe", "rt": "#ProductClass",
         "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-define-variations",
