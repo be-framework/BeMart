@@ -8,12 +8,40 @@ use Normalizer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function array_filter;
 use function basename;
+use function bin2hex;
+use function dirname;
+use function file_get_contents;
+use function file_put_contents;
 use function implode;
+use function mkdir;
+use function preg_replace;
+use function random_bytes;
+use function rmdir;
+use function symlink;
+use function sys_get_temp_dir;
+use function unlink;
 use function sprintf;
 
 class StoryCoverageTest extends TestCase
 {
+    /** @var list<string> */
+    private array $copies = [];
+
+    protected function tearDown(): void
+    {
+        foreach ($this->copies as $copy) {
+            foreach (['alps.json', 'src', 'tests/Story'] as $path) {
+                unlink($copy . '/' . $path);
+            }
+
+            unlink($copy . '/tags.html');
+            rmdir($copy . '/tests');
+            rmdir($copy);
+        }
+    }
+
     public function testTheFlowTagsOfTheStoriesAndAlpsAgree(): void
     {
         $this->assertSame(
@@ -26,6 +54,57 @@ class StoryCoverageTest extends TestCase
     public function testTheVocabularyDefinesEveryTagOfAlps(): void
     {
         $this->assertSame([], StoryCoverage::forRepository()->vocabularyMismatch(), 'Make tags.html define exactly the tags of alps.json, put every state-changing transition in a story, and give each story a start, goal and start page that exist.');
+    }
+
+    public function testEveryStoryIsWalkedFromItsStartToItsGoalOrMarkedPending(): void
+    {
+        $this->assertSame([], StoryCoverage::forRepository()->pendingMismatch());
+    }
+
+    public function testAStoryWithoutARowAndWithoutAPendingMarkIsMismatched(): void
+    {
+        $coverage = $this->withVocabulary(static fn (string $html): string => (string) preg_replace('/\s*<p data-role="pending">[^<]*<\/p>(?=(?:(?!<dt).)*?<\/dd>)/su', '', $html, 1));
+
+        $mismatch = $coverage->pendingMismatch();
+        $this->assertCount(1, $mismatch);
+        $this->assertStringContainsString('has no row that walks it', $mismatch[0]);
+    }
+
+    public function testAPendingStoryThatARowWalksIsMismatched(): void
+    {
+        $coverage = $this->withVocabulary(static fn (string $html): string => (string) preg_replace('/(<dt id="flow-customer-find-product".*?<p data-role="evidence">[^<]*<\/p>)/su', '$1<p data-role="pending">理由</p>', $html, 1));
+
+        $this->assertSame(
+            ['flow-customer-find-product is marked pending in tags.html but "客が一覧で商品を見つけてカートに入れる" walks it; remove the mark'],
+            $coverage->pendingMismatch(),
+        );
+    }
+
+    public function testThePendingReasonIsInTheFlowTable(): void
+    {
+        $coverage = StoryCoverage::forRepository();
+        $pending = array_filter($coverage->userStories(), static fn (array $story): bool => $story['pending'] !== '');
+
+        $this->assertNotSame([], $pending);
+        foreach ($pending as $story) {
+            $this->assertStringContainsString('- 保留: ' . $story['pending'], $coverage->flowsMarkdown());
+        }
+    }
+
+    /** A copy of the repository whose tags.html is changed; the rest is linked, so rows and goldens stay the ones under test */
+    private function withVocabulary(callable $change): StoryCoverage
+    {
+        $root = dirname(__DIR__, 2);
+        $copy = sys_get_temp_dir() . '/story-coverage-' . bin2hex(random_bytes(4));
+        mkdir($copy . '/tests', 0777, true);
+        $this->copies[] = $copy;
+        foreach (['alps.json', 'src', 'tests/Story'] as $path) {
+            symlink($root . '/' . $path, $copy . '/' . $path);
+        }
+
+        file_put_contents($copy . '/tags.html', $change((string) file_get_contents($root . '/tags.html')));
+
+        return new StoryCoverage($copy);
     }
 
     public function testTheFlowTableIsCurrent(): void

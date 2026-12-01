@@ -79,6 +79,8 @@ composer story:flows       # docs/story-flows.md と、行の上の図のリン�
 
 状態は `alps.json` の遷移の `rt` で読む。ストーリーのタグを付けた遷移のうち、どれだけを行が辿ったかの割合は補助に残す。
 
+通す行がないストーリーは `composer cs`（`cs:story`）と `StoryCoverageTest` が失敗にする。通す行を書けないものだけ、`tags.html` の `<dd>` に `<p data-role="pending">理由</p>` を置いて保留にできる。理由は事実（欠けているリンクや画面、扱えない Fake）で書き、`docs/story-flows.md` のそのストーリーの節に出る。保留のストーリーを通す行が書けるようになったら、印を消すまで失敗する。
+
 ## 書けないとき
 
 | 起きたこと | 意味 | 対応 |

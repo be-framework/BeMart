@@ -6,28 +6,28 @@
 
 - [商品を見つける](#flow-customer-find-product) ✓
 - [会員が買い物を終える](#flow-customer-purchase) ✓
-- [会員でない客が買い物を終える](#flow-customer-guest-purchase) —
+- [会員でない客が買い物を終える](#flow-customer-guest-purchase) 保留
 - [会員になる](#flow-customer-register) ✓
-- [ログインする](#flow-customer-sign-in) —
-- [パスワードを再発行する](#flow-customer-reset-password) —
+- [ログインする](#flow-customer-sign-in) 保留
+- [パスワードを再発行する](#flow-customer-reset-password) 保留
 - [登録情報を変える](#flow-customer-change-profile) ✓
 - [お届け先を管理する](#flow-customer-manage-address) ✓
 - [気になる商品を取っておく](#flow-customer-favorite) ✓
-- [前と同じものを買い直す](#flow-customer-reorder) —
+- [前と同じものを買い直す](#flow-customer-reorder) 保留
 - [退会する](#flow-customer-withdraw) ✓
 - [問い合わせる](#flow-customer-inquiry) ✓
 
 ## 管理者
 
-- [管理画面にログインする](#flow-admin-sign-in) —
+- [管理画面にログインする](#flow-admin-sign-in) 保留
 - [商品を登録して売り場に出す](#flow-admin-publish-product) ✓
-- [規格を作り商品に割り当てる](#flow-admin-define-variations) —
+- [規格を作り商品に割り当てる](#flow-admin-define-variations) 保留
 - [商品の分類を整える](#flow-admin-organize-catalog) ✓
 - [データを CSV で出し入れする](#flow-admin-exchange-csv) ✓
 - [受注を処理して出荷を知らせる](#flow-admin-fulfill-order) ✓
-- [電話などの注文を代わりに登録する](#flow-admin-create-order) —
+- [電話などの注文を代わりに登録する](#flow-admin-create-order) 保留
 - [受注について客にメールを送る](#flow-admin-mail-customer) ✓
-- [出荷結果を CSV で取り込む](#flow-admin-import-shipping) —
+- [出荷結果を CSV で取り込む](#flow-admin-import-shipping) 保留
 - [会員を登録・修正する](#flow-admin-manage-customer) ✓
 - [お知らせを出す](#flow-admin-publish-news) ✓
 - [ページを作って画面に配置する](#flow-admin-publish-page) ✓
@@ -37,7 +37,7 @@
 - [管理者メンバーと権限を整える](#flow-admin-manage-staff) ✓
 - [デザインテンプレートを入れ替える](#flow-admin-change-design) ✓
 - [プラグインで機能を足す](#flow-admin-extend-with-plugin) ✓
-- [管理画面の守りを固める](#flow-admin-secure-shop) —
+- [管理画面の守りを固める](#flow-admin-secure-shop) 保留
 - [店を一時停止して作業する](#flow-admin-maintain-site) ✓
 
 ## お客さまのストーリー
@@ -134,6 +134,7 @@
 
 - 終わりの状態: 注文が確定している。
 - 確かめ方: 購入完了ページに注文番号が出る。
+- 保留: doSubmitNonMember の Location（/shopping?preOrderId=…）が、非会員ではさらにログインへ 303 する。リンクは Location を 1 つしか辿らないので、確認と確定に進めない。
 - 遷移図: [カート → 購入ログイン → 非会員購入情報入力](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "Cart → ShoppingLogin → ShoppingNonMember")
 
 テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
@@ -206,6 +207,7 @@
 
 - 終わりの状態: ログインしている。
 - 確かめ方: マイページが表示される。
+- 保留: ログインは成功して /mypage へ 303 するが、リンクを辿るテストにログインのセッションが残らず、Location の GET /mypage が UnauthenticatedException になる。
 - 遷移図: [遷移図を開く](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
 
 このストーリーを辿るテストの行はない。
@@ -218,6 +220,7 @@
 
 - 終わりの状態: 新しいパスワードが登録されている。
 - 確かめ方: パスワード再設定の完了が表示され、ログインへのリンクが出る。
+- 保留: パスワード再発行の依頼（ForgotPassword の POST）が宣言するリンクは goLogin だけ。doResetPassword は ForgotComplete と Reset が宣言し、Reset はメールのリンクで開くので、ログインから続けて辿れない。
 - 遷移図: [ログイン → パスワード再発行依頼 → ログイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "Login → PasswordResetRequest → Login")
 
 テスト「[ログイン画面からパスワードの再発行を依頼する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L136)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)）は、ログイン（`/login`）から次の順に進む。
@@ -349,6 +352,7 @@
 
 - 終わりの状態: 過去の注文の商品がカートに入っている。
 - 確かめ方: カートに商品が出る。
+- 保留: 注文履歴を持つ会員にプロフィールがなく、始まりの /mypage が UnauthenticatedException になる。
 - 遷移図: [注文履歴詳細 → カート](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "MypageHistory → Cart")
 
 テスト「[過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1354)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
@@ -455,6 +459,7 @@
 
 - 終わりの状態: 管理画面にログインしている。
 - 確かめ方: 管理画面トップが表示される。
+- 保留: 2 段階認証の確認には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。
 - 遷移図: [管理画面ログイン → 二要素認証](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "AdminLogin → TwoFactorAuth")
 
 テスト「[管理者がログインし、2 段階認証を求められる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L777)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
@@ -532,6 +537,7 @@
 
 - 終わりの状態: 商品に規格が登録されている。
 - 確かめ方: 商品規格ページに規格が出る。
+- 保留: 始まりの規格名一覧と規格分類一覧が、商品・商品一覧・管理画面トップへのリンクを宣言せず、始まりから商品規格に進めない。
 - 遷移図: [商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ProductClass")
 
 テスト「[商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L993)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
@@ -709,6 +715,7 @@
 
 - 終わりの状態: 受注が登録されている。
 - 確かめ方: 受注ページに登録した受注が出る。
+- 保留: Fake の受注は保存されず、作成の応答が指す受注の取得が OrderNotFoundException になる。MySQL では、テスト用データベースに会員と商品の行がなく、fk_order_customer（1452）で失敗する。
 - 遷移図: [受注一覧 → 管理受注編集画面 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "OrderList → AdminOrderEditPage → Order")
 
 テスト「[受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1247)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
@@ -785,6 +792,7 @@
 
 - 終わりの状態: 出荷の結果が取り込まれている。
 - 確かめ方: 出荷 CSV の取り込み結果が表示される。
+- 保留: 始まりの受注一覧が受注 CSV・出荷 CSV へのリンクを宣言しない（HTML には rel のないリンクがある）。出荷 CSV からの取り込みはあるが、受注一覧から入る行を作れない。
 - 遷移図: [受注CSV → 配送CSV → 受注一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "OrderCsv → ShippingCsv → OrderList")
 
 テスト「[受注 CSV から出荷 CSV へ進み、受注一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L749)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)）は、受注CSV（`/admin/order/export-order`）から次の順に進む。
@@ -1173,6 +1181,7 @@
 
 - 終わりの状態: セキュリティ設定が保存されている。
 - 確かめ方: セキュリティページに設定が出る。
+- 保留: 2 段階認証の設定（doSetTwoFactorAuth）には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。
 - 遷移図: [ログイン履歴一覧 → セキュリティ設定](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title "LoginHistoryList → Security")
 
 テスト「[ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L843)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）は、ログイン履歴一覧（`/admin/login-history`）から次の順に進む。
@@ -1246,25 +1255,25 @@
 |---|---|---|---|
 | [商品を見つける](#flow-customer-find-product) | ✓ | 2 / 2 | - |
 | [会員が買い物を終える](#flow-customer-purchase) | ✓ | 14 / 16 | `doSelectCartForCheckout`<br>`doShoppingRedirectTo` |
-| [会員でない客が買い物を終える](#flow-customer-guest-purchase) | — | 3 / 10 | `doUpdateCartItemQuantity`<br>`doRemoveCartItem`<br>`doSelectCartForCheckout`<br>`doSubmitNonMember`<br>`doShoppingRedirectTo`<br>`doConfirmOrder`<br>`doCheckout` |
+| [会員でない客が買い物を終える](#flow-customer-guest-purchase) | 保留 | 3 / 10 | `doUpdateCartItemQuantity`<br>`doRemoveCartItem`<br>`doSelectCartForCheckout`<br>`doSubmitNonMember`<br>`doShoppingRedirectTo`<br>`doConfirmOrder`<br>`doCheckout` |
 | [会員になる](#flow-customer-register) | ✓ | 3 / 4 | `doActivateCustomer` |
-| [ログインする](#flow-customer-sign-in) | — | 0 / 2 | `doLogin`<br>`doLogout` |
-| [パスワードを再発行する](#flow-customer-reset-password) | — | 1 / 2 | `doResetPassword` |
+| [ログインする](#flow-customer-sign-in) | 保留 | 0 / 2 | `doLogin`<br>`doLogout` |
+| [パスワードを再発行する](#flow-customer-reset-password) | 保留 | 1 / 2 | `doResetPassword` |
 | [登録情報を変える](#flow-customer-change-profile) | ✓ | 3 / 3 | - |
 | [お届け先を管理する](#flow-customer-manage-address) | ✓ | 4 / 4 | - |
 | [気になる商品を取っておく](#flow-customer-favorite) | ✓ | 3 / 3 | - |
-| [前と同じものを買い直す](#flow-customer-reorder) | — | 2 / 2 | - |
+| [前と同じものを買い直す](#flow-customer-reorder) | 保留 | 2 / 2 | - |
 | [退会する](#flow-customer-withdraw) | ✓ | 3 / 3 | - |
 | [問い合わせる](#flow-customer-inquiry) | ✓ | 1 / 1 | - |
-| [管理画面にログインする](#flow-admin-sign-in) | — | 2 / 4 | `doSetTwoFactorAuth`<br>`doVerifyTwoFactorAuth` |
+| [管理画面にログインする](#flow-admin-sign-in) | 保留 | 2 / 4 | `doSetTwoFactorAuth`<br>`doVerifyTwoFactorAuth` |
 | [商品を登録して売り場に出す](#flow-admin-publish-product) | ✓ | 7 / 7 | - |
-| [規格を作り商品に割り当てる](#flow-admin-define-variations) | — | 4 / 4 | - |
+| [規格を作り商品に割り当てる](#flow-admin-define-variations) | 保留 | 4 / 4 | - |
 | [商品の分類を整える](#flow-admin-organize-catalog) | ✓ | 19 / 21 | `doToggleVisible`<br>`goMasterData` |
 | [データを CSV で出し入れする](#flow-admin-exchange-csv) | ✓ | 10 / 12 | `goCsv`<br>`doUpdateCsv` |
 | [受注を処理して出荷を知らせる](#flow-admin-fulfill-order) | ✓ | 8 / 12 | `doBulkDeleteOrder`<br>`goOrderPdf`<br>`doUpdateOrderStatusList`<br>`goOrderStatusList` |
-| [電話などの注文を代わりに登録する](#flow-admin-create-order) | — | 2 / 2 | - |
+| [電話などの注文を代わりに登録する](#flow-admin-create-order) | 保留 | 2 / 2 | - |
 | [受注について客にメールを送る](#flow-admin-mail-customer) | ✓ | 6 / 6 | - |
-| [出荷結果を CSV で取り込む](#flow-admin-import-shipping) | — | 2 / 2 | - |
+| [出荷結果を CSV で取り込む](#flow-admin-import-shipping) | 保留 | 2 / 2 | - |
 | [会員を登録・修正する](#flow-admin-manage-customer) | ✓ | 4 / 9 | `doResendActivationMail`<br>`goCustomerDeliveryEdit`<br>`doCreateCustomerDeliveryAddress`<br>`doUpdateCustomerDeliveryAddress`<br>`doDeleteCustomerDeliveryAddress` |
 | [お知らせを出す](#flow-admin-publish-news) | ✓ | 4 / 5 | `doToggleVisible` |
 | [ページを作って画面に配置する](#flow-admin-publish-page) | ✓ | 7 / 7 | - |
@@ -1274,7 +1283,7 @@
 | [管理者メンバーと権限を整える](#flow-admin-manage-staff) | ✓ | 3 / 4 | `doCreateMember` |
 | [デザインテンプレートを入れ替える](#flow-admin-change-design) | ✓ | 3 / 5 | `doDownloadTemplate`<br>`doInstallTemplate` |
 | [プラグインで機能を足す](#flow-admin-extend-with-plugin) | ✓ | 3 / 4 | `doInstallPlugin` |
-| [管理画面の守りを固める](#flow-admin-secure-shop) | — | 3 / 6 | `doChangePassword`<br>`doSetTwoFactorAuth`<br>`goChangePassword` |
+| [管理画面の守りを固める](#flow-admin-secure-shop) | 保留 | 3 / 6 | `doChangePassword`<br>`doSetTwoFactorAuth`<br>`goChangePassword` |
 | [店を一時停止して作業する](#flow-admin-maintain-site) | ✓ | 3 / 3 | - |
 | ストーリーのない遷移 | - | 27 / 41 | `goProductClass`<br>`goShoppingLogin`<br>`goAdminTop`<br>`goAuthorityRole`<br>`goContactComplete`<br>`goCustomerAddress`<br>`goCustomerRegistrationComplete`<br>`goImportShippingCsv`<br>`goMypageWithdrawComplete`<br>`goPasswordReset`<br>`goPasswordResetRequest`<br>`goPasswordResetRequestComplete`<br>`goLog`<br>`goShoppingComplete` |
 

@@ -77,7 +77,7 @@ use const PREG_SET_ORDER;
 /**
  * ストーリーの行が宣言する `flow-*`（ユーザーストーリー）と、ALPS の遷移のタグの突き合わせ。ALPS はテストを知らない。
  *
- * @psalm-type UserStory = array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string, goalText: string, evidence: string}
+ * @psalm-type UserStory = array{title: string, summary: string, actor: string, start: string, startUri: string, goal: string, goalText: string, evidence: string, pending: string}
  * @psalm-type Step = array{rel: string, reached: bool, path: string|null, method: string|null, code: int|null, params: array<string, string>, records: list<string>}
  */
 final class StoryCoverage
@@ -327,7 +327,7 @@ final class StoryCoverage
             $lines = [...$lines, '', '## ' . $heading, ''];
             foreach ($this->userStories() as $flow => $story) {
                 if ($story['actor'] === $actor) {
-                    $lines[] = sprintf('- [%s](#%s) %s', $story['title'], $flow, $endToEnd[$flow] === [] ? '—' : '✓');
+                    $lines[] = sprintf('- [%s](#%s) %s', $story['title'], $flow, $this->walkMark($flow, $endToEnd));
                 }
             }
         }
@@ -364,7 +364,7 @@ final class StoryCoverage
                 '| [%s](#%s) | %s | %d / %d | %s |',
                 $story['title'],
                 $flow,
-                $endToEnd[$flow] === [] ? '—' : '✓',
+                $this->walkMark($flow, $endToEnd),
                 count($transitions['followed']),
                 count($transitions['followed']) + count($transitions['unfollowed']),
                 $this->cell($transitions['unfollowed'], '`'),
@@ -517,6 +517,38 @@ final class StoryCoverage
     }
 
     /**
+     * 始まりから終わりまで通す行がないのに保留の印（`<p data-role="pending">`）もないストーリーと、印があるのに通す行があるストーリー。
+     *
+     * @return list<string>
+     */
+    public function pendingMismatch(): array
+    {
+        $mismatch = [];
+        foreach ($this->endToEnd() as $flow => $rows) {
+            $pending = $this->userStories()[$flow]['pending'];
+            if ($rows === [] && $pending === '') {
+                $mismatch[] = sprintf('%s has no row that walks it from its start to its goal; add one, or give its <dd> in %s a <p data-role="pending"> with the reason', $flow, self::VOCABULARY);
+            }
+
+            if ($rows !== [] && $pending !== '') {
+                $mismatch[] = sprintf('%s is marked pending in %s but "%s" walks it; remove the mark', $flow, self::VOCABULARY, $rows[0]);
+            }
+        }
+
+        return $mismatch;
+    }
+
+    /** @param array<string, list<string>> $endToEnd */
+    private function walkMark(string $flow, array $endToEnd): string
+    {
+        return match (true) {
+            $endToEnd[$flow] !== [] => '✓',
+            $this->userStories()[$flow]['pending'] !== '' => '保留',
+            default => '—',
+        };
+    }
+
+    /**
      * ストーリーごとに、始まりの状態から終わりの状態まで通す行。どの行も通さないストーリーは空。
      *
      * @return array<string, list<string>>
@@ -576,6 +608,7 @@ final class StoryCoverage
                 'goal' => $dt->getAttribute('data-goal'),
                 'goalText' => self::role($xpath, $dd, 'goal'),
                 'evidence' => self::role($xpath, $dd, 'evidence'),
+                'pending' => self::role($xpath, $dd, 'pending'),
             ];
         }
 
@@ -650,6 +683,10 @@ final class StoryCoverage
             if ($text !== '') {
                 $lines[] = sprintf('- %s: %s', $label, $text);
             }
+        }
+
+        if ($story['pending'] !== '') {
+            $lines[] = '- 保留: ' . $story['pending'];
         }
 
         if ($representative === null) {
