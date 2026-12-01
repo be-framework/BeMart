@@ -1079,11 +1079,6 @@ final class StoryCoverage
         );
     }
 
-    public function transitionCount(): int
-    {
-        return count($this->transitions);
-    }
-
     /**
      * 辿る行に、`flow-*` を宣言しない行しかない遷移。
      *
