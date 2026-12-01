@@ -1,0 +1,68 @@
+link_request get 'page://self/product#link=self:doAddFavorite'
+├── uri: page://self/product
+├── method: GET
+├── links[0]: self:doAddFavorite
+├── resource_request get 'page://self/product?productCode=sample-001'
+│   ├── uri: page://self/product
+│   ├── method: GET
+│   ├── params.productCode: sample-001
+│   ├── replayable: true
+│   ├── becoming GetProductInput
+│   │   ├── productCode: sample-001
+│   │   ├── being_final ProductFetched input=[productCode] inject=[productQuery]
+│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── productCode: sample-001
+│   │   │       ├── productName: サンプル商品 A
+│   │   │       ├── price02: 1200
+│   │   │       └── stock: 50
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'page://self/mypage/favorite?productCode=sample-001&csrfToken=%5BFILTERED%5D'
+│   ├── uri: page://self/mypage/favorite
+│   ├── method: POST
+│   ├── params.productCode: sample-001
+│   ├── params.csrfToken: [FILTERED]
+│   ├── replayable: true
+│   ├── becoming AddFavoriteInput
+│   │   ├── productCode: sample-001
+│   │   ├── being_final FavoriteAdded input=[productCode] inject=[session, productQuery, favorites]
+│   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
+│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
+│   │   │       ├── productCode: sample-001
+│   │   │       ├── productName: サンプル商品 A
+│   │   │       ├── unitPrice: 1200
+│   │   │       └── alreadyExisted: false
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 201
+│       └── durationMs: [volatile]
+├── resource_request get 'page://self/mypage/favorite-list'
+│   ├── uri: page://self/mypage/favorite-list
+│   ├── method: GET
+│   ├── replayable: true
+│   ├── becoming GetFavoriteListInput
+│   │   ├── being_final FavoriteListFetched inject=[session, favorites]
+│   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
+│   │   │       └── favoriteCount: 0
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]
+
+events:
+POST page://self/mypage/favorite {"productCode":"sample-001","csrfToken":"[FILTERED]"}

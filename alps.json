@@ -1609,7 +1609,7 @@
         "doc": {"value": "会員ログイン画面を表示する。認証フォーム、新規会員登録・パスワード再発行へのリンクを含む。"}},
 
       {"id": "goProductList", "title": "商品一覧を見る", "type": "safe", "rt": "#ProductList",
-        "tag": "catalog src-router feature-browse feature-admin-catalog flow-customer-find-product",
+        "tag": "catalog src-router feature-browse feature-admin-catalog flow-customer-find-product flow-admin-publish-product",
         "doc": {"value": "商品一覧を表示する。フロントは公開商品のみ、管理画面は全商品。フィルタ: カテゴリ・商品名・タグ・在庫状態・販売種別・ページネーション。"}},
       {"id": "goProduct", "title": "商品詳細を見る", "type": "safe", "rt": "#Product",
         "tag": "catalog src-router feature-browse feature-admin-catalog flow-customer-find-product flow-admin-publish-product",
