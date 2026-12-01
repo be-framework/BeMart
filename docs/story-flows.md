@@ -50,7 +50,7 @@
 
 - 終わりの状態: 商品の詳細を見ている。
 - 確かめ方: 商品詳細ページが表示される。
-- 図: [トップページ → 商品一覧 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title "Top → ProductList → Product")
+- 遷移図: [トップページ → 商品一覧 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title "Top → ProductList → Product")
 
 テスト「[客が一覧で商品を見つけてカートに入れる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L90)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）は、トップページ（`/`）から次の順に進む。
 
@@ -92,7 +92,7 @@
 
 - 終わりの状態: 注文が確定している。
 - 確かめ方: 購入完了ページに注文番号が出る。
-- 図: [マイページ（注文履歴一覧） → カート → 購入手続き入口 → 注文確認 → 注文完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title "Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete")
+- 遷移図: [マイページ（注文履歴一覧） → カート → 購入手続き入口 → 注文確認 → 注文完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title "Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete")
 
 テスト「[注文手続きで注文を確認して確定する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1483)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
@@ -138,7 +138,7 @@
 
 - 終わりの状態: 注文が確定している。
 - 確かめ方: 購入完了ページに注文番号が出る。
-- 図: [カート → 購入ログイン → 非会員購入情報入力](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "Cart → ShoppingLogin → ShoppingNonMember")
+- 遷移図: [カート → 購入ログイン → 非会員購入情報入力](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "Cart → ShoppingLogin → ShoppingNonMember")
 
 テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L82)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
 
@@ -175,7 +175,7 @@
 
 - 終わりの状態: 会員登録を受け付けている。
 - 確かめ方: 会員登録完了ページが表示される。
-- 図: [トップページ → 会員登録 → 会員登録完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title "Top → CustomerRegistration → CustomerRegistrationComplete")
+- 遷移図: [トップページ → 会員登録 → 会員登録完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title "Top → CustomerRegistration → CustomerRegistrationComplete")
 
 テスト「[客がトップページから会員登録する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1665)」は、トップページ（`/`）から次の順に進む。
 
@@ -210,7 +210,7 @@
 
 - 終わりの状態: ログインしている。
 - 確かめ方: マイページが表示される。
-- 図: [図を開く](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
+- 遷移図: [遷移図を開く](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-sign-in&tagOnly=1&label=title)
 
 このストーリーを辿るテストの行はない。
 
@@ -222,7 +222,7 @@
 
 - 終わりの状態: 新しいパスワードが登録されている。
 - 確かめ方: パスワード再設定の完了が表示され、ログインへのリンクが出る。
-- 図: [ログイン → パスワード再発行依頼 → ログイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "Login → PasswordResetRequest → Login")
+- 遷移図: [ログイン → パスワード再発行依頼 → ログイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "Login → PasswordResetRequest → Login")
 
 テスト「[ログイン画面からパスワードの再発行を依頼する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L136)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)）は、ログイン（`/login`）から次の順に進む。
 
@@ -252,7 +252,7 @@
 
 - 終わりの状態: 登録情報が更新されている。
 - 確かめ方: 会員情報変更の完了ページが表示される。
-- 図: [マイページ（注文履歴一覧） → 会員情報変更 → 会員情報変更完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "Mypage → MypageChange → MypageChangeComplete")
+- 遷移図: [マイページ（注文履歴一覧） → 会員情報変更 → 会員情報変更完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "Mypage → MypageChange → MypageChangeComplete")
 
 テスト「[会員情報を変更して完了画面に着き、マイページに戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1347)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
@@ -283,7 +283,7 @@
 
 - 終わりの状態: お届け先の一覧が更新されている。
 - 確かめ方: お届け先一覧に変更が出る。
-- 図: [配送先住所一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title "CustomerAddressList")
+- 遷移図: [配送先住所一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title "CustomerAddressList")
 
 テスト「[お届け先一覧でお届け先を更新して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1415)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)）は、配送先住所一覧（`/mypage/address-list`）から次の順に進む。
 
@@ -320,7 +320,7 @@
 
 - 終わりの状態: 商品がお気に入りに入っている。
 - 確かめ方: お気に入り一覧に商品が出る。
-- 図: [マイページ（注文履歴一覧） → お気に入り商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "Mypage → CustomerFavoriteProductList")
+- 遷移図: [マイページ（注文履歴一覧） → お気に入り商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "Mypage → CustomerFavoriteProductList")
 
 テスト「[お気に入り一覧でお気に入りを追加して削除する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1361)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
@@ -357,7 +357,7 @@
 
 - 終わりの状態: 過去の注文の商品がカートに入っている。
 - 確かめ方: カートに商品が出る。
-- 図: [注文履歴詳細 → カート](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "MypageHistory → Cart")
+- 遷移図: [注文履歴詳細 → カート](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "MypageHistory → Cart")
 
 テスト「[過去の注文を買い直す](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1300)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
 
@@ -392,7 +392,7 @@
 
 - 終わりの状態: 会員が退会している。
 - 確かめ方: 退会完了ページが表示される。
-- 図: [マイページ（注文履歴一覧） → 退会 → 退会実行確認 → 退会完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete")
+- 遷移図: [マイページ（注文履歴一覧） → 退会 → 退会実行確認 → 退会完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete")
 
 テスト「[退会を確認して完了する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1369)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
@@ -427,7 +427,7 @@
 
 - 終わりの状態: 問い合わせを受け付けている。
 - 確かめ方: 問い合わせ完了ページに受付番号が出る。
-- 図: [トップページ → お問い合わせフォーム → お問い合わせ完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title "Top → ContactForm → ContactComplete")
+- 遷移図: [トップページ → お問い合わせフォーム → お問い合わせ完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title "Top → ContactForm → ContactComplete")
 
 テスト「[問い合わせに受付番号が返る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L66)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/問い合わせに受付番号が返る.stree.txt)）は、トップページ（`/`）から次の順に進む。
 
@@ -463,7 +463,7 @@
 
 - 終わりの状態: 管理画面にログインしている。
 - 確かめ方: 管理画面トップが表示される。
-- 図: [管理画面ログイン → 二要素認証](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "AdminLogin → TwoFactorAuth")
+- 遷移図: [管理画面ログイン → 二要素認証](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "AdminLogin → TwoFactorAuth")
 
 テスト「[管理者がログインし、2 段階認証を求められる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L731)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
 
@@ -498,7 +498,7 @@
 
 - 終わりの状態: 商品が登録されている。
 - 確かめ方: 商品の編集ページに登録した商品が出る。
-- 図: [商品規格 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ProductClass → Product")
+- 遷移図: [商品規格 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ProductClass → Product")
 
 テスト「[商品規格の画面から商品と一覧へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L931)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
 
@@ -538,7 +538,7 @@
 
 - 終わりの状態: 商品に規格が登録されている。
 - 確かめ方: 商品規格ページに規格が出る。
-- 図: [商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ProductClass")
+- 遷移図: [商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ProductClass")
 
 テスト「[商品規格を登録し、一覧を表示する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L939)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）は、商品規格（`/admin/product/product-class`）から次の順に進む。
 
@@ -579,7 +579,7 @@
 
 - 終わりの状態: カテゴリ、タグ、規格が更新されている。
 - 確かめ方: カテゴリの編集ページに更新したカテゴリが出る。
-- 図: [カテゴリ一覧 → カテゴリ](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title "CategoryList → Category")
+- 遷移図: [カテゴリ一覧 → カテゴリ](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-organize-catalog&tagOnly=1&label=title "CategoryList → Category")
 
 テスト「[一覧から開いたカテゴリを更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L598)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いたカテゴリを更新する.stree.txt)）は、カテゴリ一覧（`/admin/category/category-list`）から次の順に進む。
 
@@ -630,7 +630,7 @@
 
 - 終わりの状態: 取り込んだ商品が登録されている。
 - 確かめ方: 商品一覧に戻る。
-- 図: [商品一覧 → 商品CSV → 商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title "ProductList → ProductCsv → ProductList")
+- 遷移図: [商品一覧 → 商品CSV → 商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-exchange-csv&tagOnly=1&label=title "ProductList → ProductCsv → ProductList")
 
 テスト「[商品一覧から商品 CSV へ進み、商品をインポートする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1130)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
 
@@ -675,7 +675,7 @@
 
 - 終わりの状態: 受注が処理されている。
 - 確かめ方: 受注ページに更新した状態が出る。
-- 図: [受注一覧 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "OrderList → Order")
+- 遷移図: [受注一覧 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "OrderList → Order")
 
 テスト「[受注を一覧から選んで編集し、ステータスを変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1181)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
@@ -715,7 +715,7 @@
 
 - 終わりの状態: 受注が登録されている。
 - 確かめ方: 受注ページに登録した受注が出る。
-- 図: [受注一覧 → 管理受注編集画面 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "OrderList → AdminOrderEditPage → Order")
+- 遷移図: [受注一覧 → 管理受注編集画面 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "OrderList → AdminOrderEditPage → Order")
 
 テスト「[受注を一覧から編集画面で開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1193)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
@@ -751,7 +751,7 @@
 
 - 終わりの状態: メールを送っている。
 - 確かめ方: 送信の結果が表示される。
-- 図: [受注 → 受注メール作成 → 受注メール確認 → メール送信履歴](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title "Order → OrderMail → OrderMailConfirm → MailHistory")
+- 遷移図: [受注 → 受注メール作成 → 受注メール確認 → メール送信履歴](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title "Order → OrderMail → OrderMailConfirm → MailHistory")
 
 テスト「[送り状番号を更新し、受注メールを作って確認し、送る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1216)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/送り状番号を更新し-受注メールを作って確認し-送る.stree.txt)）は、受注（`/admin/order`）から次の順に進む。
 
@@ -791,7 +791,7 @@
 
 - 終わりの状態: 出荷の結果が取り込まれている。
 - 確かめ方: 出荷 CSV の取り込み結果が表示される。
-- 図: [受注CSV → 配送CSV → 受注一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "OrderCsv → ShippingCsv → OrderList")
+- 遷移図: [受注CSV → 配送CSV → 受注一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "OrderCsv → ShippingCsv → OrderList")
 
 テスト「[受注 CSV から出荷 CSV へ進み、受注一覧に戻る](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L703)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)）は、受注CSV（`/admin/order/export-order`）から次の順に進む。
 
@@ -827,7 +827,7 @@
 
 - 終わりの状態: 会員が登録・更新されている。
 - 確かめ方: 会員ページに登録情報が出る。
-- 図: [会員一覧 → 会員](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title "CustomerList → Customer")
+- 遷移図: [会員一覧 → 会員](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title "CustomerList → Customer")
 
 テスト「[作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1775)」は、会員一覧（`/admin/customer-list`）から次の順に進む。
 
@@ -861,7 +861,7 @@
 
 - 終わりの状態: 新着情報が登録されている。
 - 確かめ方: 新着情報ページに内容が出る。
-- 図: [ニュース一覧 → ニュース](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title "NewsList → News")
+- 遷移図: [ニュース一覧 → ニュース](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title "NewsList → News")
 
 テスト「[新着情報を一覧から開いて更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L368)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開いて更新する.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
 
@@ -899,7 +899,7 @@
 
 - 終わりの状態: レイアウトが更新されている。
 - 確かめ方: レイアウト一覧に戻る。
-- 図: [ニュース一覧 → ページ一覧 → ブロック一覧 → レイアウト一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title "NewsList → PageList → BlockList → LayoutList")
+- 遷移図: [ニュース一覧 → ページ一覧 → ブロック一覧 → レイアウト一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title "NewsList → PageList → BlockList → LayoutList")
 
 テスト「[新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1047)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
 
@@ -942,7 +942,7 @@
 
 - 終わりの状態: 作ったブロックが保存されている。
 - 確かめ方: ブロックの編集ページに作ったブロックが出る。
-- 図: [ブロック一覧 → ブロック](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title "BlockList → Block")
+- 遷移図: [ブロック一覧 → ブロック](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title "BlockList → Block")
 
 テスト「[作成したブロックがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1708)」は、ブロック一覧（`/admin/block/block-list`）から次の順に進む。
 
@@ -985,7 +985,7 @@
 
 - 終わりの状態: 店の設定が保存されている。
 - 確かめ方: 税率一覧が表示される。
-- 図: [支払方法一覧 → 配送方法一覧 → 税率ルール一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title "PaymentList → DeliveryList → TaxRuleList")
+- 遷移図: [支払方法一覧 → 配送方法一覧 → 税率ルール一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title "PaymentList → DeliveryList → TaxRuleList")
 
 テスト「[支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1039)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)）は、支払方法一覧（`/admin/payment/payment-list`）から次の順に進む。
 
@@ -1029,7 +1029,7 @@
 
 - 終わりの状態: 変えた条件が保存されている。
 - 確かめ方: 配送方法の編集ページに変えた内容が出る。
-- 図: [配送方法一覧 → 配送方法](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title "DeliveryList → Delivery")
+- 遷移図: [配送方法一覧 → 配送方法](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-shop-terms&tagOnly=1&label=title "DeliveryList → Delivery")
 
 テスト「[一覧から開いた配送方法を更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L473)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた配送方法を更新する.stree.txt)）は、配送方法一覧（`/admin/delivery/delivery-list`）から次の順に進む。
 
@@ -1076,7 +1076,7 @@
 
 - 終わりの状態: 権限が更新されている。
 - 確かめ方: 権限ページが表示される。
-- 図: [管理者メンバー一覧 → 権限ルール](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title "MemberList → AuthorityRole")
+- 遷移図: [管理者メンバー一覧 → 権限ルール](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title "MemberList → AuthorityRole")
 
 テスト「[メンバー一覧から権限を変える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L773)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンバー一覧から権限を変える.stree.txt)）は、管理者メンバー一覧（`/admin/member-list`）から次の順に進む。
 
@@ -1110,7 +1110,7 @@
 
 - 終わりの状態: テンプレート一覧に変更が反映されている。
 - 確かめ方: テンプレート一覧が表示される。
-- 図: [デザインテンプレート一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title "TemplateList")
+- 遷移図: [デザインテンプレート一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title "TemplateList")
 
 テスト「[テンプレートを選び、テンプレート追加画面を開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L866)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)）は、デザインテンプレート一覧（`/admin/template/template-list`）から次の順に進む。
 
@@ -1146,7 +1146,7 @@
 
 - 終わりの状態: プラグインの導入と有効・無効が反映されている。
 - 確かめ方: 操作の結果が表示される。
-- 図: [プラグイン一覧 → プラグイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title "PluginList → Plugin")
+- 遷移図: [プラグイン一覧 → プラグイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title "PluginList → Plugin")
 
 テスト「[プラグインを有効にする](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1138)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを有効にする.stree.txt)）は、プラグイン一覧（`/admin/plugin-list`）から次の順に進む。
 
@@ -1180,7 +1180,7 @@
 
 - 終わりの状態: セキュリティ設定が保存されている。
 - 確かめ方: セキュリティページに設定が出る。
-- 図: [ログイン履歴一覧 → セキュリティ設定](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title "LoginHistoryList → Security")
+- 遷移図: [ログイン履歴一覧 → セキュリティ設定](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title "LoginHistoryList → Security")
 
 テスト「[ログイン履歴からセキュリティ設定へ進んで更新する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L797)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）は、ログイン履歴一覧（`/admin/login-history`）から次の順に進む。
 
@@ -1217,7 +1217,7 @@
 
 - 終わりの状態: メンテナンスモードが切り替わっている。
 - 確かめ方: メンテナンスページに状態が出る。
-- 図: [キャッシュ管理 → メンテナンス管理](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title "ContentCache → Maintenance")
+- 遷移図: [キャッシュ管理 → メンテナンス管理](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title "ContentCache → Maintenance")
 
 テスト「[キャッシュ管理からメンテナンスとシステム情報へ進む](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/LinkStories.php#L1063)」（[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)）は、キャッシュ管理（`/admin/content/cache`）から次の順に進む。
 

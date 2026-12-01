@@ -653,12 +653,12 @@ final class StoryCoverage
         }
 
         if ($representative === null) {
-            return [...$lines, sprintf('- 図: [図を開く](' . self::DIAGRAM_URL . ')', $flow), '', 'このストーリーを辿るテストの行はない。'];
+            return [...$lines, sprintf('- 遷移図: [遷移図を開く](' . self::DIAGRAM_URL . ')', $flow), '', 'このストーリーを辿るテストの行はない。'];
         }
 
         [$uri, $reached, , , $declared] = $walking[$representative];
         $states = $this->statePath($story, $uri, $reached);
-        $lines[] = sprintf('- 図: [%s](' . self::DIAGRAM_URL . ' "%s")', implode(' → ', array_map($this->title(...), $states)), $flow, implode(' → ', $states));
+        $lines[] = sprintf('- 遷移図: [%s](' . self::DIAGRAM_URL . ' "%s")', implode(' → ', array_map($this->title(...), $states)), $flow, implode(' → ', $states));
 
         $steps = $this->rowSteps($representative, $uri);
         $reachedSteps = array_map(static fn (array $step): array => [$step['rel'], $step['path']], array_filter($steps, static fn (array $step): bool => $step['reached']));
