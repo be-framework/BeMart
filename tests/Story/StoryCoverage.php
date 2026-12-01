@@ -479,17 +479,17 @@ final class StoryCoverage
     /**
      * walksThrough() の判定。通せば、終わりの状態に着いた step のキー（goal）。通さなければ goal は null で、そのわけとして、
      * 終わりの状態に着く step があるか（reached）、そのどれかが始まりから入ったあとか（entered）、ストーリーに状態を変える遷移が
-     * あるか（changes）。
+     * あるか（changes）、そのどれかをどこかで通ったか（passed）。
      *
      * @param array<int, array{string, string|null}> $steps
      *
-     * @return array{goal: int|null, reached: bool, entered: bool, changes: bool}
+     * @return array{goal: int|null, reached: bool, entered: bool, changes: bool, passed: bool}
      */
     private function walk(string $uri, array $steps, string $flow): array
     {
         $story = $this->userStories()[$flow] ?? null;
         if ($story === null) {
-            return ['goal' => null, 'reached' => false, 'entered' => false, 'changes' => false];
+            return ['goal' => null, 'reached' => false, 'entered' => false, 'changes' => false, 'passed' => false];
         }
 
         $changes = array_filter($this->changes, fn (string $id): bool => in_array($flow, $this->transitions[$id], true));
@@ -497,11 +497,13 @@ final class StoryCoverage
         $entered = $this->pathOf($uri) === $story['startUri'];
         $reached = false;
         $enteredGoal = false;
+        $passed = false;
         foreach ($steps as $i => [$rel, $path]) {
+            $passed = $passed || in_array($rel, $changes, true);
             $changed = $changed || ($entered && in_array($rel, $changes, true));
             if (($this->targets[$rel] ?? null) === $story['goal']) {
                 if ($entered && $changed) {
-                    return ['goal' => $i, 'reached' => true, 'entered' => true, 'changes' => $changes !== []];
+                    return ['goal' => $i, 'reached' => true, 'entered' => true, 'changes' => $changes !== [], 'passed' => $passed];
                 }
 
                 $reached = true;
@@ -511,7 +513,7 @@ final class StoryCoverage
             $entered = $entered || $path === $story['startUri'];
         }
 
-        return ['goal' => null, 'reached' => $reached, 'entered' => $enteredGoal, 'changes' => $changes !== []];
+        return ['goal' => null, 'reached' => $reached, 'entered' => $enteredGoal, 'changes' => $changes !== [], 'passed' => $passed];
     }
 
     /**
@@ -709,7 +711,7 @@ final class StoryCoverage
      * 代表の行が通さないわけ。終わりの状態に着かないか、着くが始まりから入らないか、状態を変える遷移を通らないか（walk() の判定）。
      *
      * @param UserStory                                                         $story
-     * @param array{goal: int|null, reached: bool, entered: bool, changes: bool} $verdict
+     * @param array{goal: int|null, reached: bool, entered: bool, changes: bool, passed: bool} $verdict
      */
     private function notWalked(array $story, array $verdict): string
     {
@@ -723,7 +725,7 @@ final class StoryCoverage
         $start = str_ends_with($title, '）') ? '始まりの' . self::placed($title, $story['startUri']) : sprintf('始まり（%s、`%s`）', $title, $story['startUri']);
         $why = match (true) {
             $verdict['entered'] => '状態を変える遷移を通らない',
-            $verdict['changes'] => $start . 'から入らず、状態を変える遷移も通らない',
+            $verdict['changes'] && ! $verdict['passed'] => $start . 'から入らず、状態を変える遷移も通らない',
             default => $start . 'から入らない',
         };
 
