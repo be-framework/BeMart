@@ -71,6 +71,7 @@ class Product extends ResourceObject
     #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product', method: 'delete')]
     #[Link(rel: 'doCopyProduct', href: 'page://self/admin/product-copy', method: 'post')]
     #[Link(rel: 'goCategory', href: 'page://self/admin/category/category{?categoryId}')]
+    #[Link(rel: 'goProductClass', href: 'page://self/admin/product/product-class{?productCode}')]
     public function onGet(string $productCode): static
     {
         $final = ($this->becoming)(new GetAdminProductInput(productCode: $productCode));

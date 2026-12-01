@@ -254,6 +254,11 @@
     "note": "この画面の HTML に カテゴリ への導線を描画しない",
     "reason": "target-missing"
   },
+  "GET page://self/admin/product goProductClass": {
+    "classification": "resourceOnly",
+    "note": "規格編集へのリンクは編集画面（isEdit）のメタ欄にだけ描画される。この画面の HTML には描画しない",
+    "reason": "target-missing"
+  },
   "GET page://self/admin/product-list doBulkUpdateProductStatus": {
     "classification": "resourceOnly",
     "note": "一括ステータス変更 form は fixture 描画に現れない（行が無い）",
@@ -283,6 +288,11 @@
     "classification": "resourceOnly",
     "note": "productCode 無しの新規モードでは PUT form を描画しない",
     "reason": "method-mismatch"
+  },
+  "GET page://self/admin/product/edit goProductClass": {
+    "classification": "resourceOnly",
+    "note": "規格編集のリンクは isEdit（productCode あり）のときだけ描画される。監査は新規モードを描画する",
+    "reason": "target-missing"
   },
   "GET page://self/admin/product/product-class goProduct": {
     "classification": "resourceOnly",
