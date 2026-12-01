@@ -89,7 +89,6 @@
       <dd>管理者が 2 段階認証を含めてログインし、作業が終わればログアウトする。
         <p data-role="goal">管理画面にログインしている。</p>
         <p data-role="evidence">管理画面トップが表示される。</p>
-        <p data-role="pending">2 段階認証の確認には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。</p>
       </dd>
       <dt id="flow-admin-publish-product" data-actor="admin" data-spans="feature-admin-catalog" data-start="ProductList" data-start-uri="/admin/product-list" data-goal="Product">商品を登録して売り場に出す</dt>
       <dd>管理者が商品を登録・編集・複製し、公開する。要らなくなった商品は削除する。
@@ -182,7 +181,6 @@
       <dd>管理者が 2 段階認証を設定し、ログイン履歴を見て、セキュリティ設定とパスワードを変える。
         <p data-role="goal">セキュリティ設定が保存されている。</p>
         <p data-role="evidence">セキュリティページに設定が出る。</p>
-        <p data-role="pending">2 段階認証の設定（doSetTwoFactorAuth）には、同じセッションに残るログインの記録が要る。1 つのプロセスで辿ると通るが、同じ行を HTTP でも辿る HttpLinkStoryTest は、リクエストごとにセッションが切れて 403 になる。</p>
       </dd>
       <dt id="flow-admin-maintain-site" data-actor="admin" data-spans="feature-admin-system" data-start="ContentCache" data-start-uri="/admin/content/cache" data-goal="Maintenance">店を一時停止して作業する</dt>
       <dd>管理者がキャッシュを消し、メンテナンスモードを切り替える。
