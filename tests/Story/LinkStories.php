@@ -997,6 +997,14 @@ final class LinkStories
                 [],
                 ['flow-admin-define-variations', 'flow-admin-publish-product'],
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E8%A6%8F%E6%A0%BC%E8%A8%AD%E5%AE%9A%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E8%A6%8F%E6%A0%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B
+            '商品の画面から規格設定へ進み、規格を登録する' => [
+                uri_template('page://self/admin/product{?productCode}#link=self:goProductClass{?productCode},self:doRegisterProductClass{?form*}', $product + ['form' => self::form($product + ['price02' => '1000', 'stock' => '5'])]),
+                Code::OK,
+                '/admin/product/product-class',
+                [],
+                'flow-admin-define-variations',
+            ],
         ];
     }
 
