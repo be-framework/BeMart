@@ -343,7 +343,7 @@ final class StoryCoverage
                 // The longest row by distinct reached rels, then by requests, so a tie goes to the row that does more
                 uasort($walking, static fn (array $a, array $b): int => [$b[2], $b[3]] <=> [$a[2], $a[3]]);
                 $representative = $endToEnd[$flow][0] ?? array_key_first($walking);
-                $lines = [...$lines, ...$this->storySection($flow, $story, $walking, $representative, $endToEnd[$flow] !== [], $lineOf)];
+                $lines = [...$lines, ...$this->storySection($flow, $story, $walking, $representative, $lineOf)];
             }
         }
 
@@ -473,34 +473,45 @@ final class StoryCoverage
      */
     public function walksThrough(string $uri, array $steps, string $flow): bool
     {
-        return $this->goalStep($uri, $steps, $flow) !== null;
+        return $this->walk($uri, $steps, $flow)['goal'] !== null;
     }
 
     /**
-     * walksThrough() で、終わりの状態に着いた step のキー。通さなければ null。
+     * walksThrough() の判定。通せば、終わりの状態に着いた step のキー（goal）。通さなければ goal は null で、そのわけとして、
+     * 終わりの状態に着く step があるか（reached）、そのどれかが始まりから入ったあとか（entered）、ストーリーに状態を変える遷移が
+     * あるか（changes）。
      *
      * @param array<int, array{string, string|null}> $steps
+     *
+     * @return array{goal: int|null, reached: bool, entered: bool, changes: bool}
      */
-    private function goalStep(string $uri, array $steps, string $flow): int|null
+    private function walk(string $uri, array $steps, string $flow): array
     {
         $story = $this->userStories()[$flow] ?? null;
         if ($story === null) {
-            return null;
+            return ['goal' => null, 'reached' => false, 'entered' => false, 'changes' => false];
         }
 
         $changes = array_filter($this->changes, fn (string $id): bool => in_array($flow, $this->transitions[$id], true));
         $changed = $changes === [];
         $entered = $this->pathOf($uri) === $story['startUri'];
+        $reached = false;
+        $enteredGoal = false;
         foreach ($steps as $i => [$rel, $path]) {
             $changed = $changed || ($entered && in_array($rel, $changes, true));
-            if ($entered && $changed && ($this->targets[$rel] ?? null) === $story['goal']) {
-                return $i;
+            if (($this->targets[$rel] ?? null) === $story['goal']) {
+                if ($entered && $changed) {
+                    return ['goal' => $i, 'reached' => true, 'entered' => true, 'changes' => $changes !== []];
+                }
+
+                $reached = true;
+                $enteredGoal = $enteredGoal || $entered;
             }
 
             $entered = $entered || $path === $story['startUri'];
         }
 
-        return null;
+        return ['goal' => null, 'reached' => $reached, 'entered' => $enteredGoal, 'changes' => $changes !== []];
     }
 
     /**
@@ -517,7 +528,7 @@ final class StoryCoverage
             // A row without a golden asserts the end it reaches in its own test; the pages its links land on are not recorded
             $steps = isset($goldenBacked[$name]) && is_file($golden)
                 ? $this->reachedSteps((string) file_get_contents($golden))
-                : array_map(static fn (string $rel): array => [$rel, null], $this->relsOf($uri));
+                : array_map(static fn (array $link): array => [$link[0], null], $this->linksOf($uri));
             foreach ($flows as $flow) {
                 if ($this->walksThrough($uri, $steps, $flow)) {
                     $walked[$flow][] = $name;
@@ -626,7 +637,7 @@ final class StoryCoverage
      *
      * @return list<string>
      */
-    private function storySection(string $flow, array $story, array $walking, string|null $representative, bool $walked, array $lineOf): array
+    private function storySection(string $flow, array $story, array $walking, string|null $representative, array $lineOf): array
     {
         $lines = ['', sprintf('<a id="%s"></a>', $flow), '', '### ' . $story['title'], ''];
         if ($story['summary'] !== '') {
@@ -649,13 +660,10 @@ final class StoryCoverage
 
         $steps = $this->rowSteps($representative, $uri);
         $reachedSteps = array_map(static fn (array $step): array => [$step['rel'], $step['path']], array_filter($steps, static fn (array $step): bool => $step['reached']));
-        $goal = $walked ? $this->goalStep($uri, $reachedSteps, $flow) : null;
+        $verdict = $this->walk($uri, $reachedSteps, $flow);
+        $goal = $verdict['goal'];
         [$row, $record] = $this->rowAndGolden($representative, $lineOf);
-        $start = $this->title($states[0]);
-        $page = '`' . $this->pathOf($uri) . '`';
-        // A title that ends in its own note takes the path into it: マイページ（注文履歴一覧、`/mypage`）
-        $at = str_ends_with($start, '）') ? mb_substr($start, 0, -1) . '、' . $page . '）' : $start . '（' . $page . '）';
-        $opening = sprintf('テスト「%s」%sは、%s', $row, $record, $at);
+        $opening = sprintf('テスト「%s」%sは、%s', $row, $record, self::placed($this->title($states[0]), $this->pathOf($uri)));
         $lines[] = '';
         if ($steps === []) {
             $lines[] = $opening . 'を開く。';
@@ -668,7 +676,7 @@ final class StoryCoverage
 
         $rest = $goal === null ? [] : array_slice($steps, $goal + 1);
         if ($goal === null) {
-            $lines = [...$lines, '', sprintf('この行は終わりの状態（%s）まで着かない。', $this->title($story['goal']))];
+            $lines = [...$lines, '', $this->notWalked($story, $verdict)];
         } elseif ($rest !== []) {
             $lines = [...$lines, '', $this->afterGoal($flow, $rest, $declared)];
         }
@@ -695,6 +703,42 @@ final class StoryCoverage
         }
 
         return $lines;
+    }
+
+    /**
+     * 代表の行が通さないわけ。終わりの状態に着かないか、着くが始まりから入らないか、状態を変える遷移を通らないか（walk() の判定）。
+     *
+     * @param UserStory                                                         $story
+     * @param array{goal: int|null, reached: bool, entered: bool, changes: bool} $verdict
+     */
+    private function notWalked(array $story, array $verdict): string
+    {
+        $goal = $this->title($story['goal']);
+        if (! $verdict['reached']) {
+            return sprintf('この行は終わりの状態（%s）まで着かない。', $goal);
+        }
+
+        $title = $this->title($story['start']);
+        // 始まり（トップページ、`/`）, or 始まりのマイページ（注文履歴一覧、`/mypage`） for a title that ends in its own note
+        $start = str_ends_with($title, '）') ? '始まりの' . self::placed($title, $story['startUri']) : sprintf('始まり（%s、`%s`）', $title, $story['startUri']);
+        $why = match (true) {
+            $verdict['entered'] => '状態を変える遷移を通らない',
+            $verdict['changes'] => $start . 'から入らず、状態を変える遷移も通らない',
+            default => $start . 'から入らない',
+        };
+
+        return sprintf('この行は終わりの状態の画面（%s）まで進むが、%sので、始まりから終わりまで通す行には数えない。', $goal, $why);
+    }
+
+    /**
+     * A state title with the path of its page: トップページ（`/`）, and a title that ends in its own note takes the path into it:
+     * マイページ（注文履歴一覧、`/mypage`）
+     */
+    private static function placed(string $title, string $path): string
+    {
+        $page = '`' . $path . '`';
+
+        return str_ends_with($title, '）') ? mb_substr($title, 0, -1) . '、' . $page . '）' : $title . '（' . $page . '）';
     }
 
     /**
