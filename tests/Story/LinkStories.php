@@ -29,7 +29,6 @@ final class LinkStories
 {
     private const string MEMBER_ADDRESS = 'addr00000000000000000000000000a1';
     private const string PAST_ORDER = 'past0000000000000000000000000001';
-    private const string MEMBER_CUSTOMER = '0123456789abcdef0123456789abcdef';
     /** The order the Fake shopping fixtures hold for the checkout of StoryModule::MEMBER_ID */
     private const string PRE_ORDER = 'aceface0000000000000000000000000000a11ce';
 
@@ -1306,7 +1305,7 @@ final class LinkStories
             // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title&title=%E7%A9%BA%E3%81%AE%E7%B7%A8%E9%9B%86%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E3%81%AE%E5%8F%97%E6%B3%A8%E4%BD%9C%E6%88%90%E3%81%AF%E3%80%81%E6%98%8E%E7%B4%B0%E3%81%8C%E4%B8%8D%E5%AE%8C%E5%85%A8%E3%81%AA%E3%81%AE%E3%81%A7%E6%96%AD%E3%82%89%E3%82%8C%E3%82%8B
             '空の編集画面からの受注作成は、明細が不完全なので断られる' => [
                 'page://self/admin/order-list#link=self:goOrderEdit,self:doCreateOrder?' . http_build_query(self::form([
-                    'customerId' => self::MEMBER_CUSTOMER,
+                    'customerId' => StoryModule::MEMBER_ID,
                     'paymentMethodId' => '2',
                     'orderItems' => [['productCode' => 'sample-001']],
                 ])),
