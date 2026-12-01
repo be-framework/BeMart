@@ -72,10 +72,8 @@ class Maintenance extends ResourceObject
     #[Link(rel: 'goSystemInfo', href: 'page://self/admin/system')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(bool $enabled, string|null $mode = null): static
+    public function onPut(bool $enabled): static
     {
-        unset($mode);
-
         $final = ($this->becoming)(new ToggleMaintenanceInput(enabled: $enabled));
 
         assert($final instanceof MaintenanceToggled);

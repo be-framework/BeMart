@@ -60,10 +60,7 @@ class BulkDelete extends ResourceObject
     public function onPost(
         array $orderNos = [],
         array $ids = [],
-        string|null $mode = null,
     ): static {
-        unset($mode);
-
         $targetOrderNos = $orderNos === [] ? $ids : $orderNos;
         $final = ($this->becoming)(new AdminBulkDeleteOrderInput(
             orderNos: $targetOrderNos,

@@ -80,10 +80,8 @@ class Js extends ResourceObject
     #[JsonSchema(schema: 'put-admin-content-js.json', params: 'put-admin-content-js.param.json')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $js = '', string|null $mode = null): static
+    public function onPut(string $js = ''): static
     {
-        unset($mode);
-
         $final = ($this->becoming)(new UpdateContentJsInput(js: $js));
 
         assert($final instanceof ContentJsUpdated);
