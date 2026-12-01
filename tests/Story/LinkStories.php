@@ -1228,6 +1228,14 @@ final class LinkStories
                 [],
                 'flow-admin-import-shipping',
             ],
+            // @see https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E5%87%BA%E8%8D%B7%20CSV%20%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E5%87%BA%E8%8D%B7%E7%B5%90%E6%9E%9C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%80
+            '受注一覧から出荷 CSV へ進み、出荷結果を取り込む' => [
+                uri_template('page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv{?form*}', ['form' => self::form(['csv' => "shippingId,trackingNumber\r\n"])]),
+                Code::OK,
+                '/admin/order/import-shipping',
+                [],
+                'flow-admin-import-shipping',
+            ],
         ];
     }
 
