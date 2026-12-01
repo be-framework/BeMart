@@ -83,7 +83,7 @@ final class StoryCoverage
     /** GitHub Pages publishes `docs/` there, so the diagram links work from the repository and from the site alike */
     private const DIAGRAM_URL = 'https://be-framework.github.io/BeMart/alps.json.html?tag=%s&tagOnly=1&label=title';
     /** The comment above a row */
-    private const ROW_LINK = '// @see ' . self::DIAGRAM_URL;
+    private const ROW_LINK = '// @see ' . self::DIAGRAM_URL . '&title=%s';
     /** The test code and goldens are not published with `docs/`, so the story index links them on GitHub */
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
@@ -425,7 +425,7 @@ final class StoryCoverage
         $source = (string) preg_replace($stale, '', (string) file_get_contents($this->root . '/' . self::STORIES));
         foreach ($this->stories() as $name => [, $flows]) {
             $key = sprintf("'%s' => [", str_replace(['\\', "'"], ['\\\\', "\\'"], $name));
-            $link = $flows === [] ? '' : sprintf(self::ROW_LINK, implode(',', $flows));
+            $link = $flows === [] ? '' : sprintf(self::ROW_LINK, implode(',', $flows), rawurlencode($name));
             $source = (string) preg_replace_callback(
                 '/^([ \t]*)' . preg_quote($key, '/') . '/m',
                 static fn (array $match): string => $link === '' ? $match[0] : $match[1] . $link . "\n" . $match[0],
