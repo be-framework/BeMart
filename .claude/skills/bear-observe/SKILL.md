@@ -158,7 +158,7 @@ get_class($injector->getInstance($class)) !== $class;  // false なら織られ�
 $injector->getInstance($class)->bindings;               // メソッド名 => 付いたインターセプタ
 ```
 
-- **qualifier は `BEAR\RepositoryModule\Annotation\*`**(`CacheLog`, `ResourceObjectPool`, `TagsPool`, `EtagPool`)。
+- **qualifier は `BEAR\RepositoryModule\Annotation\*`**(`CacheLog`, `ResourceObjectPool`, `TagsPool`)。
   `BEAR\QueryRepository\Annotation\` にも同名クラスがあり、**間違えても例外は出ない** — 自分の
   `getInstance()` が同じ間違った key で答えるので「束縛は効いている」ように見える。プールの中身を数えて確かめる
 - **weave が変わったら `composer clean`**(コンパイル済み DI が残っていると直した後も織られない)
@@ -187,10 +187,7 @@ commit されたサンプル出力を判定に使うと、自分の変更が反�
 ```text
 resource_request uri=page://self/orders method=GET params=[order_id]
 ├── get uri=page://self/orders?order_id=O-1
-│   ├── pre_write_cleanup uri=page://self/orders?order_id=O-1 [event]
-│   ├── invalidate tags=[_orders_order_id=O-1] roPool=invalidated etagPool=invalidated cdn=skipped [event]
 │   ├── cache_policy uri=page://self/orders?order_id=O-1 expiry=never resolvedTtl=31536000 [event]
-│   ├── save_etag uri=page://self/orders?order_id=O-1 etag="3620929378" tags=[_orders_order_id=O-1] requestedTtl=31536000 (+1 more) [event]
 │   ├── save_value uri=page://self/orders?order_id=O-1 tags=[_orders_order_id=O-1] requestedTtl=31536000 saved=true [event]
 │   ├── resource_request uri=app://self/orders method=GET params=[orderId]
 │   │   ├── get uri=app://self/orders?orderId=O-1
@@ -223,9 +220,9 @@ resource_request uri=page://self/orders method=GET params=[order_id]
 
 ### ファイルが無い現場もある
 
-テストやオラクルは `DevQueryRepositoryLogModule` を使わず、`SemanticLoggerInterface` `#[CacheLog]` に
-`SafeSemanticLogger`(sink 無し)を束縛して、自分で `flush()` を受け取るのが普通だ。この形では
-`var/log` に何も作られない。観測する側が sink になるので、読み方はファイルではなく戻り値:
+テストやオラクルは `DevQueryRepositoryLogModule` を使わず、`ProdQueryRepositoryLogModule('php://memory')`
+または独自の `SemanticLoggerInterface` を `#[CacheLog]` に束縛して、自分で `flush()` を受け取るのが普通だ。この形では
+`var/log` に何も作られない。観測する側が書き出し先になるので、読み方はファイルではなく戻り値:
 
 ```php
 $logger = $injector->getInstance(SemanticLoggerInterface::class, CacheLog::class);
@@ -243,13 +240,13 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 |---|---|
 | キャッシュは効いたか | `get` を閉じる型。`cache_hit` / `cache_miss` |
 | どの層で効いたか | 閉じた文脈の `layer`: `resource`(値) / `donut` / `donut-view` / `etag`(304 判定) |
-| 保存されたか、何秒、どのキーで | `save_value` / `save_view` / `save_etag` / `save_donut*` の `tags` `requestedTtl` `saved` |
+| 保存されたか、何秒、どのキーで | `save_value` / `save_view` / `save_donut*` の `tags` `requestedTtl` `saved` |
 | なぜ保存されていないか | `put_skipped` の `reason`(`etag-present` / `error-code` / `not-cacheable`) |
 | CDN に何を何秒キャッシュさせたか | `cdn_headers` の `headers`(応答の literal ヘッダ)。lifetime ヘッダが無い = 応答が CDN に寿命を指示しなかった(`putDonut` の種類)。エッジが実際に何を保持したかはこのログの外にある。長すぎるときは **`sMaxAge` 未指定の既定値**(generic 10 秒 / Fastly・Akamai 31536000 秒)を疑う — setter の既定値もここに literal で出る |
 | エッジの再検証(304)はヒットしたか | `conditional_request` スコープの閉じ方。`cache_hit{layer: etag}` = リソースを走らせず 304、`cache_miss{layer: etag}` = 検証子が古い |
-| purge は何を消したか | `invalidate` の `tags` `roPool` `etagPool` `cdn`。`cdn` は `purged`/`failed`/`skipped` の三値、fail-closed |
+| purge は何を消したか | `invalidate` の `tags` `roPool` `cdn`。`cdn` は `purged`/`failed`/`skipped` の三値、fail-closed |
 | miss は空だったのか、店が読めなかったのか | 同じスコープに `cache_error{operation: read}` があれば縮退。無ければコールド |
-| 誰が書いたか | `command` スコープの `source`。直接呼び出しは `manual_store` / `manual_purge` / `manual_invalidate` |
+| 誰が書いたか | `command` スコープの `method` / `annotations`。直接呼び出しは `manual_store` / `manual_purge` / `manual_invalidate` |
 | 依存の伝播 | `save_*` の `tags` ↔ `invalidate` の `tags` の突き合わせ。`depends_on` を出すのは `#[Cacheable]` の親だけで、donut の親は出さない(§4) |
 | 何回リソースが走ったか | `resource_request` の数。N+1 は同じ URI の兄弟が並ぶ形で出る |
 | どこで時間を使ったか | `durationMs`。親から子を引いた残りがその層の自前のコスト |
@@ -257,8 +254,8 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 
 読み間違えやすい 4 点(いずれも実測):
 
-1. **コールドの `get` にも `pre_write_cleanup` → `invalidate` が出る。** 保存の前に自分の古いエントリを
-   消しているだけで、無効化ではない
+1. **既存エントリの置換時のみ `pre_write_cleanup` → `invalidate` が出る。** 既存の古いエントリを上書き前に
+   消しているだけで、コールドの初回 `get` では出ない
 2. **`cache_hit` で閉じたスコープの `put_skipped` は正常**(既に保存済みのものを再保存しない)。
    欠陥として読むのは `cache_miss` で閉じたスコープに出たときだけ
 3. **葉の `cache_miss` と、スコープを閉じる `cache_miss` は別。** donut は内側の層でも葉を出す。
@@ -274,9 +271,9 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 
 | 宣言 | コールド read | 2 回目 | 自分への書き込み |
 |---|---|---|---|
-| `#[Cacheable]` | close `cache_miss`。`cache_policy{expiry, resolvedTtl}` → `save_etag` → `save_value` | close `cache_hit`、イベント 0 件 | `command{source: CommandInterceptor}` に `purge` → `invalidate`、続いて**入れ子の `get` で再生成**(`RefreshSameCommand`)。close は `command_result` |
-| `#[CacheableResponse]` | close `cache_miss{layer: donut}`。`put_donut` → `cdn_headers` → **`save_etag`** → `save_donut_view` → `save_donut`(全体を保存し ETag を持つ = 304 が返る) | close `cache_hit`、イベント 0 件。埋め込んだ子が無効化された回だけ `refresh_donut` → `save_etag` → `save_donut_view` | `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` のいずれでも `command_result [purge, invalidate]`、次の read は `cache_miss`。**1.16.2 以前は `#[RefreshCache]` だけ書き込みが実行されない**(下の注) |
-| `#[DonutCache]` | close `cache_miss`。`put_donut` → `cdn_headers` → `save_donut`。**`save_etag` は出ない** — 全体を保存しないので ETag も無く、304 は返らない | close `cache_hit` + `refresh_donut` → `put_skipped{not-cacheable}`。毎回 donut を組み直すのが正常 | 書き込み側に `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` を書かないと、`command` も `invalidate` も出ない |
+| `#[Cacheable]` | close `cache_miss`。`cache_policy{expiry, resolvedTtl}` → `save_value` | close `cache_hit`、イベント 0 件 | `command{method, annotations}` に `purge` → `invalidate`、続いて**入れ子の `get` で再生成**。close は `command_result` |
+| `#[CacheableResponse]` | close `cache_miss{layer: donut}`。`put_donut` → `cdn_headers` → `save_donut_view` → `save_donut`(全体を保存し ETag を持つ = 304 が返る) | close `cache_hit`、イベント 0 件。埋め込んだ子が無効化された回だけ `refresh_donut` → `save_donut_view` | `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` のいずれでも `command_result [purge, invalidate]`、次の read は `cache_miss`。**1.16.2 以前は `#[RefreshCache]` だけ書き込みが実行されない**(下の注) |
+| `#[DonutCache]` | close `cache_miss`。`put_donut` → `cdn_headers` → `save_donut`(全体を保存しないので ETag は無く、304 は返らない) | close `cache_hit` + `refresh_donut` → `put_skipped{not-cacheable}`。毎回 donut を組み直すのが正常 | 書き込み側に `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` を書かないと、`command` も `invalidate` も出ない |
 | `#[Refresh]` / `#[Purge]` | — | — | `command` スコープに `purge` + `invalidate`。`pre_write_cleanup` 隣接**だけ**なら誰にも告げていない |
 | `#[HttpCache]` | `cdn_headers` に literal ヘッダ | 同じ | — |
 
