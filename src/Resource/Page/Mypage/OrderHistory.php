@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Mypage;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -33,6 +34,7 @@ use function assert;
  *   - SemanticVariableException → 400 (limit / offset out of range)
  *   - UnauthenticatedException  → 401 (no / stale session)
  */
+#[NoHttpCache]
 class OrderHistory extends ResourceObject
 {
     public function __construct(

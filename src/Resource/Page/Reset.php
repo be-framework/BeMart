@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -39,6 +40,7 @@ use function assert;
  * `PasswordResetTokenStorageInterface::delete()` immediately on
  * success); this resource only translates the failure modes.
  */
+#[NoHttpCache]
 class Reset extends ResourceObject
 {
     public function __construct(

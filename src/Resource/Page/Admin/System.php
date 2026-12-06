@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -21,6 +22,7 @@ use function php_uname;
  * body is still shaped explicitly so the HTML template does not invent
  * server facts.
  */
+#[NoHttpCache]
 class System extends ResourceObject
 {
     public function __construct(

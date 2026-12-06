@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -41,6 +42,7 @@ use function assert;
  * Hypermedia: links to the per-customer admin detail and the admin
  * customer actions that are available from the list surface.
  */
+#[NoHttpCache]
 class CustomerList extends ResourceObject
 {
     public function __construct(

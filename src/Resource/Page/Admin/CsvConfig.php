@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -48,6 +49,7 @@ use function is_scalar;
  *   - SemanticVariableException             → 400 (csvType / column shape)
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  */
+#[NoHttpCache]
 class CsvConfig extends ResourceObject
 {
     public function __construct(

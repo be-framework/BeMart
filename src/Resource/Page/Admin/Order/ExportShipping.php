@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -29,6 +30,7 @@ use function assert;
  * Failure mapping:
  *   - UnauthorizedAdminAccessException → 403 (no admin session)
  */
+#[NoHttpCache]
 class ExportShipping extends ResourceObject
 {
     public function __construct(

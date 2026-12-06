@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -39,6 +40,7 @@ use function assert;
  * `body['form']`. VALIDATION AUTHORITY STAYS WITH the Be Framework
  * Becoming chain. The JSON contexts ignore `body['form']`.
  */
+#[NoHttpCache]
 class ForgotPassword extends ResourceObject
 {
     public function __construct(

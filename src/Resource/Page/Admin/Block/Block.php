@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Block;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -43,6 +45,7 @@ use function assert;
  * `onGet` renders the NEW-block form when no blockId is supplied, and
  * pre-fills the edit form when a blockId is supplied.
  */
+#[NoHttpCache]
 class Block extends ResourceObject
 {
     public function __construct(
@@ -129,6 +132,7 @@ class Block extends ResourceObject
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPut(
         string $blockId,
         string|null $blockName = null,
@@ -163,6 +167,7 @@ class Block extends ResourceObject
     #[Link(rel: 'goLayoutList', href: 'page://self/admin/layout/layout-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onDelete(string $blockId): static
     {
         $final = ($this->becoming)(new DeleteBlockInput(blockId: $blockId));

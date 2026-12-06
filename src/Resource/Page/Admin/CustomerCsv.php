@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -31,6 +32,7 @@ use function assert;
  * Resource layer sets the `Content-Type: text/csv` and
  * `Content-Disposition: attachment` headers.
  */
+#[NoHttpCache]
 class CustomerCsv extends ResourceObject
 {
     public function __construct(

@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\ClassName;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -35,6 +36,7 @@ use function assert;
  * live at `page://self/admin/class-name/class-name`. There is no
  * dedicated `goClassName` (admin reads the list directly).
  */
+#[NoHttpCache]
 class ClassNameList extends ResourceObject
 {
     public function __construct(

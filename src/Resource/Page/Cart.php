@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -26,6 +27,7 @@ use function assert;
  * sessionPrefix cookie, ownership is implicit. Returns 200 with a
  * (possibly empty) list of carts plus per-session totals.
  */
+#[NoHttpCache]
 class Cart extends ResourceObject
 {
     private const DEFAULT_SESSION_PREFIX = 'session-prefix-1';

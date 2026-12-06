@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -30,6 +32,7 @@ use function assert;
  * through {@see MaintenanceModeInterface}. `body['isMaintenance']` drives
  * which 有効/無効 button the template shows.
  */
+#[NoHttpCache]
 class Maintenance extends ResourceObject
 {
     public function __construct(
@@ -72,6 +75,7 @@ class Maintenance extends ResourceObject
     #[Link(rel: 'goSystemInfo', href: 'page://self/admin/system')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPut(bool $enabled): static
     {
         $final = ($this->becoming)(new ToggleMaintenanceInput(enabled: $enabled));

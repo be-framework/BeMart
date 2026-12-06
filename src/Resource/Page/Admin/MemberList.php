@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -40,6 +41,7 @@ use function assert;
  * (doUpdateAuthorityRole). The latter two are admin sub-resources
  * surfaced here per the bear-hypermedia discipline.
  */
+#[NoHttpCache]
 class MemberList extends ResourceObject
 {
     public function __construct(

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Embed;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
@@ -48,6 +49,7 @@ use BEAR\Resource\ResourceObject;
  *
  * Maps to `page://self/shopping/complete`.
  */
+#[NoHttpCache]
 class Complete extends ResourceObject
 {
     /**

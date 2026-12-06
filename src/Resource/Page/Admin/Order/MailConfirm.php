@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -29,6 +30,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * read-only preview page, no Be transition is invoked); a non-admin
  * firewall is refused with 403.
  */
+#[NoHttpCache]
 class MailConfirm extends ResourceObject
 {
     public function __construct(

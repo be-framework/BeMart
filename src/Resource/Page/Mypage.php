@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -33,6 +34,7 @@ use function assert;
  * …) — PHP allows a file and a sibling directory of the same name to
  * share a namespace prefix.
  */
+#[NoHttpCache]
 class Mypage extends ResourceObject
 {
     public function __construct(

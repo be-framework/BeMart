@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -52,6 +54,7 @@ use function trim;
  * directly. The shape here exists so the BEAR + Be integration is
  * proven end-to-end before adding stream plumbing.
  */
+#[NoHttpCache]
 class ProductCsv extends ResourceObject
 {
     public function __construct(
@@ -92,6 +95,7 @@ class ProductCsv extends ResourceObject
     #[Link(rel: 'goExportCategory', href: 'page://self/admin/category/csv')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/products')]
     public function onPost(string $csv): static
     {
         $handle = fopen('php://memory', 'w+');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -34,6 +35,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  *
  * @see #PasswordResetRequested in alps.json
  */
+#[NoHttpCache]
 class ForgotComplete extends ResourceObject
 {
     /**

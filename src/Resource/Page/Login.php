@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -59,6 +60,7 @@ use function trim;
  * resource builds the form in every context cheaply; only the `html`
  * context's TwigRenderer actually renders it.
  */
+#[NoHttpCache]
 class Login extends ResourceObject
 {
     public function __construct(

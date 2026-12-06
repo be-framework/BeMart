@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -41,6 +42,7 @@ use function assert;
  * Hypermedia: links to the per-order detail and to the order editor
  * (goOrderEdit; a blank editor creates an order).
  */
+#[NoHttpCache]
 class OrderList extends ResourceObject
 {
     public function __construct(

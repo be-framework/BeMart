@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Template;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -30,6 +32,7 @@ use function assert;
  * EC-CUBE goTemplateList — list-only endpoint (Wave 9). ALPS exposes
  * no other affordances; template upload / activation is Phase 2.
  */
+#[NoHttpCache]
 class TemplateList extends ResourceObject
 {
     public function __construct(
@@ -70,6 +73,7 @@ class TemplateList extends ResourceObject
     #[Link(rel: 'doDownloadTemplate', href: 'page://self/admin/template/template-list', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPut(string $templateId): static
     {
         return $this->run('doSelectTemplate', static fn (BecomingInterface $b) => $b(new SelectTemplateInput(templateId: $templateId)), 'テンプレートを適用しました。');
@@ -85,6 +89,7 @@ class TemplateList extends ResourceObject
     #[Link(rel: 'goTemplateList', href: 'page://self/admin/template/template-list', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onDelete(string $templateId): static
     {
         return $this->run('doDeleteTemplate', static fn (BecomingInterface $b) => $b(new DeleteTemplateInput(templateId: $templateId)), 'テンプレートを削除しました。');

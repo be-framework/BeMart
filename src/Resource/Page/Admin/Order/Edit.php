@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -41,6 +42,7 @@ use function assert;
  * raises {@see UnauthorizedAdminAccessException} for a non-admin
  * firewall. Both surface 403.
  */
+#[NoHttpCache]
 class Edit extends ResourceObject
 {
     public function __construct(

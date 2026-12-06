@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -35,6 +36,7 @@ use function assert;
  * `doImportClassNameCsv` transition, the parse/persist isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\ClassCsvCompatibilityInterface}.
  */
+#[NoHttpCache]
 class CsvClassName extends AbstractCsvUpload
 {
     public function __construct(

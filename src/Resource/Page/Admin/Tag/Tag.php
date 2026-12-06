@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Tag;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -41,6 +42,7 @@ class Tag extends ResourceObject
     #[Link(rel: 'goTagList', href: 'page://self/admin/tag/tag-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onDelete(string $tagId): static
     {
         $final = ($this->becoming)(new DeleteTagInput(tagId: $tagId));

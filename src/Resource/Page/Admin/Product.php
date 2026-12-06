@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -51,6 +53,7 @@ use function urlencode;
  * The onGet path is read-only and skips CSRF (same convention as
  * AdminCustomer onGet).
  */
+#[NoHttpCache]
 class Product extends ResourceObject
 {
     public function __construct(
@@ -119,6 +122,7 @@ class Product extends ResourceObject
     #[JsonSchema(schema: 'post-admin-product.json', params: 'post-admin-product.param.json')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/products')]
     public function onPost(
         string $productCode,
         string $productName,
@@ -173,6 +177,8 @@ class Product extends ResourceObject
     #[Link(rel: 'goProductList', href: 'page://self/products')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/product?productCode={productCode}')]
+    #[Purge(uri: 'app://self/product/stock?productCode={productCode}')]
     public function onPut(
         string $productCode,
         string|null $productName = null,
@@ -220,6 +226,9 @@ class Product extends ResourceObject
     #[JsonSchema(schema: 'delete-admin-product.json', params: 'delete-admin-product.param.json')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/product?productCode={productCode}')]
+    #[Purge(uri: 'app://self/product/stock?productCode={productCode}')]
+    #[Purge(uri: 'app://self/products')]
     public function onDelete(
         string $productCode,
     ): static {

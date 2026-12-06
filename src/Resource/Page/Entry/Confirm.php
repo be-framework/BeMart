@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Entry;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -47,6 +48,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * Maps to `page://self/entry/confirm`. The submit target is
  * doRegisterCustomer (`page://self/entry`).
  */
+#[NoHttpCache]
 class Confirm extends ResourceObject
 {
     public function __construct(

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -26,6 +27,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * lands — the renderer is intentionally anonymous-permissive (matches
  * other Shopping/* renderers under the Wave 3H scope).
  */
+#[NoHttpCache]
 class Shipping extends ResourceObject
 {
     /**

@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -40,6 +41,7 @@ use function rawurlencode;
  * `{{ form.input(...) }}`. VALIDATION AUTHORITY STAYS WITH the Be
  * Framework Becoming chain. The JSON contexts ignore `body['form']`.
  */
+#[NoHttpCache]
 class Contact extends ResourceObject
 {
     public function __construct(

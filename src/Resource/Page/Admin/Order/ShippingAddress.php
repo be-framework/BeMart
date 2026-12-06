@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -54,6 +55,7 @@ use function assert;
  *   - OrderNotFoundException                → 404
  *   - AddressNotFoundException (POST only)  → 404
  */
+#[NoHttpCache]
 class ShippingAddress extends ResourceObject
 {
     public function __construct(

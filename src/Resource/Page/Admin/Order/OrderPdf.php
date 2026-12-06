@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -31,6 +32,7 @@ use function assert;
  * is refused with 403. The options form renders blank so the page is
  * faithful with empty JSON-backed fake storage.
  */
+#[NoHttpCache]
 class OrderPdf extends ResourceObject
 {
     public function __construct(

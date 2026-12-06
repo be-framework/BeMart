@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -32,6 +33,7 @@ use function assert;
  *
  * Renderer and action surface for `Setting/Shop/calendar.twig`.
  */
+#[NoHttpCache]
 class Calendar extends ResourceObject
 {
     public function __construct(

@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -40,6 +42,7 @@ use function urlencode;
  * port) can render real `<input>`s via `{{ form.input(...) }}`. The JSON
  * contexts (`app`, `prod`, `test`) ignore `body['form']`.
  */
+#[NoHttpCache]
 class Page extends ResourceObject
 {
     public function __construct(
@@ -119,6 +122,7 @@ class Page extends ResourceObject
     #[Link(rel: 'goPage', href: 'page://self/admin/page/page')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPut(
         string $pageId,
         string|null $pageName = null,
@@ -156,6 +160,7 @@ class Page extends ResourceObject
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onDelete(string $pageId): static
     {
         $final = ($this->becoming)(new DeletePageInput(pageId: $pageId));

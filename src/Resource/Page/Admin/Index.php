@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -34,6 +35,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * the body still carries safe empties for them and the HTML port renders
  * the EC-CUBE skeleton verbatim around those.
  */
+#[NoHttpCache]
 class Index extends ResourceObject
 {
     public function __construct(

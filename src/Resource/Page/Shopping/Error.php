@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -25,6 +26,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * The ALPS `#ShoppingError` resource declares a single outbound
  * transition: goCart.
  */
+#[NoHttpCache]
 class Error extends ResourceObject
 {
     /**

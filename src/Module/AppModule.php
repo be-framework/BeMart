@@ -95,6 +95,7 @@ use MyVendor\BeMart\Compatibility\Eccube\EccubeTemplateCompatibility;
 use MyVendor\BeMart\Compatibility\Eccube\EccubeTwoFactorAuth;
 use MyVendor\BeMart\Compatibility\Eccube\OrderPdfCompatibilityService;
 use BEAR\Csrf\CsrfModule;
+use BEAR\QueryRepository\AppSurrogateKeyModule;
 use BEAR\Csrf\CsrfStoreInterface;
 use MyVendor\BeMart\Provide\Transfer\ApiDownloadContentTypePolicy;
 use MyVendor\BeMart\Provide\Transfer\DownloadContentTypePolicyInterface;
@@ -153,6 +154,7 @@ final class AppModule extends AbstractAppModule
     protected function configure(): void
     {
         $this->install(new PackageModule());
+        $this->install(new AppSurrogateKeyModule('bemart'));
         $this->override(new AppErrorModule());
         $this->override(new CanonicalResourceRouterModule());
         $this->bind(ApiDownloadContentTypePolicy::class);

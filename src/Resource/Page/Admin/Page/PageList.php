@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Page;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -30,6 +32,7 @@ use function urlencode;
  *   - GET  → goPageList    (admin lists CMS pages — safe read)
  *   - POST → doCreatePage  (admin creates a new free page)
  */
+#[NoHttpCache]
 class PageList extends ResourceObject
 {
     public function __construct(
@@ -72,6 +75,7 @@ class PageList extends ResourceObject
     #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPost(
         string $pageName,
         string $pageUrl,

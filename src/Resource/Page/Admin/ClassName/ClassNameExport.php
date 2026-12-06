@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\ClassName;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -25,6 +26,7 @@ use function assert;
  * encoding + download headers are isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\ClassCsvCompatibilityInterface}.
  */
+#[NoHttpCache]
 class ClassNameExport extends ResourceObject
 {
     public function __construct(

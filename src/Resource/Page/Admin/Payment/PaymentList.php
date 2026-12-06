@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Payment;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -34,6 +35,7 @@ use function urlencode;
  * Single-row affordances (`doUpdatePayment`, `doDeletePayment`) live
  * at `page://self/admin/payment/payment`.
  */
+#[NoHttpCache]
 class PaymentList extends ResourceObject
 {
     public function __construct(

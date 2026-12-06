@@ -6,6 +6,7 @@ namespace MyVendor\BeMart\Resource\App\Agent;
 
 use BEAR\QueryRepository\Header;
 use BEAR\RepositoryModule\Annotation\Cacheable;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use BEAR\ToolUse\Attribute\Tool;
@@ -24,7 +25,7 @@ use function min;
 /**
  * LLM-readable catalogue search for BEAR.ToolUse agents
  *
- * The `product-corpus` tag reaches an admin edit; the `short` TTL is the floor under the stock
+ * It depends on `app://self/products`, so a write that drops the list drops this; the `short` TTL is the floor under the stock
  * number copied into each row, which no write path announces.
  */
 #[Cacheable(expiry: 'short')]
@@ -41,6 +42,7 @@ class Catalog extends ResourceObject
      * @param string|null $nameKeyword Product name keyword. Omit to list the first products.
      * @param int         $limit       Maximum number of products to return. 1-20.
      */
+    #[DependsOn(uri: 'app://self/products')]
     #[Tool(name: 'catalog_search', description: 'Search the visible BeMart product catalogue for an AI agent. Returns compact product rows.')]
     public function onGet(string|null $nameKeyword = null, int $limit = 5): static
     {

@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -44,6 +46,7 @@ use function assert;
  * Hypermedia: GET lists every plugin and forward-declares the per-plugin
  * sub-resource affordances (enable / disable / uninstall).
  */
+#[NoHttpCache]
 class PluginList extends ResourceObject
 {
     public function __construct(
@@ -85,6 +88,7 @@ class PluginList extends ResourceObject
     #[Link(rel: 'goPluginList', href: 'page://self/admin/plugin-list', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPost(
         string $pluginCode,
         string $pluginName,

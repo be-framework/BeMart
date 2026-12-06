@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Mypage;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -41,6 +42,7 @@ use function assert;
  * customerId is NEVER taken from the request body — the Be Final
  * pulls it from CustomerSession (Pilot 5 F-2 / Pilot 8 lesson).
  */
+#[NoHttpCache]
 class AddressList extends ResourceObject
 {
     public function __construct(

@@ -6,6 +6,8 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Template;
 
 use BEAR\ApiDoc\Annotation\Alps;
 use Be\Framework\BecomingInterface;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -40,6 +42,7 @@ use function assert;
  * invoked on the GET path; an anonymous admin → 403). The form renders
  * blank against empty JSON-backed fake storage — no storage is seeded.
  */
+#[NoHttpCache]
 class TemplateAdd extends ResourceObject
 {
     public function __construct(
@@ -88,6 +91,7 @@ class TemplateAdd extends ResourceObject
     #[SameOrigin]
     #[Link(rel: 'goTemplateList', href: 'page://self/admin/template/template-list')]
     #[Link(rel: 'doSelectTemplate', href: 'page://self/admin/template/template-list', method: 'put')]
+    #[PurgeAll]
     public function onPost(
         string $templateCode,
         string $templateName,

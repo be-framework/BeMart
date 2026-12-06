@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -53,6 +55,7 @@ use function urlencode;
  * UnauthorizedAdminAccessException before any persistence when the
  * admin session is absent.
  */
+#[NoHttpCache]
 class ProductClass extends ResourceObject
 {
     public function __construct(
@@ -119,6 +122,8 @@ class ProductClass extends ResourceObject
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/product?productCode={productCode}')]
+    #[Purge(uri: 'app://self/product/stock?productCode={productCode}')]
     public function onPost(
         string $productCode,
         int|string|null $price02 = 0,
