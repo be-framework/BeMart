@@ -67,6 +67,7 @@ class Product extends ResourceObject
     #[Alps('goProduct')]
     #[JsonSchema(schema: 'get-admin-product.json', params: 'get-admin-product.param.json')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
+    #[Link(rel: 'collection', href: 'app://self/products')]
     #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product', method: 'put')]
     #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product', method: 'delete')]
     #[Link(rel: 'doCopyProduct', href: 'page://self/admin/product-copy', method: 'post')]

@@ -6,6 +6,7 @@ namespace MyVendor\BeMart\Resource\App;
 
 use BEAR\QueryRepository\Header;
 use BEAR\RepositoryModule\Annotation\Cacheable;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
@@ -28,7 +29,8 @@ use function array_values;
  * `product-corpus` surrogate key, so an admin edit can drop every keyword and limit variant with
  * one tag - the URI tag would only reach the exact query string that produced an entry. The 60-second
  * `short` TTL is the floor under that: `stock` moves as orders are placed, and no write path
- * announces those.
+ * announces those. Each row also names its `app://self/product` entry, so purging one product's
+ * URI drops the list entries that show it.
  */
 #[Cacheable(expiry: 'short')]
 class Products extends ResourceObject
@@ -45,6 +47,7 @@ class Products extends ResourceObject
      * @param string|null $nameKeyword product name keyword
      * @param string|null $name        the storefront's own field name for the same keyword
      */
+    #[DependsOn(uri: 'app://self/product?productCode={productCode}', key: 'products')]
     public function onGet(string|null $nameKeyword = null, string|null $name = null, int $limit = 500): static
     {
         $keyword = $nameKeyword ?? $name;
