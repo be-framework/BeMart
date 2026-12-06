@@ -33,7 +33,7 @@ use function substr;
 final class CacheDeclarationTest extends TestCase
 {
     private const ANNOTATION_NS = 'BEAR\RepositoryModule\Annotation\\';
-    private const INTERCEPTOR_NS = 'BEAR\QueryRepository\\';
+    private const INTERCEPTOR_NS = 'BEAR\QueryRepository\Interceptor\\';
     private const RESOURCE_NS = 'MyVendor\BeMart\Resource\\';
 
     /** @return array<string, array{class-string, string}> */

@@ -8,7 +8,6 @@ use Be\Framework\Becoming;
 use Be\Framework\BecomingInterface;
 use BEAR\AppMeta\Meta;
 use BEAR\EventSourcing\Resource\FileBodyStore;
-use BEAR\RepositoryModule\Annotation\EtagPool;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
 use BEAR\Resource\ResourceInterface;
 use FilesystemIterator;
@@ -94,8 +93,6 @@ final class ObserveModuleBodyRetentionTest extends TestCase
                 // FilesystemAdapter is what makes a real CLI run's second request a hit —
                 // exactly what an isolated test must not depend on, or leave behind.
                 $this->bind(AdapterInterface::class)->annotatedWith(ResourceObjectPool::class)
-                    ->toInstance(new ArrayAdapter());
-                $this->bind(AdapterInterface::class)->annotatedWith(EtagPool::class)
                     ->toInstance(new ArrayAdapter());
             }
         };

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Tests\Resource;
 
 use BEAR\QueryRepository\Expiry;
-use BEAR\QueryRepository\Log\SafeSemanticLogger;
+use BEAR\QueryRepository\ProdQueryRepositoryLogModule;
 use BEAR\RepositoryModule\Annotation\Cacheable;
 use BEAR\RepositoryModule\Annotation\CacheLog;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
@@ -21,7 +21,6 @@ use MyVendor\BeMart\Resource\App\Products;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
-use Ray\Di\Scope;
 use ReflectionClass;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -91,8 +90,7 @@ final class AgentCorpusCacheTest extends TestCase
             protected function configure(): void
             {
                 $this->bind(AdapterInterface::class)->annotatedWith(ResourceObjectPool::class)->toInstance(new ArrayAdapter());
-                $this->bind(SemanticLoggerInterface::class)->annotatedWith(CacheLog::class)
-                    ->to(SafeSemanticLogger::class)->in(Scope::SINGLETON);
+                $this->install(new ProdQueryRepositoryLogModule('php://memory'));
             }
         };
         $injector = Injector::getOverrideInstance('cli-fake-hal-app', $override);
