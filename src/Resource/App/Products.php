@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\App;
 
-use BEAR\RepositoryModule\Annotation\Cacheable;
-use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
+use Be\Framework\BecomingInterface;
+use MyVendor\BeMart\Be\Final\AdminProductCreated;
+use MyVendor\BeMart\Be\Input\AdminCreateProductInput;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\Support\ProductImageCatalog;
@@ -15,13 +16,16 @@ use MyVendor\BeMart\Support\ProductImageCatalog;
 use function array_filter;
 use function array_map;
 use function array_values;
+use function assert;
+use function sprintf;
+use function urlencode;
 
-/** The storefront product list reads the same rows from app://self/product/rows */
-#[Cacheable(expiry: 'medium')]
+/** The product collection, which every stored `app://self/product/rows` depends on */
 class Products extends ResourceObject
 {
     public function __construct(
         private readonly ProductQueryInterface $productQuery,
+        private readonly BecomingInterface $becoming,
     ) {
     }
 
@@ -29,7 +33,6 @@ class Products extends ResourceObject
      * @param string|null $nameKeyword product name keyword
      * @param string|null $name        the storefront's own field name for the same keyword
      */
-    #[DependsOn(uri: 'app://self/product?productCode={productCode}', key: 'products')]
     public function onGet(string|null $nameKeyword = null, string|null $name = null, int $limit = 500): static
     {
         $keyword = $nameKeyword ?? $name;
@@ -44,6 +47,43 @@ class Products extends ResourceObject
 
         $this->code = Code::OK;
         $this->body = ['products' => array_map($this->row(...), $visible)];
+
+        return $this;
+    }
+
+    public function onPost(
+        string $productCode,
+        string $productName,
+        int $price02,
+        int|null $stock = null,
+        int|null $productStatus = null,
+        string|null $description = null,
+        string|null $searchWord = null,
+        string|null $note = null,
+    ): static {
+        $final = ($this->becoming)(new AdminCreateProductInput(
+            productCode: $productCode,
+            productName: $productName,
+            price02: $price02,
+            stock: $stock,
+            productStatus: $productStatus,
+            description: $description,
+            searchWord: $searchWord,
+            note: $note,
+        ));
+
+        assert($final instanceof AdminProductCreated);
+
+        $this->code = Code::CREATED;
+        $this->headers['Location'] = sprintf('/product?productCode=%s', urlencode($final->productCode));
+        $this->body = [
+            'productCode' => $final->productCode,
+            'productName' => $final->productName,
+            'price02' => $final->price02,
+            'stock' => $final->stock,
+            'productStatus' => $final->productStatus,
+            'description' => $final->description,
+        ];
 
         return $this;
     }

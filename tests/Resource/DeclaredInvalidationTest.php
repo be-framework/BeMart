@@ -11,6 +11,7 @@ use BEAR\QueryRepository\QueryRepositoryInterface;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\Uri;
+use Koriym\SemanticLogger\LogJson;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
 use MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -34,16 +35,15 @@ use function in_array;
  *
  * Each case warms the reads, runs one write, then reads them again: `cache_hit` means the entry
  * survived, `cache_miss` means a declaration dropped it. A product read holds its own master row and
- * the names of its categories, tags and classes, each list holds those of every visible product, and
- * none holds stock. A product write drops the reads that show the product. A write to the names drops
- * every product read and list through `app://self/product-master`, whether or not the read shows the
- * name; a write that changes none of them leaves the reads alone.
+ * the names of its categories, tags and classes, the rows hold those of every visible product, and
+ * neither holds stock. A product write drops that product's read and every variant of the rows. A write
+ * to the names drops every product read and the rows through `app://self/product-master`, whether or not
+ * the read shows the name; a write that changes none of them leaves the reads alone.
  */
 final class DeclaredInvalidationTest extends TestCase
 {
     private const INDEX = 'page://self/index';
     private const TRADE_LAW = 'page://self/help/trade-law';
-    private const LIST = 'app://self/products';
     private const ROWS = 'app://self/product/rows';
     private const PRODUCT = 'app://self/product?productCode=admin-active-001';
     private const OTHER_PRODUCT = 'app://self/product?productCode=sample-001';
@@ -73,7 +73,7 @@ final class DeclaredInvalidationTest extends TestCase
 
     public function testClearingTheCacheDropsEveryStoredRead(): void
     {
-        $reads = [self::INDEX, self::TRADE_LAW, self::LIST, self::ROWS, self::PRODUCT, self::OTHER_PRODUCT];
+        $reads = [self::INDEX, self::TRADE_LAW, self::ROWS, self::PRODUCT, self::OTHER_PRODUCT];
         $this->warm($reads);
 
         $this->resource->put('page://self/admin/content/cache');
@@ -85,7 +85,7 @@ final class DeclaredInvalidationTest extends TestCase
 
     public function testASiteDesignWriteLeavesTheStoredReadsAlone(): void
     {
-        $reads = [self::INDEX, self::TRADE_LAW, self::LIST, self::ROWS];
+        $reads = [self::INDEX, self::TRADE_LAW, self::ROWS];
         $this->warm($reads);
 
         $this->resource->put('page://self/admin/content/css', ['css' => 'body { color: red; }']);
@@ -98,7 +98,7 @@ final class DeclaredInvalidationTest extends TestCase
     /** @return array<string, array{string, string, array<string, mixed>, list<string>}> */
     public static function writesAndTheReadsTheyDrop(): array
     {
-        $names = [self::PRODUCT, self::OTHER_PRODUCT, self::LIST, self::ROWS];
+        $names = [self::PRODUCT, self::OTHER_PRODUCT, self::ROWS];
         $csvHeader = "規格分類ID,規格名ID,規格分類名\r\n";
 
         return [
@@ -119,13 +119,14 @@ final class DeclaredInvalidationTest extends TestCase
             'class category rename' => ['put', 'page://self/admin/class-category/class-category', ['classCategoryId' => 'cc-red', 'classCategoryName' => 'Crimson'], []],
             'class category delete' => ['delete', 'page://self/admin/class-category/class-category', ['classCategoryId' => 'cc-red'], []],
             'class category csv import' => ['post', 'page://self/admin/product/csv-class-category', ['csv' => $csvHeader . "cc-x,cn-color,新\r\n"], $names],
-            'product create' => ['post', 'page://self/admin/product', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1], [self::LIST, self::ROWS]],
-            'product edit' => ['put', 'page://self/admin/product', ['productCode' => 'admin-active-001', 'productName' => '更新後'], [self::PRODUCT, self::LIST, self::ROWS]],
-            'product delete' => ['delete', 'page://self/admin/product', ['productCode' => 'admin-active-001'], [self::PRODUCT, self::LIST, self::ROWS]],
-            'product class registration' => ['post', 'page://self/admin/product/product-class', ['productCode' => 'admin-active-001', 'price02' => 1200, 'stock' => 3], [self::PRODUCT, self::LIST, self::ROWS]],
-            'bulk status change' => ['post', 'page://self/admin/product-bulk-status', ['productCodes' => ['admin-active-001'], 'productStatus' => 1], [self::PRODUCT, self::LIST, self::ROWS]],
-            'product csv import' => ['post', 'page://self/admin/product-csv', ['csv' => "productCode,productName,price02\ncsv-new-001,CSV商品,100\n"], [self::LIST, self::ROWS]],
-            'product copy' => ['post', 'page://self/admin/product-copy', ['productCode' => 'admin-active-001', 'newProductCode' => 'admin-active-001.copy'], [self::LIST, self::ROWS]],
+            'product create' => ['post', 'page://self/admin/product', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1], [self::ROWS]],
+            'product edit' => ['put', 'page://self/admin/product', ['productCode' => 'admin-active-001', 'productName' => '更新後'], [self::PRODUCT, self::ROWS]],
+            'hidden product made visible' => ['put', 'page://self/admin/product', ['productCode' => 'admin-hidden-001', 'productStatus' => 1], [self::ROWS]],
+            'product delete' => ['delete', 'page://self/admin/product', ['productCode' => 'admin-active-001'], [self::PRODUCT, self::ROWS]],
+            'product class registration' => ['post', 'page://self/admin/product/product-class', ['productCode' => 'admin-active-001', 'price02' => 1200, 'stock' => 3], [self::PRODUCT, self::ROWS]],
+            'bulk status change' => ['post', 'page://self/admin/product-bulk-status', ['productCodes' => ['admin-active-001'], 'productStatus' => 1], [self::PRODUCT, self::ROWS]],
+            'product csv import' => ['post', 'page://self/admin/product-csv', ['csv' => "productCode,productName,price02\ncsv-new-001,CSV商品,100\n"], [self::ROWS]],
+            'product copy' => ['post', 'page://self/admin/product-copy', ['productCode' => 'admin-active-001', 'newProductCode' => 'admin-active-001.copy'], [self::ROWS]],
             'site design' => ['put', 'page://self/admin/content/css', ['css' => 'body { color: red; }'], []],
         ];
     }
@@ -137,16 +138,17 @@ final class DeclaredInvalidationTest extends TestCase
     #[DataProvider('writesAndTheReadsTheyDrop')]
     public function testAWriteDropsExactlyTheReadsWhoseBodyItChanges(string $method, string $uri, array $query, array $dropped): void
     {
-        $reads = [self::PRODUCT, self::OTHER_PRODUCT, self::LIST, self::ROWS, self::INDEX];
+        $reads = [self::PRODUCT, self::OTHER_PRODUCT, self::ROWS, self::INDEX];
         $this->warm($reads);
 
         $response = $this->resource->{$method}($uri, $query);
         self::assertLessThan(400, $response->code, (string) json_encode($response->body));
+        $write = $this->logger->flush();
 
         foreach ($reads as $read) {
             self::assertSame(
-                ! in_array($read, $dropped, true),
-                $this->isServedFromStore($read),
+                in_array($read, $dropped, true),
+                $this->isStoredBy($write, $read) || ! $this->isServedFromStore($read),
                 in_array($read, $dropped, true) ? "{$read} shows what the write changed and survived it" : "{$read} does not show what the write changed and was dropped",
             );
         }
@@ -154,12 +156,11 @@ final class DeclaredInvalidationTest extends TestCase
 
     public function testPurgingTheProductDropsTheListsThatShowIt(): void
     {
-        $this->warm([self::PRODUCT, self::OTHER_PRODUCT, self::LIST, self::ROWS]);
+        $this->warm([self::PRODUCT, self::OTHER_PRODUCT, self::ROWS]);
 
         $this->repository->purge(new Uri(self::PRODUCT));
 
         self::assertFalse($this->isServedFromStore(self::PRODUCT));
-        self::assertFalse($this->isServedFromStore(self::LIST));
         self::assertFalse($this->isServedFromStore(self::ROWS));
         self::assertTrue($this->isServedFromStore(self::OTHER_PRODUCT));
     }
@@ -168,7 +169,6 @@ final class DeclaredInvalidationTest extends TestCase
     public static function storedProductReads(): array
     {
         return [
-            'list' => [self::LIST],
             'rows' => [self::ROWS],
             'product' => [self::PRODUCT],
         ];
@@ -200,7 +200,7 @@ final class DeclaredInvalidationTest extends TestCase
     #[DataProvider('liveReads')]
     public function testAReadThatShowsStockIsNeverStored(string $uri): void
     {
-        $this->warm([self::PRODUCT, self::LIST, self::ROWS]);
+        $this->warm([self::PRODUCT, self::ROWS]);
 
         self::assertSame(Code::OK, $this->resource->get($uri)->code);
 
@@ -210,7 +210,6 @@ final class DeclaredInvalidationTest extends TestCase
         );
         self::assertSame([], array_values($stored));
         self::assertTrue($this->isServedFromStore(self::PRODUCT));
-        self::assertTrue($this->isServedFromStore(self::LIST));
         self::assertTrue($this->isServedFromStore(self::ROWS));
     }
 
@@ -221,16 +220,14 @@ final class DeclaredInvalidationTest extends TestCase
         self::assertTrue($this->isServedFromStore(self::ROWS));
 
         $product = $this->resource->get(self::PRODUCT)->body;
-        $lists = [self::LIST => $this->resource->get(self::LIST)->body['products'], self::ROWS => $this->resource->get(self::ROWS)->body];
+        $rows = $this->resource->get(self::ROWS)->body;
 
         self::assertArrayNotHasKey('stock', $product);
-        foreach ($lists as $uri => $rows) {
-            self::assertNotSame([], $rows, $uri);
-            foreach ($rows as $row) {
-                self::assertArrayNotHasKey('stock', $row, $uri);
-                self::assertArrayNotHasKey('stockFind', $row, $uri);
-                self::assertArrayNotHasKey('productStock', $row, $uri);
-            }
+        self::assertNotSame([], $rows);
+        foreach ($rows as $row) {
+            self::assertArrayNotHasKey('stock', $row);
+            self::assertArrayNotHasKey('stockFind', $row);
+            self::assertArrayNotHasKey('productStock', $row);
         }
     }
 
@@ -250,7 +247,7 @@ final class DeclaredInvalidationTest extends TestCase
         $codes = $this->productCodes();
         $changed = [$codes[0], $codes[1]];
         $untouched = $codes[2];
-        $this->warm([...$this->productUris($codes), self::LIST, self::ROWS]);
+        $this->warm([...$this->productUris($codes), self::ROWS]);
 
         $this->resource->post('page://self/admin/product-bulk-status', ['productCodes' => $changed, 'productStatus' => 1]);
 
@@ -259,7 +256,6 @@ final class DeclaredInvalidationTest extends TestCase
         }
 
         self::assertTrue($this->isServedFromStore("app://self/product?productCode={$untouched}"), "{$untouched} was not named by the write");
-        self::assertFalse($this->isServedFromStore(self::LIST));
         self::assertFalse($this->isServedFromStore(self::ROWS));
     }
 
@@ -267,7 +263,7 @@ final class DeclaredInvalidationTest extends TestCase
     private function productCodes(): array
     {
         $codes = [];
-        foreach ($this->resource->get(self::LIST)->body['products'] as $row) {
+        foreach ($this->resource->get(self::ROWS)->body as $row) {
             $codes[] = (string) $row['productCode'];
         }
 
@@ -299,6 +295,12 @@ final class DeclaredInvalidationTest extends TestCase
         }
 
         $this->logger->flush();
+    }
+
+    /** A write to a stored resource stores its read again before it returns */
+    private function isStoredBy(LogJson $write, string $uri): bool
+    {
+        return $this->reader->contextOf($write, 'save_value', $uri) !== null;
     }
 
     /** The outermost read closes as `cache_hit`, or as `cache_miss` after storing itself again; anything else fails */

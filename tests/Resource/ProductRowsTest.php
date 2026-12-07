@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Tests\Resource;
 
 use BEAR\QueryRepository\ProdQueryRepositoryLogModule;
+use BEAR\QueryRepository\QueryRepositoryInterface;
 use BEAR\RepositoryModule\Annotation\CacheLog;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
 use BEAR\Resource\ResourceInterface;
+use BEAR\Resource\Uri;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\DataLoader\StockLoader;
@@ -29,6 +31,7 @@ final class ProductRowsTest extends TestCase
     private const ROWS_WITH_STOCK = 'app://self/product/rows#link=crawl:stock';
 
     private ResourceInterface $resource;
+    private QueryRepositoryInterface $repository;
     private SemanticLoggerInterface $logger;
     private CacheLogReader $log;
 
@@ -60,6 +63,7 @@ final class ProductRowsTest extends TestCase
         };
         $injector = Injector::getOverrideInstance('cli-fake-hal-app', $override);
         $this->resource = $injector->getInstance(ResourceInterface::class);
+        $this->repository = $injector->getInstance(QueryRepositoryInterface::class);
         $this->logger = $injector->getInstance(SemanticLoggerInterface::class, CacheLog::class);
         $this->log = new CacheLogReader();
     }
@@ -74,6 +78,18 @@ final class ProductRowsTest extends TestCase
         foreach (array_column($rows, 'productCode') as $code) {
             self::assertContains('_product_productCode=' . $code, (array) $saved['tags'], $code . ' is not a tag of the rows');
         }
+    }
+
+    public function testPurgingAProductTheRowsDoNotShowLeavesThemStored(): void
+    {
+        $this->resource->get(self::ROWS);
+        $this->logger->flush();
+
+        $this->repository->purge(new Uri('app://self/product?productCode=not-in-the-rows'));
+        $this->logger->flush();
+
+        $this->resource->get(self::ROWS);
+        self::assertContains('cache_hit', $this->log->types($this->logger->flush()));
     }
 
     public function testTheCrawlGivesEachRowItsOwnStock(): void

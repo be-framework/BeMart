@@ -249,11 +249,6 @@
     "note": "並び替えは JS の fetch が URL を組み立てる（静的 HTML に form も a も無い）",
     "reason": "target-missing"
   },
-  "GET page://self/admin/product collection": {
-    "classification": "resourceOnly",
-    "note": "キャッシュ無効化の宣言で、HTML に導線を描画しない。書き込み時に app://self/products と app://self/product/rows の一覧キャッシュを落とす",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/product goCategory": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に カテゴリ への導線を描画しない",

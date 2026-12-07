@@ -103,12 +103,12 @@ const FLOWS = [
         'mode' => 'per-request',
         'childCached' => false,
     ],
-    // Every query variant of the list carries the tag of each product it shows, so purging the
-    // product reaches the variant; the list's own URI tag reaches only that exact query string.
-    'products-dependson' => [
-        'read' => 'app://self/products?limit=2',
+    // Every query variant of the rows depends on the collection, so purging it, as a create does,
+    // reaches a variant whose rows do not name the new product yet.
+    'product-rows-collection' => [
+        'read' => 'app://self/product/rows?limit=2',
         'write' => null,
-        'purge' => 'app://self/product?productCode=sample-001',
+        'purge' => 'app://self/products',
         'embeds' => false,
     ],
     // A category, tag or class write purges the master data, and the product falls with it.

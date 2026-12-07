@@ -51,7 +51,6 @@ class ProductBulkStatus extends ResourceObject
     #[SameOrigin]
     #[Purge(uri: 'app://self/product?productCode={productCodes*}')]
     #[Purge(uri: 'app://self/products')]
-    #[Purge(uri: 'app://self/product/rows')]
     public function onPost(
         array $productCodes,
         int $productStatus,

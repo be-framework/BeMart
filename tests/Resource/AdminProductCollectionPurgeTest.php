@@ -22,26 +22,24 @@ use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use function array_column;
 
 /**
- * An admin product write purges both product lists, whichever query string each was cached under
+ * An admin product write drops every stored variant of the rows, whichever query string each was stored under
  *
- * The admin page declares `#[Link(rel: 'collection')]` on its onGet(); the cache layer reads that
- * declaration when onPut() / onDelete() runs.
+ * Every variant depends on `app://self/products`. A create purges it as its own URI; a write to
+ * `app://self/product` purges it as the collection its onGet() declares.
  */
 final class AdminProductCollectionPurgeTest extends TestCase
 {
-    private const LISTS = [
-        'default arguments' => 'app://self/products',
-        'limit' => 'app://self/products?limit=3',
-        'keyword' => 'app://self/products?nameKeyword=sample',
-        'rows, default arguments' => 'app://self/product/rows',
-        'rows, limit' => 'app://self/product/rows?limit=3',
-        'rows, keyword' => 'app://self/product/rows?nameKeyword=sample',
+    private const ROWS = [
+        'default arguments' => 'app://self/product/rows',
+        'limit' => 'app://self/product/rows?limit=3',
+        'keyword' => 'app://self/product/rows?nameKeyword=sample',
     ];
 
     /** @return array<string, array{string, array<string, mixed>}> */
     public static function writes(): array
     {
         return [
+            'post' => ['post', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1]],
             'put' => ['put', ['productCode' => 'admin-active-001', 'productName' => '更新後']],
             'delete' => ['delete', ['productCode' => 'admin-active-001']],
         ];
@@ -52,12 +50,12 @@ final class AdminProductCollectionPurgeTest extends TestCase
     public function testAWriteDropsEveryCachedVariantOfTheList(string $method, array $query): void
     {
         [$resource, $logger] = $this->wire();
-        foreach (self::LISTS as $uri) {
+        foreach (self::ROWS as $uri) {
             $resource->get($uri);
         }
 
         $logger->flush();
-        foreach (self::LISTS as $name => $uri) {
+        foreach (self::ROWS as $name => $uri) {
             $resource->get($uri);
             self::assertContains('cache_hit', self::types($logger->flush()), $name . ' was not cached before the write');
         }
@@ -66,7 +64,7 @@ final class AdminProductCollectionPurgeTest extends TestCase
         $write = self::nodes($logger->flush());
         self::assertContains('invalidate', array_column($write, 'type'), 'the write purged nothing');
 
-        foreach (self::LISTS as $name => $uri) {
+        foreach (self::ROWS as $name => $uri) {
             $resource->get($uri);
             self::assertContains('cache_miss', self::types($logger->flush()), $name . ' survived the write');
         }
@@ -75,13 +73,13 @@ final class AdminProductCollectionPurgeTest extends TestCase
     public function testAReadPurgesNothing(): void
     {
         [$resource, $logger] = $this->wire();
-        $resource->get(self::LISTS['limit']);
+        $resource->get(self::ROWS['limit']);
         $logger->flush();
 
         $resource->get('page://self/admin/product', ['productCode' => 'admin-active-001']);
         $logger->flush();
 
-        $resource->get(self::LISTS['limit']);
+        $resource->get(self::ROWS['limit']);
         self::assertContains('cache_hit', self::types($logger->flush()));
     }
 

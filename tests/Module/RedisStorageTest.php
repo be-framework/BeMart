@@ -48,9 +48,9 @@ final class RedisStorageTest extends TestCase
         $this->skipWithoutRedis();
 
         [$injector, $resource, $logger] = $this->wire();
-        $uri = 'app://self/products?limit=3';
+        $uri = 'app://self/product/rows?limit=3';
 
-        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
+        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/product/rows'));
         $logger->flush();
 
         $resource->get($uri);
@@ -59,7 +59,7 @@ final class RedisStorageTest extends TestCase
         $resource->get($uri);
         self::assertContains('cache_hit', self::types($logger->flush()), 'the second read did not come from Redis');
 
-        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
+        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/product/rows'));
         $logger->flush();
 
         $resource->get($uri);
@@ -72,7 +72,7 @@ final class RedisStorageTest extends TestCase
 
         [, $resource, $logger] = $this->wire();
 
-        $response = $resource->get('app://self/products?limit=3');
+        $response = $resource->get('app://self/product/rows?limit=3');
 
         self::assertSame(200, $response->code);
         self::assertContains('pool_error', self::types($logger->flush()), 'a store that is down looks like a cold cache');

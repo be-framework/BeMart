@@ -31,7 +31,7 @@ else
 fi
 
 status=0
-for flow in help help-revalidate help-cdn help-cache-down agent-catalog agent-product product-rows products-page product-master product-stock products-dependson shopping-complete customer-profile; do
+for flow in help help-revalidate help-cdn help-cache-down agent-catalog agent-product product-rows products-page product-master product-stock product-rows-collection shopping-complete customer-profile; do
     if "$PHP" var/loop/verify-cache.php "$flow" > "var/loop/last-$flow.txt" 2>&1; then
         printf 'oracle %-14s ok\n' "$flow"
     else

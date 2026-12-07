@@ -33,15 +33,15 @@ use function sprintf;
 /**
  * The declared dependencies end to end on a real MySQL, read back as rows of the two cache tables
  *
- * `#[DependsOn]` (product -> `product-master`, list -> each product and so `product-master`) writes its
- * tags into `cache_tags`, and an admin write drops the list through them. Stock is read live, so it owns no row.
+ * `#[DependsOn]` (product -> `product-master`, rows -> each product and so `product-master`) writes its
+ * tags into `cache_tags`, and an admin write drops the rows through them. Stock is read live, so it owns no row.
  */
 final class PdoCascadeTest extends TestCase
 {
     private const ITEMS = 'bemart_cascade_cache_items';
     private const TAGS = 'bemart_cascade_cache_tags';
-    private const LIST = 'app://self/products?limit=2';
-    private const LIST_TAG = '_products_limit=2';
+    private const LIST = 'app://self/product/rows?limit=2';
+    private const LIST_TAG = '_product_rows_limit=2';
     private const MASTER_TAG = '_product-master_';
 
     private static InjectorInterface|null $injector = null;
@@ -78,7 +78,7 @@ final class PdoCascadeTest extends TestCase
         $this->logger = $injector->getInstance(SemanticLoggerInterface::class, CacheLog::class);
         $this->reader = new CacheLogReader();
 
-        $this->code = (string) $this->resource->get(self::LIST)->body['products'][0]['productCode'];
+        $this->code = (string) $this->resource->get(self::LIST)->body[0]['productCode'];
         $this->resource->get('app://self/product', ['productCode' => $this->code]);
         $this->logger->flush();
     }
@@ -128,12 +128,15 @@ final class PdoCascadeTest extends TestCase
         self::assertSame(0, $this->items());
     }
 
-    public function testAnAdminWriteDeletesTheProductAndTheListThatShowsIt(): void
+    public function testAnAdminWriteDeletesTheListAndStoresTheProductAgain(): void
     {
         $this->resource->put('page://self/admin/product', ['productCode' => $this->code, 'productName' => '更新後']);
 
-        self::assertContains('invalidate', $this->reader->types($this->logger->flush()), 'the write purged nothing');
-        self::assertSame(0, $this->items(), 'the product or the list survived the write');
+        $write = $this->logger->flush();
+        self::assertContains('invalidate', $this->reader->types($write), 'the write purged nothing');
+        self::assertNotNull($this->reader->contextOf($write, 'save_value', 'app://self/product?productCode=' . $this->code), 'the write did not store the product again');
+        self::assertSame(0, $this->liveItemsTagged(self::LIST_TAG), 'the list survived the write');
+        self::assertSame(1, $this->items(), 'an entry other than the product survived the write');
 
         $this->resource->get(self::LIST);
         self::assertContains('cache_miss', $this->reader->types($this->logger->flush()));

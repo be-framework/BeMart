@@ -37,18 +37,34 @@ link_request get 'page://self/admin/product#link=self:doDeleteProduct'
 │   ├── params.productCode: admin-active-001
 │   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
-│   ├── becoming AdminDeleteProductInput
-│   │   ├── productCode: admin-active-001
-│   │   ├── being_final AdminProductDeleted input=[productCode] inject=[adminSession, productQuery +1 items]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
-│   │   │   ├── inject.productCommand: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── productCode: admin-active-001
-│   │   │       ├── productName: 管理画面用 商品A
-│   │   │       └── alreadyDeleted: false
-│   │   └── close becoming_close
-│   │       └── exit: success
+│   ├── resource_request delete 'app://self/product?productCode=admin-active-001'
+│   │   ├── uri: app://self/product
+│   │   ├── method: DELETE
+│   │   ├── params.productCode: admin-active-001
+│   │   ├── replayable: true
+│   │   ├── becoming AdminDeleteProductInput
+│   │   │   ├── productCode: admin-active-001
+│   │   │   ├── being_final AdminProductDeleted input=[productCode] inject=[adminSession, productQuery +1 items]
+│   │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
+│   │   │   │   ├── inject.productCommand: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
+│   │   │   │   └── close being_final_close
+│   │   │   │       ├── productCode: admin-active-001
+│   │   │   │       ├── productName: 管理画面用 商品A
+│   │   │   │       └── alreadyDeleted: false
+│   │   │   └── close becoming_close
+│   │   │       └── exit: success
+│   │   ├── resource_request get 'app://self/product?productCode=admin-active-001'
+│   │   │   ├── uri: app://self/product
+│   │   │   ├── method: GET
+│   │   │   ├── params.productCode: admin-active-001
+│   │   │   ├── replayable: true
+│   │   │   └── close resource_response
+│   │   │       ├── code: 200
+│   │   │       └── durationMs: [volatile]
+│   │   └── close resource_response
+│   │       ├── code: 200
+│   │       └── durationMs: [volatile]
 │   └── close resource_response
 │       ├── code: 303
 │       └── durationMs: [volatile]

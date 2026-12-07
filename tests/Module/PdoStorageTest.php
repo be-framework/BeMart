@@ -82,7 +82,7 @@ final class PdoStorageTest extends TestCase
     public function testAResourceIsSavedServedAndDroppedByTagInMySql(): void
     {
         [$resource, $logger] = $this->wire();
-        $uri = 'app://self/products?limit=3';
+        $uri = 'app://self/product/rows?limit=3';
 
         $resource->get($uri);
         self::assertContains('save_value', self::types($logger->flush()), 'the cold read stored nothing');
@@ -91,7 +91,7 @@ final class PdoStorageTest extends TestCase
         $resource->get($uri);
         self::assertContains('cache_hit', self::types($logger->flush()), 'the second read did not come from MySQL');
 
-        $this->injector()->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
+        $this->injector()->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/product/rows'));
         self::assertGreaterThan(0, $this->rows(self::TAGS_TABLE), 'the tag version never reached the tags table');
         $logger->flush();
 
@@ -130,7 +130,7 @@ final class PdoStorageTest extends TestCase
             return true;
         }, E_USER_WARNING);
         try {
-            $response = $resource->get('app://self/products?limit=3');
+            $response = $resource->get('app://self/product/rows?limit=3');
         } finally {
             restore_error_handler();
         }

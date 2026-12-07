@@ -1027,8 +1027,8 @@ final class StoryCoverage
     }
 
     /**
-     * golden の最上位のリクエスト: method、path、code（応答のないものは null）、`params.*`、Be の記録（`becoming` ごとに、
-     * その Input と、続く `being`・`being_final` の名前を ` → ` でつないだもの）。
+     * golden の最上位のリクエスト: method、path、code（応答のないものは null）、`params.*`、Be の記録（そのリクエストが
+     * 呼んだリソースのものも含め、`becoming` ごとに、その Input と、続く `being`・`being_final` の名前を ` → ` でつないだもの）。
      *
      * @return list<array{0: string, 1: string, 2: int|null, 3: array<string, string>, 4: list<string>}>
      */
@@ -1060,9 +1060,9 @@ final class StoryCoverage
                 $codes[$last] = (int) $match[1];
             } elseif (preg_match('/^(?:│   |    )[├└]── params\.([^:]+): ?(.*)$/u', $line, $match) === 1) {
                 $params[$last][$match[1]] = $match[2];
-            } elseif (preg_match('/^(?:│   |    )[├└]── becoming (\w+)/u', $line, $match) === 1) {
+            } elseif (preg_match('/^(?:│   |    )+[├└]── becoming (\w+)/u', $line, $match) === 1) {
                 $chains[] = [$last, '`' . $match[1] . '`'];
-            } elseif (preg_match('/^(?:│   |    ){2}[├└]── being(?:_final)? (\w+)/u', $line, $match) === 1 && $chains !== []) {
+            } elseif (preg_match('/^(?:│   |    ){2,}[├└]── being(?:_final)? (\w+)/u', $line, $match) === 1 && $chains !== []) {
                 $chains[count($chains) - 1][1] .= ' → `' . $match[1] . '`';
             }
         }

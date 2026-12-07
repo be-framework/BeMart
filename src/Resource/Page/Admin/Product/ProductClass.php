@@ -5,14 +5,11 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
+use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\ResourceObject;
-use Be\Framework\BecomingInterface;
-use MyVendor\BeMart\Be\Final\AdminProductClassRegistered;
-use MyVendor\BeMart\Be\Input\AdminRegisterProductClassInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Form\AdminProductClassForm;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
@@ -43,10 +40,8 @@ use function urlencode;
  * GET renderer.
  *
  * POST faithfully ports the single-row 登録 (register) write: it
- * registers one ProductClass SKU for the supplied productCode via the
- * Be domain ({@see AdminRegisterProductClassInput} → {@see AdminProductClassRegistered}),
- * mirroring the canonical
- * {@see \MyVendor\BeMart\Resource\Page\Admin\Delivery\DeliveryList} onPost.
+ * registers one ProductClass SKU for the supplied productCode through
+ * `app://self/product`.
  *
  * AUTHZ: GET uses a direct admin-session check (Pattern B — no Be
  * transition is invoked on the GET path; no admin session → 403). POST
@@ -59,7 +54,7 @@ class ProductClass extends ResourceObject
     public function __construct(
         private readonly AdminSession $adminSession,
         private readonly FormFactory $formFactory,
-        private readonly BecomingInterface $becoming,
+        private readonly ResourceInterface $resource,
         private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
@@ -120,7 +115,6 @@ class ProductClass extends ResourceObject
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/product?productCode={productCode}')]
     public function onPost(
         string $productCode,
         int|string|null $price02 = 0,
@@ -129,21 +123,16 @@ class ProductClass extends ResourceObject
         int|string|null $delivery_fee = 0,
         string|null $product_code = null,
     ): static {
-        $final = ($this->becoming)(new AdminRegisterProductClassInput(
-            productCode: $productCode,
-            price02: $this->toInt($price02),
-            stock: $this->toInt($stock),
-            stockUnlimited: $this->toBool($stock_unlimited),
-            deliveryFee: $this->toInt($delivery_fee),
-        ));
+        $registered = $this->resource->post('app://self/product', [
+            'productCode' => $productCode,
+            'price02' => $this->toInt($price02),
+            'stock' => $this->toInt($stock),
+            'stockUnlimited' => $this->toBool($stock_unlimited),
+            'deliveryFee' => $this->toInt($delivery_fee),
+        ]);
 
-        assert($final instanceof AdminProductClassRegistered);
-
-        ($this->mutationResponse)($this, Code::CREATED, sprintf('/admin/product/product-class?productCode=%s', urlencode($final->productCode)));
-        $this->body = [
-            'productClassId' => $final->productClassId,
-            'productCode' => $final->productCode,
-        ];
+        ($this->mutationResponse)($this, Code::CREATED, sprintf('/admin/product/product-class?productCode=%s', urlencode((string) $registered->body['productCode'])));
+        $this->body = $registered->body;
 
         return $this;
     }

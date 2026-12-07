@@ -36,6 +36,7 @@ class Rows extends ResourceObject
      * @param string|null $name        the storefront's own field name for the same keyword
      */
     #[DependsOn(uri: 'app://self/product?productCode={productCode}')]
+    #[DependsOn(uri: 'app://self/products')]
     #[Link(rel: 'productStock', href: 'app://self/product/stock{?productCode}', crawl: 'stock', dataLoader: StockLoader::class)]
     public function onGet(string|null $nameKeyword = null, string|null $name = null, int $limit = 500): static
     {
