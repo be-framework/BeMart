@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -34,7 +33,6 @@ use function rtrim;
  * the last {@see LINE_MAX} lines, each truncated to the response-schema
  * bound; an absent file renders the template's 「ログがありません」.
  */
-#[NoHttpCache]
 class Log extends ResourceObject
 {
     /** Tail size + per-line cap (the `log` schema bounds each line to 255). */

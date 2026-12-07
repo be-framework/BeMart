@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -30,7 +29,6 @@ use function assert;
  * {@see \MyVendor\BeMart\Be\Reason\Service\CacheClearerInterface}. ALPS
  * marks the transition `idempotent` → PUT. `onGet` renders the screen.
  */
-#[NoHttpCache]
 class Cache extends ResourceObject
 {
     public function __construct(

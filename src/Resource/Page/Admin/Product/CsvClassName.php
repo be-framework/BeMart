@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -36,7 +36,6 @@ use function assert;
  * `doImportClassNameCsv` transition, the parse/persist isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\ClassCsvCompatibilityInterface}.
  */
-#[NoHttpCache]
 class CsvClassName extends AbstractCsvUpload
 {
     public function __construct(
@@ -70,6 +69,7 @@ class CsvClassName extends AbstractCsvUpload
     #[Link(rel: 'goExportClassCategory', href: 'page://self/admin/class-category/class-category-export')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/products')]
     public function onPost(string $csv = ''): static
     {
         $final = ($this->becoming)(new ImportClassNameCsvInput(csv: $csv));

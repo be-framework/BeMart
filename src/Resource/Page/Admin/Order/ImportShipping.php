@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -32,7 +31,6 @@ use function assert;
  *   - Invalid CSRF                          → 403
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  */
-#[NoHttpCache]
 class ImportShipping extends ResourceObject
 {
     public function __construct(

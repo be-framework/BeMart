@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -34,7 +33,6 @@ use function assert;
  * allow/deny lists and trusted-hosts pattern are written behind that
  * boundary (config/firewall side-effect isolated).
  */
-#[NoHttpCache]
 class Security extends ResourceObject
 {
     public function __construct(

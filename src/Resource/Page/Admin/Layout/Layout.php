@@ -7,8 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Layout;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -42,7 +40,6 @@ use function assert;
  * `layoutId`, it opens the existing layout row and prefills the editable
  * name while the block-position designer remains a residual placeholder.
  */
-#[NoHttpCache]
 class Layout extends ResourceObject
 {
     public function __construct(
@@ -106,7 +103,6 @@ class Layout extends ResourceObject
     #[Link(rel: 'goTradeLawList', href: 'page://self/admin/trade-law')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onPut(
         string $layoutId,
         string|null $layoutName = null,

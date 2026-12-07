@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\TaxRule;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -48,7 +47,6 @@ class TaxRule extends ResourceObject
     #[Link(rel: 'goCalendar', href: 'page://self/admin/calendar')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onDelete(string $taxRuleId): static
     {
         $final = ($this->becoming)(new DeleteTaxRuleInput(taxRuleId: $taxRuleId));

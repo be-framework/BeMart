@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -36,7 +35,6 @@ use function assert;
  * resource can list real files. The current renderer proves only the
  * page chrome + upload/new-folder form.
  */
-#[NoHttpCache]
 class FileManager extends ResourceObject
 {
     public function __construct(

@@ -99,7 +99,7 @@ final class PdoCascadeTest extends TestCase
         self::assertSame(3, $this->items(), 'list, product and stock are three entries');
         self::assertSame(1, $this->liveItemsTagged(self::LIST_TAG), 'the list');
         self::assertSame(2, $this->liveItemsTagged('_product_stock_productCode=' . $this->code), 'the stock and the product that embeds it');
-        self::assertSame(2, $this->liveItemsTagged('_product_productCode=' . $this->code), 'the product and the list that depends on it');
+        self::assertSame(3, $this->liveItemsTagged('_product_productCode=' . $this->code), 'the product, the stock that depends on it and the list that shows it');
     }
 
     public function testPurgingTheStockDeletesTheProductAndTheStockButNotTheList(): void
@@ -111,13 +111,14 @@ final class PdoCascadeTest extends TestCase
         self::assertSame(1, $this->liveItemsTagged(self::LIST_TAG));
     }
 
-    public function testPurgingTheProductDeletesTheListThatShowsIt(): void
+    public function testPurgingTheProductDeletesTheStockAndTheListThatShowIt(): void
     {
         $this->repository->purge(new Uri('app://self/product?productCode=' . $this->code));
 
         self::assertSame(0, $this->liveItemsTagged(self::LIST_TAG), 'the list kept a row that was purged');
         self::assertSame(0, $this->liveItemsTagged('_product_productCode=' . $this->code));
-        self::assertSame(1, $this->items(), 'the stock is not a dependant of the product');
+        self::assertSame(0, $this->liveItemsTagged('_product_stock_productCode=' . $this->code), 'the stock depends on the product');
+        self::assertSame(0, $this->items());
     }
 
     public function testAnAdminWriteDeletesTheListAndLeavesTheProduct(): void
@@ -143,7 +144,7 @@ final class PdoCascadeTest extends TestCase
         $pool->prune();
 
         self::assertSame(0, $this->orphanTagRows());
-        self::assertSame(1, $this->liveItemsTagged('_product_stock_productCode=' . $this->code));
+        self::assertSame(0, $this->items());
     }
 
     private function build(): InjectorInterface

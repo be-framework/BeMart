@@ -7,7 +7,9 @@ namespace MyVendor\BeMart\Tests\Resource;
 use BEAR\QueryRepository\ProdQueryRepositoryLogModule;
 use BEAR\RepositoryModule\Annotation\CacheLog;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
+use BEAR\QueryRepository\QueryRepositoryInterface;
 use BEAR\Resource\ResourceInterface;
+use BEAR\Resource\Uri;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
 use MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -21,6 +23,7 @@ use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 use function count;
+use function json_encode;
 use function in_array;
 
 /**
@@ -37,6 +40,7 @@ final class DeclaredInvalidationTest extends TestCase
     private const CATALOG = 'app://self/agent/catalog';
 
     private ResourceInterface $resource;
+    private QueryRepositoryInterface $repository;
     private SemanticLoggerInterface $logger;
     private CacheLogReader $reader;
 
@@ -56,40 +60,81 @@ final class DeclaredInvalidationTest extends TestCase
             }
         });
         $this->resource = $injector->getInstance(ResourceInterface::class);
+        $this->repository = $injector->getInstance(QueryRepositoryInterface::class);
         $this->logger = $injector->getInstance(SemanticLoggerInterface::class, CacheLog::class);
         $this->reader = new CacheLogReader();
     }
 
-    /** @return array<string, array{string, array<string, mixed>}> */
-    public static function siteWideWrites(): array
+    public function testClearingTheCacheDropsEveryStoredRead(): void
+    {
+        $reads = [self::INDEX, self::TRADE_LAW, self::LIST, self::CATALOG, 'app://self/product?productCode=sample-001'];
+        $this->warm($reads);
+
+        $this->resource->put('page://self/admin/content/cache');
+
+        foreach ($reads as $read) {
+            self::assertFalse($this->isServedFromStore($read), "{$read} survived the cache clear");
+        }
+    }
+
+    public function testASiteDesignWriteLeavesTheStoredReadsAlone(): void
+    {
+        $reads = [self::INDEX, self::TRADE_LAW, self::LIST];
+        $this->warm($reads);
+
+        $this->resource->put('page://self/admin/content/css', ['css' => 'body { color: red; }']);
+
+        foreach ($reads as $read) {
+            self::assertTrue($this->isServedFromStore($read), "{$read} does not show the design and was dropped");
+        }
+    }
+
+    public function testPurgingTheStockDropsTheProductButNotTheList(): void
+    {
+        $code = 'sample-001';
+        $this->warm(["app://self/product?productCode={$code}", self::LIST]);
+
+        $this->repository->purge(new Uri("app://self/product/stock?productCode={$code}"));
+
+        self::assertFalse($this->isServedFromStore("app://self/product/stock?productCode={$code}"));
+        self::assertFalse($this->isServedFromStore("app://self/product?productCode={$code}"));
+        self::assertTrue($this->isServedFromStore(self::LIST));
+    }
+
+    public function testPurgingTheProductDropsItsStockTheListAndTheAgentReads(): void
+    {
+        $code = 'sample-001';
+        $reads = ["app://self/product/stock?productCode={$code}", "app://self/product?productCode={$code}", self::LIST, "app://self/agent/product?productCode={$code}", self::CATALOG];
+        $this->warm($reads);
+
+        $this->repository->purge(new Uri("app://self/product?productCode={$code}"));
+
+        foreach ($reads as $read) {
+            self::assertFalse($this->isServedFromStore($read), "{$read} survived the purge of the product");
+        }
+    }
+
+    /** @return array<string, array{string, string, array<string, mixed>}> */
+    public static function writesThatChangeWhatTheListShows(): array
     {
         return [
-            'clear cache' => ['page://self/admin/content/cache', []],
-            'custom css' => ['page://self/admin/content/css', ['css' => 'body { color: red; }']],
+            'category rename' => ['put', 'page://self/admin/category/category', ['categoryId' => 'cat-food', 'categoryName' => '改名']],
+            'category delete' => ['delete', 'page://self/admin/category/category', ['categoryId' => 'cat-food']],
+            'tag delete' => ['delete', 'page://self/admin/tag/tag', ['tagId' => 'tg-new']],
+            'product copy' => ['post', 'page://self/admin/product-copy', ['productCode' => 'admin-active-001', 'newProductCode' => 'admin-active-001.copy']],
         ];
     }
 
     /** @param array<string, mixed> $query */
-    #[DataProvider('siteWideWrites')]
-    public function testASiteWideWriteDropsEveryStoredRead(string $uri, array $query): void
+    #[DataProvider('writesThatChangeWhatTheListShows')]
+    public function testAWriteThatChangesTheListDropsTheListAndNotAnUnrelatedPage(string $method, string $uri, array $query): void
     {
-        $reads = [self::INDEX, self::TRADE_LAW, self::LIST, self::CATALOG];
-        $this->warm($reads);
+        $this->warm([self::LIST, self::INDEX]);
 
-        $this->resource->put($uri, $query);
+        $response = $this->resource->{$method}($uri, $query);
+        self::assertLessThan(400, $response->code, (string) json_encode($response->body));
 
-        foreach ($reads as $read) {
-            self::assertFalse($this->isServedFromStore($read), "{$read} survived {$uri}");
-        }
-    }
-
-    public function testTheTradeLawWriteDropsOnlyThePageThatShowsIt(): void
-    {
-        $this->warm([self::INDEX, self::TRADE_LAW]);
-
-        $this->resource->post('page://self/admin/trade-law', ['tradeLawBody' => '特定商取引法に基づく表記']);
-
-        self::assertFalse($this->isServedFromStore(self::TRADE_LAW));
+        self::assertFalse($this->isServedFromStore(self::LIST));
         self::assertTrue($this->isServedFromStore(self::INDEX));
     }
 

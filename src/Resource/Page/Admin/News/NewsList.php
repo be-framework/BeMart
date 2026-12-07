@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\News;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -28,7 +27,6 @@ use function urlencode;
 /**
  * EC-CUBE goNewsList + doCreateNews — collection endpoint (Wave 9).
  */
-#[NoHttpCache]
 class NewsList extends ResourceObject
 {
     public function __construct(

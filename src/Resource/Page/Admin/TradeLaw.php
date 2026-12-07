@@ -7,8 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -44,7 +42,6 @@ use function trim;
  *   - SemanticVariableException             → 400 (body length)
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  */
-#[NoHttpCache]
 class TradeLaw extends ResourceObject
 {
     public function __construct(
@@ -135,7 +132,6 @@ class TradeLaw extends ResourceObject
     #[Link(rel: 'goContentCss', href: 'page://self/admin/content/css')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'page://self/help/trade-law')]
     public function onPost(
         string|null $tradeLawBody = null,
         string|null $trade_law_1_name = null,

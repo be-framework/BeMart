@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Entry;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -51,7 +50,6 @@ use function sprintf;
  * pending cart) renders only the top-page button, recorded as a residual
  * in the render test.
  */
-#[NoHttpCache]
 class Activate extends ResourceObject
 {
     public function __construct(

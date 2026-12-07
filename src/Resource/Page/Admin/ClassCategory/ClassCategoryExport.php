@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\ClassCategory;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -27,7 +26,6 @@ use function assert;
  * are isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\ClassCsvCompatibilityInterface}.
  */
-#[NoHttpCache]
 class ClassCategoryExport extends ResourceObject
 {
     public function __construct(

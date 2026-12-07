@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -47,7 +46,6 @@ use function assert;
  * re-hash over the admin storage, with the credential/CSRF/session
  * boundary enforced Be/BEAR-side.
  */
-#[NoHttpCache]
 class ChangePassword extends ResourceObject
 {
     public function __construct(

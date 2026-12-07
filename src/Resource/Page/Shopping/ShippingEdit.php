@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -33,7 +32,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  * `body['form']` so the HTML port renders real `<input>`s via
  * `{{ form.input(...) }}`. JSON contexts ignore `body['form']`.
  */
-#[NoHttpCache]
 class ShippingEdit extends ResourceObject
 {
     public function __construct(

@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Mypage;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceInterface;
@@ -37,7 +36,6 @@ use function assert;
  * Failure mapping:
  *   - UnauthenticatedException  → 401 (no session)
  */
-#[NoHttpCache]
 class Withdraw extends ResourceObject
 {
     private const DEFAULT_SESSION_PREFIX = 'session-prefix-1';

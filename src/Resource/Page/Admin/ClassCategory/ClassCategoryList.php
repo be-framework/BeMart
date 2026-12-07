@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\ClassCategory;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -39,7 +38,6 @@ use function urlencode;
  * Optional `?classNameId=` query parameter narrows the GET list to one
  * axis; omit it for the unscoped grid view.
  */
-#[NoHttpCache]
 class ClassCategoryList extends ResourceObject
 {
     public function __construct(

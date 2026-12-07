@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use BEAR\Csrf\Attribute\CsrfToken;
@@ -18,7 +17,6 @@ use function preg_match;
  * Safe placeholder for EC-CUBE admin routes that are referenced by ported
  * templates but not yet backed by a dedicated Be transition.
  */
-#[NoHttpCache]
 class UnsupportedRoute extends ResourceObject
 {
     public function __construct(

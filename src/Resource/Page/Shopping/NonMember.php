@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Shopping;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use MyVendor\BeMart\Auth\CartSessionPrefixInterface;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -67,7 +66,6 @@ use function trim;
  * SubmitNonMemberInput). On a domain rejection the resource bridges the
  * verdict onto the form. JSON contexts ignore `body['form']`.
  */
-#[NoHttpCache]
 class NonMember extends ResourceObject
 {
     /** @var array<string, string> */

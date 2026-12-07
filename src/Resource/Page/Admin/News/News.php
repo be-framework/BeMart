@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\News;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -45,7 +44,6 @@ use function urlencode;
  * and are unaffected. FormFactory is self-sufficient (no Ray.Di bindings
  * needed).
  */
-#[NoHttpCache]
 class News extends ResourceObject
 {
     public function __construct(

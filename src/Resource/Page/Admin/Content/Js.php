@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -38,7 +36,6 @@ use function assert;
  * a Be domain so this resource can write the public customize.js asset
  * instead of the runtime compatibility boundary.
  */
-#[NoHttpCache]
 class Js extends ResourceObject
 {
     public function __construct(
@@ -83,7 +80,6 @@ class Js extends ResourceObject
     #[JsonSchema(schema: 'put-admin-content-js.json', params: 'put-admin-content-js.param.json')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onPut(string $js = ''): static
     {
         $final = ($this->becoming)(new UpdateContentJsInput(js: $js));

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -33,7 +32,6 @@ use function assert;
  * selectable master types plus rows as `{id, name}` without inventing
  * values in Twig.
  */
-#[NoHttpCache]
 class MasterData extends ResourceObject
 {
     public function __construct(

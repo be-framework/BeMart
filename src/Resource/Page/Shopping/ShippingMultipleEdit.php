@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -45,7 +44,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  *
  * Maps to `page://self/shopping/shipping-multiple-edit`.
  */
-#[NoHttpCache]
 class ShippingMultipleEdit extends ResourceObject
 {
     public function __construct(

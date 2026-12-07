@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Order;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -42,7 +41,6 @@ use function trim;
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  *   - OrderNotFoundException                → 404 (unknown orderNo; all-or-nothing)
  */
-#[NoHttpCache]
 class ExportOrderPdf extends ResourceObject
 {
     public function __construct(

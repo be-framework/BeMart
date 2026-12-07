@@ -7,8 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Category;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -40,7 +39,6 @@ use function urlencode;
  * `categoryId` is the lookup key. The Be Finals enforce the admin
  * AUTHZ ladder; this resource maps exceptions to HTTP codes.
  */
-#[NoHttpCache]
 class Category extends ResourceObject
 {
     public function __construct(
@@ -87,7 +85,7 @@ class Category extends ResourceObject
     #[Link(rel: 'goCategory', href: 'page://self/admin/category/category')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
+    #[Purge(uri: 'app://self/products')]
     public function onPut(
         string $categoryId,
         string|null $categoryName = null,
@@ -123,7 +121,7 @@ class Category extends ResourceObject
     #[Link(rel: 'goCategoryList', href: 'page://self/admin/category/category-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
+    #[Purge(uri: 'app://self/products')]
     public function onDelete(string $categoryId): static
     {
         $final = ($this->becoming)(new DeleteCategoryInput(categoryId: $categoryId));

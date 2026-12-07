@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use BEAR\Csrf\Attribute\CsrfToken;
@@ -23,7 +22,6 @@ use function preg_match;
  * placeholder marker, so route/link coverage can stay green while dedicated
  * domain transitions are added incrementally.
  */
-#[NoHttpCache]
 class ActionRedirect extends ResourceObject
 {
     public function __construct(private readonly AdminSession $adminSession)

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Mypage;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -31,7 +30,6 @@ use function assert;
  *   - SemanticVariableException  → 400 (defensive — the Input is 0-arg)
  *   - UnauthenticatedException   → 401 (no session)
  */
-#[NoHttpCache]
 class FavoriteList extends ResourceObject
 {
     public function __construct(

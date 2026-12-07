@@ -7,8 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Category;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -37,7 +36,6 @@ use function assert;
  * returns `accepted=false` with an explanatory notice so callers
  * cannot mistake the stub for a real import.
  */
-#[NoHttpCache]
 class Csv extends ResourceObject
 {
     public function __construct(
@@ -77,7 +75,7 @@ class Csv extends ResourceObject
     #[Link(rel: 'goExportOrder', href: 'page://self/admin/order/export-order')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
+    #[Purge(uri: 'app://self/products')]
     public function onPost(string $csv): static
     {
         $final = ($this->becoming)(new ImportCategoryCsvInput(csv: $csv));

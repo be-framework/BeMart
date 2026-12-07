@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Mypage;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -53,7 +52,6 @@ use function assert;
  *   - AddressNotFoundException              → 404 (unknown id)
  *   - CSRF mismatch (PUT / DELETE)          → 403
  */
-#[NoHttpCache]
 class Address extends ResourceObject
 {
     public function __construct(

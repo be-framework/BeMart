@@ -6,6 +6,7 @@ namespace MyVendor\BeMart\Resource\App\Product;
 
 use BEAR\QueryRepository\Header;
 use BEAR\RepositoryModule\Annotation\Cacheable;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
@@ -22,7 +23,7 @@ use MyVendor\BeMart\Resource\App\Products;
  * stored under this resource's tag. It also carries the corpus tag directly: every writer of stock
  * announces `product-corpus`, not this URI, so an admin edit has to reach this entry the same way
  * it reaches the rest of the corpus, or a re-embed after the parent's own purge still hands back
- * the stale number.
+ * the stale number. It depends on the product, so purging the product drops it as well.
  */
 #[Cacheable(expirySecond: 30)]
 class Stock extends ResourceObject
@@ -32,6 +33,7 @@ class Stock extends ResourceObject
     ) {
     }
 
+    #[DependsOn(uri: 'app://self/product?productCode={productCode}')]
     public function onGet(string $productCode): static
     {
         $product = $this->productQuery->item($productCode);

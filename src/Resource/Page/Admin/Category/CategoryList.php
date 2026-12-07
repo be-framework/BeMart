@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin\Category;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -44,7 +43,6 @@ use function urlencode;
  *                                                  does not exist)
  *   - CSRF mismatch (POST)                  → 403
  */
-#[NoHttpCache]
 class CategoryList extends ResourceObject
 {
     public function __construct(

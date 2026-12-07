@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -37,7 +35,6 @@ use function assert;
  * a Be domain (Get/Update Inputs + Final) so this resource can carry the
  * public customize.css asset instead of the runtime compatibility boundary.
  */
-#[NoHttpCache]
 class Css extends ResourceObject
 {
     public function __construct(
@@ -84,7 +81,6 @@ class Css extends ResourceObject
     #[Link(rel: 'goContentJs', href: 'page://self/admin/content/js')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onPut(string $css = ''): static
     {
         $final = ($this->becoming)(new UpdateContentCssInput(css: $css));

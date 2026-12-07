@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Resource\Page\Admin;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -44,7 +43,6 @@ class PluginDisable extends ResourceObject
     #[Link(rel: 'goPluginList', href: 'page://self/admin/plugin-list', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onPost(string $pluginCode): static
     {
         $final = ($this->becoming)(new DisablePluginInput(pluginCode: $pluginCode));

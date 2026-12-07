@@ -16,7 +16,7 @@ use Ray\Di\AbstractModule;
 
 use function str_contains;
 
-/** A page that reads the session or carries a CSRF token must tell shared caches not to keep it */
+/** A page that shows one person's data must tell shared caches not to keep it; an admin page that shows none is left alone */
 final class NoHttpCacheHeaderTest extends TestCase
 {
     private ResourceInterface $resource;
@@ -39,13 +39,15 @@ final class NoHttpCacheHeaderTest extends TestCase
     public static function privatePages(): array
     {
         return [
-            'admin top' => ['page://self/admin/index'],
-            'admin product edit' => ['page://self/admin/product?productCode=admin-active-001'],
-            'admin base info' => ['page://self/admin/base-info'],
+            'admin customer' => ['page://self/admin/customer?email=alice%40example.com'],
+            'admin order' => ['page://self/admin/order?orderNo=past0000000000000000000000000001'],
             'cart' => ['page://self/cart'],
             'mypage' => ['page://self/mypage'],
             'login' => ['page://self/login'],
+            'shopping' => ['page://self/shopping'],
             'product detail with its CSRF token' => ['page://self/product?productCode=sample-001'],
+            'customer profile' => ['app://self/customer/profile?customerId=0123456789abcdef0123456789abcdef'],
+            'order header' => ['app://self/order/header'],
         ];
     }
 
@@ -65,6 +67,8 @@ final class NoHttpCacheHeaderTest extends TestCase
             'top' => ['page://self/index'],
             'trade law' => ['page://self/help/trade-law'],
             'product corpus' => ['app://self/products'],
+            'admin top' => ['page://self/admin/index'],
+            'admin base info' => ['page://self/admin/base-info'],
         ];
     }
 

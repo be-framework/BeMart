@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -51,7 +50,6 @@ class MasterDataEdit extends ResourceObject
     #[Link(rel: 'goMasterData', href: 'page://self/admin/master-data')]
     #[CsrfToken]
     #[SameOrigin]
-    #[PurgeAll]
     public function onPut(string $masterType, array $rows = []): static
     {
         $final = ($this->becoming)(new UpdateMasterDataInput(masterType: $masterType, rows: $rows));

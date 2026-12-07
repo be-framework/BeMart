@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -20,8 +19,7 @@ use BEAR\Resource\Annotation\JsonSchema;
  * slice: fields are limited to the current AdminCreateProductInput body
  * contract (code/name/price/stock/status/description/searchWord/note).
  */
-#[NoHttpCache]
-class ProductNew extends ResourceObject
+final class ProductNew extends ResourceObject
 {
     public function __construct(
         private readonly AdminSession $adminSession,

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -36,7 +35,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  * Coexists with `Resource\Page\Shopping\Checkout.php` (Pilot 5) and
  * `Shopping\NonMember.php` (Wave 7W).
  */
-#[NoHttpCache]
 class Login extends ResourceObject
 {
     public function __construct(

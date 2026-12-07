@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use MyVendor\BeMart\Support\Resource\AbstractCsvUpload;
@@ -22,7 +21,6 @@ use Override;
  * action-only {@see \MyVendor\BeMart\Resource\Page\Admin\Category\Csv}
  * carries it); the export download is on that same resource's onGet.
  */
-#[NoHttpCache]
 class CsvCategory extends AbstractCsvUpload
 {
     /** ALPS `goExportCategory` に対応する GET 操作。 */

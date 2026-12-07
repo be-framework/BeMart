@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -22,7 +21,6 @@ use function assert;
  * underlying TOTP verification is not an ALPS transition in this repo,
  * so the resource serves the GET page and form body only.
  */
-#[NoHttpCache]
 class TwoFactorAuthEdit extends ResourceObject
 {
     public function __construct(

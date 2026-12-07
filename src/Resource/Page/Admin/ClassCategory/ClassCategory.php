@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Resource\Page\Admin\ClassCategory;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -52,6 +53,7 @@ class ClassCategory extends ResourceObject
     #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/products')]
     public function onPut(
         string $classCategoryId,
         string|null $classCategoryName = null,
@@ -89,6 +91,7 @@ class ClassCategory extends ResourceObject
     #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/products')]
     public function onDelete(string $classCategoryId): static
     {
         $final = ($this->becoming)(new DeleteClassCategoryInput(classCategoryId: $classCategoryId));

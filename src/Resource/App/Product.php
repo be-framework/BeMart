@@ -20,9 +20,8 @@ use MyVendor\BeMart\Support\ProductImageCatalog;
  * tag as well as its own, so purging the stock URI drops this entry too. Copying the number in
  * would have made a stale product page that no invalidation could reach.
  *
- * Master data changes when someone edits a product; until an admin write path purges this URI,
- * the cascade through stock and the 30-second TTL are the eviction paths. A bare `#[Cacheable]`
- * would be a year, and a parent hit never re-reads the embedded stock.
+ * An admin edit purges this URI; the 30-second TTL is the floor under what no write announces.
+ * A bare `#[Cacheable]` would be a year, and a parent hit never re-reads the embedded stock.
  */
 #[Cacheable(expirySecond: 30)]
 class Product extends ResourceObject

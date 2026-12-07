@@ -25,7 +25,7 @@ use function min;
 /**
  * LLM-readable catalogue search for BEAR.ToolUse agents
  *
- * It depends on `app://self/products`, so a write that drops the list drops this; the `short` TTL is the floor under the stock
+ * It depends on `app://self/products` and on each product it lists, so a write that drops either drops this; the `short` TTL is the floor under the stock
  * number copied into each row, which no write path announces.
  */
 #[Cacheable(expiry: 'short')]
@@ -43,6 +43,7 @@ class Catalog extends ResourceObject
      * @param int         $limit       Maximum number of products to return. 1-20.
      */
     #[DependsOn(uri: 'app://self/products')]
+    #[DependsOn(uri: 'app://self/product?productCode={productCode}', key: 'products')]
     #[Tool(name: 'catalog_search', description: 'Search the visible BeMart product catalogue for an AI agent. Returns compact product rows.')]
     public function onGet(string|null $nameKeyword = null, int $limit = 5): static
     {

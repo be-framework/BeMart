@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -54,7 +53,6 @@ use function assert;
  * a device. Client-supplied legacy `loginId` / `authKey` fields are
  * ignored; the trusted identity and secret come only from the challenge.
  */
-#[NoHttpCache]
 class TwoFactorAuthSet extends ResourceObject
 {
     public function __construct(

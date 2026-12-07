@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -24,7 +23,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  * renders the admin frame with an empty `main` block. There is nothing
  * to enrich and no missing-body-field — the page IS empty by design.
  */
-#[NoHttpCache]
 class EmptyPage extends ResourceObject
 {
     public function __construct(

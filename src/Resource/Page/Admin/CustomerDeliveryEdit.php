@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -60,7 +59,6 @@ use function urlencode;
  * address (e.g. from `/admin/customer`'s address list) is a separate,
  * larger UI slice than the dead-form fix #143 scoped.
  */
-#[NoHttpCache]
 class CustomerDeliveryEdit extends ResourceObject
 {
     public function __construct(

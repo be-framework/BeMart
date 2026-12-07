@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Entry;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -33,7 +32,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  *
  * Maps to `page://self/entry/complete`.
  */
-#[NoHttpCache]
 class Complete extends ResourceObject
 {
     /** ALPS `goCustomerRegistrationComplete` に対応する GET 操作。 */

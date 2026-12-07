@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -25,7 +24,6 @@ use BEAR\Resource\Annotation\JsonSchema;
  * (its POST is `doSelectShippingAddress`, whose rt is `#Shopping` per
  * ALPS, so on submit the flow returns to the main shopping screen).
  */
-#[NoHttpCache]
 class ShippingMultiple extends ResourceObject
 {
     /**
