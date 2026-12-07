@@ -37,6 +37,7 @@ class Rows extends ResourceObject
      */
     #[DependsOn(uri: 'app://self/product?productCode={productCode}')]
     #[DependsOn(uri: 'app://self/products')]
+    #[DependsOn(uri: 'app://self/product-master')]
     #[Link(rel: 'productStock', href: 'app://self/product/stock{?productCode}', crawl: 'stock', dataLoader: StockLoader::class)]
     public function onGet(string|null $nameKeyword = null, string|null $name = null, int $limit = 500): static
     {

@@ -33,7 +33,7 @@ use function sprintf;
 /**
  * The declared dependencies end to end on a real MySQL, read back as rows of the two cache tables
  *
- * `#[DependsOn]` (product -> `product-master`, rows -> each product and so `product-master`) writes its
+ * `#[DependsOn]` (product -> `product-master`, rows -> each product and `product-master`) writes its
  * tags into `cache_tags`, and an admin write drops the rows through them. Stock is read live, so it owns no row.
  */
 final class PdoCascadeTest extends TestCase

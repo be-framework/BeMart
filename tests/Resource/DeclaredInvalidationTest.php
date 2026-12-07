@@ -146,11 +146,16 @@ final class DeclaredInvalidationTest extends TestCase
         $write = $this->logger->flush();
 
         foreach ($reads as $read) {
+            $storedAgain = $this->isStoredBy($write, $read);
             self::assertSame(
                 in_array($read, $dropped, true),
-                $this->isStoredBy($write, $read) || ! $this->isServedFromStore($read),
+                $storedAgain || ! $this->isServedFromStore($read),
                 in_array($read, $dropped, true) ? "{$read} shows what the write changed and survived it" : "{$read} does not show what the write changed and was dropped",
             );
+            if ($storedAgain) {
+                self::assertTrue($this->isServedFromStore($read), "{$read} was stored again by the write and missed");
+                self::assertArrayNotHasKey('stock', $this->resource->get($read)->body);
+            }
         }
     }
 
