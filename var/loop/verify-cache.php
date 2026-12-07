@@ -59,25 +59,28 @@ const FLOWS = [
         'write' => null,
         'embeds' => false,
     ],
-    // The agent reads the same corpus a shopper does, through its own resource. Purging the shared
-    // tag is what says so: a TTL passes store-and-hit and fails nothing.
+    // The agent's answers carry stock, which orders change without announcing it: nothing about
+    // them may be stored.
     'agent-catalog' => [
         'read' => 'app://self/agent/catalog',
         'write' => null,
-        'purgeTags' => ['product-corpus'],
         'embeds' => false,
+        'mode' => 'per-request',
+        'childCached' => false,
     ],
     'agent-product' => [
         'read' => 'app://self/agent/product?productCode=sample-001',
         'write' => null,
-        'purgeTags' => ['product-corpus'],
         'embeds' => false,
+        'mode' => 'per-request',
+        'childCached' => false,
     ],
-    // The storefront list: the page is per-request (CSRF, sort, paging), the corpus it embeds is
-    // the cached part. Reading the page proves the embedded resource is what fills and hits.
-    'products-app' => [
-        'read' => 'app://self/products',
+    // The storefront list: the page is per-request (CSRF, sort, paging), the rows it embeds are the
+    // cached part. A product write purges the product, and the rows fall through `#[DependsOn]`.
+    'product-rows' => [
+        'read' => 'app://self/product/rows',
         'write' => null,
+        'purge' => 'app://self/product?productCode=sample-001',
         'embeds' => false,
     ],
     // An order header belongs to one customer: neither the page nor the resource it embeds may be
@@ -100,30 +103,28 @@ const FLOWS = [
         'mode' => 'per-request',
         'childCached' => false,
     ],
-    // The write announcing itself: an admin edit invalidates the shared surrogate key, and every
-    // cached variant of the corpus falls with it - a URI tag would only reach the exact query
-    // string that produced an entry.
-    'products-corpus-tag' => [
-        'read' => 'app://self/products?nameKeyword=sample',
+    // Every query variant of the list carries the tag of each product it shows, so purging the
+    // product reaches the variant; the list's own URI tag reaches only that exact query string.
+    'products-dependson' => [
+        'read' => 'app://self/products?limit=2',
         'write' => null,
-        'purgeTags' => ['product-corpus'],
+        'purge' => 'app://self/product?productCode=sample-001',
         'embeds' => false,
     ],
-    // The dependency case: master data embeds the number that moves. Purging the child is what an
-    // admin write hook would do, and the parent has to fall with it.
-    'product-stock' => [
+    // A category, tag or class write purges the master data, and the product falls with it.
+    'product-master' => [
         'read' => 'app://self/product?productCode=sample-001',
         'write' => null,
-        'purge' => 'app://self/product/stock?productCode=sample-001',
-        'embeds' => true,
+        'purge' => 'app://self/product-master',
+        'embeds' => false,
     ],
-    // The same number, reached the way an admin edit reaches it: every writer of stock announces
-    // `product-corpus`, so the resource holding stock has to be stored under that key too.
-    'product-stock-corpus' => [
+    // Orders change stock and announce nothing, so it is never stored.
+    'product-stock' => [
         'read' => 'app://self/product/stock?productCode=sample-001',
         'write' => null,
-        'purgeTags' => ['product-corpus'],
         'embeds' => false,
+        'mode' => 'per-request',
+        'childCached' => false,
     ],
     // A page that carries a CSRF token must NOT be cached; what it must do is hit the child it
     // embeds. Caching it would hand one shopper's token to the next.
@@ -683,7 +684,7 @@ if ($mode === 'per-request') {
         $warmPerRequest,
         static fn (array $e): bool => str_starts_with($e['type'], 'save_'),
     ) !== []) {
-        $violations[] = '8: this flow is customer-specific, yet something in it was stored';
+        $violations[] = '8: nothing in this flow may be stored, yet something was';
     }
 
     foreach ($sessions as $label => $entries) {
@@ -698,7 +699,7 @@ if ($mode === 'per-request') {
         printf(
             "\nOK %s: 200 and nothing about the page stored%s\n",
             $flowName,
-            ($flow['childCached'] ?? true) ? ', its child answering from cache' : ' - the flow is customer-specific, so nothing in it is',
+            ($flow['childCached'] ?? true) ? ', its child answering from cache' : ', nor anything it reads',
         );
         exit(0);
     }
