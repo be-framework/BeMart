@@ -49,7 +49,7 @@ class ClassName extends ResourceObject
     #[Link(rel: 'goClassNameList', href: 'page://self/admin/class-name/class-name-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPut(
         string $classNameId,
         string|null $classNameLabel = null,
@@ -79,7 +79,7 @@ class ClassName extends ResourceObject
     #[Link(rel: 'goClassNameList', href: 'page://self/admin/class-name/class-name-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onDelete(string $classNameId): static
     {
         $final = ($this->becoming)(new DeleteClassNameInput(classNameId: $classNameId));

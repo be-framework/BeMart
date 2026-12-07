@@ -35,10 +35,9 @@ cat-story,Story
 │   │   ├── csv: categoryId,categoryName
 cat-story,Story
 
-│   │   ├── being_final CategoryCsvImported input=[csv] inject=[adminSession, categories +2 items]
+│   │   ├── being_final CategoryCsvImported input=[csv] inject=[adminSession, categories, categoryIds]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.categories: MyVendor\BeMart\Be\Reason\Query\CategoryStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   ├── inject.categoryIds: MyVendor\BeMart\Be\Reason\Query\CategoryIdQueryInterface<Null>
 │   │   │   └── close being_final_close
 │   │   │       ├── accepted: true

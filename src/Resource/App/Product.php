@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\App;
 
-use BEAR\QueryRepository\Header;
 use BEAR\RepositoryModule\Annotation\Cacheable;
-use BEAR\Resource\Annotation\Embed;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
@@ -14,16 +13,9 @@ use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\Support\ProductImageCatalog;
 
 /**
- * One product's master data, with its stock embedded rather than copied
- *
- * The embed is what makes the dependency real: this entry is stored under the stock resource's
- * tag as well as its own, so purging the stock URI drops this entry too. Copying the number in
- * would have made a stale product page that no invalidation could reach.
- *
- * An admin edit purges this URI; the 30-second TTL is the floor under what no write announces.
- * A bare `#[Cacheable]` would be a year, and a parent hit never re-reads the embedded stock.
+ * One product's master data; its stock is `app://self/product/stock`
  */
-#[Cacheable(expirySecond: 30)]
+#[Cacheable(expiry: 'medium')]
 class Product extends ResourceObject
 {
     public function __construct(
@@ -31,7 +23,7 @@ class Product extends ResourceObject
     ) {
     }
 
-    #[Embed(rel: 'stock', src: 'app://self/product/stock{?productCode}')]
+    #[DependsOn(uri: 'app://self/product-master')]
     public function onGet(string $productCode): static
     {
         $product = $this->productQuery->item($productCode);
@@ -43,8 +35,6 @@ class Product extends ResourceObject
         }
 
         $this->code = Code::OK;
-        // The same shared tag the corpus carries: an admin edit drops both with one call
-        $this->headers[Header::SURROGATE_KEY] = Products::SURROGATE_KEY;
         $this->body['productCode'] = $product->productCode;
         $this->body['productName'] = $product->productName;
         $this->body['price02'] = $product->price02;

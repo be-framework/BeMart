@@ -94,6 +94,7 @@ class ProductCsv extends ResourceObject
     #[CsrfToken]
     #[SameOrigin]
     #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product/rows')]
     public function onPost(string $csv): static
     {
         $handle = fopen('php://memory', 'w+');

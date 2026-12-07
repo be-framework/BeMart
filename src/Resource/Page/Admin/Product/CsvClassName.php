@@ -69,7 +69,7 @@ class CsvClassName extends AbstractCsvUpload
     #[Link(rel: 'goExportClassCategory', href: 'page://self/admin/class-category/class-category-export')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPost(string $csv = ''): static
     {
         $final = ($this->becoming)(new ImportClassNameCsvInput(csv: $csv));

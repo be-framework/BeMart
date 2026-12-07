@@ -67,6 +67,7 @@ final class NoHttpCacheHeaderTest extends TestCase
             'top' => ['page://self/index'],
             'trade law' => ['page://self/help/trade-law'],
             'product corpus' => ['app://self/products'],
+            'product rows' => ['app://self/product/rows'],
             'admin top' => ['page://self/admin/index'],
             'admin base info' => ['page://self/admin/base-info'],
         ];

@@ -4,15 +4,11 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\App\Agent;
 
-use BEAR\QueryRepository\Header;
-use BEAR\RepositoryModule\Annotation\Cacheable;
-use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use BEAR\ToolUse\Attribute\Tool;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
-use MyVendor\BeMart\Resource\App\Products;
 use MyVendor\BeMart\Support\ProductImageCatalog;
 
 use function array_filter;
@@ -25,10 +21,8 @@ use function min;
 /**
  * LLM-readable catalogue search for BEAR.ToolUse agents
  *
- * It depends on `app://self/products` and on each product it lists, so a write that drops either drops this; the `short` TTL is the floor under the stock
- * number copied into each row, which no write path announces.
+ * Not cached: it returns stock.
  */
-#[Cacheable(expiry: 'short')]
 class Catalog extends ResourceObject
 {
     public function __construct(
@@ -42,8 +36,6 @@ class Catalog extends ResourceObject
      * @param string|null $nameKeyword Product name keyword. Omit to list the first products.
      * @param int         $limit       Maximum number of products to return. 1-20.
      */
-    #[DependsOn(uri: 'app://self/products')]
-    #[DependsOn(uri: 'app://self/product?productCode={productCode}', key: 'products')]
     #[Tool(name: 'catalog_search', description: 'Search the visible BeMart product catalogue for an AI agent. Returns compact product rows.')]
     public function onGet(string|null $nameKeyword = null, int $limit = 5): static
     {
@@ -58,7 +50,6 @@ class Catalog extends ResourceObject
         )), 0, $limit);
 
         $this->code = Code::OK;
-        $this->headers[Header::SURROGATE_KEY] = Products::SURROGATE_KEY;
         $this->body = [
             'query' => $nameKeyword,
             'count' => count($visibleProducts),

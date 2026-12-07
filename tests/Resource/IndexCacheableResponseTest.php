@@ -101,6 +101,6 @@ final class IndexCacheableResponseTest extends TestCase
         $nodes = $this->reader->nodes($this->logger->flush());
 
         self::assertSame(['get', 'cache_hit'], array_column($nodes, 'type'));
-        self::assertSame('app://self/products', $nodes[0]['context']['uri']);
+        self::assertSame('app://self/product/rows', $nodes[0]['context']['uri']);
     }
 }

@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Tests\Module;
 
 use BEAR\QueryRepository\ProdQueryRepositoryLogModule;
+use BEAR\QueryRepository\QueryRepositoryInterface;
 use BEAR\QueryRepository\StoragePdoModule;
 use BEAR\RepositoryModule\Annotation\CacheLog;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
 use BEAR\Resource\ResourceInterface;
+use BEAR\Resource\Uri;
 use Koriym\SemanticLogger\LogJson;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
-use MyVendor\BeMart\Be\Reason\Service\ProductCacheInvalidatorInterface;
 use MyVendor\BeMart\Injector;
 use PDO;
 use PDOException;
@@ -90,7 +91,7 @@ final class PdoStorageTest extends TestCase
         $resource->get($uri);
         self::assertContains('cache_hit', self::types($logger->flush()), 'the second read did not come from MySQL');
 
-        $this->injector()->getInstance(ProductCacheInvalidatorInterface::class)->invalidateCorpus();
+        $this->injector()->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
         self::assertGreaterThan(0, $this->rows(self::TAGS_TABLE), 'the tag version never reached the tags table');
         $logger->flush();
 

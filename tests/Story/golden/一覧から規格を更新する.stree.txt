@@ -31,10 +31,9 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doUpdat
 │   ├── becoming UpdateClassNameInput
 │   │   ├── classNameId: cn-color
 │   │   ├── classNameLabel: Story Color
-│   │   ├── being_final ClassNameUpdated input=[classNameId, classNameLabel] inject=[adminSession, classNames +1 items]
+│   │   ├── being_final ClassNameUpdated input=[classNameId, classNameLabel] inject=[adminSession, classNames]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classNames: MyVendor\BeMart\Be\Reason\Query\ClassNameStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       ├── classNameId: cn-color
 │   │   │       └── name: Story Color

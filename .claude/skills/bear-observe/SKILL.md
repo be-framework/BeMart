@@ -343,8 +343,7 @@ donut の親なら `tags` と `refresh_donut`。
 2. その経路は invalidate を呼ぶか(呼ばないなら TTL が唯一の eviction)
 3. 同じデータの**別の複製**があるなら、複製の寿命は原本以下か(長いと、原本が捨てた値を複製が返す)
 
-3 は attribute から機械的に検査できる。実例:
-[BeMart `tests/Resource/AgentCorpusCacheTest.php`](https://github.com/be-framework/BeMart/blob/1.x/tests/Resource/AgentCorpusCacheTest.php)
+3 は attribute から機械的に検査できる。
 
 ## 5. 切り分け — アプリの問題か、ライブラリの問題か
 

@@ -54,6 +54,7 @@ class ProductCopy extends ResourceObject
     #[CsrfToken]
     #[SameOrigin]
     #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product/rows')]
     public function onPost(
         string $productCode,
         string $newProductCode,

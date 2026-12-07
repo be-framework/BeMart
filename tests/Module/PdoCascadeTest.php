@@ -14,7 +14,6 @@ use BEAR\Resource\Uri;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
 use MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
-use MyVendor\BeMart\Be\Reason\Service\ProductCacheInvalidatorInterface;
 use MyVendor\BeMart\Injector;
 use MyVendor\BeMart\Tests\Support\CacheLogReader;
 use PDO;
@@ -34,9 +33,8 @@ use function sprintf;
 /**
  * The declared dependencies end to end on a real MySQL, read back as rows of the two cache tables
  *
- * `#[Embed]` (product -> stock), `#[DependsOn]` (list -> each product) and `#[Link(rel: 'collection')]`
- * (admin write -> list) each write tags into `cache_tags`; the admin write runs with the corpus
- * invalidation replaced by a no-op, so only the declaration can drop the list.
+ * `#[DependsOn]` (product -> `product-master`, list -> each product and so `product-master`) writes its
+ * tags into `cache_tags`, and an admin write drops the list through them. Stock is read live, so it owns no row.
  */
 final class PdoCascadeTest extends TestCase
 {
@@ -44,6 +42,7 @@ final class PdoCascadeTest extends TestCase
     private const TAGS = 'bemart_cascade_cache_tags';
     private const LIST = 'app://self/products?limit=2';
     private const LIST_TAG = '_products_limit=2';
+    private const MASTER_TAG = '_product-master_';
 
     private static InjectorInterface|null $injector = null;
 
@@ -96,38 +95,45 @@ final class PdoCascadeTest extends TestCase
 
     public function testEachDeclarationWritesItsTagRows(): void
     {
-        self::assertSame(3, $this->items(), 'list, product and stock are three entries');
+        self::assertSame(2, $this->items(), 'the list and the product are the only entries');
         self::assertSame(1, $this->liveItemsTagged(self::LIST_TAG), 'the list');
-        self::assertSame(2, $this->liveItemsTagged('_product_stock_productCode=' . $this->code), 'the stock and the product that embeds it');
-        self::assertSame(3, $this->liveItemsTagged('_product_productCode=' . $this->code), 'the product, the stock that depends on it and the list that shows it');
+        self::assertSame(2, $this->liveItemsTagged(self::MASTER_TAG), 'the list and the product depend on the master data');
+        self::assertSame(2, $this->liveItemsTagged('_product_productCode=' . $this->code), 'the product and the list that shows it');
     }
 
-    public function testPurgingTheStockDeletesTheProductAndTheStockButNotTheList(): void
+    public function testStockIsReadLiveAndLeavesNoRow(): void
     {
-        $this->repository->purge(new Uri('app://self/product/stock?productCode=' . $this->code));
+        $stock = $this->resource->get('app://self/product/stock', ['productCode' => $this->code])->body;
+        $this->resource->get('app://self/product/stock', ['productCode' => $this->code]);
 
-        self::assertSame(0, $this->liveItemsTagged('_product_stock_productCode=' . $this->code));
-        self::assertSame(1, $this->items(), 'only the list is left');
-        self::assertSame(1, $this->liveItemsTagged(self::LIST_TAG));
+        self::assertSame($this->code, $stock['productCode']);
+        self::assertSame(2, $this->items());
+        self::assertSame(0, $this->tagRowsLike('%stock%'), 'a tag row names the stock');
     }
 
-    public function testPurgingTheProductDeletesTheStockAndTheListThatShowIt(): void
+    public function testPurgingTheMasterDataDeletesTheProductAndTheList(): void
+    {
+        $this->repository->purge(new Uri('app://self/product-master'));
+
+        self::assertSame(0, $this->liveItemsTagged(self::MASTER_TAG));
+        self::assertSame(0, $this->items());
+    }
+
+    public function testPurgingTheProductDeletesTheListThatShowsIt(): void
     {
         $this->repository->purge(new Uri('app://self/product?productCode=' . $this->code));
 
         self::assertSame(0, $this->liveItemsTagged(self::LIST_TAG), 'the list kept a row that was purged');
         self::assertSame(0, $this->liveItemsTagged('_product_productCode=' . $this->code));
-        self::assertSame(0, $this->liveItemsTagged('_product_stock_productCode=' . $this->code), 'the stock depends on the product');
         self::assertSame(0, $this->items());
     }
 
-    public function testAnAdminWriteDeletesTheListAndLeavesTheProduct(): void
+    public function testAnAdminWriteDeletesTheProductAndTheListThatShowsIt(): void
     {
-        $this->resource->put('page://self/admin/product', ['productCode' => 'admin-active-001', 'productName' => '更新後']);
+        $this->resource->put('page://self/admin/product', ['productCode' => $this->code, 'productName' => '更新後']);
 
         self::assertContains('invalidate', $this->reader->types($this->logger->flush()), 'the write purged nothing');
-        self::assertSame(0, $this->liveItemsTagged(self::LIST_TAG), 'the list survived the write');
-        self::assertSame(2, $this->items(), 'the product and its stock are not part of the collection');
+        self::assertSame(0, $this->items(), 'the product or the list survived the write');
 
         $this->resource->get(self::LIST);
         self::assertContains('cache_miss', $this->reader->types($this->logger->flush()));
@@ -158,11 +164,6 @@ final class PdoCascadeTest extends TestCase
                     'CACHE_PDO_PASS',
                     ['db_table' => 'bemart_cascade_cache_items', 'db_tags_table' => 'bemart_cascade_cache_tags'],
                 ));
-                $this->bind(ProductCacheInvalidatorInterface::class)->toInstance(new class implements ProductCacheInvalidatorInterface {
-                    public function invalidateCorpus(): void
-                    {
-                    }
-                });
                 $this->bind(AdminSession::class)->toInstance(new FakeAdminSession('ad000000000000000000000000000001'));
                 $this->install(new ProdQueryRepositoryLogModule('php://memory'));
             }
@@ -182,6 +183,14 @@ final class PdoCascadeTest extends TestCase
             self::TAGS,
         ));
         $statement->execute([$tag]);
+
+        return (int) $statement->fetchColumn();
+    }
+
+    private function tagRowsLike(string $pattern): int
+    {
+        $statement = $this->pdo->prepare(sprintf('SELECT COUNT(*) FROM %s WHERE item_tag LIKE ?', self::TAGS));
+        $statement->execute([$pattern]);
 
         return (int) $statement->fetchColumn();
     }

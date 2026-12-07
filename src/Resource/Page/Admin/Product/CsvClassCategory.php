@@ -68,7 +68,7 @@ class CsvClassCategory extends AbstractCsvUpload
     #[JsonSchema(schema: 'post-admin-product-csv-class-category.json', params: 'post-admin-product-csv-class-category.param.json')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPost(string $csv = ''): static
     {
         $final = ($this->becoming)(new ImportClassCategoryCsvInput(csv: $csv));

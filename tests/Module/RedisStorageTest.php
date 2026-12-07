@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Tests\Module;
 
 use BEAR\QueryRepository\ProdQueryRepositoryLogModule;
+use BEAR\QueryRepository\QueryRepositoryInterface;
 use BEAR\QueryRepository\StorageRedisEnvModule;
 use BEAR\RepositoryModule\Annotation\CacheLog;
 use BEAR\Resource\ResourceInterface;
+use BEAR\Resource\Uri;
 use Koriym\SemanticLogger\LogJson;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
-use MyVendor\BeMart\Be\Reason\Service\ProductCacheInvalidatorInterface;
 use MyVendor\BeMart\Injector;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
@@ -49,7 +50,7 @@ final class RedisStorageTest extends TestCase
         [$injector, $resource, $logger] = $this->wire();
         $uri = 'app://self/products?limit=3';
 
-        $injector->getInstance(ProductCacheInvalidatorInterface::class)->invalidateCorpus();
+        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
         $logger->flush();
 
         $resource->get($uri);
@@ -58,7 +59,7 @@ final class RedisStorageTest extends TestCase
         $resource->get($uri);
         self::assertContains('cache_hit', self::types($logger->flush()), 'the second read did not come from Redis');
 
-        $injector->getInstance(ProductCacheInvalidatorInterface::class)->invalidateCorpus();
+        $injector->getInstance(QueryRepositoryInterface::class)->purge(new Uri('app://self/products'));
         $logger->flush();
 
         $resource->get($uri);

@@ -13,6 +13,7 @@ use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
+use BEAR\RepositoryModule\Annotation\Purge;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\MasterDataUpdated;
 use MyVendor\BeMart\Be\Input\UpdateMasterDataInput;
@@ -48,6 +49,7 @@ class MasterDataEdit extends ResourceObject
     #[Alps('doUpdateMasterData')]
     #[JsonSchema(schema: 'put-admin-master-data-edit.json', params: 'put-admin-master-data-edit.param.json')]
     #[Link(rel: 'goMasterData', href: 'page://self/admin/master-data')]
+    #[Purge(uri: 'app://self/product-master')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPut(string $masterType, array $rows = []): static

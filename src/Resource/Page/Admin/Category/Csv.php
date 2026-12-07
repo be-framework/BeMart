@@ -75,7 +75,7 @@ class Csv extends ResourceObject
     #[Link(rel: 'goExportOrder', href: 'page://self/admin/order/export-order')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPost(string $csv): static
     {
         $final = ($this->becoming)(new ImportCategoryCsvInput(csv: $csv));

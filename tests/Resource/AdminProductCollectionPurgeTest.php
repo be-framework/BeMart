@@ -12,7 +12,6 @@ use Koriym\SemanticLogger\LogJson;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
 use MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
-use MyVendor\BeMart\Be\Reason\Service\ProductCacheInvalidatorInterface;
 use MyVendor\BeMart\Injector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -23,11 +22,10 @@ use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use function array_column;
 
 /**
- * An admin product write purges the product list, whichever query string the list was cached under
+ * An admin product write purges both product lists, whichever query string each was cached under
  *
  * The admin page declares `#[Link(rel: 'collection')]` on its onGet(); the cache layer reads that
- * declaration when onPut() / onDelete() runs. The corpus invalidation the domain announces is
- * replaced by a no-op, so only the declaration can drop the list.
+ * declaration when onPut() / onDelete() runs.
  */
 final class AdminProductCollectionPurgeTest extends TestCase
 {
@@ -35,6 +33,9 @@ final class AdminProductCollectionPurgeTest extends TestCase
         'default arguments' => 'app://self/products',
         'limit' => 'app://self/products?limit=3',
         'keyword' => 'app://self/products?nameKeyword=sample',
+        'rows, default arguments' => 'app://self/product/rows',
+        'rows, limit' => 'app://self/product/rows?limit=3',
+        'rows, keyword' => 'app://self/product/rows?nameKeyword=sample',
     ];
 
     /** @return array<string, array{string, array<string, mixed>}> */
@@ -91,11 +92,6 @@ final class AdminProductCollectionPurgeTest extends TestCase
             protected function configure(): void
             {
                 $this->bind(AdapterInterface::class)->annotatedWith(ResourceObjectPool::class)->toInstance(new ArrayAdapter());
-                $this->bind(ProductCacheInvalidatorInterface::class)->toInstance(new class implements ProductCacheInvalidatorInterface {
-                    public function invalidateCorpus(): void
-                    {
-                    }
-                });
                 $this->bind(AdminSession::class)->toInstance(new FakeAdminSession('ad000000000000000000000000000001'));
                 $this->install(new ProdQueryRepositoryLogModule('php://memory'));
             }

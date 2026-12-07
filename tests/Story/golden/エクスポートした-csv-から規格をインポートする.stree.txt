@@ -34,10 +34,9 @@ cn-color,Color
 │   │   ├── csv: 規格名ID,規格名
 cn-color,Color
 
-│   │   ├── being_final ClassNameCsvImported input=[csv] inject=[adminSession, csvService +1 items]
+│   │   ├── being_final ClassNameCsvImported input=[csv] inject=[adminSession, csvService]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.csvService: MyVendor\BeMart\Be\Reason\Fake\Service\FakeClassCsvCompatibility
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── accepted: 1
 │   │   └── close becoming_close

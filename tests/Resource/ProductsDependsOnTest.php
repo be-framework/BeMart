@@ -22,9 +22,6 @@ use function in_array;
 
 /**
  * Each row of the product list names its own product entry, so one product's purge reaches the lists that show it
- *
- * The shared `product-corpus` tag answers an admin edit of the whole corpus; this is the finer path
- * for a change to a single product.
  */
 final class ProductsDependsOnTest extends TestCase
 {

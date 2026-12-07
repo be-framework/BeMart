@@ -42,7 +42,7 @@ class Tag extends ResourceObject
     #[Link(rel: 'goTagList', href: 'page://self/admin/tag/tag-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onDelete(string $tagId): static
     {
         $final = ($this->becoming)(new DeleteTagInput(tagId: $tagId));

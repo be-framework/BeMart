@@ -251,7 +251,7 @@
   },
   "GET page://self/admin/product collection": {
     "classification": "resourceOnly",
-    "note": "キャッシュ無効化の宣言で、HTML に導線を描画しない。書き込み時に app://self/products の一覧キャッシュを落とす",
+    "note": "キャッシュ無効化の宣言で、HTML に導線を描画しない。書き込み時に app://self/products と app://self/product/rows の一覧キャッシュを落とす",
     "reason": "target-missing"
   },
   "GET page://self/admin/product goCategory": {

@@ -33,10 +33,9 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 │   ├── replayable: true
 │   ├── becoming CreateClassNameInput
 │   │   ├── classNameLabel: Story Class
-│   │   ├── being_final ClassNameCreated input=[classNameLabel] inject=[adminSession, classNames +2 items]
+│   │   ├── being_final ClassNameCreated input=[classNameLabel] inject=[adminSession, classNames, ids]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classNames: MyVendor\BeMart\Be\Reason\Query\ClassNameStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   ├── inject.ids: MyVendor\BeMart\Be\Reason\Provider\ClassNameIdProvider
 │   │   │   └── close being_final_close
 │   │   │       ├── classNameId: cn-fake-next

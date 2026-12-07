@@ -8,7 +8,6 @@ use MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException;
 use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface;
-use MyVendor\BeMart\Be\Reason\Service\ProductCacheInvalidatorInterface;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use Ray\Di\Di\Inject;
@@ -55,7 +54,6 @@ final readonly class AdminProductCopied
         #[Inject] AdminSession $adminSession,
         #[Inject] ProductQueryInterface $productQuery,
         #[Inject] ProductCommandInterface $productCommand,
-        #[Inject] ProductCacheInvalidatorInterface $cacheInvalidator,
     ) {
         if ($adminSession->adminId === null) {
             throw new UnauthorizedAdminAccessException();
@@ -70,7 +68,6 @@ final readonly class AdminProductCopied
         }
 
         $copy = $productCommand->copy($productCode, $newProductCode)->product;
-        $cacheInvalidator->invalidateCorpus();
 
         $this->productCode = $productCode;
         $this->newProductCode = $copy->productCode;

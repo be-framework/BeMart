@@ -129,9 +129,8 @@ story-csv-001,Story CSV Product,1200
 │   │   │       ├── productCode: story-csv-001
 │   │   │       ├── productName: Story CSV Product
 │   │   │       └── price02: 1200
-│   │   ├── being_final AdminProductCreated input=[productCode, productName, price02, stock +4 items] inject=[command, cacheInvalidator]
+│   │   ├── being_final AdminProductCreated input=[productCode, productName, price02, stock +4 items] inject=[command]
 │   │   │   ├── inject.command: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       ├── productCode: story-csv-001
 │   │   │       ├── productName: Story CSV Product

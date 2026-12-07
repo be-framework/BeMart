@@ -13,6 +13,7 @@ use BEAR\Resource\RequestInterface;
 use BEAR\Resource\ResourceObject;
 
 use function array_filter;
+use function array_map;
 use function array_slice;
 use function array_values;
 use function count;
@@ -39,6 +40,9 @@ use function usort;
  */
 class Products extends ResourceObject
 {
+    /** A product gone by the time its stock is read cannot be bought */
+    private const STOCK_NOT_FOUND = ['stock' => null, 'stockFind' => false];
+
     /**
      * EC-CUBE goProductList — render the product-list page.
      *
@@ -50,7 +54,7 @@ class Products extends ResourceObject
      */
     #[Alps('goProductList')]
     #[JsonSchema(schema: 'get-products.json', params: 'get-products.param.json')]
-    #[Embed(rel: 'productSource', src: 'app://self/products{?nameKeyword,name}')]
+    #[Embed(rel: 'productSource', src: 'app://self/product/rows{?nameKeyword,name}#link=crawl:stock')]
     #[Link(rel: 'goProduct', href: 'page://self/product')]
     #[Link(rel: 'goCart', href: 'page://self/cart')]
     #[Link(rel: 'goTop', href: 'page://self/')]
@@ -71,7 +75,7 @@ class Products extends ResourceObject
         // #[Embed] put the request in the body before this method ran; the response shape is
         // fixed (additionalProperties: false), so it is consumed here rather than rendered.
         $source = $this->body['productSource'] ?? null;
-        $rows = $source instanceof RequestInterface ? (array) (($source())->body['products'] ?? []) : [];
+        $rows = $source instanceof RequestInterface ? (array) $source()->body : [];
 
         $visibleProducts = $this->filterByCategory(array_values($rows), $category_id);
         $this->sortProducts($visibleProducts, $orderby);
@@ -86,7 +90,7 @@ class Products extends ResourceObject
         $this->body = [
             'transitionId' => 'goProductList',
             'totalItemCount' => $totalItemCount,
-            'products' => $pagedProducts,
+            'products' => array_map($this->withStock(...), $pagedProducts),
             'filters' => [
                 'name' => $name,
                 'nameKeyword' => $nameKeyword,
@@ -103,7 +107,22 @@ class Products extends ResourceObject
     }
 
     /**
-     * @param list<array<string, mixed>> $products rows from app://self/products
+     * @param array<string, mixed> $row a row of app://self/product/rows with its crawled `productStock`
+     *
+     * @return array<string, mixed>
+     */
+    private function withStock(array $row): array
+    {
+        /** @var list<array{stock: int|null, stockFind: bool}> $stocks */
+        $stocks = $row['productStock'] ?? [];
+        unset($row['productStock']);
+        $stock = $stocks[0] ?? self::STOCK_NOT_FOUND;
+
+        return $row + ['stock' => $stock['stock'], 'stockFind' => $stock['stockFind']];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $products rows of app://self/product/rows
      *
      * @return list<array<string, mixed>>
      */

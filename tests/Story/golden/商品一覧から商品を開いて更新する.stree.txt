@@ -123,11 +123,10 @@ link_request get 'page://self/admin/product-list#link=self:goProduct,self:doUpda
 │   │   ├── productCode: admin-active-001
 │   │   ├── productName: Story Product
 │   │   ├── price02: 1500
-│   │   ├── being_final AdminProductUpdated input=[productCode, productName, price02, stock +4 items] inject=[adminSession, productQuery +2 items]
+│   │   ├── being_final AdminProductUpdated input=[productCode, productName, price02, stock +4 items] inject=[adminSession, productQuery +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
 │   │   │   ├── inject.productCommand: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       ├── productCode: admin-active-001
 │   │   │       ├── productName: Story Product

@@ -85,7 +85,7 @@ class Category extends ResourceObject
     #[Link(rel: 'goCategory', href: 'page://self/admin/category/category')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPut(
         string $categoryId,
         string|null $categoryName = null,
@@ -121,7 +121,7 @@ class Category extends ResourceObject
     #[Link(rel: 'goCategoryList', href: 'page://self/admin/category/category-list')]
     #[CsrfToken]
     #[SameOrigin]
-    #[Purge(uri: 'app://self/products')]
+    #[Purge(uri: 'app://self/product-master')]
     public function onDelete(string $categoryId): static
     {
         $final = ($this->becoming)(new DeleteCategoryInput(categoryId: $categoryId));
