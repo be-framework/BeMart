@@ -58,6 +58,7 @@ use function preg_replace_callback;
 use function proc_close;
 use function proc_open;
 use function rawurldecode;
+use function rawurlencode;
 use function rmdir;
 use function rtrim;
 use function scandir;
@@ -65,14 +66,14 @@ use function sort;
 use function sprintf;
 use function str_contains;
 use function str_ends_with;
+use function str_replace;
 use function str_starts_with;
 use function stream_get_contents;
 use function strlen;
 use function strrpos;
 use function strstr;
-use function strtolower;
 use function strtok;
-use function str_replace;
+use function strtolower;
 use function strtoupper;
 use function substr;
 use function sys_get_temp_dir;
@@ -111,6 +112,7 @@ final class StoryCoverage
     private const TAG_PREFIX = 'flow-';
     private const DIAGRAM_URL_TEMPLATE = 'https://be-framework.github.io/BeMart/alps.json.html{?tag,tagOnly,label,title}';
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
+    private const GOLDEN_SUFFIX = '.stree.txt';
     /** story-docs が URL のこの位置にストーリーの `flow-*` を入れる */
     private const FLOW_PLACEHOLDER = '{flow}';
     /** 存在しないディレクトリ。HTTP・HTML のログは gitignore で、ポートと時刻が実行ごとに違うので、ページに入れない */
@@ -289,7 +291,7 @@ final class StoryCoverage
         }
 
         // macOS and Linux keep the name as written, so a decomposed name would match on one and miss on the other
-        foreach (glob($this->root . '/tests/Story/golden/*.stree.txt') ?: [] as $file) {
+        foreach (glob($this->root . '/tests/Story/golden/*' . self::GOLDEN_SUFFIX) ?: [] as $file) {
             if (! Normalizer::isNormalized(basename($file), Normalizer::FORM_C)) {
                 $drift['golden'][] = sprintf('%s: the file name is not NFC', basename($file));
             } elseif (! isset($expected[$file])) {
@@ -430,7 +432,7 @@ final class StoryCoverage
             '--method=' . self::DOCUMENTED_PROVIDERS,
             '--http-log=' . self::NO_LOG,
             '--html-log=' . self::NO_LOG,
-            '--alps-url=' . str_replace('FLOW', self::FLOW_PLACEHOLDER, $this->diagramUrl(['FLOW'])),
+            '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
             '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
         ];
     }
@@ -573,7 +575,7 @@ final class StoryCoverage
         // Lower-casing a letter can leave its kept mark uncomposed, so normalize after it
         $normalized = (string) Normalizer::normalize(mb_strtolower($name), Normalizer::FORM_C);
 
-        return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'));
+        return sprintf('%s/tests/Story/golden/%s%s', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'), self::GOLDEN_SUFFIX);
     }
 
     /**
@@ -798,10 +800,10 @@ final class StoryCoverage
             return [sprintf('[%s](%s)', $name, $source), ''];
         }
 
-        $page = substr(basename($golden), 0, -strlen('.stree.txt'));
+        $page = basename($golden, self::GOLDEN_SUFFIX);
 
         return [
-            sprintf('[%s](%s)', $name, substr(self::STORY_DOCS, strlen('docs/')) . '/' . $page . '.md'),
+            sprintf('[%s](%s)', $name, substr(self::STORY_DOCS, strlen(dirname(self::FLOWS_MARKDOWN)) + 1) . '/' . $page . '.md'),
             sprintf('（[テスト](%s)・[記録](%s%s)）', $source, $this->sourceBaseUrl, substr($golden, strlen($this->root) + 1)),
         ];
     }
