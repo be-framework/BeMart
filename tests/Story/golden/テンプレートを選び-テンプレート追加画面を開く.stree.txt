@@ -79,6 +79,3 @@ link_request get 'page://self/admin/template/template-list#link=self:doSelectTem
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/template/template-list {"templateId":"tp-default-sp","csrfToken":"[FILTERED]"}

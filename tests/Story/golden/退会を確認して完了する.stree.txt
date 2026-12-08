@@ -83,6 +83,3 @@ link_request get 'page://self/mypage#link=self:goMypageWithdraw,self:goMypageWit
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/mypage/withdraw {"csrfToken":"[FILTERED]"}

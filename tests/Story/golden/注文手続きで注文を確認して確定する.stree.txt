@@ -402,7 +402,3 @@ link_request get 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/shopping/confirm {"preOrderId":"aceface0000000000000000000000000000a11ce","payment":"2","csrfToken":"[FILTERED]"}
-POST page://self/shopping/checkout {"preOrderId":"aceface0000000000000000000000000000a11ce","csrfToken":"[FILTERED]"}

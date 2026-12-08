@@ -74,7 +74,3 @@ link_request get 'page://self/admin/login#link=self:doAdminLogin,self:doVerifyTw
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/login {"loginId":"test-admin","password":"[FILTERED]","csrfToken":"[FILTERED]"}
-POST page://self/admin/two-factor-auth {"deviceToken":"[FILTERED]","csrfToken":"[FILTERED]"}

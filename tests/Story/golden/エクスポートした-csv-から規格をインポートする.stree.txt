@@ -66,6 +66,3 @@ cn-color,Color
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/product/csv-class-name {"csv":"規格名ID,規格名\r\ncn-color,Color\r\n","csrfToken":"[FILTERED]"}

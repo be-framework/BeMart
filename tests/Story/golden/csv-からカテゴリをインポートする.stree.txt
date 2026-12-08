@@ -74,6 +74,3 @@ cat-story,Story
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/category/csv {"csv":"categoryId,categoryName\r\ncat-story,Story\r\n","csrfToken":"[FILTERED]"}

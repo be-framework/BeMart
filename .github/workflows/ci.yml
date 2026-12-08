@@ -52,9 +52,9 @@ jobs:
           coverage: none
 
       - name: Install MySQL client
+        # Installing over the image's mysql-client upgrades its mysql-server too, whose postinst fails
         run: |
-          sudo apt-get update
-          sudo apt-get install -y mysql-client
+          command -v mysql || { sudo apt-get update && sudo apt-get install -y mysql-client; }
 
       - name: Prepare database
         run: |
@@ -73,6 +73,9 @@ jobs:
 
       - name: PHPCS
         run: composer cs:php
+
+      - name: Story coverage
+        run: composer cs:story
 
       - name: PHPUnit
         run: composer test

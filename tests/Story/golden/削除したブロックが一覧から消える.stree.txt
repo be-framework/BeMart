@@ -66,6 +66,3 @@ link_request get 'page://self/admin/block/block#link=self:doDeleteBlock'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/block/block {"blockId":"bk-user","csrfToken":"[FILTERED]"}

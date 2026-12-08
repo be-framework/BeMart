@@ -98,6 +98,3 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doUpdat
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/news/news {"newsId":"nw-welcome","newsTitle":"Story News","publishDate":"2027-03-02 00:00:00","newsDescription":"Updated by a story.","linkMethod":"0","csrfToken":"[FILTERED]"}

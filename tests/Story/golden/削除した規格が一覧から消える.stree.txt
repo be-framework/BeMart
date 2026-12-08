@@ -62,6 +62,3 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doDelet
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/class-name/class-name {"classNameId":"cn-color","csrfToken":"[FILTERED]"}

@@ -83,6 +83,3 @@ link_request get 'page://self/index#link=self:goHelpAbout,self:goTop,self:goHelp
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

@@ -19,6 +19,3 @@ link_request get 'page://self/admin/two-factor-auth-set#link=self:goAdminLogin'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

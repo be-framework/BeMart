@@ -63,6 +63,3 @@ link_request get 'page://self/admin/calendar#link=self:doCreateCalendarHoliday'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/calendar {"operation":"create","title":"Story Holiday","holiday":"2027-02-11","csrfToken":"[FILTERED]"}

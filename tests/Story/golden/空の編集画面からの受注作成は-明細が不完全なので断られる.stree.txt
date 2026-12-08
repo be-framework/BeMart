@@ -49,6 +49,3 @@ link_request get 'page://self/admin/order-list#link=self:goOrderEdit,self:doCrea
 └── close link_response
     ├── code: 400
     └── durationMs: [volatile]
-
-events:
-(none)

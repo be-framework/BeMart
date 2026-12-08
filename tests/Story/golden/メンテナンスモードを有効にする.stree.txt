@@ -37,6 +37,3 @@ link_request get 'page://self/admin/content/maintenance#link=self:doToggleMainte
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/content/maintenance {"enabled":"1","csrfToken":"[FILTERED]"}

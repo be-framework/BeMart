@@ -95,6 +95,3 @@ link_request get 'page://self/admin/delivery/delivery-list#link=self:goDelivery,
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/delivery/delivery {"deliveryId":"del-yamato","deliveryName":"Story Delivery","visible":"1","csrfToken":"[FILTERED]"}

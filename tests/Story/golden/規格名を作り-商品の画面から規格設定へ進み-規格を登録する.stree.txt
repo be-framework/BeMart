@@ -237,7 +237,3 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/class-name/class-name-list {"classNameLabel":"Story Class","csrfToken":"[FILTERED]"}
-POST page://self/admin/product/product-class {"productCode":"admin-active-001","price02":"1000","stock":"5","csrfToken":"[FILTERED]"}

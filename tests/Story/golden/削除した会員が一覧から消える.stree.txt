@@ -113,6 +113,3 @@ link_request get 'page://self/admin/customer-list#link=self:doDeleteCustomer'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/delete-customer {"customerId":"0123456789abcdef0123456789abcdef","csrfToken":"[FILTERED]"}

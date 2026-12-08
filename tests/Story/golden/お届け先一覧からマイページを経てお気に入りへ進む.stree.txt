@@ -73,6 +73,3 @@ link_request get 'page://self/mypage/address-list#link=self:goMypage,self:goFavo
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

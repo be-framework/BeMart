@@ -69,6 +69,3 @@ link_request get 'page://self/admin/member-list#link=self:doDeleteMember'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/member {"loginId":"shop-owner","csrfToken":"[FILTERED]"}

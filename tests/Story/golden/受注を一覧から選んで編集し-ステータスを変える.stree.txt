@@ -130,7 +130,3 @@ link_request get 'page://self/admin/order-list#link=self:goOrder,self:doUpdateOr
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/order {"orderNo":"past0000000000000000000000000001","discount":"100","csrfToken":"[FILTERED]"}
-POST page://self/admin/order-status {"orderNo":"past0000000000000000000000000001","orderStatus":"5","csrfToken":"[FILTERED]"}

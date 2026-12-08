@@ -45,6 +45,3 @@ past0000000000000000000000000001,customer-001,1,"2026-04-01 10:00:00",12700,1270
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

@@ -122,6 +122,3 @@ link_request get 'page://self/admin/product/product-class#link=self:goProduct,se
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

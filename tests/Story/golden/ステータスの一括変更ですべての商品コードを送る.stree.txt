@@ -189,6 +189,3 @@ link_request get 'page://self/admin/product-list#link=self:doBulkUpdateProductSt
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/product-bulk-status {"productStatus":"2","csrfToken":"[FILTERED]","productCodes":["admin-active-001","admin-withdrawn-001"]}

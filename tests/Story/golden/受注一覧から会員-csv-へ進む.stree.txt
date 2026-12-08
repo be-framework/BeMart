@@ -53,6 +53,3 @@ aaaaaaaa00000000bbbbbbbb11111111,carol@example.com,佐藤,花子,サトウ,ハ�
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

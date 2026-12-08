@@ -87,6 +87,3 @@ link_request get 'page://self/admin/category/category-list#link=self:goCategory,
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/category/category {"categoryId":"cat-food","categoryName":"Story Food","csrfToken":"[FILTERED]"}

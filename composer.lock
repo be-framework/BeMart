@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5d5ea97024ea6e00bee725a57d71db5a",
+    "content-hash": "0600063a61c1be67004d11073ee87363",
     "packages": [
         {
             "name": "aura/cli",
@@ -656,31 +656,36 @@
         },
         {
             "name": "bear/devtools",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bearsunday/BEAR.DevTools.git",
-                "reference": "ff5a67b4f99ef3b5b6a36a4a1e6f978727741724"
+                "reference": "f5b0ac1862c909729d6a7a17880793ef66dc6acb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/ff5a67b4f99ef3b5b6a36a4a1e6f978727741724",
-                "reference": "ff5a67b4f99ef3b5b6a36a4a1e6f978727741724",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/f5b0ac1862c909729d6a7a17880793ef66dc6acb",
+                "reference": "f5b0ac1862c909729d6a7a17880793ef66dc6acb",
                 "shasum": ""
             },
             "require": {
                 "bear/app-meta": "^1.8",
+                "bear/event-sourcing": "^0.4",
+                "bear/package": "^1.25",
                 "bear/resource": "^1.37",
                 "ext-curl": "*",
+                "ext-mbstring": "*",
+                "ext-tokenizer": "*",
                 "koriym/file-upload": "^1.0.1",
                 "koriym/php-server": "^1.0",
+                "koriym/semantic-logger": "^0.11.1",
                 "php": "^8.2",
                 "ray/aop": "^2.18.0",
-                "ray/di": "^2.18.0"
+                "ray/di": "^2.19",
+                "symfony/polyfill-intl-normalizer": "^1.28"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.4",
-                "bear/package": "^1.25",
                 "madapaja/twig-module": "^2.5",
                 "phpunit/phpunit": "^10.5.62 || ^11.5.50 || ^12.5.8 || ^13.4.4",
                 "ray/aura-sql-module": "^1.13.3",
@@ -689,6 +694,10 @@
             "suggest": {
                 "ext-xhprof": "XHprof hierarchical profiler for performance analysis"
             },
+            "bin": [
+                "bin/story-accept",
+                "bin/story-docs"
+            ],
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -774,10 +783,113 @@
             ],
             "description": "Development tools for BEAR.Sunday: Halo resource inspector, HTTP resource client and hypermedia workflow testing",
             "support": {
-                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/1.6.0",
+                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/1.7.0",
                 "issues": "https://github.com/bearsunday/BEAR.DevTools/issues"
             },
-            "time": "2026-11-26T15:30:56+00:00"
+            "time": "2026-12-08T00:38:29+00:00"
+        },
+        {
+            "name": "bear/event-sourcing",
+            "version": "0.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/bearsunday/BEAR.EventSourcing.git",
+                "reference": "4381c0336dd2493b9b137b3156013c5fb2fe2c4d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.EventSourcing/zipball/4381c0336dd2493b9b137b3156013c5fb2fe2c4d",
+                "reference": "4381c0336dd2493b9b137b3156013c5fb2fe2c4d",
+                "shasum": ""
+            },
+            "require": {
+                "koriym/semantic-logger": "^0.11.1",
+                "php": "^8.2",
+                "ray/di": "^2.19"
+            },
+            "conflict": {
+                "bear/resource": "<1.31"
+            },
+            "require-dev": {
+                "bear/query-repository": "^1.20",
+                "bear/resource": "^1.32",
+                "justinrainbow/json-schema": "^6.13",
+                "maglnet/composer-require-checker": "^4.16",
+                "phpunit/phpunit": "^11.5.50",
+                "ray/aura-sql-module": "^1.17",
+                "ray/media-query": "^1.1",
+                "squizlabs/php_codesniffer": "^3.13.6",
+                "vimeo/psalm": "^6.7.1"
+            },
+            "suggest": {
+                "bear/query-repository": "To record resource requests into the cache log's session with DevObservationModule (^1.20)",
+                "bear/resource": "To observe BEAR.Resource execution with the InvokerInterface and LinkerInterface bridges (^1.32)",
+                "ray/media-query": "To back EventStoreInterface with SQL and to observe media queries as semantic log events (^1.1)"
+            },
+            "type": "library",
+            "extra": {
+                "stree": {
+                    "formatters": {
+                        "link_request": "BEAR\\EventSourcing\\Resource\\Stree\\ResourceNodeFormatter",
+                        "resource_request": "BEAR\\EventSourcing\\Resource\\Stree\\ResourceNodeFormatter"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "BEAR\\EventSourcing\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "BEAR\\EventSourcing\\Tests\\": "tests/",
+                    "FakeVendor\\Unified\\": "tests/Fixture/Unified/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "observe": [
+                    "php examples/observe/observe.php"
+                ],
+                "phpcs": [
+                    "phpcs --standard=phpcs.xml"
+                ],
+                "psalm": [
+                    "psalm --monochrome --show-info=false"
+                ],
+                "require-checker": [
+                    "composer-require-checker check --config-file=./composer-require-checker.json composer.json"
+                ],
+                "tests": [
+                    "@phpcs",
+                    "@test",
+                    "@psalm"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Akihito Koriyama",
+                    "email": "akihito.koriyama@gmail.com"
+                }
+            ],
+            "description": "Event sourcing primitives extracted from Semantic Logger observations",
+            "homepage": "https://github.com/bearsunday/BEAR.EventSourcing",
+            "keywords": [
+                "BEAR.Sunday",
+                "event-sourcing",
+                "events",
+                "semantic-logger"
+            ],
+            "support": {
+                "issues": "https://github.com/bearsunday/BEAR.EventSourcing/issues",
+                "source": "https://github.com/bearsunday/BEAR.EventSourcing"
+            },
+            "time": "2026-11-26T15:30:59+00:00"
         },
         {
             "name": "bear/package",
@@ -866,12 +978,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/bearsunday/BEAR.QueryRepository.git",
-                "reference": "39aa5eb3f3b8d3a05d4f508b41ab445a650a7b63"
+                "reference": "f7907b665d57cf0092cfdfdcb9cc16ea42c9ed4e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.QueryRepository/zipball/39aa5eb3f3b8d3a05d4f508b41ab445a650a7b63",
-                "reference": "39aa5eb3f3b8d3a05d4f508b41ab445a650a7b63",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.QueryRepository/zipball/f7907b665d57cf0092cfdfdcb9cc16ea42c9ed4e",
+                "reference": "f7907b665d57cf0092cfdfdcb9cc16ea42c9ed4e",
                 "shasum": ""
             },
             "require": {
@@ -884,6 +996,7 @@
                 "psr/log": "^2.0 || ^3.0",
                 "ray/aop": "^2.19.1",
                 "ray/di": "^2.25",
+                "ray/input-query": "^1.1",
                 "ray/psr-cache-module": "^1.6",
                 "symfony/cache": "^6.4.12 || ^7.3 || ^8.0",
                 "symfony/polyfill-php83": "^v1.32.0"
@@ -1015,7 +1128,7 @@
                 "source": "https://github.com/bearsunday/BEAR.QueryRepository/tree/1.x",
                 "issues": "https://github.com/bearsunday/BEAR.QueryRepository/issues"
             },
-            "time": "2026-12-06T16:10:10+00:00"
+            "time": "2026-12-08T06:29:47+00:00"
         },
         {
             "name": "bear/resource",
@@ -4195,6 +4308,92 @@
             "published-time": "2026-12-05T15:40:29+00:00"
         },
         {
+            "name": "symfony/polyfill-intl-normalizer",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-normalizer.git",
+                "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-intl-normalizer/zipball/ebd57ccc7edb93d632e184efbe7693d2517bab3b",
+                "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "suggest": {
+                "ext-intl": "For best performance"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Intl\\Normalizer\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill for intl's Normalizer class and related functions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "intl",
+                "normalizer",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-intl-normalizer/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-23T22:02:09+00:00",
+            "published-time": "2026-09-30T10:23:47+00:00"
+        },
+        {
             "name": "symfony/polyfill-mbstring",
             "version": "v1.44.1",
             "source": {
@@ -5799,109 +5998,6 @@
                 "source": "https://github.com/bearsunday/BEAR.ApiDoc/tree/1.11.0"
             },
             "time": "2026-06-03T02:59:18+00:00"
-        },
-        {
-            "name": "bear/event-sourcing",
-            "version": "0.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/bearsunday/BEAR.EventSourcing.git",
-                "reference": "4381c0336dd2493b9b137b3156013c5fb2fe2c4d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.EventSourcing/zipball/4381c0336dd2493b9b137b3156013c5fb2fe2c4d",
-                "reference": "4381c0336dd2493b9b137b3156013c5fb2fe2c4d",
-                "shasum": ""
-            },
-            "require": {
-                "koriym/semantic-logger": "^0.11.1",
-                "php": "^8.2",
-                "ray/di": "^2.19"
-            },
-            "conflict": {
-                "bear/resource": "<1.31"
-            },
-            "require-dev": {
-                "bear/query-repository": "^1.20",
-                "bear/resource": "^1.32",
-                "justinrainbow/json-schema": "^6.13",
-                "maglnet/composer-require-checker": "^4.16",
-                "phpunit/phpunit": "^11.5.50",
-                "ray/aura-sql-module": "^1.17",
-                "ray/media-query": "^1.1",
-                "squizlabs/php_codesniffer": "^3.13.6",
-                "vimeo/psalm": "^6.7.1"
-            },
-            "suggest": {
-                "bear/query-repository": "To record resource requests into the cache log's session with DevObservationModule (^1.20)",
-                "bear/resource": "To observe BEAR.Resource execution with the InvokerInterface and LinkerInterface bridges (^1.32)",
-                "ray/media-query": "To back EventStoreInterface with SQL and to observe media queries as semantic log events (^1.1)"
-            },
-            "type": "library",
-            "extra": {
-                "stree": {
-                    "formatters": {
-                        "link_request": "BEAR\\EventSourcing\\Resource\\Stree\\ResourceNodeFormatter",
-                        "resource_request": "BEAR\\EventSourcing\\Resource\\Stree\\ResourceNodeFormatter"
-                    }
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "BEAR\\EventSourcing\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "BEAR\\EventSourcing\\Tests\\": "tests/",
-                    "FakeVendor\\Unified\\": "tests/Fixture/Unified/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "observe": [
-                    "php examples/observe/observe.php"
-                ],
-                "phpcs": [
-                    "phpcs --standard=phpcs.xml"
-                ],
-                "psalm": [
-                    "psalm --monochrome --show-info=false"
-                ],
-                "require-checker": [
-                    "composer-require-checker check --config-file=./composer-require-checker.json composer.json"
-                ],
-                "tests": [
-                    "@phpcs",
-                    "@test",
-                    "@psalm"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Akihito Koriyama",
-                    "email": "akihito.koriyama@gmail.com"
-                }
-            ],
-            "description": "Event sourcing primitives extracted from Semantic Logger observations",
-            "homepage": "https://github.com/bearsunday/BEAR.EventSourcing",
-            "keywords": [
-                "BEAR.Sunday",
-                "event-sourcing",
-                "events",
-                "semantic-logger"
-            ],
-            "support": {
-                "issues": "https://github.com/bearsunday/BEAR.EventSourcing/issues",
-                "source": "https://github.com/bearsunday/BEAR.EventSourcing"
-            },
-            "time": "2026-11-26T15:30:59+00:00"
         },
         {
             "name": "composer/pcre",
@@ -9208,92 +9304,6 @@
             ],
             "time": "2026-12-05T12:29:26+00:00",
             "published-time": "2026-12-05T15:40:28+00:00"
-        },
-        {
-            "name": "symfony/polyfill-intl-normalizer",
-            "version": "v1.43.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/polyfill-intl-normalizer.git",
-                "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-intl-normalizer/zipball/ebd57ccc7edb93d632e184efbe7693d2517bab3b",
-                "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2"
-            },
-            "suggest": {
-                "ext-intl": "For best performance"
-            },
-            "type": "library",
-            "extra": {
-                "thanks": {
-                    "url": "https://github.com/symfony/polyfill",
-                    "name": "symfony/polyfill"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ],
-                "psr-4": {
-                    "Symfony\\Polyfill\\Intl\\Normalizer\\": ""
-                },
-                "classmap": [
-                    "Resources/stubs"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Symfony polyfill for intl's Normalizer class and related functions",
-            "homepage": "https://symfony.com",
-            "keywords": [
-                "compatibility",
-                "intl",
-                "normalizer",
-                "polyfill",
-                "portable",
-                "shim"
-            ],
-            "support": {
-                "source": "https://github.com/symfony/polyfill-intl-normalizer/tree/v1.43.0"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-09-23T22:02:09+00:00",
-            "published-time": "2026-09-30T10:23:47+00:00"
         },
         {
             "name": "symfony/polyfill-php84",

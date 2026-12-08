@@ -124,6 +124,3 @@ link_request get 'page://self/cart#link=self:doUpdateCartItemQuantity'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/cart/item {"productCode":"sample-001","quantity":"2","csrfToken":"[FILTERED]"}

@@ -64,6 +64,3 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doUpdat
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/class-name/class-name {"classNameId":"cn-color","classNameLabel":"Story Color","csrfToken":"[FILTERED]"}

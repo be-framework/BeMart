@@ -136,7 +136,3 @@ link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddr
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/mypage/address {"addressId":"addr00000000000000000000000000a1","addr01":"港区","csrfToken":"[FILTERED]"}
-DELETE page://self/mypage/address {"addressId":"addr00000000000000000000000000a1","csrfToken":"[FILTERED]"}

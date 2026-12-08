@@ -77,6 +77,3 @@ link_request get 'page://self/admin/class-category/class-category-list#link=self
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/class-category/class-category-list {"classNameId":"cn-color","classCategoryName":"Blue","csrfToken":"[FILTERED]"}

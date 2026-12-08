@@ -44,6 +44,3 @@ cc-red,cn-color,赤
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)
