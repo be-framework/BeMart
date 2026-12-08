@@ -14,3 +14,4 @@ reviews:
     - "!**/*.html"
     - "!composer.lock"
     - "!tests/Story/golden/**"
+    - "!docs/stories/**"

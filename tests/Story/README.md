@@ -39,7 +39,7 @@ list や入れ子の値（`productCodes[]` など）を含むリンクは、そ�
 1. `LinkStories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。`followable()` はこの 2 つを合わせたもの。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。辿る遷移のどれにも `flow-*` タグがない行（例: `'どのヘルプページからもトップに戻る'`）は `'flow'` を省く。`'alps'`（遷移図 URL）は `composer story:flows` が最後の要素として付ける。
 2. `vendor/bin/phpunit tests/Story/ResourceStoryTest.php --filter '受注を一覧から編集画面で開いて更新する'` を実行すると、未記録または差分のツリーが `var/tmp/story-received/` に保存されて失敗する。中身を読み、意図どおりなら `composer story:accept` で `tests/Story/golden/` に昇格して再実行する（部分一致フィルタも渡せる）。golden のファイル名はキーから作る: どの文字種でも文字とその結合記号と数字は残し、ほかの並びを `-` にして、NFC にそろえる（`StoryCoverage::goldenFile()`）。
 3. 昇格した golden の diff を確かめ、再実行で通ってから commit する。`followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、golden がないと失敗する。行のない golden、ファイル名が NFC でない golden、2 つの行が同じ golden に書く名前（大文字と小文字や記号だけが違う名前）は、`composer cs:story` が失敗にする。
-4. `composer story:flows` で `docs/story-flows.md` と、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` で始め、複数行に書く（ループで組み立てた行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
+4. `composer story:flows` で `docs/story-flows.md`、`docs/stories`、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` で始め、複数行に書く（ループで組み立てた行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
 
 `forAdminOrders()` は、注文を読み書きする管理者の行。注文は Fake の fixture にある。
 
@@ -62,10 +62,10 @@ list や入れ子の値（`productCodes[]` など）を含むリンクは、そ�
 
 ```bash
 composer story:uncovered   # ストーリーごとに、始まりから終わりまで通す行と、宣言した行が辿らない遷移を列挙し、食い違えば失敗する
-composer story:flows       # docs/story-flows.md と、各行の 'alps' の図の URL を作り直す
+composer story:flows       # docs/story-flows.md、docs/stories（golden を記録する行ごとのページ）、各行の 'alps' の図の URL を作り直す
 ```
 
-[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この索引か `'alps'` URL が古いか、無いと失敗する。
+[`docs/stories`](../../docs/stories/index.md) は、golden を記録する行ごとのページ（`bear/devtools` の `story-docs` が golden と `LinkStories.php` から作る。HTTP・HTML のログは入れない）。[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引で、行の名前からそのページへリンクする。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）は、この索引、`docs/stories`、`'alps'` URL が古いか、無いと失敗する（`StoryCoverageTest` が見るのは索引と `'alps'` URL）。
 
 ## 網羅の物差し
 

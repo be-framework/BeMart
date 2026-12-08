@@ -12,6 +12,7 @@ use LogicException;
 use Normalizer;
 use ReflectionAttribute;
 use ReflectionMethod;
+use RuntimeException;
 
 use function array_column;
 use function array_diff;
@@ -38,6 +39,7 @@ use function glob;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_dir;
 use function is_file;
 use function is_string;
 use function json_decode;
@@ -47,35 +49,46 @@ use function mb_strlen;
 use function mb_strtolower;
 use function mb_substr;
 use function method_exists;
+use function mkdir;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
 use function preg_replace;
 use function preg_replace_callback;
+use function proc_close;
+use function proc_open;
 use function rawurldecode;
+use function rawurlencode;
+use function rmdir;
 use function rtrim;
+use function scandir;
 use function sort;
 use function sprintf;
 use function str_contains;
 use function str_ends_with;
+use function str_replace;
 use function str_starts_with;
+use function stream_get_contents;
 use function strlen;
 use function strrpos;
 use function strstr;
-use function strtolower;
 use function strtok;
-use function str_replace;
+use function strtolower;
 use function strtoupper;
 use function substr;
+use function sys_get_temp_dir;
 use function token_get_all;
 use function trim;
 use function uasort;
 use function ucwords;
+use function uniqid;
+use function unlink;
 use function uri_template;
 
 use const JSON_THROW_ON_ERROR;
 use const LIBXML_NOERROR;
 use const LIBXML_NOWARNING;
+use const PHP_BINARY;
 use const PREG_OFFSET_CAPTURE;
 use const PREG_SET_ORDER;
 
@@ -90,6 +103,7 @@ final class StoryCoverage
     public const NO_FLOW = '(no story)';
     public const FLOWS_MARKDOWN = 'docs/story-flows.md';
     public const STORIES = 'tests/Story/LinkStories.php';
+    public const STORY_DOCS = 'docs/stories';
     /** The tag vocabulary next to alps.json, in the form of asd's tag-vocabulary.md: each tag is the id of a `<dt>` */
     public const VOCABULARY = 'tags.html';
 
@@ -98,6 +112,13 @@ final class StoryCoverage
     private const TAG_PREFIX = 'flow-';
     private const DIAGRAM_URL_TEMPLATE = 'https://be-framework.github.io/BeMart/alps.json.html{?tag,tagOnly,label,title}';
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
+    private const GOLDEN_SUFFIX = '.stree.txt';
+    /** story-docs が URL のこの位置にストーリーの `flow-*` を入れる */
+    private const FLOW_PLACEHOLDER = '{flow}';
+    /** 存在しないディレクトリ。HTTP・HTML のログは gitignore で、ポートと時刻が実行ごとに違うので、ページに入れない */
+    private const NO_LOG = '/nonexistent/story-log';
+    /** story-docs が golden を記録する行のプロバイダ。`followable()` は `forGuests()` と `forAdmins()` を合わせたもの */
+    private const DOCUMENTED_PROVIDERS = 'followable,forAdminOrders,forMembers,forBuyers';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
     private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
     /** A step shows a value longer than VALUE_LIMIT characters as its first VALUE_HEAD and `…`; the URI block keeps it whole */
@@ -270,7 +291,7 @@ final class StoryCoverage
         }
 
         // macOS and Linux keep the name as written, so a decomposed name would match on one and miss on the other
-        foreach (glob($this->root . '/tests/Story/golden/*.stree.txt') ?: [] as $file) {
+        foreach (glob($this->root . '/tests/Story/golden/*' . self::GOLDEN_SUFFIX) ?: [] as $file) {
             if (! Normalizer::isNormalized(basename($file), Normalizer::FORM_C)) {
                 $drift['golden'][] = sprintf('%s: the file name is not NFC', basename($file));
             } elseif (! isset($expected[$file])) {
@@ -325,7 +346,7 @@ final class StoryCoverage
         $lines = [
             '# ユーザーストーリー',
             '',
-            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。',
+            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。テストごとの記録は [stories/index.md](stories/index.md)。',
         ];
         foreach (self::ACTORS as $actor => $heading) {
             $lines = [...$lines, '', '## ' . $heading, ''];
@@ -394,6 +415,80 @@ final class StoryCoverage
     public function writeFlowsMarkdown(): void
     {
         file_put_contents($this->root . '/' . self::FLOWS_MARKDOWN, $this->flowsMarkdown());
+    }
+
+    /**
+     * `vendor/bin/story-docs` の起動コマンドと引数。
+     *
+     * @return non-empty-list<string>
+     */
+    private function storyDocsArguments(string $out): array
+    {
+        return [
+            PHP_BINARY,
+            $this->root . '/vendor/bin/story-docs',
+            '--out=' . $out,
+            '--stories=' . self::STORIES,
+            '--method=' . self::DOCUMENTED_PROVIDERS,
+            '--http-log=' . self::NO_LOG,
+            '--html-log=' . self::NO_LOG,
+            '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
+            '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
+        ];
+    }
+
+    /** @throws RuntimeException story-docs が失敗した */
+    private function generateStoryDocs(string $out): void
+    {
+        $process = proc_open($this->storyDocsArguments($out), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $this->root);
+        if ($process === false) {
+            throw new RuntimeException('story-docs を起動できない');
+        }
+
+        $output = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]);
+        if (proc_close($process) !== 0) {
+            throw new RuntimeException('story-docs が失敗した: ' . $output);
+        }
+    }
+
+    /** @return list<string> the `*.md` file names of a directory */
+    private function storyPages(string $dir): array
+    {
+        return array_values(array_filter(is_dir($dir) ? scandir($dir) : [], static fn (string $file): bool => str_ends_with($file, '.md')));
+    }
+
+    /** docs/stories を作り直す。なくなったストーリーのページは残さない */
+    public function writeStoryDocs(): void
+    {
+        $out = $this->root . '/' . self::STORY_DOCS;
+        foreach ($this->storyPages($out) as $page) {
+            unlink($out . '/' . $page);
+        }
+
+        $this->generateStoryDocs($out);
+    }
+
+    public function isStoryDocsCurrent(): bool
+    {
+        $out = $this->root . '/' . self::STORY_DOCS;
+        $temporary = sys_get_temp_dir() . '/' . uniqid('story-docs-', true);
+        mkdir($temporary);
+        try {
+            $this->generateStoryDocs($temporary);
+            $generated = $this->storyPages($temporary);
+            $current = $generated === $this->storyPages($out);
+            foreach ($current ? $generated : [] as $page) {
+                $current = $current && file_get_contents($temporary . '/' . $page) === file_get_contents($out . '/' . $page);
+            }
+        } finally {
+            foreach ($this->storyPages($temporary) as $page) {
+                unlink($temporary . '/' . $page);
+            }
+
+            rmdir($temporary);
+        }
+
+        return $current;
     }
 
     /**
@@ -480,7 +575,7 @@ final class StoryCoverage
         // Lower-casing a letter can leave its kept mark uncomposed, so normalize after it
         $normalized = (string) Normalizer::normalize(mb_strtolower($name), Normalizer::FORM_C);
 
-        return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'));
+        return sprintf('%s/tests/Story/golden/%s%s', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'), self::GOLDEN_SUFFIX);
     }
 
     /**
@@ -690,7 +785,8 @@ final class StoryCoverage
     }
 
     /**
-     * 行の名前の `LinkStories.php` へのリンクと、golden があればそれへのリンク（`（[記録](…)）`、なければ空）。
+     * 行の名前のリンクと、あとに続く注記。golden がある行は名前が `docs/stories` のページへのリンクで、注記が
+     * `LinkStories.php` の行と golden へのリンク（`（[テスト](…)・[記録](…)）`）。ない行は名前が `LinkStories.php` の行へのリンクで、注記は空。
      *
      * @param array<string, int> $lineOf
      *
@@ -699,10 +795,16 @@ final class StoryCoverage
     private function rowAndGolden(string $name, array $lineOf): array
     {
         $golden = $this->goldenFile($name);
+        $source = sprintf('%s#L%d', $this->sourceBaseUrl . self::STORIES, $lineOf[$name]);
+        if (! is_file($golden)) {
+            return [sprintf('[%s](%s)', $name, $source), ''];
+        }
+
+        $page = basename($golden, self::GOLDEN_SUFFIX);
 
         return [
-            sprintf('[%s](%s#L%d)', $name, $this->sourceBaseUrl . self::STORIES, $lineOf[$name]),
-            is_file($golden) ? sprintf('（[記録](%s%s)）', $this->sourceBaseUrl, substr($golden, strlen($this->root) + 1)) : '',
+            sprintf('[%s](%s)', $name, substr(self::STORY_DOCS, strlen(dirname(self::FLOWS_MARKDOWN)) + 1) . '/' . $page . '.md'),
+            sprintf('（[テスト](%s)・[記録](%s%s)）', $source, $this->sourceBaseUrl, substr($golden, strlen($this->root) + 1)),
         ];
     }
 
