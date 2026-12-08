@@ -115,8 +115,10 @@ final class StoryCoverage
     private const GOLDEN_SUFFIX = '.stree.txt';
     /** story-docs が URL のこの位置にストーリーの `flow-*` を入れる */
     private const FLOW_PLACEHOLDER = '{flow}';
-    /** 存在しないディレクトリ。HTTP・HTML のログは gitignore で、ポートと時刻が実行ごとに違うので、ページに入れない */
+    /** 存在しないディレクトリ。HTTP・HTML のログは gitignore で、ポートと時刻が実行ごとに違うので、commit するページに入れない */
     private const NO_LOG = '/nonexistent/story-log';
+    /** HttpStoryTest と HtmlStoryTest がストーリーごとのログを `http/` と `html/` に書くディレクトリ */
+    private const STORY_LOG = 'tests/Http/log';
     /** story-docs が golden を記録する行のプロバイダ。`followable()` は `forGuests()` と `forAdmins()` を合わせたもの */
     private const DOCUMENTED_PROVIDERS = 'followable,forAdminOrders,forMembers,forBuyers';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
@@ -422,7 +424,7 @@ final class StoryCoverage
      *
      * @return non-empty-list<string>
      */
-    private function storyDocsArguments(string $out): array
+    private function storyDocsArguments(string $out, string $logDir): array
     {
         return [
             PHP_BINARY,
@@ -430,17 +432,17 @@ final class StoryCoverage
             '--out=' . $out,
             '--stories=' . self::STORIES,
             '--method=' . self::DOCUMENTED_PROVIDERS,
-            '--http-log=' . self::NO_LOG,
-            '--html-log=' . self::NO_LOG,
+            '--http-log=' . $logDir . '/http',
+            '--html-log=' . $logDir . '/html',
             '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
             '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
         ];
     }
 
     /** @throws RuntimeException story-docs が失敗した */
-    private function generateStoryDocs(string $out): void
+    private function generateStoryDocs(string $out, string $logDir): void
     {
-        $process = proc_open($this->storyDocsArguments($out), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $this->root);
+        $process = proc_open($this->storyDocsArguments($out, $logDir), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $this->root);
         if ($process === false) {
             throw new RuntimeException('story-docs を起動できない');
         }
@@ -460,12 +462,32 @@ final class StoryCoverage
     /** docs/stories を作り直す。なくなったストーリーのページは残さない */
     public function writeStoryDocs(): void
     {
+        $this->rewriteStoryDocs(self::NO_LOG);
+    }
+
+    /**
+     * GitHub Pages に出す docs/stories を、HttpStoryTest と HtmlStoryTest が書いたログを入れて作り直す。commit しない。
+     *
+     * @throws RuntimeException ログがない
+     */
+    public function writePublishedStoryDocs(): void
+    {
+        $logDir = $this->root . '/' . self::STORY_LOG;
+        if (! is_dir($logDir . '/http') || ! is_dir($logDir . '/html')) {
+            throw new RuntimeException(self::STORY_LOG . ' にストーリーのログがない。先に HttpStoryTest と HtmlStoryTest を走らせる');
+        }
+
+        $this->rewriteStoryDocs($logDir);
+    }
+
+    private function rewriteStoryDocs(string $logDir): void
+    {
         $out = $this->root . '/' . self::STORY_DOCS;
         foreach ($this->storyPages($out) as $page) {
             unlink($out . '/' . $page);
         }
 
-        $this->generateStoryDocs($out);
+        $this->generateStoryDocs($out, $logDir);
     }
 
     public function isStoryDocsCurrent(): bool
@@ -474,7 +496,7 @@ final class StoryCoverage
         $temporary = sys_get_temp_dir() . '/' . uniqid('story-docs-', true);
         mkdir($temporary);
         try {
-            $this->generateStoryDocs($temporary);
+            $this->generateStoryDocs($temporary, self::NO_LOG);
             $generated = $this->storyPages($temporary);
             $current = $generated === $this->storyPages($out);
             foreach ($current ? $generated : [] as $page) {
