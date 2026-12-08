@@ -34,6 +34,7 @@ use MyVendor\BeMart\Be\Reason\Provider\DeliveryIdProvider;
 use MyVendor\BeMart\Be\Reason\Provider\NewsIdProvider;
 use MyVendor\BeMart\Be\Reason\Provider\PageIdProvider;
 use MyVendor\BeMart\Be\Reason\Provider\PaymentMethodAdminIdProvider;
+use MyVendor\BeMart\Be\Reason\Provider\ProductClassRegisterIdProvider;
 use MyVendor\BeMart\Be\Reason\Provider\ResetKeyProvider;
 use MyVendor\BeMart\Be\Reason\Provider\TagIdProvider;
 use MyVendor\BeMart\Be\Reason\Provider\TaxRuleIdProvider;
@@ -130,6 +131,7 @@ final class AppModule extends AbstractAppModule
         NewsIdProvider::class,
         PageIdProvider::class,
         PaymentMethodAdminIdProvider::class,
+        ProductClassRegisterIdProvider::class,
         ResetKeyProvider::class,
         TagIdProvider::class,
         TaxRuleIdProvider::class,
