@@ -1,0 +1,79 @@
+---
+title: "出荷 CSV をインポートする"
+---
+
+[Story Docs](index.md)
+
+# 出荷 CSV をインポートする
+
+**Diagram**
+
+[`flow-admin-import-shipping`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)
+
+**Flow**
+
+[/admin/order/export\-shipping](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ExportShipping.php#L44)<br>
+[/admin/order/import\-shipping](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ImportShipping.php#L81) `200`
+
+**Story URI**
+
+```text
+page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=shippingId%2CtrackingNumber%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+```
+
+<details open markdown="1"><summary>Semantic Log (50 lines)</summary>
+
+```text
+link_request get 'page://self/admin/order/export-shipping#link=self:doImportShippingCsv'
+├── uri: page://self/admin/order/export-shipping
+├── method: GET
+├── links[0]: self:doImportShippingCsv
+├── resource_request get 'page://self/admin/order/export-shipping'
+│   ├── uri: page://self/admin/order/export-shipping
+│   ├── method: GET
+│   ├── replayable: true
+│   ├── becoming AdminExportShippingInput
+│   │   ├── being_final AdminShippingCsvExported inject=[adminSession, shippingAddresses +1 items]
+│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
+│   │   │   ├── inject.csvColumnConfig: MyVendor\BeMart\Be\Reason\Query\CsvColumnConfigStorageInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── csv: orderNo,name01,name02,postalCode,pref,addr01,addr02,phoneNumber,trackingNumber
+
+│   │   │       └── rowCount: 0
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'page://self/admin/order/import-shipping?csv=shippingId%2CtrackingNumber%0D%0A&csrfToken=%5BFILTERED%5D'
+│   ├── uri: page://self/admin/order/import-shipping
+│   ├── method: POST
+│   ├── params.csv: shippingId,trackingNumber
+
+│   ├── params.csrfToken: [FILTERED]
+│   ├── replayable: true
+│   ├── becoming AdminImportShippingCsvInput
+│   │   ├── csv: shippingId,trackingNumber
+
+│   │   ├── being_final AdminShippingCsvImported input=[csv] inject=[adminSession, orderQuery +1 items]
+│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
+│   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── accepted: true
+│   │   │       ├── lineCount: 1
+│   │   │       ├── imported: 0
+│   │   │       ├── skipped: 0
+│   │   │       └── message: 配送CSVを取り込みました（更新 0件・対象外 0件）。
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]
+```
+
+</details>
