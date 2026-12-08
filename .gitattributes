@@ -1,1 +1,2 @@
 tests/Story/golden/*.stree.txt -text
+docs/stories/*.md -text

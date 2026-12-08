@@ -74,6 +74,9 @@ jobs:
       - name: PHPCS
         run: composer cs:php
 
+      - name: Story coverage
+        run: composer cs:story
+
       - name: PHPUnit
         run: composer test
 
