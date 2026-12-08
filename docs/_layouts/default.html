@@ -49,13 +49,6 @@
       margin-bottom: 20px;
     }
 
-    .pageTitle {
-      margin: 0 0 12px;
-      font-size: 28px;
-      line-height: 1.25;
-      letter-spacing: 0;
-    }
-
     .breadcrumb {
       color: var(--muted);
       font-size: 14px;
@@ -175,7 +168,6 @@
       <a href="{{ '/' | relative_url }}" aria-label="BeMart Documentation">
         <img class="projectName" src="{{ '/assets/bemart-title.png' | relative_url }}" alt="BeMart">
       </a>
-      <h1 class="pageTitle">{{ page.title | default: site.title | escape }}</h1>
       <p class="breadcrumb"><a href="{{ '/' | relative_url }}">Documentation</a></p>
     </header>
 
