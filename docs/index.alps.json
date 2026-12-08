@@ -92,6 +92,13 @@
         "doc": {"value": "Open the evidence overview connecting ALPS, Resource, SQL, API, HTML, and Web E2E screenshots."}
       },
       {
+        "id": "goStoryDocs",
+        "type": "safe",
+        "rt": "#documentationResource",
+        "title": "Open the Story Docs",
+        "doc": {"value": "Open the pages generated from the story tests: the flow of pages, the ALPS diagram, the Semantic Log and the HTTP log of each story."}
+      },
+      {
         "id": "goApiDoc",
         "type": "safe",
         "rt": "#documentationResource",
