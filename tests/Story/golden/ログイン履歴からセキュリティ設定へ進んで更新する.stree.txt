@@ -77,6 +77,3 @@ link_request get 'page://self/admin/login-history#link=self:goSecurity,self:doUp
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/security {"csrfToken":"[FILTERED]"}

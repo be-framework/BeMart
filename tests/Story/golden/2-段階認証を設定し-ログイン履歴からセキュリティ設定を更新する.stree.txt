@@ -112,7 +112,3 @@ link_request get 'page://self/admin/two-factor-auth-set#link=self:doSetTwoFactor
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/two-factor-auth-set {"deviceToken":"[FILTERED]","csrfToken":"[FILTERED]"}
-PUT page://self/admin/security {"csrfToken":"[FILTERED]"}

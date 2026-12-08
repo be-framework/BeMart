@@ -48,6 +48,3 @@ link_request get 'page://self/admin/order/export-shipping#link=self:doImportShip
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/order/import-shipping {"csv":"shippingId,trackingNumber\r\n","csrfToken":"[FILTERED]"}

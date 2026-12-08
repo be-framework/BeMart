@@ -73,6 +73,3 @@ link_request get 'page://self/admin/block/block#link=self:doUpdateBlock'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/block/block {"blockId":"bk-user","blockName":"Story Block","blockFileName":"story_block","csrfToken":"[FILTERED]"}

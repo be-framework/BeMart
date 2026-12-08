@@ -122,7 +122,3 @@ link_request get 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/mypage/favorite {"productCode":"sample-001","csrfToken":"[FILTERED]"}
-DELETE page://self/mypage/favorite {"productCode":"sample-001","csrfToken":"[FILTERED]"}

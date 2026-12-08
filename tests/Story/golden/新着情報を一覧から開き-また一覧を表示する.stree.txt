@@ -67,6 +67,3 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:goNewsL
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

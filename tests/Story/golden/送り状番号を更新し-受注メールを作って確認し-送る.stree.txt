@@ -134,7 +134,3 @@ past0000000000000000000000000001,customer-001,1,"2026-04-01 10:00:00",12700,1270
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/order/tracking-number {"orderNo":"past0000000000000000000000000001","trackingNumber":"TRK0001","csrfToken":"[FILTERED]"}
-POST page://self/admin/order/send-mail {"orderNo":"past0000000000000000000000000001","csrfToken":"[FILTERED]"}

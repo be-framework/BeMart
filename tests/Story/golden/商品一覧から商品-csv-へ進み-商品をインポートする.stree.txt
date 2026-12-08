@@ -224,6 +224,3 @@ story-csv-001,Story CSV Product,1200
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/product-csv {"csv":"productCode,productName,price02\r\nstory-csv-001,Story CSV Product,1200\r\n","csrfToken":"[FILTERED]"}

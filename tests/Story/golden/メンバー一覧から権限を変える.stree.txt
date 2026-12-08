@@ -73,6 +73,3 @@ link_request get 'page://self/admin/member-list#link=self:doUpdateAuthorityRole'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/authority-role {"loginId":"shop-owner","authority":"0","csrfToken":"[FILTERED]"}

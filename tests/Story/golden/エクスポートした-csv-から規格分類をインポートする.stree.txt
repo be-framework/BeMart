@@ -72,6 +72,3 @@ cc-red,cn-color,Red
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/product/csv-class-category {"csv":"規格分類ID,規格ID,規格分類名\r\ncc-red,cn-color,Red\r\n","csrfToken":"[FILTERED]"}

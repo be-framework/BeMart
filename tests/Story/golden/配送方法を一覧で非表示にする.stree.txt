@@ -50,6 +50,3 @@ link_request get 'page://self/admin/delivery/delivery-list#link=self:doToggleVis
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/toggle-visible {"masterType":"delivery","rowId":"del-yamato","visible":"0","csrfToken":"[FILTERED]"}

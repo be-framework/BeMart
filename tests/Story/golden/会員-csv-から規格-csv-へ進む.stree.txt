@@ -48,6 +48,3 @@ cn-color,カラー
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

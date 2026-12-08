@@ -158,6 +158,3 @@ link_request get 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShip
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/shopping/shipping {"shippingAddressId":"addr00000000000000000000000000a1","csrfToken":"[FILTERED]"}

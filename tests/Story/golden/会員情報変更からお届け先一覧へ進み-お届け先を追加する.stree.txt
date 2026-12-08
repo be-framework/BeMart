@@ -106,6 +106,3 @@ link_request get 'page://self/mypage/change-complete#link=self:goCustomerAddress
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/mypage/address-list {"name01":"山田","name02":"花子","postalCode":"1500001","pref":"13","addr01":"渋谷区","addr02":"神南1-1","phoneNumber":"0312345678","csrfToken":"[FILTERED]"}

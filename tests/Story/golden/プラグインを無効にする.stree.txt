@@ -50,6 +50,3 @@ link_request get 'page://self/admin/plugin-list#link=self:doDisablePlugin'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/plugin-disable {"pluginCode":"Sample/DisabledPlugin","csrfToken":"[FILTERED]"}

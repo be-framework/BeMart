@@ -87,6 +87,3 @@ link_request get 'page://self/mypage/order-history#link=self:goMypageHistory'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

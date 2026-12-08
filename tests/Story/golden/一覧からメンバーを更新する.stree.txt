@@ -96,6 +96,3 @@ link_request get 'page://self/admin/member-list#link=self:doUpdateMember'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/member {"loginId":"shop-owner","name":"Story Owner","csrfToken":"[FILTERED]"}

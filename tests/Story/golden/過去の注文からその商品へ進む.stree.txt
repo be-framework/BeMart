@@ -80,6 +80,3 @@ link_request get 'page://self/mypage/history#link=self:goProduct'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

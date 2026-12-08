@@ -64,6 +64,3 @@ link_request get 'page://self/admin/mail-template#link=self:doDeleteMailTemplate
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/mail-template {"mailTemplateId":"1","csrfToken":"[FILTERED]"}

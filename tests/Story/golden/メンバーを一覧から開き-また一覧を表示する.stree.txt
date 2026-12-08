@@ -114,6 +114,3 @@ link_request get 'page://self/admin/member-list#link=self:goMember,self:goMember
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

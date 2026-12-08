@@ -48,6 +48,3 @@ link_request get 'page://self/admin/tag/tag-list#link=self:doSortNoMove'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/sort-no-move {"masterType":"tag","rowId":"tg-new","sortNo":"2","csrfToken":"[FILTERED]"}

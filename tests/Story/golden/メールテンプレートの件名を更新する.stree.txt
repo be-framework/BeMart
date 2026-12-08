@@ -80,6 +80,3 @@ link_request get 'page://self/admin/mail-template#link=self:doUpdateMailTemplate
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/mail-template {"mailTemplateId":"1","mailSubject":"Story subject","csrfToken":"[FILTERED]"}

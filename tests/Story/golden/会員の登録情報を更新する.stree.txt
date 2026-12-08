@@ -124,6 +124,3 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/customer {"customerId":"0123456789abcdef0123456789abcdef","email":"alice@example.com","name01":"更新","name02":"顧客","phoneNumber":"0399998888","csrfToken":"[FILTERED]"}

@@ -75,6 +75,3 @@ link_request get 'page://self/admin/order#link=self:goExportOrderPdf' : Failed
 └── close link_response
     ├── code: 501
     └── durationMs: [volatile]
-
-events:
-(none)

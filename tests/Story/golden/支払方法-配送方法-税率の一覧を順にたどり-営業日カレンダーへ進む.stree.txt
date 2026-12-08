@@ -91,6 +91,3 @@ link_request get 'page://self/admin/payment/payment-list#link=self:goDeliveryLis
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

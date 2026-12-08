@@ -56,6 +56,3 @@ link_request get 'page://self/mypage/change#link=self:goMypage'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

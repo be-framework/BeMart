@@ -111,6 +111,3 @@ admin-withdrawn-001.copy,"(コピー) 管理画面用 廃止商品C",800,0,1,"Wa
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

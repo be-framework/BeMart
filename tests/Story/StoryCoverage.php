@@ -53,25 +53,30 @@ use function preg_quote;
 use function preg_replace;
 use function preg_replace_callback;
 use function rawurldecode;
+use function rtrim;
 use function sort;
 use function sprintf;
 use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
 use function strlen;
+use function strrpos;
 use function strstr;
 use function strtolower;
 use function strtok;
 use function str_replace;
 use function strtoupper;
 use function substr;
+use function token_get_all;
 use function trim;
 use function uasort;
 use function ucwords;
+use function uri_template;
 
 use const JSON_THROW_ON_ERROR;
 use const LIBXML_NOERROR;
 use const LIBXML_NOWARNING;
+use const PREG_OFFSET_CAPTURE;
 use const PREG_SET_ORDER;
 
 /**
@@ -91,11 +96,7 @@ final class StoryCoverage
     private const TRANSITION_TYPES = ['safe', 'unsafe', 'idempotent'];
     /** The tags a row declares and the checks compare */
     private const TAG_PREFIX = 'flow-';
-    /** GitHub Pages publishes `docs/` there, so the diagram links work from the repository and from the site alike */
-    private const DIAGRAM_URL = 'https://be-framework.github.io/BeMart/alps.json.html?tag=%s&tagOnly=1&label=title';
-    /** The comment above a row */
-    private const ROW_LINK = '// @see ' . self::DIAGRAM_URL . '&title=%s';
-    /** The test code and goldens are not published with `docs/`, so the story index links them on GitHub */
+    private const DIAGRAM_URL_TEMPLATE = 'https://be-framework.github.io/BeMart/alps.json.html{?tag,tagOnly,label,title}';
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
     private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
@@ -124,8 +125,11 @@ final class StoryCoverage
     /** @var array<string, UserStory>|null */
     private array|null $userStories = null;
 
-    public function __construct(private readonly string $root)
-    {
+    public function __construct(
+        private readonly string $root,
+        private readonly string $diagramUrlTemplate = self::DIAGRAM_URL_TEMPLATE,
+        private readonly string $sourceBaseUrl = self::GITHUB,
+    ) {
         $alps = json_decode((string) file_get_contents($root . '/alps.json'), true, 512, JSON_THROW_ON_ERROR);
         assert(is_array($alps) && is_array($alps['alps']['descriptor'] ?? null));
         foreach ($alps['alps']['descriptor'] as $descriptor) {
@@ -261,7 +265,7 @@ final class StoryCoverage
 
             $expected[$file] = $name;
             if (! is_file($file)) {
-                $drift['golden'][] = sprintf('%s: no golden; record it with UPDATE_GOLDEN=1', $name);
+                $drift['golden'][] = sprintf('%s: no golden; run phpunit and accept with `composer story:accept`', $name);
             }
         }
 
@@ -352,7 +356,7 @@ final class StoryCoverage
             '',
             '## 網羅',
             '',
-            '始まりから終わりまで通す行があるかが主な物差し。決まりは [`tests/Story/README.md`](' . self::GITHUB . 'tests/Story/README.md) にある。',
+            '始まりから終わりまで通す行があるかが主な物差し。決まりは [`tests/Story/README.md`](' . $this->sourceBaseUrl . 'tests/Story/README.md) にある。',
             '',
             '| ストーリー | 通す | 辿った遷移 | 辿っていない遷移 |',
             '|---|---|---|---|',
@@ -376,7 +380,7 @@ final class StoryCoverage
 
         $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、網羅の対象ではない。', ''];
         foreach ($this->definitions('feature-') as $tag => $definition) {
-            $lines[] = sprintf('- [%s](' . self::DIAGRAM_URL . ') <sub><code>%s</code></sub>', $definition['title'], $tag, $tag);
+            $lines[] = sprintf('- [%s](%s) <sub><code>%s</code></sub>', $definition['title'], $this->diagramUrl([$tag]), $tag);
         }
 
         return implode("\n", $lines) . "\n";
@@ -393,31 +397,71 @@ final class StoryCoverage
     }
 
     /**
-     * `LinkStories.php` に、`flow-*` を宣言した行ごとに、その行のストーリーで絞った公開の ALPS 図へのリンクを書いたもの。
+     * `LinkStories.php` に、`flow-*` を宣言した行ごとに、その行のストーリーで絞った公開の ALPS 図への URL を `'alps'` キーとして書いたもの。
      * 行は `'<ストーリー名>' => [` の形で 1 つだけ書く。
      *
      * @throws LogicException 行がその形で 1 つだけ書かれていない
      */
     public function linkedStories(): string
     {
-        $stale = '/^[ \t]*' . preg_quote((string) strstr(self::ROW_LINK, '%s', true), '/') . '.*\n/m';
-        $source = (string) preg_replace($stale, '', (string) file_get_contents($this->root . '/' . self::STORIES));
+        $source = (string) file_get_contents($this->root . '/' . self::STORIES);
+        $source = (string) preg_replace("/^[ \t]*'alps' => '[^']*',\n/m", '', $source);
         foreach ($this->stories() as $name => [, $flows]) {
             $key = sprintf("'%s' => [", str_replace(['\\', "'"], ['\\\\', "\\'"], $name));
-            $link = $flows === [] ? '' : sprintf(self::ROW_LINK, implode(',', $flows), rawurlencode($name));
-            $source = (string) preg_replace_callback(
-                '/^([ \t]*)' . preg_quote($key, '/') . '/m',
-                static fn (array $match): string => $link === '' ? $match[0] : $match[1] . $link . "\n" . $match[0],
-                $source,
-                -1,
-                $count,
-            );
+            $pattern = '/^([ \t]*)' . preg_quote($key, '/') . '/m';
+            $count = preg_match_all($pattern, $source, $matches, PREG_OFFSET_CAPTURE);
             if ($count !== 1) {
-                throw new LogicException(sprintf('Write the story "%s" as exactly one row %s in %s; found %d.', $name, $key, self::STORIES, $count));
+                throw new LogicException(sprintf('Write the story "%s" as exactly one row %s in %s; found %d.', $name, $key, self::STORIES, (int) $count));
             }
+
+            if ($flows === []) {
+                continue;
+            }
+
+            $indent = $matches[1][0][0];
+            $openBracketPos = $matches[0][0][1] + strlen($matches[0][0][0]) - 1;
+            $closeBracketPos = $this->closingBracketPos($source, $openBracketPos);
+            $lineStart = (int) strrpos(substr($source, 0, $closeBracketPos), "\n");
+            if ($lineStart < $openBracketPos) {
+                throw new LogicException(sprintf('Write the story "%s" over several lines in %s.', $name, self::STORIES));
+            }
+
+            $head = substr($source, 0, $lineStart + 1);
+            $lastElement = rtrim($head);
+            if (! str_ends_with($lastElement, ',') && ! str_ends_with($lastElement, '[')) {
+                $head = $lastElement . ",\n";
+            }
+
+            $alpsLine = sprintf("%s    'alps' => '%s',\n", $indent, $this->diagramUrl($flows, $name));
+            $source = $head . $alpsLine . substr($source, $lineStart + 1);
         }
 
         return $source;
+    }
+
+    private function closingBracketPos(string $source, int $openBracketPos): int
+    {
+        $depth = 0;
+        $offset = $openBracketPos;
+        foreach (token_get_all('<?php ' . substr($source, $openBracketPos)) as $i => $token) {
+            if ($i === 0) {
+                continue;
+            }
+
+            $text = is_array($token) ? $token[1] : $token;
+            if ($text === '[') {
+                $depth++;
+            } elseif ($text === ']') {
+                $depth--;
+                if ($depth === 0) {
+                    return $offset;
+                }
+            }
+
+            $offset += strlen($text);
+        }
+
+        throw new LogicException('Unclosed story array in ' . self::STORIES);
     }
 
     public function isLinkedStoriesCurrent(): bool
@@ -657,8 +701,8 @@ final class StoryCoverage
         $golden = $this->goldenFile($name);
 
         return [
-            sprintf('[%s](%s#L%d)', $name, self::GITHUB . self::STORIES, $lineOf[$name]),
-            is_file($golden) ? sprintf('（[記録](%s%s)）', self::GITHUB, substr($golden, strlen($this->root) + 1)) : '',
+            sprintf('[%s](%s#L%d)', $name, $this->sourceBaseUrl . self::STORIES, $lineOf[$name]),
+            is_file($golden) ? sprintf('（[記録](%s%s)）', $this->sourceBaseUrl, substr($golden, strlen($this->root) + 1)) : '',
         ];
     }
 
@@ -690,12 +734,12 @@ final class StoryCoverage
         }
 
         if ($representative === null) {
-            return [...$lines, sprintf('- 遷移図: [遷移図を開く](' . self::DIAGRAM_URL . ')', $flow), '', 'このストーリーを辿るテストの行はない。'];
+            return [...$lines, sprintf('- 遷移図: [遷移図を開く](%s)', $this->diagramUrl([$flow])), '', 'このストーリーを辿るテストの行はない。'];
         }
 
         [$uri, $reached, , , $declared] = $walking[$representative];
         $states = $this->statePath($story, $uri, $reached);
-        $lines[] = sprintf('- 遷移図: [%s](' . self::DIAGRAM_URL . ' "%s")', implode(' → ', array_map($this->title(...), $states)), $flow, implode(' → ', $states));
+        $lines[] = sprintf('- 遷移図: [%s](%s "%s")', implode(' → ', array_map($this->title(...), $states)), $this->diagramUrl([$flow]), implode(' → ', $states));
 
         $steps = $this->rowSteps($representative, $uri);
         $reachedSteps = array_map(static fn (array $step): array => [$step['rel'], $step['path']], array_filter($steps, static fn (array $step): bool => $step['reached']));
@@ -1169,6 +1213,17 @@ final class StoryCoverage
         return array_values(array_map(static fn (string $segment): string => str_replace(' ', '', ucwords(str_replace('-', ' ', $segment))), $segments));
     }
 
+    /** @param list<string> $tags */
+    public function diagramUrl(array $tags, string|null $title = null): string
+    {
+        $params = ['tag' => $tags, 'tagOnly' => '1', 'label' => 'title'];
+        if ($title !== null) {
+            $params['title'] = $title;
+        }
+
+        return uri_template($this->diagramUrlTemplate, $params);
+    }
+
     /** @return list<string> */
     private function flowTags(): array
     {
@@ -1199,15 +1254,15 @@ final class StoryCoverage
     {
         $stories = [];
         foreach ($this->goldenBacked() as $name => $row) {
-            $stories[$name] = [$row[0], $this->flows($row[4] ?? []), $this->goldenRels($name) ?? $this->relsOf($row[0])];
+            $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->goldenRels($name) ?? $this->relsOf($row['uri'])];
         }
 
         foreach (LinkStories::persisted() as $name => $row) {
-            $stories[$name] = [$row[0], $this->flows($row[4] ?? []), $this->relsOf($row[0])];
+            $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->relsOf($row['uri'])];
         }
 
         foreach (LinkStories::uploads() as $name => $row) {
-            $stories[$name] = [$row[0], $this->flows($row[5]), $this->relsOf($row[0])];
+            $stories[$name] = [$row['uri'], $this->flows($row['flow']), $this->relsOf($row['uri'])];
         }
 
         return $stories;
@@ -1236,7 +1291,7 @@ final class StoryCoverage
     {
         $stories = $this->followingStories();
         foreach (LinkStories::unfollowable() as $name => $row) {
-            $stories[$name] = [$row[0], $this->flows($row[2]), $this->relsOf($row[0])];
+            $stories[$name] = [$row['uri'], $this->flows($row['flow']), $this->relsOf($row['uri'])];
         }
 
         return $stories;

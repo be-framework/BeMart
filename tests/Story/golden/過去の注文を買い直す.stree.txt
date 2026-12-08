@@ -148,6 +148,3 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/mypage/reorder {"orderNo":"past0000000000000000000000000001","csrfToken":"[FILTERED]"}

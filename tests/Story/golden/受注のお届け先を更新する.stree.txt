@@ -97,6 +97,3 @@ link_request get 'page://self/admin/order#link=self:goOrderShippingAddress,self:
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/order/shipping-address {"orderNo":"past0000000000000000000000000001","name01":"山田","name02":"太郎","postalCode":"1500001","pref":"13","addr01":"渋谷区","addr02":"神宮前1-1-1","phoneNumber":"0312345678","csrfToken":"[FILTERED]"}

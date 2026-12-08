@@ -19,6 +19,3 @@ link_request get 'page://self/shopping/shipping-edit#link=self:goShoppingShippin
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

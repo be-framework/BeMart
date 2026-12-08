@@ -40,6 +40,3 @@ link_request get 'page://self/mypage/address#link=self:goCustomerAddressList'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

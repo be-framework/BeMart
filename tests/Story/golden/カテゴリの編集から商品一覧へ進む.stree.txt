@@ -105,6 +105,3 @@ link_request get 'page://self/admin/category/edit#link=self:goProductList'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)
