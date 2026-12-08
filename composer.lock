@@ -978,12 +978,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/bearsunday/BEAR.QueryRepository.git",
-                "reference": "a0bd9cea47e4e18718623db9997cdbd1fc125517"
+                "reference": "55b683c4dd3f8b2d338c164250a35358355c4380"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.QueryRepository/zipball/a0bd9cea47e4e18718623db9997cdbd1fc125517",
-                "reference": "a0bd9cea47e4e18718623db9997cdbd1fc125517",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.QueryRepository/zipball/55b683c4dd3f8b2d338c164250a35358355c4380",
+                "reference": "55b683c4dd3f8b2d338c164250a35358355c4380",
                 "shasum": ""
             },
             "require": {
@@ -1128,7 +1128,7 @@
                 "source": "https://github.com/bearsunday/BEAR.QueryRepository/tree/1.x",
                 "issues": "https://github.com/bearsunday/BEAR.QueryRepository/issues"
             },
-            "time": "2026-12-08T12:43:30+00:00"
+            "time": "2026-12-08T14:11:14+00:00"
         },
         {
             "name": "bear/resource",
