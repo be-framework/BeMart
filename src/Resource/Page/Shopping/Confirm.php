@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Shopping;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -50,6 +51,7 @@ use function assert;
  * Maps to `page://self/shopping/confirm`. The submit target is
  * doCheckout (`page://self/shopping/checkout`).
  */
+#[NoHttpCache]
 class Confirm extends ResourceObject
 {
     public function __construct(

@@ -36,11 +36,10 @@ link_request get 'page://self/admin/class-category/class-category-list#link=self
 │   ├── becoming CreateClassCategoryInput
 │   │   ├── classNameId: cn-color
 │   │   ├── classCategoryName: Blue
-│   │   ├── being_final ClassCategoryCreated input=[classNameId, classCategoryName] inject=[adminSession, classNames +3 items]
+│   │   ├── being_final ClassCategoryCreated input=[classNameId, classCategoryName] inject=[adminSession, classNames +2 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classNames: MyVendor\BeMart\Be\Reason\Query\ClassNameStorageInterface<Null>
 │   │   │   ├── inject.classCategories: MyVendor\BeMart\Be\Reason\Query\ClassCategoryStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   ├── inject.ids: MyVendor\BeMart\Be\Reason\Provider\ClassCategoryIdProvider
 │   │   │   └── close being_final_close
 │   │   │       ├── classCategoryId: cc-fake-next

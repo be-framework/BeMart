@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Product;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\Purge;
 use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -67,6 +68,7 @@ class CsvClassCategory extends AbstractCsvUpload
     #[JsonSchema(schema: 'post-admin-product-csv-class-category.json', params: 'post-admin-product-csv-class-category.param.json')]
     #[CsrfToken]
     #[SameOrigin]
+    #[Purge(uri: 'app://self/product-master')]
     public function onPost(string $csv = ''): static
     {
         $final = ($this->becoming)(new ImportClassCategoryCsvInput(csv: $csv));

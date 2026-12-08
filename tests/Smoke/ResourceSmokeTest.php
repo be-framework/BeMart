@@ -58,6 +58,14 @@ final class ResourceSmokeTest extends TestCase
         'PUT page://self/mypage/address' => self::ALICE_CUSTOMER_ID,
     ];
 
+    /** @var list<string> */
+    private const ADMIN_APP_WRITES = [
+        'DELETE app://self/product',
+        'POST app://self/product',
+        'POST app://self/products',
+        'PUT app://self/product',
+    ];
+
     /** @var array<string, true>|null */
     private static array|null $targetIdentities = null;
 
@@ -99,6 +107,7 @@ final class ResourceSmokeTest extends TestCase
     public static function resourceProvider(): array
     {
         return self::normalize([
+            'DELETE app://self/product?productCode=admin-active-001' => Code::OK,
             'DELETE page://self/admin/block/block?blockId=bk-user' => Code::SEE_OTHER,
             'DELETE page://self/admin/calendar' => Code::SEE_OTHER,
             'DELETE page://self/admin/category/category?categoryId=cat-food' => Code::SEE_OTHER,
@@ -123,7 +132,9 @@ final class ResourceSmokeTest extends TestCase
             'GET app://self/agent/product?productCode=sample-001' => Code::OK,
             'GET app://self/customer/profile?customerId=0123456789abcdef0123456789abcdef' => Code::OK,
             'GET app://self/order/header' => Code::OK,
+            'GET app://self/product-master' => Code::OK,
             'GET app://self/product?productCode=sample-001' => Code::OK,
+            'GET app://self/product/rows' => Code::OK,
             'GET app://self/product/stock?productCode=sample-001' => Code::OK,
             'GET app://self/products' => Code::OK,
             'GET page://self/action-redirect' => Code::SEE_OTHER,
@@ -249,6 +260,8 @@ final class ResourceSmokeTest extends TestCase
             'GET page://self/shopping/shipping-multiple' => Code::OK,
             'GET page://self/shopping/shipping-multiple-edit' => Code::OK,
             'GET page://self/unsupported-route' => Code::OK,
+            'POST app://self/product?productCode=admin-active-001&price02=1200&stock=10&stockUnlimited=0&deliveryFee=0' => Code::CREATED,
+            'POST app://self/products?productCode=smoke-app-product-001&productName=Smoke%20Product&price02=1200' => Code::CREATED,
             'POST page://self/action-redirect' => Code::SEE_OTHER,
             'POST page://self/admin/action-redirect' => Code::SEE_OTHER,
             'POST page://self/admin/authority-role?loginId=shop-owner&authority=1' => Code::OK,
@@ -320,6 +333,7 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/shopping/shipping-multiple' => Code::SEE_OTHER,
             'POST page://self/shopping/shipping-multiple-edit' => Code::SEE_OTHER,
             'POST page://self/unsupported-route' => Code::SEE_OTHER,
+            'PUT app://self/product?productCode=admin-active-001' => Code::OK,
             'PUT page://self/admin/block/block?blockId=bk-user' => Code::SEE_OTHER,
             'PUT page://self/admin/category/category?categoryId=cat-food' => Code::SEE_OTHER,
             'PUT page://self/admin/class-category/class-category?classCategoryId=cc-red' => Code::SEE_OTHER,
@@ -355,7 +369,7 @@ final class ResourceSmokeTest extends TestCase
     {
         $module = new ResourceSmokeModule(
             new AppMeta('MyVendor\\BeMart', 'test'),
-            str_starts_with($uri, 'page://self/admin'),
+            str_starts_with($uri, 'page://self/admin') || in_array($method . ' ' . $uri, self::ADMIN_APP_WRITES, true),
             $sessionCustomerId,
         );
 

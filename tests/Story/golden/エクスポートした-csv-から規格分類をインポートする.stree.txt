@@ -34,10 +34,9 @@ cc-red,cn-color,Red
 │   │   ├── csv: 規格分類ID,規格ID,規格分類名
 cc-red,cn-color,Red
 
-│   │   ├── being_final ClassCategoryCsvImported input=[csv] inject=[adminSession, csvService +1 items]
+│   │   ├── being_final ClassCategoryCsvImported input=[csv] inject=[adminSession, csvService]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.csvService: MyVendor\BeMart\Be\Reason\Fake\Service\FakeClassCsvCompatibility
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── accepted: 1
 │   │   └── close becoming_close

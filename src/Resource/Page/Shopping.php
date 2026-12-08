@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -53,6 +54,7 @@ use function assert;
  * (doCheckout / CheckoutInput). The JSON contexts ignore `body['form']`;
  * the JSON-context tests assert key-wise on `body` and are unaffected.
  */
+#[NoHttpCache]
 class Shopping extends ResourceObject
 {
     public function __construct(

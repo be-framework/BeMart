@@ -29,11 +29,10 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doDelet
 │   ├── replayable: true
 │   ├── becoming DeleteClassNameInput
 │   │   ├── classNameId: cn-color
-│   │   ├── being_final ClassNameDeleted input=[classNameId] inject=[adminSession, classCategories +2 items]
+│   │   ├── being_final ClassNameDeleted input=[classNameId] inject=[adminSession, classCategories +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classCategories: MyVendor\BeMart\Be\Reason\Query\ClassCategoryStorageInterface<Null>
 │   │   │   ├── inject.classNames: MyVendor\BeMart\Be\Reason\Query\ClassNameStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── classNameId: cn-color
 │   │   └── close becoming_close

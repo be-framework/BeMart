@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Be\Reason\Query;
 
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
+use MyVendor\BeMart\Be\Reason\Entity\ProductStockEntity;
 use MyVendor\BeMart\Be\Reason\Query\Factory\ProductFactory;
 use Ray\MediaQuery\Annotation\DbQuery;
 
@@ -66,4 +67,14 @@ interface ProductQueryInterface
      */
     #[DbQuery('product_export', factory: ProductFactory::class)]
     public function listForExport(int $limit = 100, int $offset = 0): array;
+
+    /**
+     * A code with no product has no row
+     *
+     * @param non-empty-list<string> $productCodes
+     *
+     * @return list<ProductStockEntity>
+     */
+    #[DbQuery('product_stocks')]
+    public function stocks(array $productCodes): array;
 }

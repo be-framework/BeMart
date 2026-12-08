@@ -97,7 +97,11 @@ final class MediaQuerySqlSmokeHelper
     {
         $values = [];
         foreach ($method->getParameters() as $parameter) {
-            $values[$parameter->getName()] = self::valueForParameter($parameter);
+            $type = $parameter->getType();
+            // a list a query method takes is expanded into `IN (...)`, which cannot be empty
+            $values[$parameter->getName()] = $type instanceof ReflectionNamedType && $type->getName() === 'array'
+                ? [self::stringValue($parameter->getName())]
+                : self::valueForParameter($parameter);
         }
 
         $converter = self::injector()->getInstance(ParamConverterInterface::class);

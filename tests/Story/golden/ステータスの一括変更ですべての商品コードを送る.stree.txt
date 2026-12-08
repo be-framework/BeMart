@@ -93,10 +93,9 @@ link_request get 'page://self/admin/product-list#link=self:doBulkUpdateProductSt
 │   │   ├── productCodes[0]: admin-active-001
 │   │   ├── productCodes[1]: admin-withdrawn-001
 │   │   ├── productStatus: 2
-│   │   ├── being_final AdminProductsStatusBulkUpdated input=[productCodes, productStatus] inject=[adminSession, productStatusCommand +1 items]
+│   │   ├── being_final AdminProductsStatusBulkUpdated input=[productCodes, productStatus] inject=[adminSession, productStatusCommand]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.productStatusCommand: MyVendor\BeMart\Be\Reason\Query\ProductStatusCommandInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       ├── productCodes[0]: admin-active-001
 │   │   │       ├── productCodes[1]: admin-withdrawn-001

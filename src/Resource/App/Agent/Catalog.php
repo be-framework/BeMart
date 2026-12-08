@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\App\Agent;
 
-use BEAR\QueryRepository\Header;
-use BEAR\RepositoryModule\Annotation\Cacheable;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use BEAR\ToolUse\Attribute\Tool;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
-use MyVendor\BeMart\Resource\App\Products;
 use MyVendor\BeMart\Support\ProductImageCatalog;
 
 use function array_filter;
@@ -24,10 +21,8 @@ use function min;
 /**
  * LLM-readable catalogue search for BEAR.ToolUse agents
  *
- * The `product-corpus` tag reaches an admin edit; the `short` TTL is the floor under the stock
- * number copied into each row, which no write path announces.
+ * Not cached: it returns stock.
  */
-#[Cacheable(expiry: 'short')]
 class Catalog extends ResourceObject
 {
     public function __construct(
@@ -55,7 +50,6 @@ class Catalog extends ResourceObject
         )), 0, $limit);
 
         $this->code = Code::OK;
-        $this->headers[Header::SURROGATE_KEY] = Products::SURROGATE_KEY;
         $this->body = [
             'query' => $nameKeyword,
             'count' => count($visibleProducts),

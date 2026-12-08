@@ -4,35 +4,38 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\App;
 
-use BEAR\QueryRepository\Header;
 use BEAR\RepositoryModule\Annotation\Cacheable;
-use BEAR\Resource\Annotation\Embed;
+use BEAR\RepositoryModule\Annotation\DependsOn;
+use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
+use Be\Framework\BecomingInterface;
+use MyVendor\BeMart\Be\Final\AdminProductClassRegistered;
+use MyVendor\BeMart\Be\Final\AdminProductDeleted;
+use MyVendor\BeMart\Be\Final\AdminProductUpdated;
+use MyVendor\BeMart\Be\Input\AdminDeleteProductInput;
+use MyVendor\BeMart\Be\Input\AdminRegisterProductClassInput;
+use MyVendor\BeMart\Be\Input\AdminUpdateProductInput;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\Support\ProductImageCatalog;
 
+use function assert;
+
 /**
- * One product's master data, with its stock embedded rather than copied
- *
- * The embed is what makes the dependency real: this entry is stored under the stock resource's
- * tag as well as its own, so purging the stock URI drops this entry too. Copying the number in
- * would have made a stale product page that no invalidation could reach.
- *
- * Master data changes when someone edits a product; until an admin write path purges this URI,
- * the cascade through stock and the 30-second TTL are the eviction paths. A bare `#[Cacheable]`
- * would be a year, and a parent hit never re-reads the embedded stock.
+ * One product's master data; its stock is `app://self/product/stock`
  */
-#[Cacheable(expirySecond: 30)]
+#[Cacheable(expiry: 'medium')]
 class Product extends ResourceObject
 {
     public function __construct(
         private readonly ProductQueryInterface $productQuery,
+        private readonly BecomingInterface $becoming,
     ) {
     }
 
-    #[Embed(rel: 'stock', src: 'app://self/product/stock{?productCode}')]
+    #[DependsOn(uri: 'app://self/product-master')]
+    #[Link(rel: 'collection', href: 'app://self/products')]
     public function onGet(string $productCode): static
     {
         $product = $this->productQuery->item($productCode);
@@ -44,8 +47,6 @@ class Product extends ResourceObject
         }
 
         $this->code = Code::OK;
-        // The same shared tag the corpus carries: an admin edit drops both with one call
-        $this->headers[Header::SURROGATE_KEY] = Products::SURROGATE_KEY;
         $this->body['productCode'] = $product->productCode;
         $this->body['productName'] = $product->productName;
         $this->body['price02'] = $product->price02;
@@ -54,6 +55,81 @@ class Product extends ResourceObject
         $this->body['tagNames'] = $product->tagNames;
         $this->body['classNames'] = $product->classNames;
         $this->body['image'] = $product->imagePath ?? ProductImageCatalog::forProductCode($product->productCode);
+
+        return $this;
+    }
+
+    /** Registers a product class (SKU) of the product */
+    public function onPost(string $productCode, int $price02, int $stock, bool $stockUnlimited, int $deliveryFee): static
+    {
+        $final = ($this->becoming)(new AdminRegisterProductClassInput(
+            productCode: $productCode,
+            price02: $price02,
+            stock: $stock,
+            stockUnlimited: $stockUnlimited,
+            deliveryFee: $deliveryFee,
+        ));
+
+        assert($final instanceof AdminProductClassRegistered);
+
+        $this->code = Code::CREATED;
+        $this->body = [
+            'productClassId' => $final->productClassId,
+            'productCode' => $final->productCode,
+        ];
+
+        return $this;
+    }
+
+    /** A null argument keeps the stored value */
+    public function onPut(
+        string $productCode,
+        string|null $productName = null,
+        int|null $price02 = null,
+        int|null $stock = null,
+        int|null $productStatus = null,
+        string|null $description = null,
+        string|null $searchWord = null,
+        string|null $note = null,
+    ): static {
+        $final = ($this->becoming)(new AdminUpdateProductInput(
+            productCode: $productCode,
+            productName: $productName,
+            price02: $price02,
+            stock: $stock,
+            productStatus: $productStatus,
+            description: $description,
+            searchWord: $searchWord,
+            note: $note,
+        ));
+
+        assert($final instanceof AdminProductUpdated);
+
+        $this->code = Code::OK;
+        $this->body = [
+            'productCode' => $final->productCode,
+            'productName' => $final->productName,
+            'price02' => $final->price02,
+            'stock' => $final->stock,
+            'productStatus' => $final->productStatus,
+            'description' => $final->description,
+        ];
+
+        return $this;
+    }
+
+    public function onDelete(string $productCode): static
+    {
+        $final = ($this->becoming)(new AdminDeleteProductInput(productCode: $productCode));
+
+        assert($final instanceof AdminProductDeleted);
+
+        $this->code = Code::OK;
+        $this->body = [
+            'productCode' => $final->productCode,
+            'productName' => $final->productName,
+            'alreadyDeleted' => $final->alreadyDeleted,
+        ];
 
         return $this;
     }

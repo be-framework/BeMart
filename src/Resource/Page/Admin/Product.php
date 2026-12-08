@@ -9,6 +9,7 @@ use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
+use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
@@ -16,13 +17,7 @@ use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException;
 use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
-use MyVendor\BeMart\Be\Final\AdminProductCreated;
-use MyVendor\BeMart\Be\Final\AdminProductDeleted;
 use MyVendor\BeMart\Be\Final\AdminProductFetched;
-use MyVendor\BeMart\Be\Final\AdminProductUpdated;
-use MyVendor\BeMart\Be\Input\AdminCreateProductInput;
-use MyVendor\BeMart\Be\Input\AdminDeleteProductInput;
-use MyVendor\BeMart\Be\Input\AdminUpdateProductInput;
 use MyVendor\BeMart\Be\Input\GetAdminProductInput;
 use BEAR\Resource\Annotation\JsonSchema;
 
@@ -56,6 +51,7 @@ class Product extends ResourceObject
     public function __construct(
         private readonly BecomingInterface $becoming,
         private readonly MutationResponseInterface $mutationResponse,
+        private readonly ResourceInterface $resource,
     ) {
     }
 
@@ -128,29 +124,20 @@ class Product extends ResourceObject
         string|null $searchWord = null,
         string|null $note = null,
     ): static {
-        $final = ($this->becoming)(new AdminCreateProductInput(
-            productCode: $productCode,
-            productName: $productName,
-            price02: $price02,
-            stock: $stock,
-            productStatus: $productStatus,
-            description: $description,
-            searchWord: $searchWord,
-            note: $note,
-        ));
-
-        assert($final instanceof AdminProductCreated);
+        $created = $this->resource->post('app://self/products', [
+            'productCode' => $productCode,
+            'productName' => $productName,
+            'price02' => $price02,
+            'stock' => $stock,
+            'productStatus' => $productStatus,
+            'description' => $description,
+            'searchWord' => $searchWord,
+            'note' => $note,
+        ]);
 
         $this->code = Code::CREATED;
-        $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode($final->productCode));
-        $this->body = [
-            'productCode' => $final->productCode,
-            'productName' => $final->productName,
-            'price02' => $final->price02,
-            'stock' => $final->stock,
-            'productStatus' => $final->productStatus,
-            'description' => $final->description,
-        ];
+        $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode((string) $created->body['productCode']));
+        $this->body = $created->body;
 
         return $this;
     }
@@ -182,29 +169,20 @@ class Product extends ResourceObject
         string|null $searchWord = null,
         string|null $note = null,
     ): static {
-        $final = ($this->becoming)(new AdminUpdateProductInput(
-            productCode: $productCode,
-            productName: $productName,
-            price02: $price02,
-            stock: $stock,
-            productStatus: $productStatus,
-            description: $description,
-            searchWord: $searchWord,
-            note: $note,
-        ));
-
-        assert($final instanceof AdminProductUpdated);
+        $updated = $this->resource->put('app://self/product', [
+            'productCode' => $productCode,
+            'productName' => $productName,
+            'price02' => $price02,
+            'stock' => $stock,
+            'productStatus' => $productStatus,
+            'description' => $description,
+            'searchWord' => $searchWord,
+            'note' => $note,
+        ]);
 
         $this->code = Code::SEE_OTHER;
-        $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode($final->productCode));
-        $this->body = [
-            'productCode' => $final->productCode,
-            'productName' => $final->productName,
-            'price02' => $final->price02,
-            'stock' => $final->stock,
-            'productStatus' => $final->productStatus,
-            'description' => $final->description,
-        ];
+        $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode((string) $updated->body['productCode']));
+        $this->body = $updated->body;
 
         return $this;
     }
@@ -222,19 +200,13 @@ class Product extends ResourceObject
     public function onDelete(
         string $productCode,
     ): static {
-        $final = ($this->becoming)(new AdminDeleteProductInput(productCode: $productCode));
-
-        assert($final instanceof AdminProductDeleted);
+        $deleted = $this->resource->delete('app://self/product', ['productCode' => $productCode]);
 
         ($this->mutationResponse)($this, Code::OK, '/admin/product-list');
-        $this->body = [
-            'productCode' => $final->productCode,
-            'productName' => $final->productName,
-            'alreadyDeleted' => $final->alreadyDeleted,
-            'message' => $final->alreadyDeleted
-                ? '指定された商品は既に削除されています。'
-                : '商品を削除しました。',
-        ];
+        $this->body = $deleted->body;
+        $this->body['message'] = $deleted->body['alreadyDeleted']
+            ? '指定された商品は既に削除されています。'
+            : '商品を削除しました。';
 
         return $this;
     }

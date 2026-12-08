@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Admin\Content;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\PurgeAll;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -62,6 +63,7 @@ class Cache extends ResourceObject
     #[Link(rel: 'goMaintenance', href: 'page://self/admin/content/maintenance')]
     #[CsrfToken]
     #[SameOrigin]
+    #[PurgeAll]
     public function onPut(): static
     {
         $final = ($this->becoming)(new ClearCacheInput());

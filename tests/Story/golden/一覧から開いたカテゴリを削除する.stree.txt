@@ -51,10 +51,9 @@ link_request get 'page://self/admin/category/category-list#link=self:goCategory,
 │   ├── replayable: true
 │   ├── becoming DeleteCategoryInput
 │   │   ├── categoryId: cat-food
-│   │   ├── being_final CategoryDeleted input=[categoryId] inject=[adminSession, categories +1 items]
+│   │   ├── being_final CategoryDeleted input=[categoryId] inject=[adminSession, categories]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.categories: MyVendor\BeMart\Be\Reason\Query\CategoryStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── categoryId: cat-food
 │   │   └── close becoming_close

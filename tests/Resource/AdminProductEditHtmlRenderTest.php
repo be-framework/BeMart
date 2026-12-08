@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Tests\Resource;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceInterface;
 use MyVendor\BeMart\Be\Reason\Entity\ProductEntity;
+use MyVendor\BeMart\Be\Reason\Entity\ProductStockEntity;
 use MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession;
@@ -246,6 +247,12 @@ final class AdminProductEditHtmlRenderTest extends TestCase
             public function listForExport(int $limit = 100, int $offset = 0): array
             {
                 return [$this->product];
+            }
+
+            /** @return list<ProductStockEntity> */
+            public function stocks(array $productCodes): array
+            {
+                return [new ProductStockEntity($this->product->productCode, $this->product->stock)];
             }
         };
         $session = new FakeAdminSession(self::TEST_ADMIN_ID);

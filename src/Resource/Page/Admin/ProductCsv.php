@@ -9,15 +9,14 @@ use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
+use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
-use MyVendor\BeMart\Be\Final\AdminProductCreated;
 use MyVendor\BeMart\Be\Final\AdminProductCsvExported;
-use MyVendor\BeMart\Be\Input\AdminCreateProductInput;
 use MyVendor\BeMart\Be\Input\AdminExportProductInput;
 use BEAR\Resource\Annotation\JsonSchema;
 
@@ -38,9 +37,9 @@ use function trim;
  *
  * POST imports rows using the same default columns as the export
  * projection: productCode, productName, price02, stock, productStatus,
- * description, searchWord, note. Each row is handed to the existing
- * doCreateProduct Be chain so AUTHZ, semantic validation and duplicate
- * detection stay in the same place as the form flow.
+ * description, searchWord, note. Each row is posted to
+ * `app://self/products`, the same write as the form flow, so AUTHZ,
+ * semantic validation and duplicate detection stay in one place.
  *
  * Failure mapping:
  *   - UnauthorizedAdminAccessException → 403
@@ -57,6 +56,7 @@ class ProductCsv extends ResourceObject
     public function __construct(
         private readonly BecomingInterface $becoming,
         private readonly MutationResponseInterface $mutationResponse,
+        private readonly ResourceInterface $resource,
     ) {
     }
 
@@ -145,20 +145,19 @@ class ProductCsv extends ResourceObject
             $searchWord = $searchWordColumn !== null && isset($row[$searchWordColumn]) ? trim($row[$searchWordColumn]) : null;
             $note = $noteColumn !== null && isset($row[$noteColumn]) ? trim($row[$noteColumn]) : null;
 
-            $final = ($this->becoming)(new AdminCreateProductInput(
-                productCode: $productCode,
-                productName: trim((string) ($row[$columns['productName']] ?? '')),
-                price02: (int) trim((string) ($row[$columns['price02']] ?? '0')),
-                stock: $stockCell === '' ? null : (int) $stockCell,
-                productStatus: $statusCell === '' ? null : (int) $statusCell,
-                description: $description,
-                searchWord: $searchWord,
-                note: $note,
-            ));
+            $created = $this->resource->post('app://self/products', [
+                'productCode' => $productCode,
+                'productName' => trim((string) ($row[$columns['productName']] ?? '')),
+                'price02' => (int) trim((string) ($row[$columns['price02']] ?? '0')),
+                'stock' => $stockCell === '' ? null : (int) $stockCell,
+                'productStatus' => $statusCell === '' ? null : (int) $statusCell,
+                'description' => $description,
+                'searchWord' => $searchWord,
+                'note' => $note,
+            ]);
 
-            assert($final instanceof AdminProductCreated);
             $count++;
-            $productCodes[] = $final->productCode;
+            $productCodes[] = (string) $created->body['productCode'];
         }
 
         fclose($handle);

@@ -12,7 +12,7 @@ use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use function dirname;
 
 /**
- * Pools that survive the request boundary, so a second request can be a hit.
+ * A pool that survives the request boundary, so a second request can be a hit.
  *
  * @implements ProviderInterface<AdapterInterface>
  */

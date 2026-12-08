@@ -34,10 +34,9 @@ link_request get 'page://self/admin/class-category/class-category-list#link=self
 │   ├── replayable: true
 │   ├── becoming DeleteClassCategoryInput
 │   │   ├── classCategoryId: cc-red
-│   │   ├── being_final ClassCategoryDeleted input=[classCategoryId] inject=[adminSession, classCategories +1 items]
+│   │   ├── being_final ClassCategoryDeleted input=[classCategoryId] inject=[adminSession, classCategories]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classCategories: MyVendor\BeMart\Be\Reason\Query\ClassCategoryStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       ├── classCategoryId: cc-red
 │   │   │       └── classNameId: cn-color

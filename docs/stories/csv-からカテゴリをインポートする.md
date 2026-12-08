@@ -13,7 +13,7 @@ title: "CSV からカテゴリをインポートする"
 **Flow**
 
 [/admin/category/category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/CategoryList.php#L64)<br>
-[/admin/category/csv](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/Csv.php#L77)<br>
+[/admin/category/csv](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/Csv.php#L79)<br>
 [/admin/category/category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/CategoryList.php#L64) `200`
 
 **Story URI**
@@ -22,7 +22,7 @@ title: "CSV からカテゴリをインポートする"
 page://self/admin/category/category-list#link=self:doImportCategoryCsv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A&csrfToken=fake-csrf-token-bemart-2026
 ```
 
-<details open markdown="1"><summary>Semantic Log (77 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (76 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/category/category-list#link=self:doImportCategoryCsv'
@@ -62,10 +62,9 @@ cat-story,Story
 │   │   ├── csv: categoryId,categoryName
 cat-story,Story
 
-│   │   ├── being_final CategoryCsvImported input=[csv] inject=[adminSession, categories +2 items]
+│   │   ├── being_final CategoryCsvImported input=[csv] inject=[adminSession, categories, categoryIds]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.categories: MyVendor\BeMart\Be\Reason\Query\CategoryStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   ├── inject.categoryIds: MyVendor\BeMart\Be\Reason\Query\CategoryIdQueryInterface<Null>
 │   │   │   └── close being_final_close
 │   │   │       ├── accepted: true

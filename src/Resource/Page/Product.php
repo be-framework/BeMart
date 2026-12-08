@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
+use BEAR\RepositoryModule\Annotation\NoHttpCache;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -42,6 +43,7 @@ use function assert;
  * resource builds the form in every context cheaply; only the `html`
  * context's TwigRenderer actually renders it.
  */
+#[NoHttpCache]
 class Product extends ResourceObject
 {
     public function __construct(

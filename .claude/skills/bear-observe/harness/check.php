@@ -14,9 +14,8 @@ declare(strict_types=1);
 
 use BEAR\EventSourcing\Resource\SemanticLogInvoker;
 use BEAR\Package\Injector;
-use BEAR\QueryRepository\Log\LogSinkInterface;
+use BEAR\QueryRepository\Log\LogFlush;
 use BEAR\RepositoryModule\Annotation\CacheLog;
-use BEAR\RepositoryModule\Annotation\EtagPool;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
 use BEAR\Resource\InvokerInterface;
 use Koriym\SemanticLogger\SemanticLoggerInterface;
@@ -89,18 +88,16 @@ $check(
 // by test overrides — and both keep the pool inside one process, which is what a hit needs to
 // outlive.
 $processLocal = [NullAdapter::class, ArrayAdapter::class];
-foreach ([ResourceObjectPool::class => 'resource object', EtagPool::class => 'etag'] as $qualifier => $label) {
-    $pool = $get(AdapterInterface::class, $qualifier);
-    $check(
-        "{$label} pool survives the request",
-        $pool !== null && ! in_array($pool::class, $processLocal, true),
-        'every GET is a miss, so the log can never show a hit or a 304',
-    );
-}
+$pool = $get(AdapterInterface::class, ResourceObjectPool::class);
+$check(
+    'resource object pool survives the request',
+    $pool !== null && ! in_array($pool::class, $processLocal, true),
+    'every GET is a miss, so the log can never show a hit or a 304',
+);
 
 $check(
-    'a sink owns the flush',
-    $get(LogSinkInterface::class) instanceof LogSinkInterface,
+    'LogFlush owns the flush',
+    $get(LogFlush::class) instanceof LogFlush,
     'the log is built and then dropped at shutdown — no file is ever written',
 );
 

@@ -33,10 +33,9 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 │   ├── replayable: true
 │   ├── becoming CreateClassNameInput
 │   │   ├── classNameLabel: Story Class
-│   │   ├── being_final ClassNameCreated input=[classNameLabel] inject=[adminSession, classNames +2 items]
+│   │   ├── being_final ClassNameCreated input=[classNameLabel] inject=[adminSession, classNames, ids]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.classNames: MyVendor\BeMart\Be\Reason\Query\ClassNameStorageInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   ├── inject.ids: MyVendor\BeMart\Be\Reason\Provider\ClassNameIdProvider
 │   │   │   └── close being_final_close
 │   │   │       ├── classNameId: cn-fake-next
@@ -189,21 +188,41 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 │   ├── params.stock: 5
 │   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
-│   ├── becoming AdminRegisterProductClassInput
-│   │   ├── productCode: admin-active-001
-│   │   ├── price02: 1000
-│   │   ├── stock: 5
-│   │   ├── stockUnlimited: false
-│   │   ├── deliveryFee: 0
-│   │   ├── being_final AdminProductClassRegistered input=[productCode, price02, stock +2 items] inject=[adminSession, productClasses, ids]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.productClasses: MyVendor\BeMart\Be\Reason\Query\ProductClassStorageInterface<Null>
-│   │   │   ├── inject.ids: MyVendor\BeMart\Be\Reason\Provider\ProductClassRegisterIdProvider
-│   │   │   └── close being_final_close
-│   │   │       ├── productClassId: pc-fake-next
-│   │   │       └── productCode: admin-active-001
-│   │   └── close becoming_close
-│   │       └── exit: success
+│   ├── resource_request post 'app://self/product?productCode=admin-active-001&price02=1000&stock=5&stockUnlimited=0&deliveryFee=0'
+│   │   ├── uri: app://self/product
+│   │   ├── method: POST
+│   │   ├── params.productCode: admin-active-001
+│   │   ├── params.price02: 1000
+│   │   ├── params.stock: 5
+│   │   ├── params.stockUnlimited: false
+│   │   ├── params.deliveryFee: 0
+│   │   ├── replayable: true
+│   │   ├── becoming AdminRegisterProductClassInput
+│   │   │   ├── productCode: admin-active-001
+│   │   │   ├── price02: 1000
+│   │   │   ├── stock: 5
+│   │   │   ├── stockUnlimited: false
+│   │   │   ├── deliveryFee: 0
+│   │   │   ├── being_final AdminProductClassRegistered input=[productCode, price02, stock +2 items] inject=[adminSession, productClasses, ids]
+│   │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   │   ├── inject.productClasses: MyVendor\BeMart\Be\Reason\Query\ProductClassStorageInterface<Null>
+│   │   │   │   ├── inject.ids: MyVendor\BeMart\Be\Reason\Provider\ProductClassRegisterIdProvider
+│   │   │   │   └── close being_final_close
+│   │   │   │       ├── productClassId: pc-fake-next
+│   │   │   │       └── productCode: admin-active-001
+│   │   │   └── close becoming_close
+│   │   │       └── exit: success
+│   │   ├── resource_request get 'app://self/product?productCode=admin-active-001'
+│   │   │   ├── uri: app://self/product
+│   │   │   ├── method: GET
+│   │   │   ├── params.productCode: admin-active-001
+│   │   │   ├── replayable: true
+│   │   │   └── close resource_response
+│   │   │       ├── code: 200
+│   │   │       └── durationMs: [volatile]
+│   │   └── close resource_response
+│   │       ├── code: 201
+│   │       └── durationMs: [volatile]
 │   └── close resource_response
 │       ├── code: 201
 │       └── durationMs: [volatile]

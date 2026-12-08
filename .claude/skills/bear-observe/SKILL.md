@@ -158,7 +158,7 @@ get_class($injector->getInstance($class)) !== $class;  // false なら織られ�
 $injector->getInstance($class)->bindings;               // メソッド名 => 付いたインターセプタ
 ```
 
-- **qualifier は `BEAR\RepositoryModule\Annotation\*`**(`CacheLog`, `ResourceObjectPool`, `TagsPool`, `EtagPool`)。
+- **qualifier は `BEAR\RepositoryModule\Annotation\*`**(`CacheLog`, `ResourceObjectPool`, `TagsPool`)。
   `BEAR\QueryRepository\Annotation\` にも同名クラスがあり、**間違えても例外は出ない** — 自分の
   `getInstance()` が同じ間違った key で答えるので「束縛は効いている」ように見える。プールの中身を数えて確かめる
 - **weave が変わったら `composer clean`**(コンパイル済み DI が残っていると直した後も織られない)
@@ -187,10 +187,7 @@ commit されたサンプル出力を判定に使うと、自分の変更が反�
 ```text
 resource_request uri=page://self/orders method=GET params=[order_id]
 ├── get uri=page://self/orders?order_id=O-1
-│   ├── pre_write_cleanup uri=page://self/orders?order_id=O-1 [event]
-│   ├── invalidate tags=[_orders_order_id=O-1] roPool=invalidated etagPool=invalidated cdn=skipped [event]
 │   ├── cache_policy uri=page://self/orders?order_id=O-1 expiry=never resolvedTtl=31536000 [event]
-│   ├── save_etag uri=page://self/orders?order_id=O-1 etag="3620929378" tags=[_orders_order_id=O-1] requestedTtl=31536000 (+1 more) [event]
 │   ├── save_value uri=page://self/orders?order_id=O-1 tags=[_orders_order_id=O-1] requestedTtl=31536000 saved=true [event]
 │   ├── resource_request uri=app://self/orders method=GET params=[orderId]
 │   │   ├── get uri=app://self/orders?orderId=O-1
@@ -223,9 +220,9 @@ resource_request uri=page://self/orders method=GET params=[order_id]
 
 ### ファイルが無い現場もある
 
-テストやオラクルは `DevQueryRepositoryLogModule` を使わず、`SemanticLoggerInterface` `#[CacheLog]` に
-`SafeSemanticLogger`(sink 無し)を束縛して、自分で `flush()` を受け取るのが普通だ。この形では
-`var/log` に何も作られない。観測する側が sink になるので、読み方はファイルではなく戻り値:
+テストやオラクルは `DevQueryRepositoryLogModule` を使わず、`ProdQueryRepositoryLogModule('php://memory')`
+または独自の `SemanticLoggerInterface` を `#[CacheLog]` に束縛して、自分で `flush()` を受け取るのが普通だ。この形では
+`var/log` に何も作られない。観測する側が書き出し先になるので、読み方はファイルではなく戻り値:
 
 ```php
 $logger = $injector->getInstance(SemanticLoggerInterface::class, CacheLog::class);
@@ -243,13 +240,13 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 |---|---|
 | キャッシュは効いたか | `get` を閉じる型。`cache_hit` / `cache_miss` |
 | どの層で効いたか | 閉じた文脈の `layer`: `resource`(値) / `donut` / `donut-view` / `etag`(304 判定) |
-| 保存されたか、何秒、どのキーで | `save_value` / `save_view` / `save_etag` / `save_donut*` の `tags` `requestedTtl` `saved` |
+| 保存されたか、何秒、どのキーで | `save_value` / `save_view` / `save_donut*` の `tags` `requestedTtl` `saved` |
 | なぜ保存されていないか | `put_skipped` の `reason`(`etag-present` / `error-code` / `not-cacheable`) |
 | CDN に何を何秒キャッシュさせたか | `cdn_headers` の `headers`(応答の literal ヘッダ)。lifetime ヘッダが無い = 応答が CDN に寿命を指示しなかった(`putDonut` の種類)。エッジが実際に何を保持したかはこのログの外にある。長すぎるときは **`sMaxAge` 未指定の既定値**(generic 10 秒 / Fastly・Akamai 31536000 秒)を疑う — setter の既定値もここに literal で出る |
 | エッジの再検証(304)はヒットしたか | `conditional_request` スコープの閉じ方。`cache_hit{layer: etag}` = リソースを走らせず 304、`cache_miss{layer: etag}` = 検証子が古い |
-| purge は何を消したか | `invalidate` の `tags` `roPool` `etagPool` `cdn`。`cdn` は `purged`/`failed`/`skipped` の三値、fail-closed |
+| purge は何を消したか | `invalidate` の `tags` `roPool` `cdn`。`cdn` は `purged`/`failed`/`skipped` の三値、fail-closed |
 | miss は空だったのか、店が読めなかったのか | 同じスコープに `cache_error{operation: read}` があれば縮退。無ければコールド |
-| 誰が書いたか | `command` スコープの `source`。直接呼び出しは `manual_store` / `manual_purge` / `manual_invalidate` |
+| 誰が書いたか | `command` スコープの `method` / `annotations`。直接呼び出しは `manual_store` / `manual_purge` / `manual_invalidate` |
 | 依存の伝播 | `save_*` の `tags` ↔ `invalidate` の `tags` の突き合わせ。`depends_on` を出すのは `#[Cacheable]` の親だけで、donut の親は出さない(§4) |
 | 何回リソースが走ったか | `resource_request` の数。N+1 は同じ URI の兄弟が並ぶ形で出る |
 | どこで時間を使ったか | `durationMs`。親から子を引いた残りがその層の自前のコスト |
@@ -257,8 +254,8 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 
 読み間違えやすい 4 点(いずれも実測):
 
-1. **コールドの `get` にも `pre_write_cleanup` → `invalidate` が出る。** 保存の前に自分の古いエントリを
-   消しているだけで、無効化ではない
+1. **既存エントリの置換時のみ `pre_write_cleanup` → `invalidate` が出る。** 既存の古いエントリを上書き前に
+   消しているだけで、コールドの初回 `get` では出ない
 2. **`cache_hit` で閉じたスコープの `put_skipped` は正常**(既に保存済みのものを再保存しない)。
    欠陥として読むのは `cache_miss` で閉じたスコープに出たときだけ
 3. **葉の `cache_miss` と、スコープを閉じる `cache_miss` は別。** donut は内側の層でも葉を出す。
@@ -268,15 +265,15 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 
 ## 4. 照合 — 宣言した意図と実際
 
-宣言は意図の表明でしかない。**効いている証拠はイベント列**。下表は BEAR.QueryRepository `1.x`(`5abe573`)で
+宣言は意図の表明でしかない。**効いている証拠はイベント列**。下表は BEAR.QueryRepository 1.21 の出力形(`save_etag` は廃止)で
 `demo/run*.php` と `tests/Fake/fake-app/src/Resource/Page/Mx` の fixture を実行して得た列 =
 **その版で期待される形**。手元の出力がこれと違えば、それが所見であって表の誤りではない。
 
 | 宣言 | コールド read | 2 回目 | 自分への書き込み |
 |---|---|---|---|
-| `#[Cacheable]` | close `cache_miss`。`cache_policy{expiry, resolvedTtl}` → `save_etag` → `save_value` | close `cache_hit`、イベント 0 件 | `command{source: CommandInterceptor}` に `purge` → `invalidate`、続いて**入れ子の `get` で再生成**(`RefreshSameCommand`)。close は `command_result` |
-| `#[CacheableResponse]` | close `cache_miss{layer: donut}`。`put_donut` → `cdn_headers` → **`save_etag`** → `save_donut_view` → `save_donut`(全体を保存し ETag を持つ = 304 が返る) | close `cache_hit`、イベント 0 件。埋め込んだ子が無効化された回だけ `refresh_donut` → `save_etag` → `save_donut_view` | `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` のいずれでも `command_result [purge, invalidate]`、次の read は `cache_miss`。**1.16.2 以前は `#[RefreshCache]` だけ書き込みが実行されない**(下の注) |
-| `#[DonutCache]` | close `cache_miss`。`put_donut` → `cdn_headers` → `save_donut`。**`save_etag` は出ない** — 全体を保存しないので ETag も無く、304 は返らない | close `cache_hit` + `refresh_donut` → `put_skipped{not-cacheable}`。毎回 donut を組み直すのが正常 | 書き込み側に `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` を書かないと、`command` も `invalidate` も出ない |
+| `#[Cacheable]` | close `cache_miss`。`cache_policy{expiry, resolvedTtl}` → `save_value` | close `cache_hit`、イベント 0 件 | `command{method, annotations}` に `purge` → `invalidate`、続いて**入れ子の `get` で再生成**。close は `command_result` |
+| `#[CacheableResponse]` | close `cache_miss{layer: donut}`。`put_donut` → `cdn_headers` → `save_donut_view` → `save_donut`(全体を保存し ETag を持つ = 304 が返る) | close `cache_hit`、イベント 0 件。埋め込んだ子が無効化された回だけ `refresh_donut` → `save_donut_view` | `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` のいずれでも `command_result [purge, invalidate]`、次の read は `cache_miss`。**1.16.2 以前は `#[RefreshCache]` だけ書き込みが実行されない**(下の注) |
+| `#[DonutCache]` | close `cache_miss`。`put_donut` → `cdn_headers` → `save_donut`(全体を保存しないので ETag は無く、304 は返らない) | close `cache_hit` + `refresh_donut` → `put_skipped{not-cacheable}`。毎回 donut を組み直すのが正常 | 書き込み側に `#[Purge]`/`#[Refresh]`/`#[RefreshCache]` を書かないと、`command` も `invalidate` も出ない |
 | `#[Refresh]` / `#[Purge]` | — | — | `command` スコープに `purge` + `invalidate`。`pre_write_cleanup` 隣接**だけ**なら誰にも告げていない |
 | `#[HttpCache]` | `cdn_headers` に literal ヘッダ | 同じ | — |
 
@@ -300,8 +297,8 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 
 | 親の宣言 | 依存の記録 | 子を purge した後の親の read |
 |---|---|---|
-| `#[Cacheable]` | `depends_on` + `save_etag` / `save_value` の `tags` に子の URI タグ | close `cache_miss` — 値ごと作り直す |
-| `#[CacheableResponse]` | `depends_on` は**出ない**。`save_etag` / `save_donut_view` の `tags` に子の URI タグ。`save_donut` には**乗らない**(テンプレートは子の書き込みで落とさない) | close は `cache_hit{layer: donut-view}` のまま。中に `cache_hit{layer: donut}` → `refresh_donut` → `save_etag` → `save_donut_view` と、子の入れ子 `get`(`cache_miss`)が現れる。**`refresh_donut` が依存の証拠** |
+| `#[Cacheable]` | `depends_on` + `save_value` の `tags` に子の URI タグ | close `cache_miss` — 値ごと作り直す |
+| `#[CacheableResponse]` | `depends_on` は**出ない**。`save_donut_view` の `tags` に子の URI タグ。`save_donut` には**乗らない**(テンプレートは子の書き込みで落とさない) | close は `cache_hit{layer: donut-view}` のまま。中に `cache_hit{layer: donut}` → `refresh_donut` → `save_donut_view` と、子の入れ子 `get`(`cache_miss`)が現れる。**`refresh_donut` が依存の証拠** |
 | `#[DonutCache]` | **店には記録しない** — `save_donut` の `tags` は自分の URI タグと自分の宣言だけ。子の URI タグは応答の `Surrogate-Key`(`cdn_headers` の `surrogateKeys`)にだけ乗り、それで落とせるのはエッジ側だけ | purge の前後で形が変わらない。毎回 `cache_hit{layer: donut}` → `refresh_donut` → `put_skipped{not-cacheable}`。子の鮮度は子自身のキャッシュが決める |
 
 `#[DonutCache]` で「依存が無い」と報告するのは誤り。全体を保存しないので落とすものが無く、毎回組み直す
@@ -310,7 +307,7 @@ $log = $logger->flush();                    // その場で受け取る(以降�
 手順も宣言で分かれる:
 
 1. 親をコールドで読む。**その宣言が使う `save_*`** の `tags` に子の URI タグが入っていることを見る
-   (`#[Cacheable]` なら `save_value`、`#[CacheableResponse]` なら `save_etag` / `save_donut_view`、
+   (`#[Cacheable]` なら `save_value`、`#[CacheableResponse]` なら `save_donut_view`、
    `#[DonutCache]` は `save_*` ではなく `cdn_headers` の `surrogateKeys`。
    入っていなければ `#[Embed]` ではなく値をコピーしている疑い)
 2. 子の URI を purge する(`QueryRepositoryInterface::purge(new Uri(...))`)
@@ -334,7 +331,7 @@ donut の親なら `tags` と `refresh_donut`。
 `#[Cacheable]` にはもう 1 つ条件がある。`setCacheDependency()` は子を走らせたあと、子に `ETag` ヘッダが
 無ければ `continue` する — 子自身にキャッシュ宣言が無く ETag を持たなければ、Request が残っていても
 `depends_on` は出ない。donut では `ResourceDonut::create()` が集めた子のタグを店に残すのは
-`#[CacheableResponse]`(`save_etag` / `save_donut_view`)だけで、`#[DonutCache]` は応答の `Surrogate-Key`
+`#[CacheableResponse]`(`save_donut_view`)だけで、`#[DonutCache]` は応答の `Surrogate-Key`
 に載せて終わる。
 
 ### タグと TTL のどちらが要るかは、ログでは決まらない
@@ -346,8 +343,7 @@ donut の親なら `tags` と `refresh_donut`。
 2. その経路は invalidate を呼ぶか(呼ばないなら TTL が唯一の eviction)
 3. 同じデータの**別の複製**があるなら、複製の寿命は原本以下か(長いと、原本が捨てた値を複製が返す)
 
-3 は attribute から機械的に検査できる。実例:
-[BeMart `tests/Resource/AgentCorpusCacheTest.php`](https://github.com/be-framework/BeMart/blob/1.x/tests/Resource/AgentCorpusCacheTest.php)
+3 は attribute から機械的に検査できる。
 
 ## 5. 切り分け — アプリの問題か、ライブラリの問題か
 
@@ -358,7 +354,7 @@ donut の親なら `tags` と `refresh_donut`。
 |---|---|---|---|
 | 期待した `get` スコープが無い(miss すら出ない。木全体が空とは限らず、その 1 本だけ欠けることがある) | `final`(`ReflectionClass::isFinal()` が true)、属性そのものが無い、文脈が店を束縛していない | sink が arm を拒否 | 織られたか(`get_class`)→ 真なら `isFinal()` と属性の有無で二分 / `error_log` |
 | 期待した `save_*` が無い | `put_skipped` の `reason` がアプリ由来(自前 ETag・非 200) | `put_skipped` も無いのに保存されない | `put_skipped` の有無と `reason` |
-| `save_*` の `tags` に子が無い | 値をコピーしている(`#[Embed]` でない)、`#[Cacheable]` の子が `ETag` を持たない(子自身にキャッシュ宣言が無い)、または親が `#[DonutCache]`(店には記録しないのが仕様) | 伝播の欠陥 — `#[Cacheable]` で `depends_on` はあるのにタグが乗らない(`CacheDependency::depends()` が親の `Surrogate-Key` に子タグを積む)、`#[CacheableResponse]` で `cdn_headers` の `surrogateKeys` には子タグがあるのに `save_etag` / `save_donut_view` に乗らない | まず親の宣言。`#[Cacheable]` なら `depends_on` の有無。donut なら `save_donut` ではなく `cdn_headers` の `surrogateKeys` と `save_etag` / `save_donut_view` の `tags` を並べる: `surrogateKeys` にあって `tags` に無い = ライブラリ側、どちらにも無い = アプリ側(Request が body に残っていない) |
+| `save_*` の `tags` に子が無い | 値をコピーしている(`#[Embed]` でない)、`#[Cacheable]` の子が `ETag` を持たない(子自身にキャッシュ宣言が無い)、または親が `#[DonutCache]`(店には記録しないのが仕様) | 伝播の欠陥 — `#[Cacheable]` で `depends_on` はあるのにタグが乗らない(`CacheDependency::depends()` が親の `Surrogate-Key` に子タグを積む)、`#[CacheableResponse]` で `cdn_headers` の `surrogateKeys` には子タグがあるのに `save_donut_view` に乗らない | まず親の宣言。`#[Cacheable]` なら `depends_on` の有無。donut なら `save_donut` ではなく `cdn_headers` の `surrogateKeys` と `save_donut_view` の `tags` を並べる: `surrogateKeys` にあって `tags` に無い = ライブラリ側、どちらにも無い = アプリ側(Request が body に残っていない) |
 | 書き込みが `invalidate` を出さない | 書き込み経路に `#[Refresh]`/`#[Purge]` が無い | 属性はあるのにマッチャがそのメソッドを拾わない | 織られたオブジェクトの `bindings` にそのメソッドがあるか |
 | `invalidate` は出るが親が hit のまま | タグの選び方が違う(URI タグと共有サロゲートキーの混同) | タグ集合の交差計算の欠陥 | 2 つのタグ集合を並べて交わりを見る |
 | `invalidate` のタグがどのリソースの宣言とも一致しない | **手書きの `invalidateTags()` が定数からドリフトしている** — リソースは `SURROGATE_KEY` 定数を宣言し、無効化側は生文字列を持ったまま取り残された | — | `invalidate` の `tags` を、リソースが宣言する定数の実値と 1 文字ずつ突き合わせる。docblock だけ正しいことがある |

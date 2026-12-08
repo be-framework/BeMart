@@ -13,7 +13,7 @@ title: "エクスポートした CSV から規格分類をインポートする"
 **Flow**
 
 [/admin/class\-category/class\-category\-export](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassCategory/ClassCategoryExport.php#L43)<br>
-[/admin/product/csv\-class\-category](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Product/CsvClassCategory.php#L70)<br>
+[/admin/product/csv\-class\-category](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Product/CsvClassCategory.php#L72)<br>
 [/admin/class\-category/class\-category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassCategory/ClassCategoryList.php#L62) `200`
 
 **Story URI**
@@ -22,7 +22,7 @@ title: "エクスポートした CSV から規格分類をインポートする"
 page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv?csv=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9EID%2C%E8%A6%8F%E6%A0%BCID%2C%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E5%90%8D%0D%0Acc-red%2Ccn-color%2CRed%0D%0A&csrfToken=fake-csrf-token-bemart-2026
 ```
 
-<details open markdown="1"><summary>Semantic Log (74 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (73 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv'
@@ -61,10 +61,9 @@ cc-red,cn-color,Red
 │   │   ├── csv: 規格分類ID,規格ID,規格分類名
 cc-red,cn-color,Red
 
-│   │   ├── being_final ClassCategoryCsvImported input=[csv] inject=[adminSession, csvService +1 items]
+│   │   ├── being_final ClassCategoryCsvImported input=[csv] inject=[adminSession, csvService]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.csvService: MyVendor\BeMart\Be\Reason\Fake\Service\FakeClassCsvCompatibility
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── accepted: 1
 │   │   └── close becoming_close
