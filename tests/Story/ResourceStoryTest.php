@@ -15,8 +15,7 @@ use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
 /**
- * Follows each story in-process and compares its semantic log tree, and the events extracted from it, with
- * tests/Story/golden.
+ * Follows each story in-process and compares its semantic log tree with tests/Story/golden.
  *
  * On mismatch or missing golden, the actual tree is saved under var/tmp/story-received/; review it and promote with
  * `composer story:accept`.
