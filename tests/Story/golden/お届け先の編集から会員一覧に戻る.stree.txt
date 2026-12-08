@@ -56,6 +56,3 @@ link_request get 'page://self/admin/customer-delivery-edit#link=self:goCustomerL
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

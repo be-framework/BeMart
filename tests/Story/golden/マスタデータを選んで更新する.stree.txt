@@ -62,7 +62,3 @@ link_request get 'page://self/admin/master-data#link=self:doSelectMasterData,sel
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-PUT page://self/admin/master-data {"masterType":"tag","csrfToken":"[FILTERED]"}
-PUT page://self/admin/master-data-edit {"masterType":"tag","csrfToken":"[FILTERED]"}

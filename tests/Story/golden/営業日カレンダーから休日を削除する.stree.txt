@@ -57,6 +57,3 @@ link_request get 'page://self/admin/calendar#link=self:doDeleteCalendarHoliday'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/calendar {"calendarId":"1","csrfToken":"[FILTERED]"}

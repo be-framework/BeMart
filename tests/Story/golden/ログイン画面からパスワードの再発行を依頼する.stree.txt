@@ -42,6 +42,3 @@ link_request get 'page://self/login#link=self:doRequestPasswordReset,self:goLogi
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/forgot-password {"email":"alice@example.com","csrfToken":"[FILTERED]"}

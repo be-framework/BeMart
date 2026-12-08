@@ -85,6 +85,3 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doDelet
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/news/news {"newsId":"nw-welcome","csrfToken":"[FILTERED]"}

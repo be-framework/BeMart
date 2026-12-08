@@ -87,6 +87,3 @@ link_request get 'page://self/admin/page/page-list#link=self:goPage,self:goPageL
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

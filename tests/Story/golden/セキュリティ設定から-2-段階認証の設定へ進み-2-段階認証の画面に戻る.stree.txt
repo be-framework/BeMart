@@ -27,6 +27,3 @@ link_request get 'page://self/admin/security#link=self:goTwoFactorAuthSet,self:g
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

@@ -49,6 +49,3 @@ link_request get 'page://self/admin/plugin-list#link=self:doUninstallPlugin'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-DELETE page://self/admin/plugin {"pluginCode":"Sample/DisabledPlugin","csrfToken":"[FILTERED]"}

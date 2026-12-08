@@ -47,6 +47,3 @@ link_request get 'page://self/shopping/error#link=self:goCart'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

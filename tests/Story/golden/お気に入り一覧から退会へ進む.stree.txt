@@ -36,6 +36,3 @@ link_request get 'page://self/mypage/favorite-list#link=self:goMypageWithdraw'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

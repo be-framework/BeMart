@@ -89,6 +89,3 @@ link_request get 'page://self/products#link=self:goProduct,self:goProductList,se
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

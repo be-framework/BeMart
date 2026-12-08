@@ -44,6 +44,3 @@ link_request get 'page://self/admin/authority-role#link=self:goLoginHistoryList'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-(none)

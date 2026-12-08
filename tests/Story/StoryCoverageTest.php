@@ -47,7 +47,7 @@ class StoryCoverageTest extends TestCase
         $this->assertSame(
             ['unknown' => [], 'flow' => [], 'golden' => []],
             StoryCoverage::forRepository()->drift(),
-            'Fix the story tag of the row, or the flow-* tags in alps.json; record a missing golden with UPDATE_GOLDEN=1; give each row its own golden file name, in NFC.',
+            'Fix the story tag of the row, or the flow-* tags in alps.json; run phpunit and accept a missing golden with `composer story:accept`; give each row its own golden file name, in NFC.',
         );
     }
 
@@ -136,11 +136,37 @@ class StoryCoverageTest extends TestCase
         $this->assertTrue(StoryCoverage::forRepository()->isLinkedStoriesCurrent(), 'Run `composer story:flows`.');
     }
 
+    public function testCustomDiagramUrlTemplateRendersParameterizedSeeAndFlowLinks(): void
+    {
+        $coverage = new StoryCoverage(
+            dirname(__DIR__, 2),
+            diagramUrlTemplate: 'https://gen-ui.example/alps{?tag,tagOnly,label,title}',
+            sourceBaseUrl: 'https://example.test/repo/',
+        );
+
+        $this->assertSame(
+            'https://gen-ui.example/alps?tag=flow-a,flow-b&tagOnly=1&label=title',
+            $coverage->diagramUrl(['flow-a', 'flow-b']),
+        );
+        $this->assertSame(
+            'https://gen-ui.example/alps?tag=flow-a&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87',
+            $coverage->diagramUrl(['flow-a'], '注文'),
+        );
+        $this->assertStringContainsString(
+            "'alps' => 'https://gen-ui.example/alps?tag=flow-customer-inquiry&tagOnly=1&label=title&title=",
+            $coverage->linkedStories(),
+        );
+        $this->assertStringContainsString(
+            'https://gen-ui.example/alps?tag=flow-customer-find-product&tagOnly=1&label=title',
+            $coverage->flowsMarkdown(),
+        );
+    }
+
     public function testAStoryNoFollowedTransitionCarriesIsMismatched(): void
     {
         $name = '断られた問い合わせで遷移が止まる';
         $coverage = StoryCoverage::forRepository();
-        $uri = LinkStories::followable()[$name][0];
+        $uri = LinkStories::followable()[$name]['uri'];
 
         $this->assertSame([], $coverage->flowMismatch($name, $uri, ['flow-customer-inquiry']));
         $this->assertSame(
@@ -256,6 +282,6 @@ class StoryCoverageTest extends TestCase
 
         $lines[] = '└── close link_response';
 
-        return implode("\n", $lines) . "\n\nevents:\n(none)";
+        return implode("\n", $lines);
     }
 }

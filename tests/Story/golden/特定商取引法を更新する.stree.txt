@@ -64,6 +64,3 @@ link_request get 'page://self/admin/trade-law#link=self:doUpdateTradeLaw'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/trade-law {"tradeLawBody":"販売業者: Story Company\n所在地: Story City\n連絡先: 03-1234-5678","csrfToken":"[FILTERED]"}

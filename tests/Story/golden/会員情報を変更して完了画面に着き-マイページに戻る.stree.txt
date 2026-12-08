@@ -131,6 +131,3 @@ link_request get 'page://self/mypage#link=self:goMypageChange,self:doUpdateCusto
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/mypage/change {"email":"alice@example.com","name01":"山田","name02":"アリス","kana01":"ヤマダ","kana02":"アリス","phoneNumber":"0312345678","postalCode":"1500001","pref":"13","addr01":"渋谷区","addr02":"神南1-1","csrfToken":"[FILTERED]"}

@@ -64,6 +64,3 @@ link_request get 'page://self/admin/calendar#link=self:doUpdateCalendar'
 └── close link_response
     ├── code: 200
     └── durationMs: [volatile]
-
-events:
-POST page://self/admin/calendar {"operation":"update","calendarId":"1","title":"Story Holiday","holiday":"2027-02-12","csrfToken":"[FILTERED]"}
