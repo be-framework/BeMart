@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'bin/story-coverage.php'
+      - 'composer.lock'
       - 'docs/**'
       - 'tests/Story/**'
   workflow_dispatch:
@@ -53,7 +54,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/1.x'
     needs: build
     runs-on: ubuntu-latest
     permissions:

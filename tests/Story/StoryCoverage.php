@@ -473,8 +473,10 @@ final class StoryCoverage
     public function writePublishedStoryDocs(): void
     {
         $logDir = $this->root . '/' . self::STORY_LOG;
-        if (! is_dir($logDir . '/http') || ! is_dir($logDir . '/html')) {
-            throw new RuntimeException(self::STORY_LOG . ' にストーリーのログがない。先に HttpStoryTest と HtmlStoryTest を走らせる');
+        foreach (['http', 'html'] as $test) {
+            if ((glob($logDir . '/' . $test . '/*.log') ?: []) === []) {
+                throw new RuntimeException(self::STORY_LOG . '/' . $test . ' にストーリーのログがない。先に HttpStoryTest と HtmlStoryTest を走らせる');
+            }
         }
 
         $this->rewriteStoryDocs($logDir);
