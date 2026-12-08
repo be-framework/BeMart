@@ -17,6 +17,12 @@ if (in_array('--write', $argv, true)) {
     exit(0);
 }
 
+if (in_array('--pages', $argv, true)) {
+    $coverage->writePublishedStoryDocs();
+    echo StoryCoverage::STORY_DOCS . " written with the logs of the story tests, for GitHub Pages. Do not commit it.\n";
+    exit(0);
+}
+
 if (! in_array('--check', $argv, true)) {
     $endToEnd = $coverage->endToEnd();
     echo sprintf("User stories walked from their start state to their goal state by a row: %d of %d\n", count(array_filter($endToEnd)), count($endToEnd));
