@@ -65,7 +65,7 @@ composer story:uncovered   # ストーリーごとに、始まりから終わり
 composer story:flows       # docs/story-flows.md、docs/stories（golden を記録する行ごとのページ）、各行の 'alps' の図の URL を作り直す
 ```
 
-[`docs/stories`](../../docs/stories/index.md) は、golden を記録する行ごとのページ（`bear/devtools` の `story-docs` が golden と `LinkStories.php` から作る。HTTP・HTML のログは入れない）。[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引で、行の名前からそのページへリンクする。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）と `StoryCoverageTest` は、この索引、`docs/stories`、`'alps'` URL が古いか、無いと失敗する。
+[`docs/stories`](../../docs/stories/index.md) は、golden を記録する行ごとのページ（`bear/devtools` の `story-docs` が golden と `LinkStories.php` から作る。HTTP・HTML のログは入れない）。[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引で、行の名前からそのページへリンクする。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）は、この索引、`docs/stories`、`'alps'` URL が古いか、無いと失敗する（`StoryCoverageTest` が見るのは索引と `'alps'` URL）。
 
 ## 網羅の物差し
 

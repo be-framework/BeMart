@@ -341,13 +341,7 @@ final class StoryCoverage
 
         $endToEnd = $this->endToEnd();
         $lineOf = $this->rowLines();
-        // Jekyll は front matter のない Markdown を描画せずそのまま配信するので、stories/ へのリンクが Pages で解決しない
         $lines = [
-            '---',
-            'layout: default',
-            'title: ユーザーストーリー',
-            '---',
-            '',
             '# ユーザーストーリー',
             '',
             '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。テストごとの記録は [stories/index.md](stories/index.md)。',
