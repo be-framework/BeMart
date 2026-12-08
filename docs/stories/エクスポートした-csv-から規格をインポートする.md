@@ -13,7 +13,7 @@ title: "エクスポートした CSV から規格をインポートする"
 **Flow**
 
 [/admin/class\-name/class\-name\-export](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassName/ClassNameExport.php#L39)<br>
-[/admin/product/csv\-class\-name](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Product/CsvClassName.php#L71)<br>
+[/admin/product/csv\-class\-name](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Product/CsvClassName.php#L73)<br>
 [/admin/class\-name/class\-name\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassName/ClassNameList.php#L57) `200`
 
 **Story URI**
@@ -22,7 +22,7 @@ title: "エクスポートした CSV から規格をインポートする"
 page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv?csv=%E8%A6%8F%E6%A0%BC%E5%90%8DID%2C%E8%A6%8F%E6%A0%BC%E5%90%8D%0D%0Acn-color%2CColor%0D%0A&csrfToken=fake-csrf-token-bemart-2026
 ```
 
-<details open markdown="1"><summary>Semantic Log (69 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (68 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv'
@@ -61,10 +61,9 @@ cn-color,Color
 │   │   ├── csv: 規格名ID,規格名
 cn-color,Color
 
-│   │   ├── being_final ClassNameCsvImported input=[csv] inject=[adminSession, csvService +1 items]
+│   │   ├── being_final ClassNameCsvImported input=[csv] inject=[adminSession, csvService]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.csvService: MyVendor\BeMart\Be\Reason\Fake\Service\FakeClassCsvCompatibility
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
 │   │   │   └── close being_final_close
 │   │   │       └── accepted: 1
 │   │   └── close becoming_close

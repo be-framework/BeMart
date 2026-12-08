@@ -22,7 +22,7 @@ title: "商品一覧から商品 CSV へ進み、商品をインポートする"
 page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A&csrfToken=fake-csrf-token-bemart-2026
 ```
 
-<details open markdown="1"><summary>Semantic Log (226 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (235 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv'
@@ -144,28 +144,37 @@ story-csv-001,Story CSV Product,1200
 
 │   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
-│   ├── becoming AdminCreateProductInput
-│   │   ├── productCode: story-csv-001
-│   │   ├── productName: Story CSV Product
-│   │   ├── price02: 1200
-│   │   ├── being AdminProductCreating input=[productCode, productName, price02, stock +4 items] inject=[adminSession, productQuery]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
-│   │   │   └── close being_close
-│   │   │       ├── productStatus: 1
-│   │   │       ├── productCode: story-csv-001
-│   │   │       ├── productName: Story CSV Product
-│   │   │       └── price02: 1200
-│   │   ├── being_final AdminProductCreated input=[productCode, productName, price02, stock +4 items] inject=[command, cacheInvalidator]
-│   │   │   ├── inject.command: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
-│   │   │   ├── inject.cacheInvalidator: MyVendor\BeMart\Cache\ProductCacheInvalidator
-│   │   │   └── close being_final_close
-│   │   │       ├── productCode: story-csv-001
-│   │   │       ├── productName: Story CSV Product
-│   │   │       ├── price02: 1200
-│   │   │       └── productStatus: 1
-│   │   └── close becoming_close
-│   │       └── exit: success
+│   ├── resource_request post 'app://self/products?productCode=story-csv-001&productName=Story+CSV+Product&price02=1200'
+│   │   ├── uri: app://self/products
+│   │   ├── method: POST
+│   │   ├── params.productCode: story-csv-001
+│   │   ├── params.productName: Story CSV Product
+│   │   ├── params.price02: 1200
+│   │   ├── replayable: true
+│   │   ├── becoming AdminCreateProductInput
+│   │   │   ├── productCode: story-csv-001
+│   │   │   ├── productName: Story CSV Product
+│   │   │   ├── price02: 1200
+│   │   │   ├── being AdminProductCreating input=[productCode, productName, price02, stock +4 items] inject=[adminSession, productQuery]
+│   │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
+│   │   │   │   └── close being_close
+│   │   │   │       ├── productStatus: 1
+│   │   │   │       ├── productCode: story-csv-001
+│   │   │   │       ├── productName: Story CSV Product
+│   │   │   │       └── price02: 1200
+│   │   │   ├── being_final AdminProductCreated input=[productCode, productName, price02, stock +4 items] inject=[command]
+│   │   │   │   ├── inject.command: MyVendor\BeMart\Be\Reason\Query\ProductCommandInterface<Null>
+│   │   │   │   └── close being_final_close
+│   │   │   │       ├── productCode: story-csv-001
+│   │   │   │       ├── productName: Story CSV Product
+│   │   │   │       ├── price02: 1200
+│   │   │   │       └── productStatus: 1
+│   │   │   └── close becoming_close
+│   │   │       └── exit: success
+│   │   └── close resource_response
+│   │       ├── code: 201
+│   │       └── durationMs: [volatile]
 │   └── close resource_response
 │       ├── code: 303
 │       └── durationMs: [volatile]

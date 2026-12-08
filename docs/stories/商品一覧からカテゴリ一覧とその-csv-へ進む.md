@@ -14,7 +14,7 @@ title: "商品一覧からカテゴリ一覧とその CSV へ進む"
 
 [/admin/product\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ProductList.php#L63)<br>
 [/admin/category/category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/CategoryList.php#L64)<br>
-[/admin/category/csv](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/Csv.php#L51) `200`
+[/admin/category/csv](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/Csv.php#L52) `200`
 
 **Story URI**
 
