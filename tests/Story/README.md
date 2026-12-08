@@ -37,7 +37,7 @@ list や入れ子の値（`productCodes[]` など）を含むリンクは、そ�
 ## 行の足し方
 
 1. `LinkStories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。`followable()` はこの 2 つを合わせたもの。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。`'alps'`（遷移図 URL）は `composer story:flows` が末尾に付ける。
-2. `vendor/bin/phpunit tests/Story/ResourceStoryTest.php --filter '受注を一覧から編集画面で開いて更新する'` を実行すると、未記録または差分のツリーが `var/tmp/story-received/` に保存されて失敗する。中身を読み、意図どおりなら `composer story:accept` で `tests/Story/golden/` に昇格して再実行する（部分一致フィルタも渡せる）。golden のファイル名はキーから作る: どの文字種でも文字とその結合記号と数字は残し、ほかの並びを `-` にして、NFC にそろえる（`GoldenFiles::fileName()`）。
+2. `vendor/bin/phpunit tests/Story/ResourceStoryTest.php --filter '受注を一覧から編集画面で開いて更新する'` を実行すると、未記録または差分のツリーが `var/tmp/story-received/` に保存されて失敗する。中身を読み、意図どおりなら `composer story:accept` で `tests/Story/golden/` に昇格して再実行する（部分一致フィルタも渡せる）。golden のファイル名はキーから作る: どの文字種でも文字とその結合記号と数字は残し、ほかの並びを `-` にして、NFC にそろえる（`StoryCoverage::goldenFile()`）。
 3. 昇格した golden の diff を確かめ、再実行で通ってから commit する。`followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、golden がないと失敗する。行のない golden、ファイル名が NFC でない golden、2 つの行が同じ golden に書く名前（大文字と小文字や記号だけが違う名前）は、`composer cs:story` が失敗にする。
 4. `composer story:flows` で `docs/story-flows.md` と、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` の形で書く（ループで組み立てた行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
 

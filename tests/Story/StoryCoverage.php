@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Tests\Story;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\Dev\Story\Internal\GoldenFiles;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -45,6 +44,7 @@ use function json_decode;
 use function ksort;
 use function ltrim;
 use function mb_strlen;
+use function mb_strtolower;
 use function mb_substr;
 use function method_exists;
 use function preg_match;
@@ -124,13 +124,10 @@ final class StoryCoverage
     /** @var array<string, UserStory>|null */
     private array|null $userStories = null;
 
-    /** @param array<string, string> $actors */
     public function __construct(
         private readonly string $root,
         private readonly string $diagramUrlTemplate = self::DIAGRAM_URL_TEMPLATE,
         private readonly string $sourceBaseUrl = self::GITHUB,
-        private readonly string $pageNamespace = self::PAGE_NAMESPACE,
-        private readonly array $actors = self::ACTORS,
     ) {
         $alps = json_decode((string) file_get_contents($root . '/alps.json'), true, 512, JSON_THROW_ON_ERROR);
         assert(is_array($alps) && is_array($alps['alps']['descriptor'] ?? null));
@@ -329,7 +326,7 @@ final class StoryCoverage
             '',
             '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。',
         ];
-        foreach ($this->actors as $actor => $heading) {
+        foreach (self::ACTORS as $actor => $heading) {
             $lines = [...$lines, '', '## ' . $heading, ''];
             foreach ($this->userStories() as $flow => $story) {
                 if ($story['actor'] === $actor) {
@@ -338,7 +335,7 @@ final class StoryCoverage
             }
         }
 
-        foreach ($this->actors as $actor => $heading) {
+        foreach (self::ACTORS as $actor => $heading) {
             $lines = [...$lines, '', '## ' . $heading . 'のストーリー'];
             foreach ($this->userStories() as $flow => $story) {
                 if ($story['actor'] !== $actor) {
@@ -470,7 +467,10 @@ final class StoryCoverage
     /** Letters, their marks and digits of any script stay, other runs become `-`, in NFC */
     public function goldenFile(string $name): string
     {
-        return $this->root . '/tests/Story/golden/' . GoldenFiles::fileName($name);
+        // Lower-casing a letter can leave its kept mark uncomposed, so normalize after it
+        $normalized = (string) Normalizer::normalize(mb_strtolower($name), Normalizer::FORM_C);
+
+        return sprintf('%s/tests/Story/golden/%s.stree.txt', $this->root, trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $normalized), '-'));
     }
 
     /**
@@ -1001,7 +1001,7 @@ final class StoryCoverage
      */
     private function statesOfPage(string $path): array
     {
-        $class = $this->pageNamespace . implode('\\', $this->pageSegments($path));
+        $class = self::PAGE_NAMESPACE . implode('\\', $this->pageSegments($path));
         if (! class_exists($class) || ! method_exists($class, 'onGet')) {
             return [];
         }
