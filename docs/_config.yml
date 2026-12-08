@@ -9,5 +9,10 @@ plugins:
 relative_links:
   enabled: true
   collections: true
+defaults:
+  - scope:
+      path: stories
+    values:
+      layout: default
 exclude:
   - api/paths
