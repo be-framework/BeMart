@@ -9,10 +9,10 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use LogicException;
-use RuntimeException;
 use Normalizer;
 use ReflectionAttribute;
 use ReflectionMethod;
+use RuntimeException;
 
 use function array_column;
 use function array_diff;
@@ -28,16 +28,6 @@ use function array_slice;
 use function array_unique;
 use function array_values;
 use function assert;
-use function is_dir;
-use function mkdir;
-use function proc_close;
-use function proc_open;
-use function rmdir;
-use function scandir;
-use function stream_get_contents;
-use function sys_get_temp_dir;
-use function uniqid;
-use function unlink;
 use function basename;
 use function class_exists;
 use function count;
@@ -49,6 +39,7 @@ use function glob;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_dir;
 use function is_file;
 use function is_string;
 use function json_decode;
@@ -58,18 +49,24 @@ use function mb_strlen;
 use function mb_strtolower;
 use function mb_substr;
 use function method_exists;
+use function mkdir;
 use function preg_match;
 use function preg_match_all;
 use function preg_quote;
 use function preg_replace;
 use function preg_replace_callback;
+use function proc_close;
+use function proc_open;
 use function rawurldecode;
+use function rmdir;
 use function rtrim;
+use function scandir;
 use function sort;
 use function sprintf;
 use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
+use function stream_get_contents;
 use function strlen;
 use function strrpos;
 use function strstr;
@@ -78,10 +75,13 @@ use function strtok;
 use function str_replace;
 use function strtoupper;
 use function substr;
+use function sys_get_temp_dir;
 use function token_get_all;
 use function trim;
 use function uasort;
 use function ucwords;
+use function uniqid;
+use function unlink;
 use function uri_template;
 
 use const JSON_THROW_ON_ERROR;
@@ -416,7 +416,7 @@ final class StoryCoverage
     }
 
     /**
-     * `vendor/bin/story-docs` の引数。書き込みと照合が同じ引数で作るので、ここだけで決める。
+     * `vendor/bin/story-docs` の起動コマンドと引数。
      *
      * @return non-empty-list<string>
      */
