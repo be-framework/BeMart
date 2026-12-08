@@ -53,8 +53,15 @@ final class PdoCascadeTest extends TestCase
     private CacheLogReader $reader;
     private string $code;
 
+    /** @var array<string, string|false> */
+    private array $cachePdoEnv = [];
+
     protected function setUp(): void
     {
+        foreach (['CACHE_PDO_DSN', 'CACHE_PDO_USER', 'CACHE_PDO_PASS'] as $name) {
+            $this->cachePdoEnv[$name] = getenv($name);
+        }
+
         $parts = parse_url((string) getenv('DATABASE_URL'));
         if ($parts === false || ! isset($parts['host'], $parts['user'], $parts['path'])) {
             self::markTestSkipped('DATABASE_URL is not set: the shared cache store needs a real MySQL.');
@@ -85,9 +92,10 @@ final class PdoCascadeTest extends TestCase
 
     protected function tearDown(): void
     {
-        putenv('CACHE_PDO_DSN');
-        putenv('CACHE_PDO_USER');
-        putenv('CACHE_PDO_PASS');
+        foreach ($this->cachePdoEnv as $name => $value) {
+            putenv($value === false ? $name : $name . '=' . $value);
+        }
+
         if (isset($this->pdo)) {
             $this->dropTables();
         }

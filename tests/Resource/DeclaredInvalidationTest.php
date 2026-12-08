@@ -37,8 +37,9 @@ use function in_array;
  * survived, `cache_miss` means a declaration dropped it. A product read holds its own master row and
  * the names of its categories, tags and classes, the rows hold those of every visible product, and
  * neither holds stock. A product write drops that product's read and every variant of the rows. A write
- * to the names drops every product read and the rows through `app://self/product-master`, whether or not
- * the read shows the name; a write that changes none of them leaves the reads alone.
+ * to the category, tag or class names drops every product read and the rows through
+ * `app://self/product-master`, whether or not the read shows the name. Creating, renaming or deleting a
+ * class category changes none of them and leaves the reads alone; so does any other write that changes none.
  */
 final class DeclaredInvalidationTest extends TestCase
 {

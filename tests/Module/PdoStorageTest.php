@@ -47,8 +47,15 @@ final class PdoStorageTest extends TestCase
 
     private PDO $pdo;
 
+    /** @var array<string, string|false> */
+    private array $cachePdoEnv = [];
+
     protected function setUp(): void
     {
+        foreach (['CACHE_PDO_DSN', 'CACHE_PDO_USER', 'CACHE_PDO_PASS'] as $name) {
+            $this->cachePdoEnv[$name] = getenv($name);
+        }
+
         $url = (string) getenv('DATABASE_URL');
         $parts = parse_url($url);
         if ($parts === false || ! isset($parts['host'], $parts['user'], $parts['path'])) {
@@ -71,9 +78,10 @@ final class PdoStorageTest extends TestCase
 
     protected function tearDown(): void
     {
-        putenv('CACHE_PDO_DSN');
-        putenv('CACHE_PDO_USER');
-        putenv('CACHE_PDO_PASS');
+        foreach ($this->cachePdoEnv as $name => $value) {
+            putenv($value === false ? $name : $name . '=' . $value);
+        }
+
         if (isset($this->pdo)) {
             $this->dropTables();
         }
