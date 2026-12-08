@@ -138,6 +138,7 @@ class ResourceStoryTest extends AbstractStoryTest
         unset($flow, $alps);
         $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile($file)]);
         $this->assertEnd($ro, $code, $path);
+        $this->assertIsArray($ro->body);
     }
 
     /** @param non-empty-string|null $customerId */

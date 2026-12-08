@@ -53,6 +53,7 @@ use function preg_quote;
 use function preg_replace;
 use function preg_replace_callback;
 use function rawurldecode;
+use function rtrim;
 use function sort;
 use function sprintf;
 use function str_contains;
@@ -420,10 +421,19 @@ final class StoryCoverage
             $indent = $matches[1][0][0];
             $openBracketPos = $matches[0][0][1] + strlen($matches[0][0][0]) - 1;
             $closeBracketPos = $this->closingBracketPos($source, $openBracketPos);
-            $lineStart = strrpos(substr($source, 0, $closeBracketPos), "\n");
-            $insertPos = $lineStart === false ? $closeBracketPos : $lineStart + 1;
+            $lineStart = (int) strrpos(substr($source, 0, $closeBracketPos), "\n");
+            if ($lineStart < $openBracketPos) {
+                throw new LogicException(sprintf('Write the story "%s" over several lines in %s.', $name, self::STORIES));
+            }
+
+            $head = substr($source, 0, $lineStart + 1);
+            $lastElement = rtrim($head);
+            if (! str_ends_with($lastElement, ',') && ! str_ends_with($lastElement, '[')) {
+                $head = $lastElement . ",\n";
+            }
+
             $alpsLine = sprintf("%s    'alps' => '%s',\n", $indent, $this->diagramUrl($flows, $name));
-            $source = substr($source, 0, $insertPos) . $alpsLine . substr($source, $insertPos);
+            $source = $head . $alpsLine . substr($source, $lineStart + 1);
         }
 
         return $source;
