@@ -47,8 +47,8 @@ jobs:
       - name: Screenshots of the story screens
         run: vendor/bin/story-screens
 
-      - name: alps.json for the screen captions
-        run: cp alps.json docs/alps.json
+      - name: alps.json for the screen captions, alps.html for their links
+        run: cp alps.json docs/alps.json && cp docs/alps.json.html docs/alps.html
 
       - name: Story pages with the logs and the screenshots
         run: php bin/story-coverage.php --pages

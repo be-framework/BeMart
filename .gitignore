@@ -12,6 +12,7 @@
 /tests/Http/log/*/
 # GitHub Pages の build が docs に作る
 /docs/alps.json
+/docs/alps.html
 /docs/stories/screens/
 .DS_Store
 *.swp
