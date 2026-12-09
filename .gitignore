@@ -10,6 +10,9 @@
 /var/loop/loop.log
 /tests/Http/log/*.log
 /tests/Http/log/*/
+# GitHub Pages の build が docs に作る
+/docs/alps.json
+/docs/stories/screens/
 .DS_Store
 *.swp
 *.swo

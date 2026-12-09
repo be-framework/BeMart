@@ -433,6 +433,7 @@ final class StoryCoverage
             '--method=' . self::DOCUMENTED_PROVIDERS,
             '--http-log=' . $logDir . '/http',
             '--html-log=' . $logDir . '/html',
+            '--screen-log=' . $logDir . '/screen',
             '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
             '--alps-embed',
             '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
@@ -466,7 +467,7 @@ final class StoryCoverage
     }
 
     /**
-     * GitHub Pages に出す docs/stories を、HttpStoryTest と HtmlStoryTest が書いたログを入れて作り直す。commit しない。
+     * GitHub Pages に出す docs/stories を、HttpStoryTest と HtmlStoryTest が書いたログと、story-screens が撮った画面を入れて作り直す。commit しない。
      *
      * @throws RuntimeException ログがない
      */
