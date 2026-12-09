@@ -656,16 +656,16 @@
         },
         {
             "name": "bear/devtools",
-            "version": "1.8.0",
+            "version": "1.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bearsunday/BEAR.DevTools.git",
-                "reference": "0697e11e2d0007d40048834ccd86c02c1e576316"
+                "reference": "64cabf066a9d83d394a399b67f0106dce904c896"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/0697e11e2d0007d40048834ccd86c02c1e576316",
-                "reference": "0697e11e2d0007d40048834ccd86c02c1e576316",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/64cabf066a9d83d394a399b67f0106dce904c896",
+                "reference": "64cabf066a9d83d394a399b67f0106dce904c896",
                 "shasum": ""
             },
             "require": {
@@ -784,10 +784,10 @@
             ],
             "description": "Development tools for BEAR.Sunday: Halo resource inspector, HTTP resource client and hypermedia workflow testing",
             "support": {
-                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/1.8.0",
+                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/1.8.1",
                 "issues": "https://github.com/bearsunday/BEAR.DevTools/issues"
             },
-            "time": "2026-12-09T17:37:23+00:00"
+            "time": "2026-12-09T23:11:31+00:00"
         },
         {
             "name": "bear/event-sourcing",
