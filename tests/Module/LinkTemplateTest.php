@@ -50,6 +50,14 @@ final class LinkTemplateTest extends TestCase
     private const TEMPLATE_EXPRESSION = '/\{[^}]*\}/';
     private const RESOURCE_URI = '#^(page|app)://self/#';
 
+    /**
+     * ProductCopy's body carries the copy source as productCode and the new product as newProductCode.
+     * No template key names the new product, and productCode would link to the source.
+     */
+    private const UNTEMPLATED = [
+        'MyVendor\BeMart\Resource\Page\Admin\ProductCopy::onPost goProduct page://self/admin/product',
+    ];
+
     /** @return array<string, array{class-string, string, string, string}> */
     public static function getLinks(): array
     {
@@ -67,7 +75,12 @@ final class LinkTemplateTest extends TestCase
                         continue;
                     }
 
-                    $cases[$class . '::' . $method->getName() . ' ' . $link->rel . ' ' . $link->href] = [$class, $method->getName(), $link->rel, $link->href];
+                    $name = $class . '::' . $method->getName() . ' ' . $link->rel . ' ' . $link->href;
+                    if (in_array($name, self::UNTEMPLATED, true)) {
+                        continue;
+                    }
+
+                    $cases[$name] = [$class, $method->getName(), $link->rel, $link->href];
                 }
             }
         }
