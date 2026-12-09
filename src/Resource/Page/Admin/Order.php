@@ -131,7 +131,7 @@ class Order extends ResourceObject
      */
     #[Alps('doUpdateOrder')]
     #[JsonSchema(schema: 'put-admin-order.json', params: 'put-admin-order.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'doUpdateOrderStatus', href: 'page://self/admin/order-status', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]

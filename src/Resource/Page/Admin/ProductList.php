@@ -53,7 +53,7 @@ class ProductList extends ResourceObject
      */
     #[Alps('goProductList')]
     #[JsonSchema(schema: 'get-admin-product-list.json', params: 'get-admin-product-list.param.json')]
-    #[Link(rel: 'goProduct', href: 'page://self/admin/product', method: 'get')]
+    #[Link(rel: 'goProduct', href: 'page://self/admin/product{?productCode}', method: 'get')]
     #[Link(rel: 'doCreateProduct', href: 'page://self/admin/product', method: 'post')]
     #[Link(rel: 'doBulkUpdateProductStatus', href: 'page://self/admin/product-bulk-status', method: 'post')]
     #[Link(rel: 'goExportProduct', href: 'page://self/admin/product-csv', method: 'get')]

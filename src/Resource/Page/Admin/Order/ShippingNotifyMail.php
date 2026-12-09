@@ -56,7 +56,7 @@ class ShippingNotifyMail extends ResourceObject
     #[Alps('doSendShippingNotifyMail')]
     #[JsonSchema(schema: 'get-admin-order-shipping-notify-mail.json', params: 'get-admin-order-shipping-notify-mail.param.json')]
     #[Link(rel: 'doSendShippingNotifyMail', href: 'page://self/admin/order/shipping-notify-mail', method: 'post')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     public function onGet(string $orderNo): static
     {
         if ($this->adminSession->adminId === null) {
@@ -94,7 +94,7 @@ class ShippingNotifyMail extends ResourceObject
      */
     #[Alps('doSendShippingNotifyMail')]
     #[JsonSchema(schema: 'post-admin-order-shipping-notify-mail.json', params: 'post-admin-order-shipping-notify-mail.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(

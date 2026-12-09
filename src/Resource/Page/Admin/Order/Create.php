@@ -68,7 +68,7 @@ class Create extends ResourceObject
     #[Alps('doCreateOrder')]
     #[JsonSchema(schema: 'post-admin-order-create.json', params: 'post-admin-order-create.param.json')]
     #[Link(rel: 'goOrderList', href: 'page://self/admin/order-list')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(

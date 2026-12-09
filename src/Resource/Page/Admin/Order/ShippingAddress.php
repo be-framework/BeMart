@@ -114,7 +114,7 @@ class ShippingAddress extends ResourceObject
      */
     #[Alps('doSelectShippingAddress')]
     #[JsonSchema(schema: 'post-admin-order-shipping-address.json', params: 'post-admin-order-shipping-address.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'doUpdateOrderShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'put')]
     #[CsrfToken]
     #[SameOrigin]
@@ -146,7 +146,7 @@ class ShippingAddress extends ResourceObject
      */
     #[Alps('doUpdateOrderShippingAddress')]
     #[JsonSchema(schema: 'put-admin-order-shipping-address.json', params: 'put-admin-order-shipping-address.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'doSelectShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'post')]
     #[Link(rel: 'doUpdateTrackingNumber', href: 'page://self/admin/order/tracking-number', method: 'put')]
     #[CsrfToken]

@@ -45,7 +45,7 @@ class Favorite extends ResourceObject
     #[Alps('doAddFavorite')]
     #[JsonSchema(schema: 'post-mypage-favorite.json', params: 'post-mypage-favorite.param.json')]
     #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite', method: 'delete')]
-    #[Link(rel: 'goProduct', href: 'page://self/product')]
+    #[Link(rel: 'goProduct', href: 'page://self/product{?productCode}')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(string $productCode): static

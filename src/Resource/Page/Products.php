@@ -55,7 +55,7 @@ class Products extends ResourceObject
     #[Alps('goProductList')]
     #[JsonSchema(schema: 'get-products.json', params: 'get-products.param.json')]
     #[Embed(rel: 'productSource', src: 'app://self/product/rows{?nameKeyword,name}#link=crawl:stock')]
-    #[Link(rel: 'goProduct', href: 'page://self/product')]
+    #[Link(rel: 'goProduct', href: 'page://self/product{?productCode}')]
     #[Link(rel: 'goCart', href: 'page://self/cart')]
     #[Link(rel: 'goTop', href: 'page://self/')]
     public function onGet(

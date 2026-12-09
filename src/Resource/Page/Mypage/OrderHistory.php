@@ -43,7 +43,7 @@ class OrderHistory extends ResourceObject
     /** ALPS `goOrderHistory` に対応する GET 操作。 */
     #[Alps('goOrderHistory')]
     #[JsonSchema(schema: 'get-mypage-order-history.json', params: 'get-mypage-order-history.param.json')]
-    #[Link(rel: 'goMypageHistory', href: 'page://self/mypage/history', method: 'get')]
+    #[Link(rel: 'goMypageHistory', href: 'page://self/mypage/history{?orderNo}', method: 'get')]
     #[Link(rel: 'goMypage', href: 'page://self/mypage')]
     public function onGet(int $historyLimit = 50, int $offset = 0): static
     {

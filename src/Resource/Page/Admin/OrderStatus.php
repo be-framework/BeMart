@@ -148,7 +148,7 @@ class OrderStatus extends ResourceObject
      */
     #[Alps('doUpdateOrderStatus')]
     #[JsonSchema(schema: 'post-admin-order-status.json', params: 'post-admin-order-status.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderList', href: 'page://self/admin/order-list')]
     #[Link(rel: 'goOrderShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'get')]
     #[CsrfToken]
