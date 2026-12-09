@@ -4,6 +4,8 @@ title: "Story Docs"
 
 # Story Docs
 
+[![ALPS Diagram](../alps.svg)](../alps.svg)
+
 Story (171) · Flow (31)
 
 | Story | Flow |

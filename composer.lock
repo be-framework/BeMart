@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0600063a61c1be67004d11073ee87363",
+    "content-hash": "6702d2079d743992937433e4cba5195a",
     "packages": [
         {
             "name": "aura/cli",
@@ -656,16 +656,16 @@
         },
         {
             "name": "bear/devtools",
-            "version": "1.7.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bearsunday/BEAR.DevTools.git",
-                "reference": "f5b0ac1862c909729d6a7a17880793ef66dc6acb"
+                "reference": "ea2ebb2324dcb27be543ce434fc4815cd7d6ffad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/f5b0ac1862c909729d6a7a17880793ef66dc6acb",
-                "reference": "f5b0ac1862c909729d6a7a17880793ef66dc6acb",
+                "url": "https://api.github.com/repos/bearsunday/BEAR.DevTools/zipball/ea2ebb2324dcb27be543ce434fc4815cd7d6ffad",
+                "reference": "ea2ebb2324dcb27be543ce434fc4815cd7d6ffad",
                 "shasum": ""
             },
             "require": {
@@ -694,9 +694,11 @@
             "suggest": {
                 "ext-xhprof": "XHprof hierarchical profiler for performance analysis"
             },
+            "default-branch": true,
             "bin": [
                 "bin/story-accept",
-                "bin/story-docs"
+                "bin/story-docs",
+                "bin/story-screens"
             ],
             "type": "library",
             "extra": {
@@ -783,10 +785,10 @@
             ],
             "description": "Development tools for BEAR.Sunday: Halo resource inspector, HTTP resource client and hypermedia workflow testing",
             "support": {
-                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/1.7.0",
+                "source": "https://github.com/bearsunday/BEAR.DevTools/tree/master",
                 "issues": "https://github.com/bearsunday/BEAR.DevTools/issues"
             },
-            "time": "2026-12-08T00:38:29+00:00"
+            "time": "2026-12-09T14:41:33+00:00"
         },
         {
             "name": "bear/event-sourcing",
@@ -1912,27 +1914,25 @@
         },
         {
             "name": "koriym/php-server",
-            "version": "1.0.1",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/koriym/Koriym.PhpServer.git",
-                "reference": "28133e6050f61868125828e084f15720d71d59ce"
+                "reference": "dc6c67c46f478bb3b70ef84d2bc005536a607b88"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/koriym/Koriym.PhpServer/zipball/28133e6050f61868125828e084f15720d71d59ce",
-                "reference": "28133e6050f61868125828e084f15720d71d59ce",
+                "url": "https://api.github.com/repos/koriym/Koriym.PhpServer/zipball/dc6c67c46f478bb3b70ef84d2bc005536a607b88",
+                "reference": "dc6c67c46f478bb3b70ef84d2bc005536a607b88",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.0",
-                "symfony/process": "^5.4"
+                "php": "^8.0"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8",
                 "ext-curl": "*",
-                "phpunit/phpunit": "^9.6.19",
-                "psalm/plugin-phpunit": "^0.18.4"
+                "phpunit/phpunit": "^9.6.19"
             },
             "type": "library",
             "autoload": {
@@ -1952,9 +1952,10 @@
             ],
             "support": {
                 "issues": "https://github.com/koriym/Koriym.PhpServer/issues",
-                "source": "https://github.com/koriym/Koriym.PhpServer/tree/1.0.1"
+                "source": "https://github.com/koriym/Koriym.PhpServer/tree/1.2.0"
             },
-            "time": "2025-01-03T00:56:16+00:00"
+            "time": "2026-10-19T16:00:29+00:00",
+            "published-time": "2026-10-19T16:02:50+00:00"
         },
         {
             "name": "koriym/psr4list",
@@ -4480,91 +4481,6 @@
             "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
-            "name": "symfony/polyfill-php80",
-            "version": "v1.43.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/polyfill-php80.git",
-                "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php80/zipball/9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74",
-                "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2"
-            },
-            "type": "library",
-            "extra": {
-                "thanks": {
-                    "url": "https://github.com/symfony/polyfill",
-                    "name": "symfony/polyfill"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ],
-                "psr-4": {
-                    "Symfony\\Polyfill\\Php80\\": ""
-                },
-                "classmap": [
-                    "Resources/stubs"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ion Bazan",
-                    "email": "ion.bazan@gmail.com"
-                },
-                {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions",
-            "homepage": "https://symfony.com",
-            "keywords": [
-                "compatibility",
-                "polyfill",
-                "portable",
-                "shim"
-            ],
-            "support": {
-                "source": "https://github.com/symfony/polyfill-php80/tree/v1.43.0"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
-        },
-        {
             "name": "symfony/polyfill-php83",
             "version": "v1.44.1",
             "source": {
@@ -4644,73 +4560,6 @@
             ],
             "time": "2026-12-05T12:29:41+00:00",
             "published-time": "2026-12-05T15:40:21+00:00"
-        },
-        {
-            "name": "symfony/process",
-            "version": "v5.4.54",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/process.git",
-                "reference": "485d7b3f15ae329058d2407c9772c57ed4f564de"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/485d7b3f15ae329058d2407c9772c57ed4f564de",
-                "reference": "485d7b3f15ae329058d2407c9772c57ed4f564de",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2.5",
-                "symfony/polyfill-php80": "^1.16"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Symfony\\Component\\Process\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Executes commands in sub-processes",
-            "homepage": "https://symfony.com",
-            "support": {
-                "source": "https://github.com/symfony/process/tree/v5.4.54"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-09-01T06:19:14+00:00",
-            "published-time": "2026-10-15T06:52:18+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -9734,6 +9583,12 @@
             "alias_normalized": "0.1.0.0"
         },
         {
+            "package": "bear/devtools",
+            "version": "9999999-dev",
+            "alias": "1.8.0",
+            "alias_normalized": "1.8.0.0"
+        },
+        {
             "package": "bear/query-repository",
             "version": "1.9999999.9999999.9999999-dev",
             "alias": "1.21.0",
@@ -9755,6 +9610,7 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "be-framework/be": 20,
+        "bear/devtools": 20,
         "bear/query-repository": 20,
         "bear/tool-use": 20,
         "my-vendor/be-mart-be": 20,

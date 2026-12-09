@@ -32,7 +32,7 @@
         "php": "^8.3",
         "ext-intl": "*",
         "be-framework/be": "0.x-dev as 0.1.0",
-        "bear/devtools": "^1.7",
+        "bear/devtools": "dev-master as 1.8.0",
         "bear/package": "^1.27",
         "bear/query-repository": "1.x-dev as 1.21.0",
         "bear/resource": "^1.37",
