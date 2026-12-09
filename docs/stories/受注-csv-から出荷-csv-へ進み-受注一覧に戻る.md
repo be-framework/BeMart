@@ -10,6 +10,8 @@ title: "受注 CSV から出荷 CSV へ進み、受注一覧に戻る"
 
 [`flow-admin-import-shipping`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)
 
+<iframe src="https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&amp;tagOnly=1&amp;label=title&amp;embed=1" title="ALPS Diagram: flow-admin-import-shipping" loading="lazy" style="display:block;width:100%;height:120px;border:0;margin-bottom:16px"></iframe>
+
 **Flow**
 
 [/admin/order/export\-order](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ExportOrder.php#L44)<br>

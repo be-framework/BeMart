@@ -177,5 +177,14 @@
       {{ site.description | escape }}
     </footer>
   </main>
+  <script>
+    // An embedded ALPS diagram reports its height; size its iframe to it.
+    addEventListener('message', (e) => {
+      if (e.data?.type !== 'diagramResized' || typeof e.data.height !== 'number') return;
+      for (const frame of document.querySelectorAll('iframe')) {
+        if (frame.contentWindow === e.source) frame.style.height = e.data.height + 'px';
+      }
+    });
+  </script>
 </body>
 </html>

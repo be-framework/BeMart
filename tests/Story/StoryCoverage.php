@@ -435,6 +435,7 @@ final class StoryCoverage
             '--http-log=' . $logDir . '/http',
             '--html-log=' . $logDir . '/html',
             '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
+            '--alps-embed',
             '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
         ];
     }
