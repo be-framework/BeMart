@@ -76,7 +76,6 @@ use function strtok;
 use function strtolower;
 use function strtoupper;
 use function substr;
-use function sys_get_temp_dir;
 use function token_get_all;
 use function trim;
 use function uasort;
@@ -434,6 +433,7 @@ final class StoryCoverage
             '--method=' . self::DOCUMENTED_PROVIDERS,
             '--http-log=' . $logDir . '/http',
             '--html-log=' . $logDir . '/html',
+            '--screen-log=' . $logDir . '/screen',
             '--alps-url=' . str_replace(rawurlencode(self::FLOW_PLACEHOLDER), self::FLOW_PLACEHOLDER, $this->diagramUrl([self::FLOW_PLACEHOLDER])),
             '--alps-embed',
             '--source-url=' . $this->sourceBaseUrl . '{path}#L{line}',
@@ -467,7 +467,7 @@ final class StoryCoverage
     }
 
     /**
-     * GitHub Pages に出す docs/stories を、HttpStoryTest と HtmlStoryTest が書いたログを入れて作り直す。commit しない。
+     * GitHub Pages に出す docs/stories を、HttpStoryTest と HtmlStoryTest が書いたログと、story-screens が撮った画面を入れて作り直す。commit しない。
      *
      * @throws RuntimeException ログがない
      */
@@ -496,7 +496,8 @@ final class StoryCoverage
     public function isStoryDocsCurrent(): bool
     {
         $out = $this->root . '/' . self::STORY_DOCS;
-        $temporary = sys_get_temp_dir() . '/' . uniqid('story-docs-', true);
+        // ALPS 図へのリンクは出力先からの相対パスで書かれるので、docs/stories と同じ深さに作って比べる
+        $temporary = dirname($out) . '/' . uniqid('.story-docs-', true);
         mkdir($temporary);
         try {
             $this->generateStoryDocs($temporary, self::NO_LOG);
