@@ -97,7 +97,7 @@ final class LinkTemplateTest extends TestCase
         try {
             $target = $this->targetClass($href);
         } catch (ResourceNotFoundException $e) {
-            self::markTestSkipped($class . '::' . $method . ' href "' . $href . '" does not resolve to a resource: ' . $e->getMessage());
+            self::fail($class . '::' . $method . ' href "' . $href . '" does not resolve to a resource: ' . $e->getMessage());
         }
 
         $named = self::namedKeys($href);

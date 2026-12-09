@@ -118,7 +118,7 @@ class MailTemplate extends ResourceObject
      */
     #[Alps('doUpdateMailTemplate')]
     #[JsonSchema(schema: 'post-admin-mail-template.json', params: 'post-admin-mail-template.param.json')]
-    #[Link(rel: 'goTop', href: 'page://self/admin')]
+    #[Link(rel: 'goTop', href: 'page://self/admin/index')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
     #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template', method: 'delete')]
     #[CsrfToken]

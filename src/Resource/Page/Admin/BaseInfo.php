@@ -127,7 +127,7 @@ class BaseInfo extends ResourceObject
      */
     #[Alps('doUpdateBaseInfo')]
     #[JsonSchema(schema: 'post-admin-base-info.json', params: 'post-admin-base-info.param.json')]
-    #[Link(rel: 'goTop', href: 'page://self/admin')]
+    #[Link(rel: 'goTop', href: 'page://self/admin/index')]
     #[Link(rel: 'goPaymentList', href: 'page://self/admin/payment/payment-list')]
     #[CsrfToken]
     #[SameOrigin]
