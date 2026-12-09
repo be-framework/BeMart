@@ -128,7 +128,7 @@ class TradeLaw extends ResourceObject
      */
     #[Alps('doUpdateTradeLaw')]
     #[JsonSchema(schema: 'post-admin-trade-law.json', params: 'post-admin-trade-law.param.json')]
-    #[Link(rel: 'goTop', href: 'page://self/admin')]
+    #[Link(rel: 'goTop', href: 'page://self/admin/index')]
     #[Link(rel: 'goContentCss', href: 'page://self/admin/content/css')]
     #[CsrfToken]
     #[SameOrigin]

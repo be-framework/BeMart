@@ -55,7 +55,7 @@ class CategoryList extends ResourceObject
     #[Alps('goCategoryList')]
     #[JsonSchema(schema: 'get-admin-category-category-list.json')]
     #[Link(rel: 'doCreateCategory', href: 'page://self/admin/category/category-list', method: 'post')]
-    #[Link(rel: 'goCategory', href: 'page://self/admin/category/category', method: 'get')]
+    #[Link(rel: 'goCategory', href: 'page://self/admin/category/category{?categoryId}', method: 'get')]
     #[Link(rel: 'doUpdateCategory', href: 'page://self/admin/category/category', method: 'put')]
     #[Link(rel: 'doDeleteCategory', href: 'page://self/admin/category/category', method: 'delete')]
     #[Link(rel: 'doImportCategoryCsv', href: 'page://self/admin/category/csv', method: 'post')]

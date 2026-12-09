@@ -108,7 +108,7 @@ class CsvConfig extends ResourceObject
      */
     #[Alps('doUpdateCsv')]
     #[JsonSchema(schema: 'post-admin-csv-config.json', params: 'post-admin-csv-config.param.json')]
-    #[Link(rel: 'goTop', href: 'page://self/admin')]
+    #[Link(rel: 'goTop', href: 'page://self/admin/index')]
     #[Link(rel: 'goExportProduct', href: 'page://self/admin/product-csv', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]

@@ -50,7 +50,7 @@ class TrackingNumber extends ResourceObject
      */
     #[Alps('doUpdateTrackingNumber')]
     #[JsonSchema(schema: 'put-admin-order-tracking-number.json', params: 'put-admin-order-tracking-number.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]

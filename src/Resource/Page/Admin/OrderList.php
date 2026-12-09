@@ -58,7 +58,7 @@ class OrderList extends ResourceObject
      */
     #[Alps('goOrderList')]
     #[JsonSchema(schema: 'get-admin-order-list.json', params: 'get-admin-order-list.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order', method: 'get')]
+    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderEdit', href: 'page://self/admin/order/edit{?orderNo}', method: 'get')]
     #[Link(rel: 'goExportCustomer', href: 'page://self/admin/customer-csv')]
     #[Link(rel: 'goExportOrder', href: 'page://self/admin/order/export-order')]

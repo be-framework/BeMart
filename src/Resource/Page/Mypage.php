@@ -46,7 +46,7 @@ class Mypage extends ResourceObject
     #[Alps('goMypage')]
     #[JsonSchema(schema: 'get-mypage.json', params: 'get-mypage.param.json')]
     #[Link(rel: 'goOrderHistory', href: 'page://self/mypage/order-history')]
-    #[Link(rel: 'goMypageHistory', href: 'page://self/mypage/history')]
+    #[Link(rel: 'goMypageHistory', href: 'page://self/mypage/history{?orderNo}')]
     #[Link(rel: 'goMypageChange', href: 'page://self/mypage/change')]
     #[Link(rel: 'goCustomerAddressList', href: 'page://self/mypage/address-list')]
     #[Link(rel: 'goFavoriteList', href: 'page://self/mypage/favorite-list')]

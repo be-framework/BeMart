@@ -82,7 +82,7 @@ class Category extends ResourceObject
      */
     #[Alps('doUpdateCategory')]
     #[JsonSchema(schema: 'put-admin-category-category.json', params: 'put-admin-category-category.param.json')]
-    #[Link(rel: 'goCategory', href: 'page://self/admin/category/category')]
+    #[Link(rel: 'goCategory', href: 'page://self/admin/category/category{?categoryId}')]
     #[CsrfToken]
     #[SameOrigin]
     #[Purge(uri: 'app://self/product-master')]
