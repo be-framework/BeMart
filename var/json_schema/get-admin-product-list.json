@@ -205,8 +205,8 @@
             "minLength": 1,
             "maxLength": 255,
             "title": "ファイル名",
-            "description": "商品画像のファイル名 Fake観察文字長 12〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig', 'sample-a.jpg', 'sample-b.jpg'。",
-            "example": "Mail/order.twig"
+            "description": "商品画像のファイル名 Fake観察文字長 12〜12; 観察値 'sample-a.jpg', 'sample-b.jpg'。",
+            "example": "sample-a.jpg"
           }
         },
         "additionalProperties": false,
