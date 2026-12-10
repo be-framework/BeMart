@@ -6,6 +6,10 @@ title: "会員一覧から規格 CSV へ進む"
 
 # 会員一覧から規格 CSV へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/customer\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/CustomerList.php#L67)<br>

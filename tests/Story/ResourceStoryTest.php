@@ -14,11 +14,16 @@ use MyVendor\BeMart\Module\TestModule;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
+use function array_key_exists;
+use function dirname;
+use function is_string;
+use function sprintf;
+use function var_export;
+
 /**
- * Follows each story in-process and compares its semantic log tree with tests/Story/golden.
+ * In-process story test against the golden files
  *
- * On mismatch or missing golden, the actual tree is saved under var/tmp/story-received/; review it and promote with
- * `composer story:accept`.
+ * @see https://bearsunday.github.io/manuals/1.0/en/test.html#story-test
  */
 class ResourceStoryTest extends AbstractStoryTest
 {
@@ -34,109 +39,63 @@ class ResourceStoryTest extends AbstractStoryTest
         );
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'followable')]
+    #[Override]
+    protected function setUp(): void
+    {
+        $role = $this->providedData()['notes']['role'] ?? null;
+        if ($role === null) {
+            return;
+        }
+
+        if (! is_string($role) || ! array_key_exists($role, StoryModule::CUSTOMER_OF_ROLE)) {
+            self::fail(sprintf('Unknown role %s; use a role of StoryModule::CUSTOMER_OF_ROLE', var_export($role, true)));
+        }
+
+        $this->customerId = StoryModule::CUSTOMER_OF_ROLE[$role];
+    }
+
+    /** @param array<string, mixed> $body */
+    #[DataProviderExternal(Stories::class, 'forGuests')]
+    #[DataProviderExternal(Stories::class, 'forAdmins')]
+    #[DataProviderExternal(Stories::class, 'forAdminOrders')]
+    #[DataProviderExternal(Stories::class, 'forMembers')]
+    #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollows(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'forAdminOrders')]
-    public function testFollowsAdminOrders(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        string|array $flow = [],
-        string $alps = '',
-    ): void {
-        unset($flow, $alps);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'forMembers')]
-    public function testFollowsAsMember(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        string|array $flow = [],
-        string $alps = '',
-    ): void {
-        unset($flow, $alps);
-        $this->signIn(StoryModule::MEMBER_ID);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'forBuyers')]
-    public function testFollowsAsBuyer(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        string|array $flow = [],
-        string $alps = '',
-    ): void {
-        unset($flow, $alps);
-        $this->signIn(StoryModule::BUYER_ID);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /**
-     * @param class-string<\Throwable> $exception
-     * @param string|list<string>      $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'unfollowable')]
+    /** @param class-string<\Throwable> $exception */
+    #[DataProviderExternal(Stories::class, 'unfollowable')]
     public function testRefuses(
         string $uri,
         string $exception,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->expectException($exception);
 
         $this->resource()->get($uri);
     }
 
-    /**
-     * @param array<string, string> $query
-     * @param string|list<string>   $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'uploads')]
+    /** @param array<string, string> $query */
+    #[DataProviderExternal(Stories::class, 'uploads')]
     public function testUploads(
         string $uri,
         array $query,
         string $file,
         int $code,
         string $path,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
-        $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile($file)]);
+        unset($meta);
+        $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile(dirname(__DIR__, 2) . '/' . $file)]);
         $this->assertEnd($ro, $code, $path);
         $this->assertIsArray($ro->body);
     }

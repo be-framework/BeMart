@@ -10,11 +10,10 @@ link_request get 'page://self/login#link=self:doRequestPasswordReset,self:goLogi
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/forgot-password?email=alice%40example.com&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/forgot-password?email=alice%40example.com'
 │   ├── uri: page://self/forgot-password
 │   ├── method: POST
 │   ├── params.email: alice@example.com
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming RequestPasswordResetInput
 │   │   ├── email: alice@example.com

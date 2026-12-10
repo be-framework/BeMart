@@ -45,12 +45,11 @@ link_request get 'page://self/admin/member-list#link=self:doUpdateMember'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/member?loginId=shop-owner&name=Story+Owner&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/member?loginId=shop-owner&name=Story+Owner'
 │   ├── uri: page://self/admin/member
 │   ├── method: PUT
 │   ├── params.loginId: shop-owner
 │   ├── params.name: Story Owner
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateMemberInput
 │   │   ├── loginId: shop-owner

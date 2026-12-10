@@ -81,11 +81,10 @@ link_request get 'page://self/admin/product-list#link=self:doBulkUpdateProductSt
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/product-bulk-status?productStatus=2&csrfToken=%5BFILTERED%5D&productCodes%5B0%5D=admin-active-001&productCodes%5B1%5D=admin-withdrawn-001'
+├── resource_request post 'page://self/admin/product-bulk-status?productStatus=2&productCodes%5B0%5D=admin-active-001&productCodes%5B1%5D=admin-withdrawn-001'
 │   ├── uri: page://self/admin/product-bulk-status
 │   ├── method: POST
 │   ├── params.productStatus: 2
-│   ├── params.csrfToken: [FILTERED]
 │   ├── params.productCodes[0]: admin-active-001
 │   ├── params.productCodes[1]: admin-withdrawn-001
 │   ├── replayable: true

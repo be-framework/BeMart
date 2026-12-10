@@ -10,12 +10,11 @@ link_request get 'page://self/admin/login#link=self:doAdminLogin,self:doVerifyTw
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/login?loginId=test-admin&password=%5BFILTERED%5D&csrfToken=%5BFILTERED%5D' [not replayable]
+├── resource_request post 'page://self/admin/login?loginId=test-admin&password=%5BFILTERED%5D' [not replayable]
 │   ├── uri: page://self/admin/login
 │   ├── method: POST
 │   ├── params.loginId: test-admin
 │   ├── params.password: [FILTERED]
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: false
 │   ├── becoming AdminLoginInput
 │   │   ├── loginId: test-admin
@@ -43,11 +42,10 @@ link_request get 'page://self/admin/login#link=self:doAdminLogin,self:doVerifyTw
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/two-factor-auth?deviceToken=%5BFILTERED%5D&csrfToken=%5BFILTERED%5D' [not replayable]
+├── resource_request post 'page://self/admin/two-factor-auth?deviceToken=%5BFILTERED%5D' [not replayable]
 │   ├── uri: page://self/admin/two-factor-auth
 │   ├── method: POST
 │   ├── params.deviceToken: [FILTERED]
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: false
 │   ├── becoming VerifyTwoFactorAuthInput
 │   │   ├── loginId: test-admin

@@ -43,12 +43,11 @@ link_request get 'page://self/admin/layout/layout-list#link=self:goLayout,self:d
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/layout/layout?layoutId=lo-pc-default&name=Story+Layout&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/layout/layout?layoutId=lo-pc-default&name=Story+Layout'
 │   ├── uri: page://self/admin/layout/layout
 │   ├── method: PUT
 │   ├── params.layoutId: lo-pc-default
 │   ├── params.name: Story Layout
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateLayoutInput
 │   │   ├── layoutId: lo-pc-default

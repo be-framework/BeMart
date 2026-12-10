@@ -6,6 +6,10 @@ title: "特定商取引法から CSS の画面と JS の画面へ進む"
 
 # 特定商取引法から CSS の画面と JS の画面へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/trade\-law](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/TradeLaw.php#L61)<br>

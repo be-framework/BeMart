@@ -6,6 +6,10 @@ title: "帳票 PDF から受注一覧に戻る"
 
 # 帳票 PDF から受注一覧に戻る
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/order/order\-pdf](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/OrderPdf.php#L50)<br>

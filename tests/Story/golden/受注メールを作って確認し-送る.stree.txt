@@ -63,11 +63,10 @@ link_request get 'page://self/admin/order#link=self:goOrderMail,self:goOrderMail
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/send-mail?orderNo=past0000000000000000000000000001&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/order/send-mail?orderNo=past0000000000000000000000000001'
 │   ├── uri: page://self/admin/order/send-mail
 │   ├── method: POST
 │   ├── params.orderNo: past0000000000000000000000000001
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminSendOrderMailInput
 │   │   ├── orderNo: past0000000000000000000000000001

@@ -10,11 +10,10 @@ link_request get 'page://self/admin/master-data#link=self:doSelectMasterData,sel
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/master-data?masterType=tag&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/master-data?masterType=tag'
 │   ├── uri: page://self/admin/master-data
 │   ├── method: PUT
 │   ├── params.masterType: tag
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming SelectMasterDataInput
 │   │   ├── masterType: tag
@@ -32,11 +31,10 @@ link_request get 'page://self/admin/master-data#link=self:doSelectMasterData,sel
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/master-data-edit?masterType=tag&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/master-data-edit?masterType=tag'
 │   ├── uri: page://self/admin/master-data-edit
 │   ├── method: PUT
 │   ├── params.masterType: tag
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateMasterDataInput
 │   │   ├── masterType: tag

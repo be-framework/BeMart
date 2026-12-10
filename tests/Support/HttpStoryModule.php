@@ -16,10 +16,7 @@ use MyVendor\BeMart\Be\Reason\Service\CustomerSession;
 use Override;
 use Ray\Di\AbstractModule;
 
-/**
- * Gives the Fake HAL app under `php -S` the bindings of the in-process stories: the FakeQuery fixtures in place of the
- * session-backed storages HtmlFakeCartModule binds, and the given customer (a guest when null).
- */
+/** Story bindings for the Fake HAL app under `php -S` */
 final class HttpStoryModule extends AbstractModule
 {
     /** @param non-empty-string|null $customerId */

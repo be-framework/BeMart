@@ -18,7 +18,7 @@ link_request get 'page://self/index#link=self:goContactForm,self:doSubmitContact
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/contact?contactEmail=not-an-email&mode=contact&contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactContents=A+story+asks+a+question.&csrfToken=%5BFILTERED%5D' : Failed
+├── resource_request post 'page://self/contact?contactEmail=not-an-email&mode=contact&contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactContents=A+story+asks+a+question.' : Failed
 │   ├── uri: page://self/contact
 │   ├── method: POST
 │   ├── params.contactEmail: not-an-email
@@ -26,7 +26,6 @@ link_request get 'page://self/index#link=self:goContactForm,self:doSubmitContact
 │   ├── params.contactName01: 山田
 │   ├── params.contactName02: 太郎
 │   ├── params.contactContents: A story asks a question.
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming SubmitContactInput : Failed
 │   │   ├── contactName01: 山田

@@ -58,11 +58,10 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/mypage/reorder?orderNo=past0000000000000000000000000001&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/mypage/reorder?orderNo=past0000000000000000000000000001'
 │   ├── uri: page://self/mypage/reorder
 │   ├── method: POST
 │   ├── params.orderNo: past0000000000000000000000000001
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ReorderInput
 │   │   ├── orderNo: past0000000000000000000000000001

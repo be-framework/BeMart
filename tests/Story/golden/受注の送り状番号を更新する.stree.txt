@@ -45,12 +45,11 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order/tracking-number?orderNo=past0000000000000000000000000001&trackingNumber=TRK0001&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/order/tracking-number?orderNo=past0000000000000000000000000001&trackingNumber=TRK0001'
 │   ├── uri: page://self/admin/order/tracking-number
 │   ├── method: PUT
 │   ├── params.orderNo: past0000000000000000000000000001
 │   ├── params.trackingNumber: TRK0001
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateTrackingNumberInput
 │   │   ├── orderNo: past0000000000000000000000000001

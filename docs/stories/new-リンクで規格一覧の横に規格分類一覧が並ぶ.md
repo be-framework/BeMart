@@ -6,6 +6,10 @@ title: "new リンクで規格一覧の横に規格分類一覧が並ぶ"
 
 # new リンクで規格一覧の横に規格分類一覧が並ぶ
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-define-variations`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title)

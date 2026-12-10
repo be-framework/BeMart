@@ -25,11 +25,10 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/class-name/class-name-list?classNameLabel=Story+Class&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/class-name/class-name-list?classNameLabel=Story+Class'
 │   ├── uri: page://self/admin/class-name/class-name-list
 │   ├── method: POST
 │   ├── params.classNameLabel: Story Class
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming CreateClassNameInput
 │   │   ├── classNameLabel: Story Class
@@ -180,13 +179,12 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doCreat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/product/product-class?productCode=admin-active-001&price02=1000&stock=5&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/product/product-class?productCode=admin-active-001&price02=1000&stock=5'
 │   ├── uri: page://self/admin/product/product-class
 │   ├── method: POST
 │   ├── params.productCode: admin-active-001
 │   ├── params.price02: 1000
 │   ├── params.stock: 5
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── resource_request post 'app://self/product?productCode=admin-active-001&price02=1000&stock=5&stockUnlimited=0&deliveryFee=0'
 │   │   ├── uri: app://self/product

@@ -17,14 +17,13 @@ link_request get 'page://self/index#link=self:goContactForm,self:doSubmitContact
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/contact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=yamada%40example.com&contactContents=A+story+asks+a+question.&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/contact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=yamada%40example.com&contactContents=A+story+asks+a+question.'
 │   ├── uri: page://self/contact
 │   ├── method: POST
 │   ├── params.contactName01: 山田
 │   ├── params.contactName02: 太郎
 │   ├── params.contactEmail: yamada@example.com
 │   ├── params.contactContents: A story asks a question.
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming SubmitContactInput
 │   │   ├── contactName01: 山田

@@ -18,16 +18,21 @@ use MyVendor\BeMart\Be\Reason\Service\InquiryTicketIssuerInterface;
 use MyVendor\BeMart\Be\Reason\Service\OrderNoIssuerInterface;
 use Override;
 use Ray\Di\AbstractModule;
-use Ray\Di\Scope;
 
-/**
- * BeMart-specific story bindings: signed-in identities and deterministic fakes so runs reproduce their golden snapshots.
- */
+/** Story bindings */
 final class StoryModule extends AbstractModule
 {
     public const string ADMIN_ID = 'ad000000000000000000000000000001';
     public const string MEMBER_ID = '0123456789abcdef0123456789abcdef';
     public const string BUYER_ID = 'customer-001';
+
+    /** @var array<non-empty-string, non-empty-string|null> */
+    public const array CUSTOMER_OF_ROLE = [
+        'ログインしていない客' => null,
+        '管理者' => null,
+        'ログインした会員' => self::MEMBER_ID,
+        '注文したことのある会員' => self::BUYER_ID,
+    ];
 
     public function __construct(
         AbstractModule $module,
@@ -44,8 +49,8 @@ final class StoryModule extends AbstractModule
         $this->bind(CustomerSession::class)->toInstance(new FakeSession($this->customerId));
         $this->bind(AdminSession::class)->toInstance(new FakeAdminSession(self::ADMIN_ID));
         // Fixed time and numbering, so a run reproduces its golden
-        $this->bind(ClockInterface::class)->to(FakeClock::class)->in(Scope::SINGLETON);
-        $this->bind(OrderNoIssuerInterface::class)->to(FakeOrderNoIssuer::class)->in(Scope::SINGLETON);
-        $this->bind(InquiryTicketIssuerInterface::class)->to(FakeInquiryTicketIssuer::class)->in(Scope::SINGLETON);
+        $this->bind(ClockInterface::class)->to(FakeClock::class);
+        $this->bind(OrderNoIssuerInterface::class)->to(FakeOrderNoIssuer::class);
+        $this->bind(InquiryTicketIssuerInterface::class)->to(FakeInquiryTicketIssuer::class);
     }
 }

@@ -21,11 +21,10 @@ link_request get 'page://self/product#link=self:doAddFavorite'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/mypage/favorite?productCode=sample-001&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/mypage/favorite?productCode=sample-001'
 │   ├── uri: page://self/mypage/favorite
 │   ├── method: POST
 │   ├── params.productCode: sample-001
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AddFavoriteInput
 │   │   ├── productCode: sample-001

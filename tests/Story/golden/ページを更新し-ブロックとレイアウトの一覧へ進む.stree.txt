@@ -34,12 +34,11 @@ link_request get 'page://self/admin/page/page-list#link=self:doUpdatePage,self:g
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/page/page?pageId=pg-company&pageName=Story+Page&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/page/page?pageId=pg-company&pageName=Story+Page'
 │   ├── uri: page://self/admin/page/page
 │   ├── method: PUT
 │   ├── params.pageId: pg-company
 │   ├── params.pageName: Story Page
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdatePageInput
 │   │   ├── pageId: pg-company

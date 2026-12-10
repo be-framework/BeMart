@@ -11,11 +11,7 @@ use MyVendor\BeMart\Tests\Support\Hypermedia\WorkflowDbSession;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
-/**
- * Follows the stories that read back what they wrote, on the SQL context inside a rolled-back transaction.
- *
- * Needs the MySQL that tests/Hypermedia uses; the tree is not compared, as the ids the database assigns change per run.
- */
+/** Story test on the SQL context */
 final class PersistedStoryTest extends AbstractStoryTest
 {
     private WorkflowDbSession|null $db = null;
@@ -41,20 +37,16 @@ final class PersistedStoryTest extends AbstractStoryTest
         return $this->db->resource();
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
-    #[DataProviderExternal(LinkStories::class, 'persisted')]
+    /** @param array<string, mixed> $body */
+    #[DataProviderExternal(Stories::class, 'persisted')]
     public function testFollows(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 }

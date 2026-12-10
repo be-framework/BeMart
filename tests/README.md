@@ -39,7 +39,7 @@ suite.
 ## Workflow postconditions
 
 A workflow test covers one feature area (`feature-*`) against the database;
-user stories (`flow-*`) are rows in `tests/Story/LinkStories.php`.
+user stories (`flow-*`) are rows in `tests/Story/Stories.php`.
 
 A workflow test is not just "no exception while clicking through".
 It should prove the semantic postcondition of the workflow whenever that

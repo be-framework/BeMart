@@ -9,10 +9,9 @@ link_request get 'page://self/admin/index#link=self:doAdminLogout'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/logout?csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/logout'
 │   ├── uri: page://self/admin/logout
 │   ├── method: POST
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminLogoutInput
 │   │   ├── being_final AdminLoggedOut inject=[session]

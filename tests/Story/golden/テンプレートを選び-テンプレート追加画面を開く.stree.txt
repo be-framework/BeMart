@@ -27,11 +27,10 @@ link_request get 'page://self/admin/template/template-list#link=self:doSelectTem
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/template/template-list?templateId=tp-default-sp&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/template/template-list?templateId=tp-default-sp'
 │   ├── uri: page://self/admin/template/template-list
 │   ├── method: PUT
 │   ├── params.templateId: tp-default-sp
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming SelectTemplateInput
 │   │   ├── templateId: tp-default-sp

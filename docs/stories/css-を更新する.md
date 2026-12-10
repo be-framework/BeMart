@@ -6,6 +6,10 @@ title: "CSS を更新する"
 
 # CSS を更新する
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/content/css](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Content/Css.php#L53)<br>
@@ -14,10 +18,10 @@ title: "CSS を更新する"
 **Story URI**
 
 ```text
-page://self/admin/content/css#link=self:doUpdateContentCss?css=body%20%7B%20color%3A%20red%3B%20%7D&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/content/css#link=self:doUpdateContentCss?css=body+%7B+color%3A+red%3B+%7D
 ```
 
-<details open markdown="1"><summary>Semantic Log (39 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (38 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/content/css#link=self:doUpdateContentCss'
@@ -31,11 +35,10 @@ link_request get 'page://self/admin/content/css#link=self:doUpdateContentCss'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/css?css=body+%7B+color%3A+red%3B+%7D&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/content/css?css=body+%7B+color%3A+red%3B+%7D'
 │   ├── uri: page://self/admin/content/css
 │   ├── method: PUT
 │   ├── params.css: body { color: red; }
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateContentCssInput
 │   │   ├── css: body { color: red; }

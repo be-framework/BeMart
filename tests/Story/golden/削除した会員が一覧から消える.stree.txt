@@ -45,11 +45,10 @@ link_request get 'page://self/admin/customer-list#link=self:doDeleteCustomer'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/delete-customer?customerId=0123456789abcdef0123456789abcdef&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/delete-customer?customerId=0123456789abcdef0123456789abcdef'
 │   ├── uri: page://self/admin/delete-customer
 │   ├── method: POST
 │   ├── params.customerId: 0123456789abcdef0123456789abcdef
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminDeleteCustomerInput
 │   │   ├── customerId: 0123456789abcdef0123456789abcdef

@@ -22,13 +22,12 @@ link_request get 'page://self/admin/block/block#link=self:doUpdateBlock'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/block/block?blockId=bk-user&blockName=Story+Block&blockFileName=story_block&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/block/block?blockId=bk-user&blockName=Story+Block&blockFileName=story_block'
 │   ├── uri: page://self/admin/block/block
 │   ├── method: PUT
 │   ├── params.blockId: bk-user
 │   ├── params.blockName: Story Block
 │   ├── params.blockFileName: story_block
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateBlockInput
 │   │   ├── blockId: bk-user

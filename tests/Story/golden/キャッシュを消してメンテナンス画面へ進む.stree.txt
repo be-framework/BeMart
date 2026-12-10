@@ -10,10 +10,9 @@ link_request get 'page://self/admin/content/cache#link=self:doClearCache,self:go
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/cache?csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/content/cache'
 │   ├── uri: page://self/admin/content/cache
 │   ├── method: PUT
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ClearCacheInput
 │   │   ├── being_final CacheCleared inject=[adminSession, cacheClearer]

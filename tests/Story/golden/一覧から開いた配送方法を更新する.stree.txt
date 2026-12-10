@@ -46,13 +46,12 @@ link_request get 'page://self/admin/delivery/delivery-list#link=self:goDelivery,
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/delivery/delivery?deliveryId=del-yamato&deliveryName=Story+Delivery&visible=1&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/delivery/delivery?deliveryId=del-yamato&deliveryName=Story+Delivery&visible=1'
 │   ├── uri: page://self/admin/delivery/delivery
 │   ├── method: PUT
 │   ├── params.deliveryId: del-yamato
 │   ├── params.deliveryName: Story Delivery
 │   ├── params.visible: 1
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateDeliveryInput
 │   │   ├── deliveryId: del-yamato

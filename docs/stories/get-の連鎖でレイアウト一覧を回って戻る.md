@@ -6,6 +6,10 @@ title: "GET の連鎖でレイアウト一覧を回って戻る"
 
 # GET の連鎖でレイアウト一覧を回って戻る
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-publish-page`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title)

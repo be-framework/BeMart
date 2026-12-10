@@ -12,11 +12,10 @@ link_request get 'page://self/admin/two-factor-auth-set#link=self:doSetTwoFactor
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/two-factor-auth-set?deviceToken=%5BFILTERED%5D&csrfToken=%5BFILTERED%5D' [not replayable]
+├── resource_request put 'page://self/admin/two-factor-auth-set?deviceToken=%5BFILTERED%5D' [not replayable]
 │   ├── uri: page://self/admin/two-factor-auth-set
 │   ├── method: PUT
 │   ├── params.deviceToken: [FILTERED]
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: false
 │   ├── becoming SetTwoFactorAuthInput
 │   │   ├── loginId: test-admin
@@ -77,10 +76,9 @@ link_request get 'page://self/admin/two-factor-auth-set#link=self:doSetTwoFactor
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/security?csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/security'
 │   ├── uri: page://self/admin/security
 │   ├── method: PUT
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateSecurityInput
 │   │   ├── adminAllowHosts: 

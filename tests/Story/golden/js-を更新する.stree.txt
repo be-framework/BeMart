@@ -9,11 +9,10 @@ link_request get 'page://self/admin/content/js#link=self:doUpdateContentJs'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/js?js=console.log%281%29%3B&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/content/js?js=console.log%281%29%3B'
 │   ├── uri: page://self/admin/content/js
 │   ├── method: PUT
 │   ├── params.js: console.log(1);
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateContentJsInput
 │   │   ├── js: console.log(1);

@@ -23,11 +23,10 @@ link_request get 'page://self/admin/delivery/delivery-list#link=self:doDeleteDel
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/delivery/delivery?deliveryId=del-yamato&csrfToken=%5BFILTERED%5D'
+├── resource_request delete 'page://self/admin/delivery/delivery?deliveryId=del-yamato'
 │   ├── uri: page://self/admin/delivery/delivery
 │   ├── method: DELETE
 │   ├── params.deliveryId: del-yamato
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming DeleteDeliveryInput
 │   │   ├── deliveryId: del-yamato

@@ -30,12 +30,11 @@ link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddr
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/mypage/address?addressId=addr00000000000000000000000000a1&addr01=%E6%B8%AF%E5%8C%BA&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/mypage/address?addressId=addr00000000000000000000000000a1&addr01=%E6%B8%AF%E5%8C%BA'
 │   ├── uri: page://self/mypage/address
 │   ├── method: PUT
 │   ├── params.addressId: addr00000000000000000000000000a1
 │   ├── params.addr01: 港区
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateCustomerAddressInput
 │   │   ├── addressId: addr00000000000000000000000000a1
@@ -87,11 +86,10 @@ link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddr
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/mypage/address?addressId=addr00000000000000000000000000a1&csrfToken=%5BFILTERED%5D'
+├── resource_request delete 'page://self/mypage/address?addressId=addr00000000000000000000000000a1'
 │   ├── uri: page://self/mypage/address
 │   ├── method: DELETE
 │   ├── params.addressId: addr00000000000000000000000000a1
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming DeleteCustomerAddressInput
 │   │   ├── addressId: addr00000000000000000000000000a1

@@ -96,11 +96,10 @@ link_request get 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShip
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/shopping/shipping?shippingAddressId=addr00000000000000000000000000a1&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/shopping/shipping?shippingAddressId=addr00000000000000000000000000a1'
 │   ├── uri: page://self/shopping/shipping
 │   ├── method: POST
 │   ├── params.shippingAddressId: addr00000000000000000000000000a1
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   └── close resource_response
 │       ├── code: 303
