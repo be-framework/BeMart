@@ -39,20 +39,8 @@ class ResourceStoryTest extends AbstractStoryTest
     /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forGuests')]
     #[DataProviderExternal(Stories::class, 'forAdmins')]
-    public function testFollows(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        mixed ...$meta,
-    ): void {
-        unset($meta);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forAdminOrders')]
-    public function testFollowsAdminOrders(
+    public function testFollows(
         string $uri,
         int $code,
         string $path,
