@@ -17,9 +17,9 @@ use function http_build_query;
  *
  * @see https://bearsunday.github.io/manuals/1.0/en/test.html#story-test
  *
- * @psalm-type Story = array{uri: string, code: int, path: string, body: array<string, mixed>, flow?: string|list<string>, notes?: array<string, string>, alps?: string}
- * @psalm-type Refusal = array{uri: string, exception: class-string<Throwable>, flow?: string|list<string>, alps?: string}
- * @psalm-type Upload = array{uri: string, query: array<string, string>, file: string, code: int, path: string, flow: string|list<string>, alps?: string}
+ * @psalm-type Story = array{uri: string, code: int, path: string, body: array<string, mixed>, flow?: string|list<string>, notes?: array<string, string>}
+ * @psalm-type Refusal = array{uri: string, exception: class-string<Throwable>, flow?: string|list<string>}
+ * @psalm-type Upload = array{uri: string, query: array<string, string>, file: string, code: int, path: string, flow: string|list<string>}
  */
 final class Stories
 {
