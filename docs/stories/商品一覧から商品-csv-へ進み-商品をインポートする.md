@@ -25,7 +25,7 @@ title: "商品一覧から商品 CSV へ進み、商品をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A
+page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory+CSV+Product%2C1200%0D%0A
 ```
 
 <details open markdown="1"><summary>Semantic Log (234 lines)</summary>

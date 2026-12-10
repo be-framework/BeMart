@@ -18,7 +18,7 @@ title: "CSS を更新する"
 **Story URI**
 
 ```text
-page://self/admin/content/css#link=self:doUpdateContentCss?css=body%20%7B%20color%3A%20red%3B%20%7D
+page://self/admin/content/css#link=self:doUpdateContentCss?css=body+%7B+color%3A+red%3B+%7D
 ```
 
 <details open markdown="1"><summary>Semantic Log (38 lines)</summary>
