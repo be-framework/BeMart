@@ -23,11 +23,7 @@ final class HttpStoryTest extends ResourceStoryTest
     #[Override]
     protected function newResource(): ResourceInterface
     {
-        $headers = ['Sec-Fetch-Site' => 'same-origin'];
-        if ($this->customerId !== null) {
-            $headers['X-BeMart-Test-Customer-Id'] = $this->customerId;
-        }
-
+        $headers = $this->customerId === null ? [] : ['X-BeMart-Test-Customer-Id' => $this->customerId];
         $http = dirname(__DIR__) . '/Http';
 
         return HttpResource::create($http . '/story-json-index.php', $this->storyLog($http . '/log/http'), $headers);
@@ -43,7 +39,7 @@ final class HttpStoryTest extends ResourceStoryTest
     ): void {
         if ($exception === ParameterException::class) {
             unset($meta);
-            // The server answers a request it cannot invoke with 400 instead of throwing to the client
+            // The server answers a request it cannot invoke with 400
             $this->assertSame(Code::BAD_REQUEST, $this->resource()->get($uri)->code);
 
             return;
@@ -52,7 +48,7 @@ final class HttpStoryTest extends ResourceStoryTest
         parent::testRefuses($uri, $exception, ...$meta);
     }
 
-    /** No guest row ends differently signed in as the buyer; the order history opens to a signed-in customer only */
+    /** Without the customer header the server sees a guest */
     public function testRunsAsGuestUnlessSignedIn(): void
     {
         $this->assertSame(Code::UNAUTHORIZED, $this->resource()->get('page://self/mypage/order-history')->code);
