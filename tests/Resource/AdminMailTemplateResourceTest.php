@@ -65,8 +65,8 @@ final class AdminMailTemplateResourceTest extends TestCase
         $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertSame('【更新】ご注文ありがとうございます', $ro->body['mailSubject']);
         $this->assertTrue($ro->body['changed']);
-        // fileName and mailTemplateName are preserved from the seed.
-        $this->assertSame('Mail/order.twig', $ro->body['fileName']);
+        // mailTemplateFileName and mailTemplateName are preserved from the seed.
+        $this->assertSame('Mail/order.twig', $ro->body['mailTemplateFileName']);
         $this->assertSame('注文完了メール', $ro->body['mailTemplateName']);
 
         // Persistence read-back belongs to the SQL suite. Fake context is
@@ -128,7 +128,7 @@ final class AdminMailTemplateResourceTest extends TestCase
         $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertSame('doDeleteMailTemplate', $ro->body['transitionId']);
         $this->assertSame(1, $ro->body['mailTemplateId']);
-        $this->assertSame('Mail/order.twig', $ro->body['fileName']);
+        $this->assertSame('Mail/order.twig', $ro->body['mailTemplateFileName']);
     }
 
     public function testOnDeleteUnknownTemplateReturns404(): void

@@ -29,7 +29,7 @@ use function count;
  */
 final readonly class MailTemplateListFetched
 {
-    /** @var list<array{mailTemplateId: int, mailTemplateName: string, fileName: string, mailSubject: string, isDeletable: bool}> */
+    /** @var list<array{mailTemplateId: int, mailTemplateName: string, mailTemplateFileName: string, mailSubject: string, isDeletable: bool}> */
     public array $mailTemplates;
 
     public int $count;
@@ -48,7 +48,7 @@ final readonly class MailTemplateListFetched
             static fn (MailTemplateEntity $t): array => [
                 'mailTemplateId' => $t->mailTemplateId,
                 'mailTemplateName' => $t->mailTemplateName,
-                'fileName' => $t->fileName,
+                'mailTemplateFileName' => $t->mailTemplateFileName,
                 'mailSubject' => $t->subject,
                 'isDeletable' => $t->deletable === 1,
             ],

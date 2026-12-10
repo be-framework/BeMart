@@ -61,7 +61,7 @@ final class HttpSqlAdminMailTemplateFormTest extends TestCase
         $templateName = 'HTTP Mail Template ' . bin2hex(random_bytes(4));
         $created = $this->form('POST', '/admin/mail-template/create', [
             'mailTemplateName' => $templateName,
-            'fileName' => 'Mail/http-' . bin2hex(random_bytes(4)) . '.twig',
+            'mailTemplateFileName' => 'Mail/http-' . bin2hex(random_bytes(4)) . '.twig',
             'mailSubject' => 'Initial HTTP subject',
             'csrfToken' => $this->csrfToken($list['body']),
         ]);

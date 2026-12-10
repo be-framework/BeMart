@@ -2,7 +2,7 @@
 {#
   DATA CONTRACT (src/Resource/Page/Admin/MailTemplate.php onGet):
     form            AdminMailTemplateForm — pre-filled renderer (HTML context only)
-    mailTemplates   list<{mailTemplateId, mailTemplateName, fileName, mailSubject, isDeletable}>
+    mailTemplates   list<{mailTemplateId, mailTemplateName, mailTemplateFileName, mailSubject, isDeletable}>
     id              int|null  — currently selected mailTemplateId (null = no selection)
     Mail            {id, file_name, isDeletable}  — selected template meta
     count           int       — total template count
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <form method="post" action="/admin/mail-template/create" rel="doCreateMailTemplate">
         {{ csrf_field() }}
         <input type="text" name="mailTemplateName" placeholder="テンプレート名" aria-label="テンプレート名" required>
-        <input type="text" name="fileName" placeholder="ファイル名" aria-label="ファイル名" required>
+        <input type="text" name="mailTemplateFileName" placeholder="ファイル名" aria-label="ファイル名" required>
         <input type="text" name="mailSubject" placeholder="件名" aria-label="件名" required>
         <button type="submit" class="idea-admin-action">作成</button>
       </form>
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
               >{{ tpl.mailTemplateName }}</a>
             </td>
             <td style="color:var(--idea-muted);font-size:.84rem;">{{ tpl.mailSubject }}</td>
-            <td style="font-family:ui-monospace,monospace;font-size:.78rem;color:var(--idea-muted);">{{ tpl.fileName }}</td>
+            <td style="font-family:ui-monospace,monospace;font-size:.78rem;color:var(--idea-muted);">{{ tpl.mailTemplateFileName }}</td>
             <td class="idea-admin-table__actions">
               {% if tpl.isDeletable ?? false %}
                 <span class="idea-admin-badge">削除可</span>

@@ -92,8 +92,8 @@ final class AdminMailTemplateResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::OK, $ro->code);
         $this->assertSame('【更新】ご注文ありがとうございます', $ro->body['mailSubject']);
         $this->assertTrue($ro->body['changed']);
-        // fileName and mailTemplateName are preserved from the seed row.
-        $this->assertSame('Mail/order.twig', $ro->body['fileName']);
+        // mailTemplateFileName and mailTemplateName are preserved from the seed row.
+        $this->assertSame('Mail/order.twig', $ro->body['mailTemplateFileName']);
         $this->assertSame('注文完了メール', $ro->body['mailTemplateName']);
     }
 

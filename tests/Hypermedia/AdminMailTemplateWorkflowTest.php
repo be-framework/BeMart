@@ -73,7 +73,7 @@ class AdminMailTemplateWorkflowTest extends AbstractWorkflowTest
     {
         $created = $this->resource->post($this->linkHref($response, 'doCreateMailTemplate'), [
             'mailTemplateName' => self::$mailTemplateName,
-            'fileName' => 'Mail/workflow-' . bin2hex(random_bytes(4)) . '.twig',
+            'mailTemplateFileName' => 'Mail/workflow-' . bin2hex(random_bytes(4)) . '.twig',
             'mailSubject' => 'Workflow mail template subject',
             'csrfToken' => self::CSRF_TOKEN,
         ]);

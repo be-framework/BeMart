@@ -15,7 +15,7 @@
       "minLength": 1,
       "maxLength": 255
     },
-    "fileName": {
+    "mailTemplateFileName": {
       "type": "string",
       "minLength": 1,
       "maxLength": 255
@@ -29,7 +29,7 @@
   "required": [
     "mailTemplateId",
     "mailTemplateName",
-    "fileName",
+    "mailTemplateFileName",
     "mailSubject"
   ],
   "additionalProperties": false

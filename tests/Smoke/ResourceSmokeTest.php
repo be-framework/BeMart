@@ -283,7 +283,7 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/admin/login?loginId=test-admin&password=local-dev-admin-password' => Code::SEE_OTHER,
             'POST page://self/admin/logout' => Code::SEE_OTHER,
             'POST page://self/admin/mail-template?mailTemplateId=1&mailSubject=Smoke%20subject' => Code::SEE_OTHER,
-            'POST page://self/admin/mail-template/create?mailTemplateName=Smoke%20Template&fileName=Mail%2Fsmoke_template.twig&mailSubject=Smoke%20mail%20subject' => Code::CREATED,
+            'POST page://self/admin/mail-template/create?mailTemplateName=Smoke%20Template&mailTemplateFileName=Mail%2Fsmoke_template.twig&mailSubject=Smoke%20mail%20subject' => Code::CREATED,
             'POST page://self/admin/member?loginId=fresh-admin&password=smoke-passphrase-2026&name=%E6%96%B0%E4%BA%BA%E7%AE%A1%E7%90%86%E8%80%85&authority=1' => Code::CREATED,
             'POST page://self/admin/news/news-list?newsTitle=Smoke%20News&publishDate=2026-01-01T00%3A00%3A00%2B09%3A00' => Code::CREATED,
             'POST page://self/admin/order-status?orderNo=past0000000000000000000000000001&orderStatus=3' => Code::OK,

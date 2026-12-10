@@ -91,7 +91,7 @@ final class AdminMailTemplateListResourceSqlTest extends AbstractResourceSqlTest
         foreach ($ro->body['mailTemplates'] as $row) {
             $this->assertArrayHasKey('mailTemplateId', $row);
             $this->assertArrayHasKey('mailTemplateName', $row);
-            $this->assertArrayHasKey('fileName', $row);
+            $this->assertArrayHasKey('mailTemplateFileName', $row);
             $this->assertArrayHasKey('mailSubject', $row);
         }
     }

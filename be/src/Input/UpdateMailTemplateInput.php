@@ -17,7 +17,7 @@ use MyVendor\BeMart\Be\Final\MailTemplateUpdated;
  *   - UnauthorizedAdminAccessException → 403 (no admin session)
  *   - MailTemplateNotFoundException    → 404 (unknown mailTemplateId)
  *
- * Only the subject is updatable. mailTemplateName and fileName are set
+ * Only the subject is updatable. mailTemplateName and mailTemplateFileName are set
  * by doCreateMailTemplate and kept by the storage update.
  *
  * 厳密移植 alignment: dtb_mail_template has NO body columns — EC-CUBE
@@ -25,7 +25,7 @@ use MyVendor\BeMart\Be\Final\MailTemplateUpdated;
  * mailHtmlBody inputs were BeMart-only fields and have been dropped.
  *
  * Mass-assignment safety: only mailTemplateId + subject are accepted.
- * The fileName / mailTemplateName columns are NOT reachable through
+ * The mailTemplateFileName / mailTemplateName columns are NOT reachable through
  * this transition.
  *
  * @link https://schema.org/UpdateAction

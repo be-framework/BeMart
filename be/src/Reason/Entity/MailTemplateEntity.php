@@ -29,7 +29,7 @@ final readonly class MailTemplateEntity implements \Ray\MediaQuery\ToScalarInter
     public function __construct(
         public int $mailTemplateId,
         public string $mailTemplateName,
-        public string $fileName,
+        public string $mailTemplateFileName,
         public string $subject,
         public int $deletable = 0,
     ) {

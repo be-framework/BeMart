@@ -87,7 +87,7 @@ class MailTemplate extends ResourceObject
             'mailTemplateId' => $selectedId === null ? '' : (string) $selectedId,
             'template' => $selectedId === null ? '' : (string) $selectedId,
             'name' => $selected['mailTemplateName'] ?? '',
-            'file_name' => $selected['fileName'] ?? '',
+            'file_name' => $selected['mailTemplateFileName'] ?? '',
             'mail_subject' => $selected['mailSubject'] ?? '',
             'tpl_data' => '',
             'html_tpl_data' => '',
@@ -99,7 +99,7 @@ class MailTemplate extends ResourceObject
             'id' => $selectedId,
             'Mail' => [
                 'id' => $selectedId,
-                'file_name' => $selected['fileName'] ?? '',
+                'file_name' => $selected['mailTemplateFileName'] ?? '',
                 'isDeletable' => (bool) ($selected['isDeletable'] ?? false),
             ],
             'mailTemplates' => $final->mailTemplates,
@@ -137,7 +137,7 @@ class MailTemplate extends ResourceObject
         $this->body = [
             'mailTemplateId' => $final->mailTemplateId,
             'mailTemplateName' => $final->mailTemplateName,
-            'fileName' => $final->fileName,
+            'mailTemplateFileName' => $final->mailTemplateFileName,
             'mailSubject' => $final->mailSubject,
             'changed' => $final->changed,
         ];
@@ -185,7 +185,7 @@ class MailTemplate extends ResourceObject
             'transitionId' => 'doDeleteMailTemplate',
             'mailTemplateId' => $template->mailTemplateId,
             'mailTemplateName' => $template->mailTemplateName,
-            'fileName' => $template->fileName,
+            'mailTemplateFileName' => $template->mailTemplateFileName,
             'message' => 'メールテンプレート削除Resourceへ到達しました。',
         ];
         ($this->mutationResponse)($this, Code::OK, '/admin/mail-template');
@@ -194,9 +194,9 @@ class MailTemplate extends ResourceObject
     }
 
     /**
-     * @param list<array{mailTemplateId: int, mailTemplateName: string, fileName: string, mailSubject: string, isDeletable?: bool}> $mailTemplates
+     * @param list<array{mailTemplateId: int, mailTemplateName: string, mailTemplateFileName: string, mailSubject: string, isDeletable?: bool}> $mailTemplates
      *
-     * @return array{mailTemplateId: int, mailTemplateName: string, fileName: string, mailSubject: string, isDeletable?: bool}|null
+     * @return array{mailTemplateId: int, mailTemplateName: string, mailTemplateFileName: string, mailSubject: string, isDeletable?: bool}|null
      */
     private function selectedTemplate(array $mailTemplates, int|null $mailTemplateId): array|null
     {
@@ -214,7 +214,7 @@ class MailTemplate extends ResourceObject
     }
 
     /**
-     * @param list<array{mailTemplateId: int, mailTemplateName: string, fileName: string, mailSubject: string, isDeletable?: bool}> $mailTemplates
+     * @param list<array{mailTemplateId: int, mailTemplateName: string, mailTemplateFileName: string, mailSubject: string, isDeletable?: bool}> $mailTemplates
      *
      * @return array<int|string, string>
      */
