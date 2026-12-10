@@ -15,7 +15,7 @@ Be Framework 移植）の作業を再開するための引き継ぎガイド。
 
 - **ブランチ**: セッションごとに異なる。まず `git branch --show-current` と `git status --short` を確認する。
 - **リモート**: `https://github.com/be-framework/BeMart.git`
-- **テスト**: `docs/migration-status.md` の現行ベースライン参照。HTTP workflow は `tests/Hypermedia/Flow*.php` と `tests/Http/Flow*.php` で同一シナリオを in-process / 実HTTP の2トランスポートで検証。
+- **テスト**: `docs/migration-status.md` の現行ベースライン参照。HTTP workflow は `tests/Hypermedia/*WorkflowTest.php` と `tests/Http/*WorkflowTest.php` で同一シナリオを in-process / 実HTTP の2トランスポートで検証。
 
 移植は ALPS を契約として進行している:
 
@@ -141,7 +141,7 @@ Admin Tier-2 以降は、ページ単位で次の4層を完了条件にする。
 
 1. **Resource hypermedia** — `tests/Resource/*ResourceTest.php` で `ResourceInterface` 経由の `page://self/...` 契約を検証。
 2. **HTML render-diff** — `tests/Resource/*HtmlRenderTest.php` で EC-CUBE 実テンプレートとの差分を residual allowlist で説明。
-3. **HTTP workflow** — `tests/Hypermedia/Flow*.php` の同一 assertion を `tests/Http/Flow*.php` が継承し、`HttpResource` 経由で実HTTP / Cookie境界を越えて検証する。HTML render / link-follow / Web E2E は同じ遷移が画面 affordance として残ることを確認する。HTTP サーバは `koriym/php-server` でテスト内起動する（手動起動しない）。POST成功後に `Location` を返すものは `303 See Other + Location` として固定する。
+3. **HTTP workflow** — `tests/Hypermedia/*WorkflowTest.php` の同一 assertion を `tests/Http/*WorkflowTest.php` が継承し、`HttpResource` 経由で実HTTP / Cookie境界を越えて検証する。HTML render / link-follow / Web E2E は同じ遷移が画面 affordance として残ることを確認する。HTTP サーバは `koriym/php-server` でテスト内起動する（手動起動しない）。POST成功後に `Location` を返すものは `303 See Other + Location` として固定する。
 4. **Browser smoke** — storefront は実ブラウザでトップ → 商品一覧 → 商品詳細 → カート/ログイン/問い合わせ導線を確認。商品一覧は populated branch / category / sort / list add-cart まで接続済み。Admin はログイン後に商品・受注・会員・カテゴリ・テンプレート周辺の主要導線を確認する。
 
 

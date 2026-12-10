@@ -88,10 +88,10 @@ The same rule applies when judging whether the web application is complete. Brow
 
 For Web+DB completion work:
 
-1. Start with one user story per `tests/Hypermedia/Flow*.php` file.
+1. Write the user story as a `flow-*` row in `tests/Story/LinkStories.php`; the DB-backed workflow for its feature area goes in `tests/Hypermedia/*WorkflowTest.php`.
 2. Keep the hardcoded URI to the entrypoint only; after that, follow `_links`, `Location`, HTML form action, or the ALPS rel.
 3. Create business state through Web/HTTP transitions, not direct SQL seed or fixture boundary.
-4. Add an HTTP projection for the same story before treating browser evidence as complete.
+4. Add an HTTP projection for the same workflow before treating browser evidence as complete.
 5. If a browser run exposes a missing affordance or unclear payload, record it as fail/follow-up. Do not add runner-only body construction, route inference, fake stores, or direct state injection to turn the row green.
 
 The 20260610 Web+DB run deliberately leaves Admin unsafe CRUD/update operations as fail where only screen reachability was proven. Those failures are completion work, not test flakiness. They should be closed by adding Hypermedia/HTTP workflow evidence first, then implementation fixes, then browser re-run.

@@ -23,7 +23,7 @@ Web+DB 全件run `20260610-web-db-all-routes` を反映しています。
 | API契約 | [`api/`](api/) / [`api/openapi.json`](api/openapi.json) | 236 operations / 235 JSON Schema |
 | SQL境界 | `be/src/Reason/Query` / `var/sql` | 54 MediaQuery interfaces / 150 `#[DbQuery]` / 150 SQL files |
 | HTML | `var/templates` | 133 Twig templates |
-| Workflow evidence | `tests/Hypermedia/Flow*.php` / `tests/Http/Flow*.php` / `tests/Http/HttpResourceHrefTest.php` | PHP Resource / real HTTP / HTML semantic-link fallback |
+| Workflow evidence | `tests/Hypermedia/*WorkflowTest.php` / `tests/Http/*WorkflowTest.php` / `tests/Http/HttpResourceHrefTest.php` | PHP Resource / real HTTP / HTML semantic-link fallback |
 | Web E2E | [`web-e2e/feature-implementation-matrix.md`](web-e2e/feature-implementation-matrix.md) | 186 features, 102 pass / 79 fail / 5 targetOut |
 | 画面証跡 | [`web-e2e/screenshots/20260610-web-db-all-routes/`](web-e2e/screenshots/20260610-web-db-all-routes/) | 213 screenshots |
 
@@ -33,8 +33,8 @@ BEAR Resource は HTTP 境界に置き、Ray.MediaQuery は SQL を interface �
 Twig HTML と workflow evidence はユーザーが辿る affordance を固定します。
 
 「ハイパーメディアテスト」という名前より重要なのは、1 つの状態遷移契約が
-複数の境界で再確認されることです。`tests/Hypermedia/Flow*.php` は PHP Resource 境界で
-シナリオを辿り、`tests/Http/Flow*.php` は同じ workflow を継承して Resource 実装だけを
+複数の境界で再確認されることです。`tests/Hypermedia/*WorkflowTest.php` は PHP Resource 境界で
+シナリオを辿り、`tests/Http/*WorkflowTest.php` は同じ workflow を継承して Resource 実装だけを
 `HttpResource` へ差し替えます。HTML 側では `rel` / `class` / `href` / `form action` と
 browser evidence が、同じ遷移が画面上の affordance として残っていることを確認します。
 

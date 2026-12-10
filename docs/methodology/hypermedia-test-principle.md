@@ -15,8 +15,8 @@ The name "hypermedia test" is useful history, but it is too narrow for what BeMa
 
 One scenario pins a transition described by ALPS and is then projected across boundaries:
 
-1. PHP Resource projection: `tests/Hypermedia/Flow*.php` traverses the resource graph in process.
-2. HTTP projection: `tests/Http/Flow*.php` extends the same workflow and swaps only the `ResourceInterface` implementation to `HttpResource`, crossing the real HTTP / cookie boundary.
+1. PHP Resource projection: `tests/Hypermedia/*WorkflowTest.php` traverses the resource graph in process.
+2. HTTP projection: `tests/Http/*WorkflowTest.php` extends the same workflow and swaps only the `ResourceInterface` implementation to `HttpResource`, crossing the real HTTP / cookie boundary.
 3. HTML projection: render tests, HTML semantic-link lookup, and Web E2E evidence confirm that the same transition remains available as `rel` / `class` / `href` / `form action` affordance.
 
 That is why this layer is stronger than a single test category. A change that preserves the workflow across PHP, HTTP, and HTML has much better evidence than a change that only satisfies one representation.
