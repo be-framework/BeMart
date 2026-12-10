@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyVendor\BeMart\Tests\Http;
+
+use BEAR\Resource\ResourceInterface;
+use MyVendor\BeMart\Tests\Hypermedia\CustomerAccountWorkflowTest as Workflow;
+use MyVendor\BeMart\Tests\Support\LocalServerHost;
+
+final class CustomerAccountWorkflowTest extends Workflow
+{
+    protected function newResource(): ResourceInterface
+    {
+        return new HttpResource(
+            LocalServerHost::for(self::class)->host,
+            __DIR__ . '/prod-json-index.php',
+            __DIR__ . '/log/customer-account-workflow.log',
+        );
+    }
+}

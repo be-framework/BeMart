@@ -26,7 +26,7 @@ final class WorkflowBackdoorStateCoverageTest extends TestCase
     /** @return iterable<array{string}> */
     public static function workflowFiles(): iterable
     {
-        $files = glob(__DIR__ . '/Flow*.php');
+        $files = glob(__DIR__ . '/*WorkflowTest.php');
         self::assertIsArray($files);
 
         foreach ($files as $file) {
@@ -84,7 +84,7 @@ final class WorkflowBackdoorStateCoverageTest extends TestCase
     #[DataProvider('workflowFiles')]
     public function testCustomerPurchaseUsesInstallerPaymentMasters(string $file): void
     {
-        if (! str_contains($file, 'FlowCustomerPurchaseTest.php')) {
+        if (! str_contains($file, 'CustomerPurchaseWorkflowTest.php')) {
             $this->addToAssertionCount(1);
 
             return;
@@ -95,7 +95,7 @@ final class WorkflowBackdoorStateCoverageTest extends TestCase
         self::assertStringNotContainsString(
             'doCreatePayment',
             $source,
-            'flow-customer-purchase must not create payment methods as setup. It must prove checkout works from the installer payment masters loaded by setup-db.',
+            'CustomerPurchaseWorkflowTest must not create payment methods as setup. It must prove checkout works from the installer payment masters loaded by setup-db.',
         );
     }
 
