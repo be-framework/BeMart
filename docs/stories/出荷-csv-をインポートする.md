@@ -20,10 +20,10 @@ title: "出荷 CSV をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=shippingId%2CtrackingNumber%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A&csrfToken=fake-csrf-token-bemart-2026
 ```
 
-<details open markdown="1"><summary>Semantic Log (50 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (52 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/order/export-shipping#link=self:doImportShippingCsv'
@@ -48,15 +48,17 @@ link_request get 'page://self/admin/order/export-shipping#link=self:doImportShip
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/import-shipping?csv=shippingId%2CtrackingNumber%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A&csrfToken=%5BFILTERED%5D'
 │   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: POST
-│   ├── params.csv: shippingId,trackingNumber
+│   ├── params.csv: orderNo,trackingNumber
+past0000000000000000000000000001,TRK0002
 
 │   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminImportShippingCsvInput
-│   │   ├── csv: shippingId,trackingNumber
+│   │   ├── csv: orderNo,trackingNumber
+past0000000000000000000000000001,TRK0002
 
 │   │   ├── being_final AdminShippingCsvImported input=[csv] inject=[adminSession, orderQuery +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
@@ -64,10 +66,10 @@ link_request get 'page://self/admin/order/export-shipping#link=self:doImportShip
 │   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
 │   │   │   └── close being_final_close
 │   │   │       ├── accepted: true
-│   │   │       ├── lineCount: 1
-│   │   │       ├── imported: 0
+│   │   │       ├── lineCount: 2
+│   │   │       ├── imported: 1
 │   │   │       ├── skipped: 0
-│   │   │       └── message: 配送CSVを取り込みました（更新 0件・対象外 0件）。
+│   │   │       └── message: 配送CSVを取り込みました（更新 1件・対象外 0件）。
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response

@@ -1,11 +1,9 @@
-link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber,self:goOrderMail,self:goOrderMailConfirm,self:doSendOrderMail,self:goExportOrder'
+link_request get 'page://self/admin/order#link=self:goOrderMail,self:goOrderMailConfirm,self:doSendOrderMail'
 ├── uri: page://self/admin/order
 ├── method: GET
-├── links[0]: self:doUpdateTrackingNumber
-├── links[1]: self:goOrderMail
-├── links[2]: self:goOrderMailConfirm
-├── links[3]: self:doSendOrderMail
-├── links[4]: self:goExportOrder
+├── links[0]: self:goOrderMail
+├── links[1]: self:goOrderMailConfirm
+├── links[2]: self:doSendOrderMail
 ├── resource_request get 'page://self/admin/order?orderNo=past0000000000000000000000000001'
 │   ├── uri: page://self/admin/order
 │   ├── method: GET
@@ -49,28 +47,6 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber,self:
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order/tracking-number?orderNo=past0000000000000000000000000001&trackingNumber=TRK0001&csrfToken=%5BFILTERED%5D'
-│   ├── uri: page://self/admin/order/tracking-number
-│   ├── method: PUT
-│   ├── params.orderNo: past0000000000000000000000000001
-│   ├── params.trackingNumber: TRK0001
-│   ├── params.csrfToken: [FILTERED]
-│   ├── replayable: true
-│   ├── becoming UpdateTrackingNumberInput
-│   │   ├── orderNo: past0000000000000000000000000001
-│   │   ├── trackingNumber: TRK0001
-│   │   ├── being_final TrackingNumberUpdated input=[orderNo, trackingNumber] inject=[adminSession, orderQuery +1 items]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
-│   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── orderNo: past0000000000000000000000000001
-│   │   │       └── trackingNumber: TRK0001
-│   │   └── close becoming_close
-│   │       └── exit: success
-│   └── close resource_response
-│       ├── code: 200
-│       └── durationMs: [volatile]
 ├── resource_request get 'page://self/admin/order/send-mail?orderNo=past0000000000000000000000000001'
 │   ├── uri: page://self/admin/order/send-mail
 │   ├── method: GET
@@ -107,25 +83,6 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber,self:
 │   │   │       ├── sendDate: 2026-05-15 12:34:56
 │   │   │       ├── mailSubject: 注文確認メール
 │   │   │       └── mailBody: 注文番号 past0000000000000000000000000001 の確認メールを送信しました。
-│   │   └── close becoming_close
-│   │       └── exit: success
-│   └── close resource_response
-│       ├── code: 200
-│       └── durationMs: [volatile]
-├── resource_request get 'page://self/admin/order/export-order'
-│   ├── uri: page://self/admin/order/export-order
-│   ├── method: GET
-│   ├── replayable: true
-│   ├── becoming AdminExportOrderInput
-│   │   ├── being_final AdminOrderCsvExported inject=[adminSession, orderQuery +1 items]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
-│   │   │   ├── inject.csvColumnConfig: MyVendor\BeMart\Be\Reason\Query\CsvColumnConfigStorageInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── csv: orderNo,customerId,orderStatus,orderDate,total,paymentTotal,subtotal,deliveryFeeTotal,charge,discount,tax
-past0000000000000000000000000001,customer-001,1,"2026-04-01 10:00:00",12700,12700,11000,600,0,0,1100
-
-│   │   │       └── rowCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response

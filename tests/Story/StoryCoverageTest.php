@@ -23,20 +23,22 @@ use function symlink;
 use function sys_get_temp_dir;
 use function unlink;
 use function sprintf;
+use function str_replace;
 
 class StoryCoverageTest extends TestCase
 {
+    private const COPIED = ['alps.json', 'tags.html', 'src', 'tests/Story'];
+
     /** @var list<string> */
     private array $copies = [];
 
     protected function tearDown(): void
     {
         foreach ($this->copies as $copy) {
-            foreach (['alps.json', 'src', 'tests/Story'] as $path) {
+            foreach (self::COPIED as $path) {
                 unlink($copy . '/' . $path);
             }
 
-            unlink($copy . '/tags.html');
             rmdir($copy . '/tests');
             rmdir($copy);
         }
@@ -53,7 +55,14 @@ class StoryCoverageTest extends TestCase
 
     public function testTheVocabularyDefinesEveryTagOfAlps(): void
     {
-        $this->assertSame([], StoryCoverage::forRepository()->vocabularyMismatch(), 'Make tags.html define exactly the tags of alps.json, put every state-changing transition in a story, and give each story a start, goal and start page that exist.');
+        $this->assertSame([], StoryCoverage::forRepository()->vocabularyMismatch(), 'Make tags.html define exactly the tags of alps.json, put every state-changing transition in a feature, and give each story a start, goal and start page that exist.');
+    }
+
+    public function testAStateChangingTransitionInNoFeatureIsMismatched(): void
+    {
+        $coverage = $this->withChanged('alps.json', static fn (string $json): string => str_replace('"tag": "account src-router feature-account"', '"tag": "account src-router"', $json));
+
+        $this->assertContains('doLogout changes state but is in no feature', $coverage->vocabularyMismatch());
     }
 
     public function testEveryStoryIsWalkedFromItsStartToItsGoalOrMarkedPending(): void
@@ -63,7 +72,7 @@ class StoryCoverageTest extends TestCase
 
     public function testAStoryWithoutARowAndWithoutAPendingMarkIsMismatched(): void
     {
-        $coverage = $this->withVocabulary(static fn (string $html): string => (string) preg_replace('/\s*<p data-role="pending">[^<]*<\/p>(?=(?:(?!<dt).)*?<\/dd>)/su', '', $html, 1));
+        $coverage = $this->withChanged('tags.html', static fn (string $html): string => (string) preg_replace('/\s*<p data-role="pending">[^<]*<\/p>(?=(?:(?!<dt).)*?<\/dd>)/su', '', $html, 1));
 
         $mismatch = $coverage->pendingMismatch();
         $this->assertCount(1, $mismatch);
@@ -72,7 +81,7 @@ class StoryCoverageTest extends TestCase
 
     public function testAPendingStoryThatARowWalksIsMismatched(): void
     {
-        $coverage = $this->withVocabulary(static fn (string $html): string => (string) preg_replace('/(<dt id="flow-customer-find-product".*?<p data-role="evidence">[^<]*<\/p>)/su', '$1<p data-role="pending">理由</p>', $html, 1));
+        $coverage = $this->withChanged('tags.html', static fn (string $html): string => (string) preg_replace('/(<dt id="flow-customer-find-product".*?<p data-role="evidence">[^<]*<\/p>)/su', '$1<p data-role="pending">理由</p>', $html, 1));
 
         $this->assertSame(
             ['flow-customer-find-product is marked pending in tags.html but "客が一覧で商品を見つけてカートに入れる" walks it; remove the mark'],
@@ -91,18 +100,20 @@ class StoryCoverageTest extends TestCase
         }
     }
 
-    /** A copy of the repository whose tags.html is changed; the rest is linked, so rows and goldens stay the ones under test */
-    private function withVocabulary(callable $change): StoryCoverage
+    /** A copy of the repository whose $file is changed; the rest is linked, so rows and goldens stay the ones under test */
+    private function withChanged(string $file, callable $change): StoryCoverage
     {
         $root = dirname(__DIR__, 2);
         $copy = sys_get_temp_dir() . '/story-coverage-' . bin2hex(random_bytes(4));
         mkdir($copy . '/tests', 0777, true);
         $this->copies[] = $copy;
-        foreach (['alps.json', 'src', 'tests/Story'] as $path) {
-            symlink($root . '/' . $path, $copy . '/' . $path);
+        foreach (self::COPIED as $path) {
+            if ($path !== $file) {
+                symlink($root . '/' . $path, $copy . '/' . $path);
+            }
         }
 
-        file_put_contents($copy . '/tags.html', $change((string) file_get_contents($root . '/tags.html')));
+        file_put_contents($copy . '/' . $file, $change((string) file_get_contents($root . '/' . $file)));
 
         return new StoryCoverage($copy);
     }
