@@ -12,12 +12,7 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 
 use function dirname;
 
-/**
- * Follows the guest stories over HTTP on the Fake HTML app, from the links and forms the pages carry.
- *
- * The admin stories are not followed here: this app has no admin signed in, and the admin forms send PUT and DELETE
- * as a POST with `_method`, which the client refuses.
- */
+/** Story test over HTTP on the HTML app */
 final class HtmlStoryTest extends AbstractStoryTest
 {
     #[Override]

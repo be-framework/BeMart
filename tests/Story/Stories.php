@@ -10,11 +10,9 @@ use BEAR\Resource\Exception\ParameterException;
 use Throwable;
 
 /**
- * Stories a client follows from one URI, each named by what it shows.
+ * Stories a client follows from one URI
  *
- * `flow` is the `flow-*` user story of tags.html the row walks (a list when it walks several), and `alps`, which
- * `composer story:flows` writes, is the diagram URL of those flows. The `notes` `role` names who walks the row: the story
- * page shows it, and the story tests sign in as the customer StoryModule::CUSTOMER_OF_ROLE maps it to. A link query is percent-encoded, as LinkType::listFromUri() reads it.
+ * @see https://bearsunday.github.io/manuals/1.0/en/test.html#story-test
  *
  * @psalm-type Story = array{uri: string, code: int, path: string, body: array<string, mixed>, flow?: string|list<string>, notes?: array<string, string>, alps?: string}
  * @psalm-type Refusal = array{uri: string, exception: class-string<Throwable>, flow?: string|list<string>, alps?: string}
@@ -1134,11 +1132,7 @@ final class Stories
         ];
     }
 
-    /**
-     * Admin stories that read and change the order the Fake fixtures hold.
-     *
-     * @return array<string, Story>
-     */
+    /** @return array<string, Story> */
     public static function forAdminOrders(): array
     {
         return [
@@ -1215,11 +1209,7 @@ final class Stories
         ];
     }
 
-    /**
-     * Stories a signed-in customer follows, run with StoryModule::MEMBER_ID.
-     *
-     * @return array<string, Story>
-     */
+    /** @return array<string, Story> */
     public static function forMembers(): array
     {
         return [
@@ -1436,13 +1426,7 @@ final class Stories
         ];
     }
 
-    /**
-     * Stories of a customer who has ordered before, run with StoryModule::BUYER_ID.
-     *
-     * The Fake order history belongs to this customer, who has no profile, so the dashboard is out of reach.
-     *
-     * @return array<string, Story>
-     */
+    /** @return array<string, Story> */
     public static function forBuyers(): array
     {
         return [
@@ -1527,11 +1511,7 @@ final class Stories
         ];
     }
 
-    /**
-     * The first request posts `query` with `file`, a path from the project root.
-     *
-     * @return array<string, Upload>
-     */
+    /** @return array<string, Upload> */
     public static function uploads(): array
     {
         return [
@@ -1547,11 +1527,7 @@ final class Stories
         ];
     }
 
-    /**
-     * Stories that read back what they wrote, so they need the SQL context.
-     *
-     * @return array<string, Story>
-     */
+    /** @return array<string, Story> */
     public static function persisted(): array
     {
         return [

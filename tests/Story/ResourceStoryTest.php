@@ -39,7 +39,6 @@ class ResourceStoryTest extends AbstractStoryTest
         );
     }
 
-    /** A row without a role walks as a guest */
     #[Override]
     protected function setUp(): void
     {

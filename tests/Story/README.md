@@ -6,8 +6,8 @@
 |---|---|---|
 | `ResourceStoryTest` | in-process、Fake。行の `'notes'` の `'role'` の顧客としてログインして辿る（「行の足し方」の 1）。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、セマンティックログのツリーを `golden/<ストーリー名>.stree.txt` と照合する | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
 | `HttpStoryTest` | HTTP、Fake の HAL（`tests/Http/story-json-index.php`、管理者がログイン済み）。`ResourceStoryTest` を継承して HTTP トランスポートと `ParameterException`→400 の差分だけを差し替える。in-process と同じ FakeQuery の fixture を読み、行の `'role'` の顧客をヘッダ `X-BeMart-Test-Customer-Id` で送る（なければゲスト）。リンクは HAL の `_links` から読む | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
-| `HtmlStoryTest` | HTTP、Fake の HTML（`tests/Http/index.php`）。リンクはページの `<a>`・`<form>` から読む | `forGuests()` だけ（管理者のフォームは PUT・DELETE を `_method` 付きの POST で送り、クライアントはそれを辿らない） |
-| `PersistedStoryTest` | in-process、SQL（tests/Hypermedia と同じ MySQL が要る） | `persisted()` |
+| `HtmlStoryTest` | HTTP、Fake の HTML（`tests/Http/index.php`）。リンクはページの `<a>`・`<form>` から読む | `forGuests()` だけ（このアプリでは管理者がログインしておらず、管理者のフォームは PUT・DELETE を `_method` 付きの POST で送り、クライアントはそれを辿らない） |
+| `PersistedStoryTest` | in-process、SQL（tests/Hypermedia と同じ MySQL が要る）。各テストはトランザクションの中で流し、終わると rollback する | `persisted()` |
 
 golden では、リクエストの順、method、params、becoming、応答の code が、そのまま読める。ツリーの根は `link_request` で、最初の URI と辿るリンク（`type:rel`。リンクの query は、それを辿ったリクエストの params に出る）を示す。辿ったリクエストはその下に並び、閉じの `link_response` は返った code を示す。
 

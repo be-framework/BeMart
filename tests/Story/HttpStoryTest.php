@@ -14,8 +14,9 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use function dirname;
 
 /**
- * Follows the same stories as ResourceStoryTest over HTTP on the Fake HAL app with an admin signed in,
- * from the links the representations carry, as the customer of the row's role (a guest without one).
+ * Story test over HTTP
+ *
+ * @see https://bearsunday.github.io/manuals/1.0/en/test.html#running-over-http
  */
 final class HttpStoryTest extends ResourceStoryTest
 {

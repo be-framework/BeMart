@@ -11,11 +11,7 @@ use MyVendor\BeMart\Tests\Support\Hypermedia\WorkflowDbSession;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
-/**
- * Follows the stories that read back what they wrote, on the SQL context inside a rolled-back transaction.
- *
- * Needs the MySQL that tests/Hypermedia uses; the tree is not compared, as the ids the database assigns change per run.
- */
+/** Story test on the SQL context */
 final class PersistedStoryTest extends AbstractStoryTest
 {
     private WorkflowDbSession|null $db = null;
