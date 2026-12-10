@@ -18,7 +18,7 @@ route-gate coverage, and the explicit residual boundary, not optimistically.
 
 | Layer | Done | State |
 |---|---|---|
-| 1. ALPS spec (`alps.json`) | 561 descriptors, 219 transition descriptors | Complete as current contract. 219 transitions = 103 safe + 50 unsafe + 66 idempotent descriptors. Route connection / safety-retreat decisions are explicit instead of implicit controller behavior. |
+| 1. ALPS spec (`alps.json`) | 562 descriptors, 220 transition descriptors | Complete as current contract. 220 transitions = 103 safe + 51 unsafe + 66 idempotent descriptors. Route connection / safety-retreat decisions are explicit instead of implicit controller behavior. |
 | 2. Be domain (`be/src`) | 147 Input / 148 Final / 157 Semantic / 14 Being / 39 Reason Entity | Complete for the migrated behavioral contract and connected hard-route surfaces. Remaining work is not unknown domain coverage; it is named compatibility residuals (target-engine SQL verification, product CSV import, plugin lifecycle, export fidelity). |
 | 3. BEAR Resource | 146 Page resource files | Aura route extras map EC-CUBE route name ↔ URL path ↔ resource URI. Resource files include storefront, admin, fallback/action, and support-style page resources, so this metric is broader than older "139 page resource" snapshots. |
 | 4. SQL persistence (`var/sql` + Ray.MediaQuery) | 54 query interfaces, 150 `#[DbQuery]`, 150 SQL files | Phase 2 has been cut over from concrete `Sql*` adapter classes to Ray.MediaQuery direct proxies. Prod SQL binding is `SqlModule` → `MediaQueryRuntimeModule`; reproducible prod DB seed script exists. |
@@ -61,7 +61,7 @@ Counts are ALPS transitions per flow. `✓` done · `~` partial · `✗` pending
 
 Layer-specific notes:
 
-- **ALPS: 219 transitions** — the older 144-transition snapshot has been superseded by route-gate additions and several behavioral descriptors that make route/fallback decisions explicit.
+- **ALPS: 220 transitions** — the older 144-transition snapshot has been superseded by route-gate additions and several behavioral descriptors that make route/fallback decisions explicit.
 - **SQL: 150/150** — every `#[DbQuery]` id has a matching SQL file under `var/sql/`, and the smoke coverage test enforces this pairing.
 - **HTML: storefront ✓ / admin ✓ (in scope)** — `var/templates` holds **133 `.html.twig` files**: 43 storefront/non-admin pages, 72 admin pages/partials, 15 Block widgets, and 3 frames (`base.html.twig`, `admin-base.html.twig`, `admin-login-base.html.twig`). The remaining admin Store/Plugin install/search subtree is out of scope because the plugin runtime is excluded. The render-diff fidelity tests (`tests/Resource/*HtmlRenderTest.php`) activate only when the gitignored `tools/ec-cube-source/` 4.3 clone is present.
 - **flow-manage-cms Resource** — `Admin/Template/TemplateList.php` + `TemplateAdd` exist for the CMS template feature; layout/block resources are present but the CMS template-management surface is partial — *unverified* in full.
