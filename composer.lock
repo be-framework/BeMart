@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "15e904691bae0550fa7b2f3fbd8f98b7",
+    "content-hash": "126f9f88f5cdf89928173e338458b640",
     "packages": [
         {
             "name": "aura/cli",
@@ -841,34 +841,7 @@
                     "BEAR\\EventSourcing\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "BEAR\\EventSourcing\\Tests\\": "tests/",
-                    "FakeVendor\\Unified\\": "tests/Fixture/Unified/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "observe": [
-                    "php examples/observe/observe.php"
-                ],
-                "phpcs": [
-                    "phpcs --standard=phpcs.xml"
-                ],
-                "psalm": [
-                    "psalm --monochrome --show-info=false"
-                ],
-                "require-checker": [
-                    "composer-require-checker check --config-file=./composer-require-checker.json composer.json"
-                ],
-                "tests": [
-                    "@phpcs",
-                    "@test",
-                    "@psalm"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -890,7 +863,8 @@
                 "issues": "https://github.com/bearsunday/BEAR.EventSourcing/issues",
                 "source": "https://github.com/bearsunday/BEAR.EventSourcing"
             },
-            "time": "2026-11-26T15:30:59+00:00"
+            "time": "2026-11-26T15:30:59+00:00",
+            "published-time": "2026-11-26T15:33:52+00:00"
         },
         {
             "name": "bear/package",
