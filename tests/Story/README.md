@@ -15,7 +15,7 @@ golden では、リクエストの順、method、params、becoming、応答の c
 
 ## URI の書き方
 
-行は値だけの配列で書く（`bear/devtools` の `template/tests/Story/Stories.php` と同じ形）。URI は、辿るリンクを順に並べた文字列をそのまま書く。リンクの query は `LinkType::listFromUri()` が読む、パーセントエンコードした形（`http_build_query()` の出力）で書く。日本語、`@`、空白もエンコードする。フォームを送るリンクには、Fake のページが持つ CSRF トークン `csrfToken=fake-csrf-token-bemart-2026`（`FakeCsrfToken::DEFAULT_TOKEN`）を足す。
+行は値だけの配列で書く（`bear/devtools` の `template/tests/Story/Stories.php` と同じ形）。URI は、辿るリンクを順に並べた文字列をそのまま書く。リンクの query は `LinkType::listFromUri()` が読む、パーセントエンコードした形で書く。日本語、`@`、空白（`%20`）もエンコードする。フォームを送るリンクには、Fake のページが持つ CSRF トークン `csrfToken=fake-csrf-token-bemart-2026`（`FakeCsrfToken::DEFAULT_TOKEN`）を足す。
 
 ```php
 'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?layoutId=lo-pc-default,self:doUpdateLayout?layoutId=lo-pc-default&name=Story%20Layout&csrfToken=fake-csrf-token-bemart-2026',
