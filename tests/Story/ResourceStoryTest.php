@@ -14,6 +14,8 @@ use MyVendor\BeMart\Module\TestModule;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
+use function dirname;
+
 /**
  * Follows each story in-process and compares its semantic log tree with tests/Story/golden.
  *
@@ -38,7 +40,8 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'followable')]
+    #[DataProviderExternal(Stories::class, 'forGuests')]
+    #[DataProviderExternal(Stories::class, 'forAdmins')]
     public function testFollows(
         string $uri,
         int $code,
@@ -55,7 +58,7 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'forAdminOrders')]
+    #[DataProviderExternal(Stories::class, 'forAdminOrders')]
     public function testFollowsAdminOrders(
         string $uri,
         int $code,
@@ -72,7 +75,7 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'forMembers')]
+    #[DataProviderExternal(Stories::class, 'forMembers')]
     public function testFollowsAsMember(
         string $uri,
         int $code,
@@ -90,7 +93,7 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'forBuyers')]
+    #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollowsAsBuyer(
         string $uri,
         int $code,
@@ -108,7 +111,7 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param class-string<\Throwable> $exception
      * @param string|list<string>      $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'unfollowable')]
+    #[DataProviderExternal(Stories::class, 'unfollowable')]
     public function testRefuses(
         string $uri,
         string $exception,
@@ -125,7 +128,7 @@ class ResourceStoryTest extends AbstractStoryTest
      * @param array<string, string> $query
      * @param string|list<string>   $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'uploads')]
+    #[DataProviderExternal(Stories::class, 'uploads')]
     public function testUploads(
         string $uri,
         array $query,
@@ -136,7 +139,7 @@ class ResourceStoryTest extends AbstractStoryTest
         string $alps = '',
     ): void {
         unset($flow, $alps);
-        $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile($file)]);
+        $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile(dirname(__DIR__, 2) . '/' . $file)]);
         $this->assertEnd($ro, $code, $path);
         $this->assertIsArray($ro->body);
     }

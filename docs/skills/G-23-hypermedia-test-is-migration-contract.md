@@ -88,7 +88,7 @@ The same rule applies when judging whether the web application is complete. Brow
 
 For Web+DB completion work:
 
-1. Write the user story as a `flow-*` row in `tests/Story/LinkStories.php`; the DB-backed workflow for its feature area goes in `tests/Hypermedia/*WorkflowTest.php`.
+1. Write the user story as a `flow-*` row in `tests/Story/Stories.php`; the DB-backed workflow for its feature area goes in `tests/Hypermedia/*WorkflowTest.php`.
 2. Keep the hardcoded URI to the entrypoint only; after that, follow `_links`, `Location`, HTML form action, or the ALPS rel.
 3. Create business state through Web/HTTP transitions, not direct SQL seed or fixture boundary.
 4. Add an HTTP projection for the same workflow before treating browser evidence as complete.

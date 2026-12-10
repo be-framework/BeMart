@@ -1,11 +1,11 @@
 # リンクのストーリー
 
-1 本の URI（`#link=type:rel?query` 付き）で、クライアントがリンクを辿る流れを書く。行は `LinkStories.php` に 1 度だけ書き、次のテストが同じ行を流す。
+1 本の URI（`#link=type:rel?query` 付き）で、クライアントがリンクを辿る流れを書く。行は `Stories.php` に 1 度だけ書き、次のテストが同じ行を流す。
 
 | テスト | 流し方 | 行 |
 |---|---|---|
-| `ResourceStoryTest` | in-process、Fake。`followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、セマンティックログのツリーを `golden/<ストーリー名>.stree.txt` と照合する | `followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
-| `HttpStoryTest` | HTTP、Fake の HAL（`tests/Http/story-json-index.php`、管理者がログイン済み）。`ResourceStoryTest` を継承して HTTP トランスポートと `ParameterException`→400 の差分だけを差し替える。in-process と同じ FakeQuery の fixture を読み、顧客はヘッダ `X-BeMart-Test-Customer-Id` で決まる（なければゲスト）。リンクは HAL の `_links` から読む | `followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
+| `ResourceStoryTest` | in-process、Fake。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、セマンティックログのツリーを `golden/<ストーリー名>.stree.txt` と照合する | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
+| `HttpStoryTest` | HTTP、Fake の HAL（`tests/Http/story-json-index.php`、管理者がログイン済み）。`ResourceStoryTest` を継承して HTTP トランスポートと `ParameterException`→400 の差分だけを差し替える。in-process と同じ FakeQuery の fixture を読み、顧客はヘッダ `X-BeMart-Test-Customer-Id` で決まる（なければゲスト）。リンクは HAL の `_links` から読む | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
 | `HtmlStoryTest` | HTTP、Fake の HTML（`tests/Http/index.php`）。リンクはページの `<a>`・`<form>` から読む | `forGuests()` だけ（管理者のフォームは PUT・DELETE を `_method` 付きの POST で送り、クライアントはそれを辿らない） |
 | `PersistedStoryTest` | in-process、SQL（tests/Hypermedia と同じ MySQL が要る） | `persisted()` |
 
@@ -15,37 +15,37 @@ golden では、リクエストの順、method、params、becoming、応答の c
 
 ## URI の書き方
 
-URI は `uri_template()`（RFC 6570）で組み、値は行ごとに渡す。文字列の値は `{?form*}` のように書く。フォームの値は `LinkStories::form()` で CSRF トークンを足す。
+行は値だけの配列で書く（`bear/devtools` の `template/tests/Story/Stories.php` と同じ形）。URI は、辿るリンクを順に並べた文字列をそのまま書く。リンクの query は `LinkType::listFromUri()` が読む、パーセントエンコードした形（`http_build_query()` の出力）で書く。日本語、`@`、空白もエンコードする。フォームを送るリンクには、Fake のページが持つ CSRF トークン `csrfToken=fake-csrf-token-bemart-2026`（`FakeCsrfToken::DEFAULT_TOKEN`）を足す。
 
 ```php
-uri_template('page://self/admin/layout/layout-list#link=self:goLayout{?layoutId},self:doUpdateLayout{?form*}', [
-    'layoutId' => 'lo-pc-default',
-    'form' => self::form(['layoutId' => 'lo-pc-default', 'name' => 'Story Layout']),
-]),
+'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?layoutId=lo-pc-default,self:doUpdateLayout?layoutId=lo-pc-default&name=Story%20Layout&csrfToken=fake-csrf-token-bemart-2026',
 ```
 
-list や入れ子の値（`productCodes[]` など）を含むリンクは、そのリンクのクエリーだけを `http_build_query()` で書く。`{?form*}` に list を入れると `productCodes=a&productCodes=b` になり、PHP は最後の 1 つしか読まない。`http_build_query()` の形は `LinkType::listFromUri()` がそのまま読む。
+list の値は `productCodes%5B0%5D=admin-active-001&productCodes%5B1%5D=admin-withdrawn-001` のように添字を付ける。`productCodes=a&productCodes=b` と同じキーを並べると、PHP は最後の 1 つしか読まない。
 
-```php
-'page://self/admin/product-list#link=self:doBulkUpdateProductStatus?' . http_build_query(
-    self::form(['productStatus' => '2']) + ['productCodes' => ['admin-active-001', 'admin-withdrawn-001']],
-),
-```
+Fake の fixture にある値:
+
+| 値 | 何か |
+|---|---|
+| `addressId=addr00000000000000000000000000a1` | `StoryModule::MEMBER_ID` の住所 |
+| `orderNo=past0000000000000000000000000001` | `StoryModule::BUYER_ID` の注文 |
+| `preOrderId=aceface0000000000000000000000000000a11ce` | `StoryModule::MEMBER_ID` の購入手続き中の注文 |
+| `payment=9` | Fake が確かめると失敗する支払方法 |
 
 リソースクライアントは既定ですべてのリンクを GET で辿る。in-process のストーリーは、`LinkerInterface` に BEAR.DevTools の `DeclaredMethodLinker` を束縛している（`StoryModule`、SQL では `WorkflowDbSession`）。このリンカーは、リンクを `#[Link]` に宣言した method で辿り、303・201 の Location を GET で辿る。
 
 ## 行の足し方
 
-1. `LinkStories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。`followable()` はこの 2 つを合わせたもの。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。辿る遷移のどれにも `flow-*` タグがない行（例: `'どのヘルプページからもトップに戻る'`）は `'flow'` を省く。`'alps'`（遷移図 URL）は `composer story:flows` が最後の要素として付ける。
+1. `Stories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。辿る遷移のどれにも `flow-*` タグがない行（例: `'どのヘルプページからもトップに戻る'`）は `'flow'` を省く。`'alps'`（遷移図 URL）は `composer story:flows` が最後の要素として付ける。
 2. `vendor/bin/phpunit tests/Story/ResourceStoryTest.php --filter '受注を一覧から編集画面で開いて更新する'` を実行すると、未記録または差分のツリーが `var/tmp/story-received/` に保存されて失敗する。中身を読み、意図どおりなら `composer story:accept` で `tests/Story/golden/` に昇格して再実行する（部分一致フィルタも渡せる）。golden のファイル名はキーから作る: どの文字種でも文字とその結合記号と数字は残し、ほかの並びを `-` にして、NFC にそろえる（`StoryCoverage::goldenFile()`）。
-3. 昇格した golden の diff を確かめ、再実行で通ってから commit する。`followable()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、golden がないと失敗する。行のない golden、ファイル名が NFC でない golden、2 つの行が同じ golden に書く名前（大文字と小文字や記号だけが違う名前）は、`composer cs:story` が失敗にする。
-4. `composer story:flows` で `docs/story-flows.md`、`docs/stories`、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` で始め、複数行に書く（ループで組み立てた行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
+3. 昇格した golden の diff を確かめ、再実行で通ってから commit する。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、golden がないと失敗する。行のない golden、ファイル名が NFC でない golden、2 つの行が同じ golden に書く名前（大文字と小文字や記号だけが違う名前）は、`composer cs:story` が失敗にする。
+4. `composer story:flows` で `docs/story-flows.md`、`docs/stories`、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` で始め、複数行に書く（そうでない行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
 
 `forAdminOrders()` は、注文を読み書きする管理者の行。注文は Fake の fixture にある。
 
 `forMembers()` は `StoryModule::MEMBER_ID`（プロフィール・住所・カート・購入前の注文がある会員）、`forBuyers()` は `StoryModule::BUYER_ID`（注文履歴だけがある会員。プロフィールがないので `/mypage` には入れず、履歴のページから始める）としてログインして辿る。`ResourceStoryTest` と `HttpStoryTest` は、どの行も宣言した顧客（ほかはゲスト）として流す。
 
-辿れないことを示すストーリーは `unfollowable()`（URI、例外、あれば `flow-*`）に、最初のリクエストでファイルを送るストーリーは `uploads()`（URI、query、ファイル、code、path、`flow-*`）に書く。作ったものを読み戻すストーリー（201 の Location など）は Fake では保存されないので `persisted()` に書く（DB が付ける ID が毎回変わるので、ツリーは照合しない）。
+辿れないことを示すストーリーは `unfollowable()`（URI、例外、あれば `flow-*`）に、最初のリクエストでファイルを送るストーリーは `uploads()`（URI、query、プロジェクトの根からのファイルのパス、code、path、`flow-*`）に書く。作ったものを読み戻すストーリー（201 の Location など）は Fake では保存されないので `persisted()` に書く（DB が付ける ID が毎回変わるので、ツリーは照合しない）。
 
 ## ALPS との突き合わせ
 
@@ -65,7 +65,7 @@ composer story:uncovered   # ストーリーごとに、始まりから終わり
 composer story:flows       # docs/story-flows.md、docs/stories（golden を記録する行ごとのページ）、各行の 'alps' の図の URL を作り直す
 ```
 
-[`docs/stories`](../../docs/stories/index.md) は、golden を記録する行ごとのページ（`bear/devtools` の `story-docs` が golden と `LinkStories.php` から作る。commit するページには HTTP・HTML のログも画面も入れない）。GitHub Pages には、`.github/workflows/pages.yml` が 1.x への push ごとに `HttpStoryTest` と `HtmlStoryTest` を走らせ、`vendor/bin/story-screens` で HTML のログの画面を撮り、`php bin/story-coverage.php --pages` でそのログと画面を入れて作り直したページを出す（commit しない）。画面の説明には `alps.json` の状態と遷移の title を使う。[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引で、行の名前からそのページへリンクする。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）は、この索引、`docs/stories`、`'alps'` URL が古いか、無いと失敗する（`StoryCoverageTest` が見るのは索引と `'alps'` URL）。
+[`docs/stories`](../../docs/stories/index.md) は、golden を記録する行ごとのページ（`bear/devtools` の `story-docs` が golden と `Stories.php` から作る。commit するページには HTTP・HTML のログも画面も入れない）。GitHub Pages には、`.github/workflows/pages.yml` が 1.x への push ごとに `HttpStoryTest` と `HtmlStoryTest` を走らせ、`vendor/bin/story-screens` で HTML のログの画面を撮り、`php bin/story-coverage.php --pages` でそのログと画面を入れて作り直したページを出す（commit しない）。画面の説明には `alps.json` の状態と遷移の title を使う。[`docs/story-flows.md`](../../docs/story-flows.md) は、ユーザーストーリーの索引で、行の名前からそのページへリンクする。お客さまと管理者のストーリーの一覧（✓ は始まりから終わりまで通す行があるもの）に続き、ストーリーごとに `tags.html` の概要・終わりの状態・確かめ方、ALPS の図、代表の行（通す行、なければいちばん長い行）が辿る遷移を載せる。遷移は golden の記録から、送った値と、状態を変える遷移か 200 でなかったリクエストの method と code を添えて、終わりの状態に着くところまで番号を振り、その先は 1 文で書く。続けて、代表の行の rel・Be の記録・URI と、ほかの行（テストコードと golden へのリンク）を折りたたんで載せる。最後に、ストーリーを宣言した行が辿らない遷移（網羅）と機能領域。`flow-*` を宣言した行には、その行のストーリーで絞った公開の図への URL（`'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=…'`）が付く。`composer cs`（`cs:story`）は、この索引、`docs/stories`、`'alps'` URL が古いか、無いと失敗する（`StoryCoverageTest` が見るのは索引と `'alps'` URL）。
 
 ## 網羅の物差し
 

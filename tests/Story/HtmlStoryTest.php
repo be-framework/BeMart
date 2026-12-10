@@ -36,7 +36,7 @@ final class HtmlStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'forGuests')]
+    #[DataProviderExternal(Stories::class, 'forGuests')]
     public function testFollows(
         string $uri,
         int $code,

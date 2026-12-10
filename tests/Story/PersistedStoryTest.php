@@ -45,7 +45,7 @@ final class PersistedStoryTest extends AbstractStoryTest
      * @param array<string, mixed> $body
      * @param string|list<string>  $flow
      */
-    #[DataProviderExternal(LinkStories::class, 'persisted')]
+    #[DataProviderExternal(Stories::class, 'persisted')]
     public function testFollows(
         string $uri,
         int $code,

@@ -37,7 +37,7 @@ final class HttpStoryTest extends ResourceStoryTest
      * @param string|list<string>      $flow
      */
     #[Override]
-    #[DataProviderExternal(LinkStories::class, 'unfollowable')]
+    #[DataProviderExternal(Stories::class, 'unfollowable')]
     public function testRefuses(
         string $uri,
         string $exception,

@@ -101,7 +101,7 @@ final class StoryCoverage
 {
     public const NO_FLOW = '(no story)';
     public const FLOWS_MARKDOWN = 'docs/story-flows.md';
-    public const STORIES = 'tests/Story/LinkStories.php';
+    public const STORIES = 'tests/Story/Stories.php';
     public const STORY_DOCS = 'docs/stories';
     /** The tag vocabulary next to alps.json, in the form of asd's tag-vocabulary.md: each tag is the id of a `<dt>` */
     public const VOCABULARY = 'tags.html';
@@ -119,8 +119,8 @@ final class StoryCoverage
     private const NO_LOG = '/nonexistent/story-log';
     /** HttpStoryTest と HtmlStoryTest がストーリーごとのログを `http/` と `html/` に書くディレクトリ */
     private const STORY_LOG = 'tests/Http/log';
-    /** story-docs が golden を記録する行のプロバイダ。`followable()` は `forGuests()` と `forAdmins()` を合わせたもの */
-    private const DOCUMENTED_PROVIDERS = 'followable,forAdminOrders,forMembers,forBuyers';
+    /** story-docs が golden を記録する行のプロバイダ */
+    private const DOCUMENTED_PROVIDERS = 'forGuests,forAdmins,forAdminOrders,forMembers,forBuyers';
     private const PAGE_NAMESPACE = 'MyVendor\\BeMart\\Resource\\Page\\';
     private const ACTORS = ['customer' => 'お客さま', 'admin' => '管理者'];
     /** A step shows a value longer than VALUE_LIMIT characters as its first VALUE_HEAD and `…`; the URI block keeps it whole */
@@ -354,7 +354,7 @@ final class StoryCoverage
         $lines = [
             '# ユーザーストーリー',
             '',
-            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/LinkStories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。テストごとの記録は [stories/index.md](stories/index.md)。',
+            '`composer story:flows` が `tags.html`・`alps.json`・`tests/Story/Stories.php` から作る。手で編集しない。✓ は始まりから終わりまで通すテストの行があるストーリー。テストごとの記録は [stories/index.md](stories/index.md)。',
         ];
         foreach (self::ACTORS as $actor => $heading) {
             $lines = [...$lines, '', '## ' . $heading, ''];
@@ -525,7 +525,7 @@ final class StoryCoverage
     }
 
     /**
-     * `LinkStories.php` に、`flow-*` を宣言した行ごとに、その行のストーリーで絞った公開の ALPS 図への URL を `'alps'` キーとして書いたもの。
+     * `Stories.php` に、`flow-*` を宣言した行ごとに、その行のストーリーで絞った公開の ALPS 図への URL を `'alps'` キーとして書いたもの。
      * 行は `'<ストーリー名>' => [` の形で 1 つだけ書く。
      *
      * @throws LogicException 行がその形で 1 つだけ書かれていない
@@ -796,7 +796,7 @@ final class StoryCoverage
     }
 
     /**
-     * 行ごとの、`LinkStories.php` の行番号（`'<ストーリー名>' => [` の行）。
+     * 行ごとの、`Stories.php` の行番号（`'<ストーリー名>' => [` の行）。
      *
      * @return array<string, int>
      */
@@ -819,7 +819,7 @@ final class StoryCoverage
 
     /**
      * 行の名前のリンクと、あとに続く注記。golden がある行は名前が `docs/stories` のページへのリンクで、注記が
-     * `LinkStories.php` の行と golden へのリンク（`（[テスト](…)・[記録](…)）`）。ない行は名前が `LinkStories.php` の行へのリンクで、注記は空。
+     * `Stories.php` の行と golden へのリンク（`（[テスト](…)・[記録](…)）`）。ない行は名前が `Stories.php` の行へのリンクで、注記は空。
      *
      * @param array<string, int> $lineOf
      *
@@ -1390,11 +1390,11 @@ final class StoryCoverage
             $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->goldenRels($name) ?? $this->relsOf($row['uri'])];
         }
 
-        foreach (LinkStories::persisted() as $name => $row) {
+        foreach (Stories::persisted() as $name => $row) {
             $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->relsOf($row['uri'])];
         }
 
-        foreach (LinkStories::uploads() as $name => $row) {
+        foreach (Stories::uploads() as $name => $row) {
             $stories[$name] = [$row['uri'], $this->flows($row['flow']), $this->relsOf($row['uri'])];
         }
 
@@ -1412,7 +1412,7 @@ final class StoryCoverage
     /** @return array<string, array<array-key, mixed>> */
     private function goldenBacked(): array
     {
-        return LinkStories::followable() + LinkStories::forAdminOrders() + LinkStories::forMembers() + LinkStories::forBuyers();
+        return Stories::forGuests() + Stories::forAdmins() + Stories::forAdminOrders() + Stories::forMembers() + Stories::forBuyers();
     }
 
     /**
@@ -1423,7 +1423,7 @@ final class StoryCoverage
     private function stories(): array
     {
         $stories = $this->followingStories();
-        foreach (LinkStories::unfollowable() as $name => $row) {
+        foreach (Stories::unfollowable() as $name => $row) {
             $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->relsOf($row['uri'])];
         }
 

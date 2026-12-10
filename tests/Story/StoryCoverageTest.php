@@ -177,7 +177,7 @@ class StoryCoverageTest extends TestCase
     {
         $name = '断られた問い合わせで遷移が止まる';
         $coverage = StoryCoverage::forRepository();
-        $uri = LinkStories::followable()[$name]['uri'];
+        $uri = Stories::forGuests()[$name]['uri'];
 
         $this->assertSame([], $coverage->flowMismatch($name, $uri, ['flow-customer-inquiry']));
         $this->assertSame(
