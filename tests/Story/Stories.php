@@ -13,8 +13,8 @@ use Throwable;
  * Stories a client follows from one URI, each named by what it shows.
  *
  * `flow` is the `flow-*` user story of tags.html the row walks (a list when it walks several), and `alps`, which
- * `composer story:flows` writes, is the diagram URL of those flows. `notes` tells the reader of the story page who
- * walks the row. A link query is percent-encoded, as LinkType::listFromUri() reads it.
+ * `composer story:flows` writes, is the diagram URL of those flows. The `notes` `role` names who walks the row: the story
+ * page shows it, and the story tests sign in as the customer StoryModule::CUSTOMER_OF_ROLE maps it to. A link query is percent-encoded, as LinkType::listFromUri() reads it.
  *
  * @psalm-type Story = array{uri: string, code: int, path: string, body: array<string, mixed>, flow?: string|list<string>, notes?: array<string, string>, alps?: string}
  * @psalm-type Refusal = array{uri: string, exception: class-string<Throwable>, flow?: string|list<string>, alps?: string}
