@@ -194,9 +194,9 @@
 
       {"id": "denyUrl", "title": "拒否URL","tag": "src-entity", "doc": {"value": "アクセスを拒否する管理画面URLパターン。authority=1（店舗オーナー）に対して適用"}},
 
-      {"id": "mailTemplateId", "title": "メールテンプレートID","tag": "src-entity", "doc": {"value": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約）"}},
+      {"id": "mailTemplateId", "title": "メールテンプレートID","tag": "src-entity", "doc": {"value": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する"}},
       {"id": "mailTemplateName", "title": "テンプレート名","tag": "src-entity", "doc": {"value": "メールテンプレートの表示名"}},
-      {"id": "mailTemplateFileName", "title": "テンプレートファイルパス","tag": "src-entity", "doc": {"value": "メールテンプレートのTwigファイルパス。'Mail/{入力値}.twig'形式で保存。新規作成時のみ設定可能"}},
+      {"id": "mailTemplateFileName", "title": "テンプレートファイルパス","tag": "src-entity", "doc": {"value": "メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない"}},
       {"id": "mailSubject", "title": "メール件名","tag": "src-entity", "doc": {"value": "メールの件名。テンプレート変数を含む場合あり"}},
 
       {"id": "sendDate", "title": "送信日時","tag": "src-entity", "doc": {"value": "メールの送信日時"}},
@@ -1427,7 +1427,8 @@
       {"id": "MailTemplateList", "title": "メールテンプレート一覧","tag": "mail src-template feature-admin-mail",
         "descriptor": [
           {"href": "#MailTemplate"},
-          {"href": "#goMailTemplateList"}
+          {"href": "#goMailTemplateList"},
+          {"href": "#doCreateMailTemplate"}
         ]
       },
 
@@ -2096,9 +2097,13 @@
         "tag": "mail actor-admin src-router feature-admin-mail",
         "doc": {"value": "通知メールテンプレートの一覧を表示する。会員登録・注文確認・出荷通知・パスワード再発行等の各テンプレート。"},
         "descriptor": [{"href": "#goOrderMail"}]},
+      {"id": "doCreateMailTemplate", "title": "メールテンプレートを作成する", "type": "unsafe", "rt": "#MailTemplate",
+        "tag": "mail actor-admin src-router feature-admin-mail",
+        "doc": {"value": "メールテンプレートの登録行（テンプレート名・ファイルパス・件名）を追加する。本文の Twig ファイルは作らない。追加した行は削除できる。"},
+        "descriptor": [{"href": "#mailTemplateName"}, {"href": "#mailTemplateFileName"}, {"href": "#mailSubject"}]},
       {"id": "doUpdateMailTemplate", "title": "メールテンプレートを更新する", "type": "idempotent", "rt": "#MailTemplate",
         "tag": "mail actor-admin src-router feature-admin-mail",
-        "doc": {"value": "メールテンプレートの件名・本文・HTML 版を編集する。本文は Twig 変数を含む。"},
+        "doc": {"value": "メールテンプレートの件名を更新する。テンプレート名・ファイルパス・本文の Twig ファイルは変えない。"},
         "descriptor": [{"href": "#mailSubject"}, {"href": "#doDeleteMailTemplate"}, {"href": "#goOrderMail"}]},
       {"id": "doSendOrderMail", "title": "受注メールを送信する", "type": "unsafe", "rt": "#MailHistory",
         "tag": "mail actor-admin src-router feature-admin-order flow-admin-mail-customer",

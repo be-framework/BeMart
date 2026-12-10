@@ -12,12 +12,10 @@ use Ray\MediaQuery\Annotation\DbQuery;
  *
  *   - list()                              → every template, sorted by id
  *   - item(int $mailTemplateId)       → one template or null
- *   - put(MailTemplateEntity $entity)     → upsert a seeded/template row
+ *   - put(MailTemplateEntity $entity)     → upsert a row (doCreateMailTemplate, test seeding)
  *   - update(MailTemplateEntity $entity)  → replace subject after caller-side existence check
  *   - delete(mailTemplateId)              → remove a row
  *
- * The public admin Resource migration scope only covers subject changes.
- * Workflow tests may still seed a row through this storage boundary.
  * The `mailTemplateId` MUST refer to an existing row for update(); callers
  * perform the not-found check before issuing the write.
  */

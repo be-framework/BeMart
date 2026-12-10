@@ -17,11 +17,8 @@ use MyVendor\BeMart\Be\Final\MailTemplateUpdated;
  *   - UnauthorizedAdminAccessException → 403 (no admin session)
  *   - MailTemplateNotFoundException    → 404 (unknown mailTemplateId)
  *
- * The migration scope only covers UPDATE of the subject. Creating a
- * new template (which requires setting the underlying file_name) is
- * Phase 2; mailTemplateName + fileName are therefore NOT in this
- * Input — they live on the existing row and are preserved by the
- * storage update.
+ * Only the subject is updatable. mailTemplateName and fileName are set
+ * by doCreateMailTemplate and kept by the storage update.
  *
  * 厳密移植 alignment: dtb_mail_template has NO body columns — EC-CUBE
  * 4.3 stores mail bodies as on-disk Twig files. The former mailBody /

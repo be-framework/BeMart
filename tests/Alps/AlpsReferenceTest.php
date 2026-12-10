@@ -25,28 +25,18 @@ use const PREG_SET_ORDER;
 
 /**
  * `alps.json` is the SSOT, and `#[Alps('id')]` is a resource claiming to
- * implement one of its transitions. Nothing verified that the id exists:
- * `asd --validate` checks the profile, not the references into it.
- *
- * Nineteen references had drifted; fifteen were resolved (#143 — the
- * customer, customer-delivery-edit, and product-class dead forms; the
- * log/order-pdf/order-mail-confirm/template-add id renames; and the
- * route-gate/fallback/placeholder ids, which dropped `#[Alps]` since they
- * answer a URL that EC-CUBE has and BeMart deliberately does not model as
- * an application transition), and #197 added `goShoppingShippingMultipleEdit`
- * to the profile. The remaining three are listed below.
+ * implement one of its transitions. `asd --validate` checks the profile, not
+ * the references into it; this test checks that each referenced id exists.
  */
 final class AlpsReferenceTest extends TestCase
 {
     /**
-     * Screens and actions that exist as ported markup but were never added to
-     * the profile. Two of these are also the two remaining dead forms
-     * ({@see \MyVendor\BeMart\Tests\Router\TemplateFormActionTest}:
-     * `goAdminContentFileManager` / `goAdminTwoFactorAuthEdit`), so the write
-     * handler and the descriptor land together when those are picked up.
+     * Screens that exist as ported markup but were never added to the profile.
+     * Both are also the two remaining dead forms
+     * ({@see \MyVendor\BeMart\Tests\Router\TemplateFormActionTest}), so the
+     * write handler and the descriptor land together when those are picked up.
      */
     private const SCREEN_GAP = [
-        'doCreateMailTemplate',
         'goAdminContentFileManager',
         'goAdminTwoFactorAuthEdit',
     ];

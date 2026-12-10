@@ -106,20 +106,19 @@ longer dead. The other 121 POST forms resolve to a resource that writes.
 `alps.json` is the SSOT and `#[Alps('id')]` is a resource claiming to implement
 one of its transitions. Nothing checked that the id exists — `asd --validate`
 validates the profile, not the references into it — and 19 had drifted; 15 were
-resolved for #143 and one more (`goShoppingShippingMultipleEdit`) for #197.
+resolved for #143, one more (`goShoppingShippingMultipleEdit`) for #197, and
+`doCreateMailTemplate` got its descriptor afterwards.
 `tests/Alps/AlpsReferenceTest.php` now holds the remaining list and fails on a
-fourth as well as on an entry that has since been resolved.
+third as well as on an entry that has since been resolved.
 
 | Group | Count | What it needs |
 |---|---|---|
-| Screens and actions absent from the profile | 3 | A descriptor each |
+| Screens absent from the profile | 2 | A descriptor each |
 
-The three: `doCreateMailTemplate`, `goAdminContentFileManager`,
-`goAdminTwoFactorAuthEdit`.
+The two: `goAdminContentFileManager`, `goAdminTwoFactorAuthEdit`.
 
-Two of the three are also the two remaining §2.1 dead forms
-(`goAdminContentFileManager` / `goAdminTwoFactorAuthEdit`), so for those the
-read descriptor, the write descriptor and the handler land together.
+Both are also the two remaining §2.1 dead forms, so for those the read
+descriptor, the write descriptor and the handler land together.
 
 Resolved for #143: the route-gate/fallback ids (`doActionRedirect`,
 `goUnsupportedRoute`, +6) and the placeholder `goAdminEmptyPage` dropped
