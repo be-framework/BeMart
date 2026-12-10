@@ -114,12 +114,11 @@ link_request get 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/shopping/confirm?preOrderId=aceface0000000000000000000000000000a11ce&payment=9&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/shopping/confirm?preOrderId=aceface0000000000000000000000000000a11ce&payment=9'
 │   ├── uri: page://self/shopping/confirm
 │   ├── method: POST
 │   ├── params.preOrderId: aceface0000000000000000000000000000a11ce
 │   ├── params.payment: 9
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ConfirmOrderInput
 │   │   ├── preOrderId: aceface0000000000000000000000000000a11ce

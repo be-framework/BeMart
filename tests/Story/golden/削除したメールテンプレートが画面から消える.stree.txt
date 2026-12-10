@@ -27,11 +27,10 @@ link_request get 'page://self/admin/mail-template#link=self:doDeleteMailTemplate
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/mail-template?mailTemplateId=1&csrfToken=%5BFILTERED%5D'
+├── resource_request delete 'page://self/admin/mail-template?mailTemplateId=1'
 │   ├── uri: page://self/admin/mail-template
 │   ├── method: DELETE
 │   ├── params.mailTemplateId: 1
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   └── close resource_response
 │       ├── code: 303

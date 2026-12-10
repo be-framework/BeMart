@@ -19,14 +19,13 @@ link_request get 'page://self/admin/calendar#link=self:doUpdateCalendar'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/calendar?operation=update&calendarId=1&title=Story+Holiday&holiday=2027-02-12&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/calendar?operation=update&calendarId=1&title=Story+Holiday&holiday=2027-02-12'
 │   ├── uri: page://self/admin/calendar
 │   ├── method: POST
 │   ├── params.operation: update
 │   ├── params.calendarId: 1
 │   ├── params.title: Story Holiday
 │   ├── params.holiday: 2027-02-12
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateCalendarHolidayInput
 │   │   ├── calendarId: 1

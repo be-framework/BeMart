@@ -54,7 +54,7 @@ link_request get 'page://self/admin/order#link=self:goOrderShippingAddress,self:
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order/shipping-address?orderNo=past0000000000000000000000000001&name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%AE%AE%E5%89%8D1-1-1&phoneNumber=0312345678&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/order/shipping-address?orderNo=past0000000000000000000000000001&name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%AE%AE%E5%89%8D1-1-1&phoneNumber=0312345678'
 │   ├── uri: page://self/admin/order/shipping-address
 │   ├── method: PUT
 │   ├── params.orderNo: past0000000000000000000000000001
@@ -65,7 +65,6 @@ link_request get 'page://self/admin/order#link=self:goOrderShippingAddress,self:
 │   ├── params.addr01: 渋谷区
 │   ├── params.addr02: 神宮前1-1-1
 │   ├── params.phoneNumber: 0312345678
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminUpdateShippingAddressInput
 │   │   ├── orderNo: past0000000000000000000000000001

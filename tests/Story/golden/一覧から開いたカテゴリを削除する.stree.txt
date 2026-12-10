@@ -43,11 +43,10 @@ link_request get 'page://self/admin/category/category-list#link=self:goCategory,
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/category/category?categoryId=cat-food&csrfToken=%5BFILTERED%5D'
+├── resource_request delete 'page://self/admin/category/category?categoryId=cat-food'
 │   ├── uri: page://self/admin/category/category
 │   ├── method: DELETE
 │   ├── params.categoryId: cat-food
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming DeleteCategoryInput
 │   │   ├── categoryId: cat-food

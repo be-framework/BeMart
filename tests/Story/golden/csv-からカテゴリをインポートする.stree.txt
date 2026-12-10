@@ -23,13 +23,12 @@ link_request get 'page://self/admin/category/category-list#link=self:doImportCat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/category/csv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/category/csv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A'
 │   ├── uri: page://self/admin/category/csv
 │   ├── method: POST
 │   ├── params.csv: categoryId,categoryName
 cat-story,Story
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ImportCategoryCsvInput
 │   │   ├── csv: categoryId,categoryName

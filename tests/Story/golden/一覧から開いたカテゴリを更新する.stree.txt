@@ -43,12 +43,11 @@ link_request get 'page://self/admin/category/category-list#link=self:goCategory,
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/category/category?categoryId=cat-food&categoryName=Story+Food&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/category/category?categoryId=cat-food&categoryName=Story+Food'
 │   ├── uri: page://self/admin/category/category
 │   ├── method: PUT
 │   ├── params.categoryId: cat-food
 │   ├── params.categoryName: Story Food
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateCategoryInput
 │   │   ├── categoryId: cat-food

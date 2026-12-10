@@ -15,10 +15,10 @@ golden では、リクエストの順、method、params、becoming、応答の c
 
 ## URI の書き方
 
-行は値だけの配列で書く（`bear/devtools` の `template/tests/Story/Stories.php` と同じ形）。URI は、辿るリンクを順に並べた文字列をそのまま書く。リンクの query は `LinkType::listFromUri()` が読む、パーセントエンコードした形で書く。日本語、`@`、空白（`%20`）もエンコードする。フォームを送るリンクには、Fake のページが持つ CSRF トークン `csrfToken=fake-csrf-token-bemart-2026`（`FakeCsrfToken::DEFAULT_TOKEN`）を足す。
+行は値だけの配列で書く（`bear/devtools` の `template/tests/Story/Stories.php` と同じ形）。URI は、辿るリンクを順に並べた文字列をそのまま書く。リンクの query は `LinkType::listFromUri()` が読む、パーセントエンコードした形で書く。日本語、`@`、空白（`%20`）もエンコードする。CSRF トークンは Fake のコンテキストでは確かめないので書かない。SQL のコンテキストは本物の確認を通すので、`persisted()` の行だけが、セッションのトークン `csrfToken=fake-csrf-token-bemart-2026`（`FakeCsrfToken::DEFAULT_TOKEN`）を送る。
 
 ```php
-'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?layoutId=lo-pc-default,self:doUpdateLayout?layoutId=lo-pc-default&name=Story%20Layout&csrfToken=fake-csrf-token-bemart-2026',
+'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?layoutId=lo-pc-default,self:doUpdateLayout?layoutId=lo-pc-default&name=Story%20Layout',
 ```
 
 list の値は `productCodes%5B0%5D=admin-active-001&productCodes%5B1%5D=admin-withdrawn-001` のように添字を付ける。`productCodes=a&productCodes=b` と同じキーを並べると、PHP は最後の 1 つしか読まない。

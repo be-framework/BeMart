@@ -19,13 +19,12 @@ link_request get 'page://self/admin/calendar#link=self:doCreateCalendarHoliday'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/calendar?operation=create&title=Story+Holiday&holiday=2027-02-11&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/calendar?operation=create&title=Story+Holiday&holiday=2027-02-11'
 │   ├── uri: page://self/admin/calendar
 │   ├── method: POST
 │   ├── params.operation: create
 │   ├── params.title: Story Holiday
 │   ├── params.holiday: 2027-02-11
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming CreateCalendarHolidayInput
 │   │   ├── title: Story Holiday

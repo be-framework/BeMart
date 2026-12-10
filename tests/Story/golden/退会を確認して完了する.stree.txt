@@ -50,10 +50,9 @@ link_request get 'page://self/mypage#link=self:goMypageWithdraw,self:goMypageWit
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/mypage/withdraw?csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/mypage/withdraw'
 │   ├── uri: page://self/mypage/withdraw
 │   ├── method: POST
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming WithdrawCustomerInput
 │   │   ├── sessionPrefix: session-prefix-1

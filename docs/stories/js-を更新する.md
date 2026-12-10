@@ -18,10 +18,10 @@ title: "JS を更新する"
 **Story URI**
 
 ```text
-page://self/admin/content/js#link=self:doUpdateContentJs?js=console.log%281%29%3B&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/content/js#link=self:doUpdateContentJs?js=console.log%281%29%3B
 ```
 
-<details open markdown="1"><summary>Semantic Log (39 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (38 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/content/js#link=self:doUpdateContentJs'
@@ -35,11 +35,10 @@ link_request get 'page://self/admin/content/js#link=self:doUpdateContentJs'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/js?js=console.log%281%29%3B&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/content/js?js=console.log%281%29%3B'
 │   ├── uri: page://self/admin/content/js
 │   ├── method: PUT
 │   ├── params.js: console.log(1);
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateContentJsInput
 │   │   ├── js: console.log(1);

@@ -25,10 +25,10 @@ title: "商品一覧から商品 CSV へ進み、商品をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (235 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (234 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv'
@@ -142,13 +142,12 @@ admin-withdrawn-001.copy,"(コピー) 管理画面用 廃止商品C",800,0,1,"Wa
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/product-csv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory+CSV+Product%2C1200%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/product-csv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory+CSV+Product%2C1200%0D%0A'
 │   ├── uri: page://self/admin/product-csv
 │   ├── method: POST
 │   ├── params.csv: productCode,productName,price02
 story-csv-001,Story CSV Product,1200
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── resource_request post 'app://self/products?productCode=story-csv-001&productName=Story+CSV+Product&price02=1200'
 │   │   ├── uri: app://self/products

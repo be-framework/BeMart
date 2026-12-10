@@ -40,7 +40,7 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/customer?customerId=0123456789abcdef0123456789abcdef&email=alice%40example.com&name01=%E6%9B%B4%E6%96%B0&name02=%E9%A1%A7%E5%AE%A2&phoneNumber=0399998888&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/customer?customerId=0123456789abcdef0123456789abcdef&email=alice%40example.com&name01=%E6%9B%B4%E6%96%B0&name02=%E9%A1%A7%E5%AE%A2&phoneNumber=0399998888'
 │   ├── uri: page://self/admin/customer
 │   ├── method: POST
 │   ├── params.customerId: 0123456789abcdef0123456789abcdef
@@ -48,7 +48,6 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   ├── params.name01: 更新
 │   ├── params.name02: 顧客
 │   ├── params.phoneNumber: 0399998888
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminUpdateCustomerInput
 │   │   ├── customerId: 0123456789abcdef0123456789abcdef

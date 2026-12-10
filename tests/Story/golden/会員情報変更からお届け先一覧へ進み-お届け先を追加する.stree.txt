@@ -37,7 +37,7 @@ link_request get 'page://self/mypage/change-complete#link=self:goCustomerAddress
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/mypage/address-list?name01=%E5%B1%B1%E7%94%B0&name02=%E8%8A%B1%E5%AD%90&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&phoneNumber=0312345678&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/mypage/address-list?name01=%E5%B1%B1%E7%94%B0&name02=%E8%8A%B1%E5%AD%90&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&phoneNumber=0312345678'
 │   ├── uri: page://self/mypage/address-list
 │   ├── method: POST
 │   ├── params.name01: 山田
@@ -47,7 +47,6 @@ link_request get 'page://self/mypage/change-complete#link=self:goCustomerAddress
 │   ├── params.addr01: 渋谷区
 │   ├── params.addr02: 神南1-1
 │   ├── params.phoneNumber: 0312345678
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming CreateCustomerAddressInput
 │   │   ├── name01: 山田

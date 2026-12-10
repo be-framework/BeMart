@@ -27,11 +27,10 @@ link_request get 'page://self/admin/plugin-list#link=self:doEnablePlugin'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/plugin-enable?pluginCode=Sample%2FDisabledPlugin&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/plugin-enable?pluginCode=Sample%2FDisabledPlugin'
 │   ├── uri: page://self/admin/plugin-enable
 │   ├── method: POST
 │   ├── params.pluginCode: Sample/DisabledPlugin
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming EnablePluginInput
 │   │   ├── pluginCode: Sample/DisabledPlugin

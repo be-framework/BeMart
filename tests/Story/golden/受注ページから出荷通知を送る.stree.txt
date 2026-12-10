@@ -45,11 +45,10 @@ link_request get 'page://self/admin/order#link=self:doSendShippingNotifyMail'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/shipping-notify-mail?orderNo=past0000000000000000000000000001&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/order/shipping-notify-mail?orderNo=past0000000000000000000000000001'
 │   ├── uri: page://self/admin/order/shipping-notify-mail
 │   ├── method: POST
 │   ├── params.orderNo: past0000000000000000000000000001
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming SendShippingNotifyMailInput
 │   │   ├── orderNo: past0000000000000000000000000001

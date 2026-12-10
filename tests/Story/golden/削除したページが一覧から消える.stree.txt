@@ -32,11 +32,10 @@ link_request get 'page://self/admin/page/page-list#link=self:doDeletePage'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/page/page?pageId=pg-foo&csrfToken=%5BFILTERED%5D'
+├── resource_request delete 'page://self/admin/page/page?pageId=pg-foo'
 │   ├── uri: page://self/admin/page/page
 │   ├── method: DELETE
 │   ├── params.pageId: pg-foo
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming DeletePageInput
 │   │   ├── pageId: pg-foo

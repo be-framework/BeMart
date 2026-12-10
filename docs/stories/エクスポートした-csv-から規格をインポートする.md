@@ -19,10 +19,10 @@ title: "エクスポートした CSV から規格をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv?csv=%E8%A6%8F%E6%A0%BC%E5%90%8DID%2C%E8%A6%8F%E6%A0%BC%E5%90%8D%0D%0Acn-color%2CColor%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv?csv=%E8%A6%8F%E6%A0%BC%E5%90%8DID%2C%E8%A6%8F%E6%A0%BC%E5%90%8D%0D%0Acn-color%2CColor%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (68 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (67 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv'
@@ -49,13 +49,12 @@ cn-color,カラー
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/product/csv-class-name?csv=%E8%A6%8F%E6%A0%BC%E5%90%8DID%2C%E8%A6%8F%E6%A0%BC%E5%90%8D%0D%0Acn-color%2CColor%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/product/csv-class-name?csv=%E8%A6%8F%E6%A0%BC%E5%90%8DID%2C%E8%A6%8F%E6%A0%BC%E5%90%8D%0D%0Acn-color%2CColor%0D%0A'
 │   ├── uri: page://self/admin/product/csv-class-name
 │   ├── method: POST
 │   ├── params.csv: 規格名ID,規格名
 cn-color,Color
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ImportClassNameCsvInput
 │   │   ├── csv: 規格名ID,規格名

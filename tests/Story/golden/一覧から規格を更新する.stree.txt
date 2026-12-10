@@ -21,12 +21,11 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doUpdat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/class-name/class-name?classNameId=cn-color&classNameLabel=Story+Color&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/class-name/class-name?classNameId=cn-color&classNameLabel=Story+Color'
 │   ├── uri: page://self/admin/class-name/class-name
 │   ├── method: PUT
 │   ├── params.classNameId: cn-color
 │   ├── params.classNameLabel: Story Color
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateClassNameInput
 │   │   ├── classNameId: cn-color

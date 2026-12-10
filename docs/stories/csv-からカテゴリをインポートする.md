@@ -19,10 +19,10 @@ title: "CSV からカテゴリをインポートする"
 **Story URI**
 
 ```text
-page://self/admin/category/category-list#link=self:doImportCategoryCsv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/category/category-list#link=self:doImportCategoryCsv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (76 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (75 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/category/category-list#link=self:doImportCategoryCsv'
@@ -50,13 +50,12 @@ link_request get 'page://self/admin/category/category-list#link=self:doImportCat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/category/csv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/category/csv?csv=categoryId%2CcategoryName%0D%0Acat-story%2CStory%0D%0A'
 │   ├── uri: page://self/admin/category/csv
 │   ├── method: POST
 │   ├── params.csv: categoryId,categoryName
 cat-story,Story
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ImportCategoryCsvInput
 │   │   ├── csv: categoryId,categoryName

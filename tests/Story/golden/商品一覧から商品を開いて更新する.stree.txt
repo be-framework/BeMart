@@ -111,13 +111,12 @@ link_request get 'page://self/admin/product-list#link=self:goProduct,self:doUpda
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/product?productCode=admin-active-001&productName=Story+Product&price02=1500&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/product?productCode=admin-active-001&productName=Story+Product&price02=1500'
 │   ├── uri: page://self/admin/product
 │   ├── method: PUT
 │   ├── params.productCode: admin-active-001
 │   ├── params.productName: Story Product
 │   ├── params.price02: 1500
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── resource_request put 'app://self/product?productCode=admin-active-001&productName=Story+Product&price02=1500'
 │   │   ├── uri: app://self/product

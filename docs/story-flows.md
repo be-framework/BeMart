@@ -64,7 +64,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/#link=self:goProductList?nameKeyword=sample,self:goProduct?productCode=sample-001,self:doAddCartItem?productCode=sample-001&quantity=1&csrfToken=fake-csrf-token-bemart-2026
+  page://self/#link=self:goProductList?nameKeyword=sample,self:goProduct?productCode=sample-001,self:doAddCartItem?productCode=sample-001&quantity=1
   ```
 
 </details>
@@ -102,7 +102,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?preOrderId=aceface0000000000000000000000000000a11ce&payment=2&csrfToken=fake-csrf-token-bemart-2026,self:doCheckout?preOrderId=aceface0000000000000000000000000000a11ce&csrfToken=fake-csrf-token-bemart-2026
+  page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?preOrderId=aceface0000000000000000000000000000a11ce&payment=2,self:doCheckout?preOrderId=aceface0000000000000000000000000000a11ce
   ```
 
 </details>
@@ -152,7 +152,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/cart#link=self:doAddCartItem?productCode=sample-001&quantity=1&csrfToken=fake-csrf-token-bemart-2026,self:goCheckoutEntry,self:goShoppingNonMember
+  page://self/cart#link=self:doAddCartItem?productCode=sample-001&quantity=1,self:goCheckoutEntry,self:goShoppingNonMember
   ```
 
 </details>
@@ -237,7 +237,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/login#link=self:doRequestPasswordReset?email=alice%40example.com&csrfToken=fake-csrf-token-bemart-2026,self:goLogin
+  page://self/login#link=self:doRequestPasswordReset?email=alice%40example.com,self:goLogin
   ```
 
 </details>
@@ -268,7 +268,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/mypage#link=self:goMypageChange,self:doUpdateCustomer?email=alice%40example.com&name01=%E5%B1%B1%E7%94%B0&name02=%E3%82%A2%E3%83%AA%E3%82%B9&kana01=%E3%83%A4%E3%83%9E%E3%83%80&kana02=%E3%82%A2%E3%83%AA%E3%82%B9&phoneNumber=0312345678&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&csrfToken=fake-csrf-token-bemart-2026,self:goMypageChangeComplete,self:goMypage
+  page://self/mypage#link=self:goMypageChange,self:doUpdateCustomer?email=alice%40example.com&name01=%E5%B1%B1%E7%94%B0&name02=%E3%82%A2%E3%83%AA%E3%82%B9&kana01=%E3%83%A4%E3%83%9E%E3%83%80&kana02=%E3%82%A2%E3%83%AA%E3%82%B9&phoneNumber=0312345678&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1,self:goMypageChangeComplete,self:goMypage
   ```
 
 </details>
@@ -296,7 +296,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/mypage#link=self:goCustomerAddressList,self:doCreateCustomerAddress?name01=%E5%B1%B1%E7%94%B0&name02=%E8%8A%B1%E5%AD%90&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&phoneNumber=0312345678&csrfToken=fake-csrf-token-bemart-2026
+  page://self/mypage#link=self:goCustomerAddressList,self:doCreateCustomerAddress?name01=%E5%B1%B1%E7%94%B0&name02=%E8%8A%B1%E5%AD%90&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%8D%971-1&phoneNumber=0312345678
   ```
 
 </details>
@@ -331,7 +331,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/product?productCode=sample-001#link=self:doAddFavorite?productCode=sample-001&csrfToken=fake-csrf-token-bemart-2026
+  page://self/product?productCode=sample-001#link=self:doAddFavorite?productCode=sample-001
   ```
 
 </details>
@@ -368,7 +368,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/mypage/history?orderNo=past0000000000000000000000000001#link=self:doReorder?orderNo=past0000000000000000000000000001&csrfToken=fake-csrf-token-bemart-2026
+  page://self/mypage/history?orderNo=past0000000000000000000000000001#link=self:doReorder?orderNo=past0000000000000000000000000001
   ```
 
 </details>
@@ -403,7 +403,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/mypage#link=self:goMypageWithdraw,self:goMypageWithdrawConfirm,self:doWithdrawCustomer?csrfToken=fake-csrf-token-bemart-2026
+  page://self/mypage#link=self:goMypageWithdraw,self:goMypageWithdrawConfirm,self:doWithdrawCustomer
   ```
 
 </details>
@@ -437,7 +437,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/#link=self:goContactForm,self:doSubmitContact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=yamada%40example.com&contactContents=A%20story%20asks%20a%20question.&csrfToken=fake-csrf-token-bemart-2026
+  page://self/#link=self:goContactForm,self:doSubmitContact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=yamada%40example.com&contactContents=A%20story%20asks%20a%20question.
   ```
 
 </details>
@@ -473,7 +473,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/login#link=self:doAdminLogin?loginId=test-admin&password=local-dev-admin-password&csrfToken=fake-csrf-token-bemart-2026,self:doVerifyTwoFactorAuth?deviceToken=123456&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/login#link=self:doAdminLogin?loginId=test-admin&password=local-dev-admin-password,self:doVerifyTwoFactorAuth?deviceToken=123456
   ```
 
 </details>
@@ -507,7 +507,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/product-list#link=self:goProduct?productCode=admin-active-001,self:doUpdateProduct?productCode=admin-active-001&productName=Story%20Product&price02=1500&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/product-list#link=self:goProduct?productCode=admin-active-001,self:doUpdateProduct?productCode=admin-active-001&productName=Story%20Product&price02=1500
   ```
 
 </details>
@@ -552,7 +552,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/class-name/class-name-list#link=self:doCreateClassName?classNameLabel=Story%20Class&csrfToken=fake-csrf-token-bemart-2026,self:goProductList,self:goProduct?productCode=admin-active-001,self:goProductClass?productCode=admin-active-001,self:doRegisterProductClass?productCode=admin-active-001&price02=1000&stock=5&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/class-name/class-name-list#link=self:doCreateClassName?classNameLabel=Story%20Class,self:goProductList,self:goProduct?productCode=admin-active-001,self:goProductClass?productCode=admin-active-001,self:doRegisterProductClass?productCode=admin-active-001&price02=1000&stock=5
   ```
 
 </details>
@@ -593,7 +593,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?csv=productCode%2CproductName%2Cprice02%0D%0Astory-csv-001%2CStory%20CSV%20Product%2C1200%0D%0A
   ```
 
 </details>
@@ -629,7 +629,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/order-list#link=self:goOrder?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100&csrfToken=fake-csrf-token-bemart-2026,self:doUpdateOrderStatus?orderNo=past0000000000000000000000000001&orderStatus=5&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/order-list#link=self:goOrder?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100,self:doUpdateOrderStatus?orderNo=past0000000000000000000000000001&orderStatus=5
   ```
 
 </details>
@@ -669,7 +669,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/order-list#link=self:goOrderEdit?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/order-list#link=self:goOrderEdit?orderNo=past0000000000000000000000000001,self:doUpdateOrder?orderNo=past0000000000000000000000000001&discount=100
   ```
 
 </details>
@@ -704,7 +704,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/order?orderNo=past0000000000000000000000000001#link=self:goOrderMail?orderNo=past0000000000000000000000000001,self:goOrderMailConfirm?orderNo=past0000000000000000000000000001,self:doSendOrderMail?orderNo=past0000000000000000000000000001&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/order?orderNo=past0000000000000000000000000001#link=self:goOrderMail?orderNo=past0000000000000000000000000001,self:goOrderMailConfirm?orderNo=past0000000000000000000000000001,self:doSendOrderMail?orderNo=past0000000000000000000000000001
   ```
 
 </details>
@@ -732,7 +732,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A
   ```
 
 </details>
@@ -800,7 +800,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/news/news-list#link=self:goNews?newsId=nw-welcome,self:doUpdateNews?newsTitle=Story%20News&publishDate=2027-03-02%2000%3A00%3A00&newsDescription=Updated%20by%20a%20story.&linkMethod=0&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/news/news-list#link=self:goNews?newsId=nw-welcome,self:doUpdateNews?newsTitle=Story%20News&publishDate=2027-03-02%2000%3A00%3A00&newsDescription=Updated%20by%20a%20story.&linkMethod=0
   ```
 
 </details>
@@ -839,7 +839,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/page/page-list#link=self:doUpdatePage?pageId=pg-company&pageName=Story%20Page&csrfToken=fake-csrf-token-bemart-2026,self:goBlockList,self:goLayoutList
+  page://self/admin/page/page-list#link=self:doUpdatePage?pageId=pg-company&pageName=Story%20Page,self:goBlockList,self:goLayoutList
   ```
 
 </details>
@@ -881,7 +881,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/base-info#link=self:doUpdateBaseInfo?shopName=Story%20Shop&shopKana=%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&shopNameEng=Story%20Shop&companyName=Story%20Company&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=1-1&phoneNumber=0312345678&businessHour=10%3A00-18%3A00&shopEmail01=shop%40example.com&shopEmail02=shop%40example.com&shopEmail03=shop%40example.com&shopEmail04=shop%40example.com&csrfToken=fake-csrf-token-bemart-2026,self:goPaymentList,self:goDeliveryList,self:goTaxRuleList
+  page://self/admin/base-info#link=self:doUpdateBaseInfo?shopName=Story%20Shop&shopKana=%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&shopNameEng=Story%20Shop&companyName=Story%20Company&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=1-1&phoneNumber=0312345678&businessHour=10%3A00-18%3A00&shopEmail01=shop%40example.com&shopEmail02=shop%40example.com&shopEmail03=shop%40example.com&shopEmail04=shop%40example.com,self:goPaymentList,self:goDeliveryList,self:goTaxRuleList
   ```
 
 </details>
@@ -922,7 +922,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/member-list#link=self:doUpdateAuthorityRole?loginId=shop-owner&authority=0&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/member-list#link=self:doUpdateAuthorityRole?loginId=shop-owner&authority=0
   ```
 
 </details>
@@ -957,7 +957,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/template/template-list#link=self:doSelectTemplate?templateId=tp-default-sp&csrfToken=fake-csrf-token-bemart-2026,self:goTemplateInstall
+  page://self/admin/template/template-list#link=self:doSelectTemplate?templateId=tp-default-sp,self:goTemplateInstall
   ```
 
 </details>
@@ -990,7 +990,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/plugin-list#link=self:doEnablePlugin?pluginCode=Sample%2FDisabledPlugin&csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/plugin-list#link=self:doEnablePlugin?pluginCode=Sample%2FDisabledPlugin
   ```
 
 </details>
@@ -1021,7 +1021,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/two-factor-auth-set#link=self:doSetTwoFactorAuth?deviceToken=123456&csrfToken=fake-csrf-token-bemart-2026,self:goLoginHistoryList,self:goSecurity,self:doUpdateSecurity?csrfToken=fake-csrf-token-bemart-2026
+  page://self/admin/two-factor-auth-set#link=self:doSetTwoFactorAuth?deviceToken=123456,self:goLoginHistoryList,self:goSecurity,self:doUpdateSecurity
   ```
 
 </details>
@@ -1057,7 +1057,7 @@
 - テストが辿る URI:
 
   ```text
-  page://self/admin/content/cache#link=self:doClearCache?csrfToken=fake-csrf-token-bemart-2026,self:goMaintenance
+  page://self/admin/content/cache#link=self:doClearCache,self:goMaintenance
   ```
 
 </details>

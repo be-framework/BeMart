@@ -114,12 +114,11 @@ link_request get 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/shopping/confirm?preOrderId=aceface0000000000000000000000000000a11ce&payment=2&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/shopping/confirm?preOrderId=aceface0000000000000000000000000000a11ce&payment=2'
 │   ├── uri: page://self/shopping/confirm
 │   ├── method: POST
 │   ├── params.preOrderId: aceface0000000000000000000000000000a11ce
 │   ├── params.payment: 2
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ConfirmOrderInput
 │   │   ├── preOrderId: aceface0000000000000000000000000000a11ce
@@ -287,11 +286,10 @@ link_request get 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/shopping/checkout?preOrderId=aceface0000000000000000000000000000a11ce&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/shopping/checkout?preOrderId=aceface0000000000000000000000000000a11ce'
 │   ├── uri: page://self/shopping/checkout
 │   ├── method: POST
 │   ├── params.preOrderId: aceface0000000000000000000000000000a11ce
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming CheckoutInput
 │   │   ├── preOrderId: aceface0000000000000000000000000000a11ce

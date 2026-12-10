@@ -45,12 +45,11 @@ link_request get 'page://self/admin/member-list#link=self:doUpdateAuthorityRole'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/authority-role?loginId=shop-owner&authority=0&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/authority-role?loginId=shop-owner&authority=0'
 │   ├── uri: page://self/admin/authority-role
 │   ├── method: POST
 │   ├── params.loginId: shop-owner
 │   ├── params.authority: 0
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateAuthorityRoleInput
 │   │   ├── loginId: shop-owner

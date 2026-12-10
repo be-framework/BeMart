@@ -25,10 +25,10 @@ title: "受注一覧から出荷 CSV へ進み、出荷結果を取り込む"
 **Story URI**
 
 ```text
-page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (78 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (77 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv'
@@ -79,13 +79,12 @@ link_request get 'page://self/admin/order-list#link=self:goExportShipping,self:d
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A'
 │   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: POST
 │   ├── params.csv: orderNo,trackingNumber
 past0000000000000000000000000001,TRK0002
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming AdminImportShippingCsvInput
 │   │   ├── csv: orderNo,trackingNumber

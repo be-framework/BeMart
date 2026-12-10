@@ -44,7 +44,7 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doUpdat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/news/news?newsId=nw-welcome&newsTitle=Story+News&publishDate=2027-03-02+00%3A00%3A00&newsDescription=Updated+by+a+story.&linkMethod=0&csrfToken=%5BFILTERED%5D'
+├── resource_request put 'page://self/admin/news/news?newsId=nw-welcome&newsTitle=Story+News&publishDate=2027-03-02+00%3A00%3A00&newsDescription=Updated+by+a+story.&linkMethod=0'
 │   ├── uri: page://self/admin/news/news
 │   ├── method: PUT
 │   ├── params.newsId: nw-welcome
@@ -52,7 +52,6 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doUpdat
 │   ├── params.publishDate: 2027-03-02 00:00:00
 │   ├── params.newsDescription: Updated by a story.
 │   ├── params.linkMethod: 0
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming UpdateNewsInput
 │   │   ├── newsId: nw-welcome

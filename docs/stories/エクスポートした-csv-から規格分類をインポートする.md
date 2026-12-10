@@ -19,10 +19,10 @@ title: "エクスポートした CSV から規格分類をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv?csv=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9EID%2C%E8%A6%8F%E6%A0%BCID%2C%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E5%90%8D%0D%0Acc-red%2Ccn-color%2CRed%0D%0A&csrfToken=fake-csrf-token-bemart-2026
+page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv?csv=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9EID%2C%E8%A6%8F%E6%A0%BCID%2C%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E5%90%8D%0D%0Acc-red%2Ccn-color%2CRed%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (73 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (72 lines)</summary>
 
 ```text
 link_request get 'page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv'
@@ -49,13 +49,12 @@ cc-red,cn-color,赤
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/product/csv-class-category?csv=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9EID%2C%E8%A6%8F%E6%A0%BCID%2C%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E5%90%8D%0D%0Acc-red%2Ccn-color%2CRed%0D%0A&csrfToken=%5BFILTERED%5D'
+├── resource_request post 'page://self/admin/product/csv-class-category?csv=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9EID%2C%E8%A6%8F%E6%A0%BCID%2C%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E5%90%8D%0D%0Acc-red%2Ccn-color%2CRed%0D%0A'
 │   ├── uri: page://self/admin/product/csv-class-category
 │   ├── method: POST
 │   ├── params.csv: 規格分類ID,規格ID,規格分類名
 cc-red,cn-color,Red
 
-│   ├── params.csrfToken: [FILTERED]
 │   ├── replayable: true
 │   ├── becoming ImportClassCategoryCsvInput
 │   │   ├── csv: 規格分類ID,規格ID,規格分類名
