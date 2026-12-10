@@ -14,9 +14,9 @@ tests/
 ├── Module/        Ray.Di wiring tests
 ├── Router/        canonical resource router tests
 ├── Hypermedia/    in-process workflow tests
-│   ├── FlowCustomerInquiryTest.php  semantic inquiry workflow
+│   ├── CustomerInquiryWorkflowTest.php  semantic inquiry workflow
 ├── Http/          real-HTTP workflow tests
-│   ├── FlowCustomerInquiryTest.php  extends Hypermedia\FlowCustomerInquiryTest
+│   ├── CustomerInquiryWorkflowTest.php  extends Hypermedia\CustomerInquiryWorkflowTest
 │   ├── HttpResource.php      ResourceInterface over a koriym/php-server + curl
 │   ├── index.php             server entry — dispatches the html-test context directly
 │   └── log/                  per-run request/response log (git-ignored)
@@ -38,8 +38,11 @@ suite.
 
 ## Workflow postconditions
 
+A workflow test covers one feature area (`feature-*`) against the database;
+user stories (`flow-*`) are rows in `tests/Story/LinkStories.php`.
+
 A workflow test is not just "no exception while clicking through".
-It should prove the semantic postcondition of the flow whenever that
+It should prove the semantic postcondition of the workflow whenever that
 postcondition is visible through public affordances.
 
 Default patterns:
@@ -52,7 +55,7 @@ Default patterns:
 - Notification/send flows: the workflow closes through complete,
   receipt/ticket evidence, and a public closure link; mail body, storage,
   and hidden side effects are asserted in Be / Resource / SQL contract
-  tests. `flow-customer-inquiry` intentionally shows this shape with a
+  tests. `CustomerInquiryWorkflowTest` intentionally shows this shape with a
   public `ticketId` because there is no inquiry body readback resource.
 - Upload flows: in Resource/Hypermedia tests, use BEAR's `#[InputFile]`
   boundary with `Koriym\FileUpload\FileUpload::fromFile(...)`; in HTTP and
@@ -105,7 +108,8 @@ The PHP projection implements `newResource()` with an in-process
 `ResourceInterface`; the HTTP projection extends the same workflow class
 and swaps only `newResource()` for `HttpResource`. Every workflow
 assertion in the base class therefore runs again, unchanged, over real
-HTTP.
+HTTP. `WorkflowHttpProjectionTest` fails when a workflow has no HTTP
+projection.
 
 The two tiers are not redundant. The `hypermedia` tier runs the whole
 workflow in one process against one injector — its DI singletons live
@@ -174,5 +178,5 @@ the HTTP test servers pick free ports, so two worktrees run side by side.
 
 These work today but are candidates for future consolidation:
 
-- **Coverage is expanding flow by flow.** `flow-*` tests are the canonical
-  workflow coverage; older routed HTML shims are not part of this layer.
+- **Coverage is expanding area by area.** `*WorkflowTest` classes are the
+  canonical workflow coverage; older routed HTML shims are not part of this layer.

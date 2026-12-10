@@ -46,7 +46,7 @@ BeMart の目標は、EC-CUBE 4.3 を別フレームワークへ単純に移す�
 | SQL / Ray.MediaQuery | `be/src/Reason/Query` は 54 query interface / 150 `#[DbQuery]` を持ち、`var/sql` は 150 SQL file。Fake から SQL への移植後、境界は interface + SQL file へ整理済み。 |
 | API contract | `docs/api/openapi.json` は 236 operations、`docs/api/schemas` は 235 JSON Schema を持つ。 |
 | HTML | `var/templates` は 133 Twig template。storefront と in-scope admin editor waves、共有 Block / frame を含む。 |
-| Workflow evidence | `tests/Hypermedia/Flow*.php` と `tests/Http/Flow*.php` が同じ workflow を PHP Resource と実 HTTP / cookie boundary で検証する。HTML render / link-follow / Web E2E は同じ遷移が `rel` / `class` / `href` / `form action` として画面に残ることを確認する。 |
+| Workflow evidence | `tests/Hypermedia/*WorkflowTest.php` と `tests/Http/*WorkflowTest.php` が同じ workflow を PHP Resource と実 HTTP / cookie boundary で検証する。HTML render / link-follow / Web E2E は同じ遷移が `rel` / `class` / `href` / `form action` として画面に残ることを確認する。 |
 | Browser / site exploration | `docs/web-e2e/feature-implementation-matrix.md` が 186 features を 1 行ずつ整理し、最新 run は 181 pass / 2 fail / 3 out-of-scope と 140 screenshots を保持する。 |
 | Test baseline | PR closeout 後の `1.x` で `composer psalm` と `composer test` が green。PHPUnit は 1734 tests / 26059 assertions。SQL target-engine verification は MariaDB 10.11 残差として別管理する。 |
 
