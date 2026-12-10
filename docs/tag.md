@@ -5,7 +5,7 @@ title: "タグ分類体系"
 
 # タグ分類体系
 
-BeMart の ALPS プロファイルのタグ命名規則。タグ 1 つずつの定義は、`alps.json` の隣の [`tags.html`](tags.html)（asd の ALPS Tag Vocabulary の形式）にある。`alps.json` が使うタグはすべて `tags.html` に定義し、`composer cs:story` が食い違いを検査する。
+BeMart の ALPS プロファイルのタグ命名規則。タグ 1 つずつの定義は、`alps.json` の隣の [`tags.html`](tags.html)（asd の ALPS Tag Vocabulary の形式）にある。`alps.json` が使うタグはすべて `tags.html` に定義する。
 
 | プレフィックス | カテゴリ | 例 |
 |---------------|---------|-----|

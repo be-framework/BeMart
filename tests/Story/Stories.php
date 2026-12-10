@@ -46,7 +46,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-inquiry',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title&title=%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AB%E5%8F%97%E4%BB%98%E7%95%AA%E5%8F%B7%E3%81%8C%E8%BF%94%E3%82%8B',
             ],
             '断られた問い合わせで遷移が止まる' => [
                 'uri' => 'page://self/#link=self:goContactForm,self:doSubmitContact?' . http_build_query([
@@ -62,7 +61,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-inquiry',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title&title=%E6%96%AD%E3%82%89%E3%82%8C%E3%81%9F%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A7%E9%81%B7%E7%A7%BB%E3%81%8C%E6%AD%A2%E3%81%BE%E3%82%8B',
             ],
             '客がカートに商品を入れ、非会員として注文手続きへ進む' => [
                 'uri' => 'page://self/cart#link=self:doAddCartItem?' . http_build_query([
@@ -75,7 +73,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-guest-purchase',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title&title=%E5%AE%A2%E3%81%8C%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AB%E5%95%86%E5%93%81%E3%82%92%E5%85%A5%E3%82%8C%E3%80%81%E9%9D%9E%E4%BC%9A%E5%93%A1%E3%81%A8%E3%81%97%E3%81%A6%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '客が一覧で商品を見つけてカートに入れる' => [
                 'uri' => 'page://self/#link=self:goProductList?' . http_build_query(['nameKeyword' => 'sample'])
@@ -86,7 +83,6 @@ final class Stories
                 'body' => [],
                 'flow' => ['flow-customer-find-product', 'flow-customer-guest-purchase'],
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product,flow-customer-guest-purchase&tagOnly=1&label=title&title=%E5%AE%A2%E3%81%8C%E4%B8%80%E8%A6%A7%E3%81%A7%E5%95%86%E5%93%81%E3%82%92%E8%A6%8B%E3%81%A4%E3%81%91%E3%81%A6%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B',
             ],
             'どのヘルプページからもトップに戻る' => [
                 'uri' => 'page://self/#link=self:goHelpAbout,self:goTop,self:goHelpGuide,self:goTop,self:goHelpAgreement,self:goTop,self:goHelpPrivacy,self:goTop,self:goHelpTradeLaw',
@@ -102,7 +98,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-register',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E7%99%BB%E9%8C%B2%E7%A2%BA%E8%AA%8D%E3%81%8B%E3%82%89%E3%83%88%E3%83%83%E3%83%97%E3%81%AB%E6%88%BB%E3%82%8A%E3%80%81%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'ログイン画面から会員登録フォームへ進む' => [
                 'uri' => 'page://self/login#link=self:goCustomerRegistration',
@@ -111,7 +106,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-register',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title&title=%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E4%BC%9A%E5%93%A1%E7%99%BB%E9%8C%B2%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'ログイン画面からパスワードの再発行を依頼する' => [
                 'uri' => 'page://self/login#link=self:doRequestPasswordReset?' . http_build_query(['email' => 'alice@example.com'])
@@ -121,7 +115,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-reset-password',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title&title=%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%81%AE%E5%86%8D%E7%99%BA%E8%A1%8C%E3%82%92%E4%BE%9D%E9%A0%BC%E3%81%99%E3%82%8B',
             ],
             '商品詳細から一覧に戻り、カートへ進む' => [
                 'uri' => 'page://self/products#link=self:goProduct?' . http_build_query(['productCode' => 'sample-001'])
@@ -131,7 +124,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-find-product',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E8%A9%B3%E7%B4%B0%E3%81%8B%E3%82%89%E4%B8%80%E8%A6%A7%E3%81%AB%E6%88%BB%E3%82%8A%E3%80%81%E3%82%AB%E3%83%BC%E3%83%88%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '注文手続きのログインから会員登録フォームへ進む' => [
                 'uri' => 'page://self/shopping/login#link=self:goCustomerRegistration',
@@ -140,7 +132,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-register',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%AE%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E4%BC%9A%E5%93%A1%E7%99%BB%E9%8C%B2%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'お届け先の画面どうしを行き来する' => [
                 'uri' => 'page://self/shopping/shipping#link=self:goShoppingShippingEdit,self:goShoppingShipping,self:goShoppingShippingMultiple',
@@ -149,7 +140,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%A9%E3%81%86%E3%81%97%E3%82%92%E8%A1%8C%E3%81%8D%E6%9D%A5%E3%81%99%E3%82%8B',
             ],
             '複数お届け先の編集から一覧に戻る' => [
                 'uri' => 'page://self/shopping/shipping-multiple-edit#link=self:goShoppingShippingMultiple',
@@ -158,7 +148,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E8%A4%87%E6%95%B0%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E7%B7%A8%E9%9B%86%E3%81%8B%E3%82%89%E4%B8%80%E8%A6%A7%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             '複数お届け先から新しいお届け先を追加し、複数お届け先に戻る' => [
                 'uri' => 'page://self/shopping/shipping-multiple#link=self:goShoppingShippingMultipleEdit,self:doAddMultipleShippingAddress?' . http_build_query([
@@ -175,7 +164,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E8%A4%87%E6%95%B0%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%8B%E3%82%89%E6%96%B0%E3%81%97%E3%81%84%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%97%E3%80%81%E8%A4%87%E6%95%B0%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             '購入エラーからカートに戻る' => [
                 'uri' => 'page://self/shopping/error#link=self:goCart',
@@ -205,7 +193,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインしていない客'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%8B%E3%82%89%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E9%81%B8%E6%8A%9E%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
         ];
     }
@@ -226,7 +213,6 @@ final class Stories
                 'body' => ['productCode' => 'admin-active-001'],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E6%9B%B4%E6%96%B0%E3%81%97%E3%81%9F%E5%95%86%E5%93%81%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '削除した商品が一覧から消える' => [
                 'uri' => 'page://self/admin/product?' . http_build_query(['productCode' => 'admin-active-001'])
@@ -243,7 +229,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%AE%E3%82%AF%E3%82%A8%E3%83%AA%E3%81%A7%20href%20%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%8C%E5%9F%8B%E3%81%BE%E3%82%8B',
             ],
             'new リンクで規格一覧の横に規格分類一覧が並ぶ' => [
                 'uri' => 'page://self/admin/class-name/class-name-list#link=new:goClassCategoryList?' . http_build_query(['classNameId' => 'cn-color']),
@@ -252,7 +237,6 @@ final class Stories
                 'body' => ['goClassCategoryList.classNameId' => 'cn-color', 'goClassCategoryList.count' => 2],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=new%20%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%A7%E8%A6%8F%E6%A0%BC%E4%B8%80%E8%A6%A7%E3%81%AE%E6%A8%AA%E3%81%AB%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E4%B8%80%E8%A6%A7%E3%81%8C%E4%B8%A6%E3%81%B6',
             ],
             '支払方法を削除して一覧に戻る' => [
                 'uri' => 'page://self/admin/payment/payment?' . http_build_query(['paymentId' => 'pay-cod'])
@@ -291,7 +275,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             'レイアウト一覧からレイアウトを開いて更新する' => [
                 'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?' . http_build_query(['layoutId' => 'lo-pc-default'])
@@ -304,7 +287,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E3%82%92%E9%96%8B%E3%81%84%E3%81%A6%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             'GET の連鎖でレイアウト一覧を回って戻る' => [
                 'uri' => 'page://self/admin/layout/layout-list#link=self:goLayout?' . http_build_query(['layoutId' => 'lo-pc-default'])
@@ -314,7 +296,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=GET%20%E3%81%AE%E9%80%A3%E9%8E%96%E3%81%A7%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E4%B8%80%E8%A6%A7%E3%82%92%E5%9B%9E%E3%81%A3%E3%81%A6%E6%88%BB%E3%82%8B',
             ],
             '存在しない支払方法で遷移が止まる' => [
                 'uri' => 'page://self/admin/payment/payment-list#link=self:goPayment?' . http_build_query(['paymentId' => 'nope'])
@@ -334,7 +315,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E3%81%AE%E4%B8%80%E6%8B%AC%E5%A4%89%E6%9B%B4%E3%81%A7%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E5%95%86%E5%93%81%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E9%80%81%E3%82%8B',
             ],
             '商品一覧から商品を開いて更新する' => [
                 'uri' => 'page://self/admin/product-list#link=self:goProduct?' . http_build_query(['productCode' => 'admin-active-001'])
@@ -348,7 +328,6 @@ final class Stories
                 'body' => ['productCode' => 'admin-active-001'],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%E3%82%92%E9%96%8B%E3%81%84%E3%81%A6%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '新着情報を一覧から開いて更新する' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:goNews?' . http_build_query(['newsId' => 'nw-welcome'])
@@ -363,7 +342,6 @@ final class Stories
                 'body' => ['newsId' => 'nw-welcome'],
                 'flow' => 'flow-admin-publish-news',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%96%8B%E3%81%84%E3%81%A6%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '一覧から開いた新着情報を削除する' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:goNews?' . http_build_query(['newsId' => 'nw-welcome'])
@@ -373,7 +351,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-news',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%96%8B%E3%81%84%E3%81%9F%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%82%92%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B',
             ],
             'ページを一覧から開き、また一覧を表示する' => [
                 'uri' => 'page://self/admin/page/page-list#link=self:goPage?' . http_build_query(['pageId' => 'pg-company'])
@@ -428,7 +405,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%80%81%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%81%A8%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E3%81%AE%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '基本情報を更新し、もう一度表示する' => [
                 'uri' => 'page://self/admin/base-info#link=self:doUpdateBaseInfo?' . http_build_query([
@@ -449,7 +425,6 @@ final class Stories
                 'body' => ['shopName' => 'Story Shop'],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%80%81%E3%82%82%E3%81%86%E4%B8%80%E5%BA%A6%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B',
             ],
             '基本情報から一覧を経て支払方法へ進む' => [
                 'uri' => 'page://self/admin/base-info#link=self:goPaymentList,self:goPayment?' . http_build_query(['paymentId' => 'pay-cod']),
@@ -458,7 +433,6 @@ final class Stories
                 'body' => ['paymentId' => 'pay-cod'],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E3%81%8B%E3%82%89%E4%B8%80%E8%A6%A7%E3%82%92%E7%B5%8C%E3%81%A6%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '一覧から開いた配送方法を更新する' => [
                 'uri' => 'page://self/admin/delivery/delivery-list#link=self:goDelivery?' . http_build_query(['deliveryId' => 'del-yamato'])
@@ -532,7 +506,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%80%81%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E3%80%81%E9%85%8D%E9%80%81%E6%96%B9%E6%B3%95%E3%80%81%E7%A8%8E%E7%8E%87%E3%81%AE%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '一覧から規格を更新する' => [
                 'uri' => 'page://self/admin/class-name/class-name-list#link=self:doUpdateClassName?' . http_build_query([
@@ -559,7 +532,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E4%B8%80%E8%A6%A7%E3%82%92%E9%96%8B%E3%81%8D%E3%80%81%E3%81%BE%E3%81%9F%E8%A6%8F%E6%A0%BC%E4%B8%80%E8%A6%A7%E3%82%92%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B',
             ],
             '一覧から規格分類を更新する' => [
                 'uri' => 'page://self/admin/class-category/class-category-list?' . http_build_query(['classNameId' => 'cn-color'])
@@ -652,7 +624,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E3%83%A1%E3%83%BC%E3%83%AB%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%8B%E3%82%89%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '会員を一覧から開き、また一覧を表示する' => [
                 'uri' => 'page://self/admin/customer-list#link=self:goCustomer?' . http_build_query(['customerId' => StoryModule::MEMBER_ID])
@@ -662,7 +633,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-manage-customer',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%96%8B%E3%81%8D%E3%80%81%E3%81%BE%E3%81%9F%E4%B8%80%E8%A6%A7%E3%82%92%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B',
             ],
             '会員の登録情報を更新する' => [
                 'uri' => 'page://self/admin/customer?' . http_build_query(['customerId' => StoryModule::MEMBER_ID])
@@ -678,7 +648,6 @@ final class Stories
                 'body' => ['customerId' => StoryModule::MEMBER_ID],
                 'flow' => 'flow-admin-manage-customer',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E3%81%AE%E7%99%BB%E9%8C%B2%E6%83%85%E5%A0%B1%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '削除した会員が一覧から消える' => [
                 'uri' => 'page://self/admin/customer-list#link=self:doDeleteCustomer?' . http_build_query(['customerId' => StoryModule::MEMBER_ID]),
@@ -702,7 +671,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-import-shipping',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%20CSV%20%E3%81%8B%E3%82%89%E5%87%BA%E8%8D%B7%20CSV%20%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E5%8F%97%E6%B3%A8%E4%B8%80%E8%A6%A7%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             '帳票 PDF から受注一覧に戻る' => [
                 'uri' => 'page://self/admin/order/order-pdf#link=self:goOrderList',
@@ -721,7 +689,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-sign-in',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%80%812%20%E6%AE%B5%E9%9A%8E%E8%AA%8D%E8%A8%BC%E3%82%92%E6%B1%82%E3%82%81%E3%82%89%E3%82%8C%E3%82%8B',
             ],
             '管理者がログインし、2 段階認証を確かめて管理画面トップに着く' => [
                 'uri' => 'page://self/admin/login#link=self:doAdminLogin?' . http_build_query([
@@ -734,7 +701,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-sign-in',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%80%812%20%E6%AE%B5%E9%9A%8E%E8%AA%8D%E8%A8%BC%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%81%A6%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%AB%E7%9D%80%E3%81%8F',
             ],
             '2 段階認証を設定し、ログイン履歴からセキュリティ設定を更新する' => [
                 'uri' => 'page://self/admin/two-factor-auth-set#link=self:doSetTwoFactorAuth?' . http_build_query(['deviceToken' => '123456'])
@@ -744,7 +710,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-secure-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title&title=2%20%E6%AE%B5%E9%9A%8E%E8%AA%8D%E8%A8%BC%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%97%E3%80%81%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E5%B1%A5%E6%AD%B4%E3%81%8B%E3%82%89%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E8%A8%AD%E5%AE%9A%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '管理者が管理画面トップからログアウトする' => [
                 'uri' => 'page://self/admin/index#link=self:doAdminLogout',
@@ -792,7 +757,6 @@ final class Stories
                 'body' => ['loginId' => 'shop-owner'],
                 'flow' => 'flow-admin-manage-staff',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title&title=%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E6%A8%A9%E9%99%90%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B',
             ],
             '一覧からメンバーを更新する' => [
                 'uri' => 'page://self/admin/member-list#link=self:doUpdateMember?' . http_build_query([
@@ -804,7 +768,6 @@ final class Stories
                 'body' => ['loginId' => 'shop-owner'],
                 'flow' => 'flow-admin-manage-staff',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title&title=%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '一覧からメンバーを削除する' => [
                 'uri' => 'page://self/admin/member-list#link=self:doDeleteMember?' . http_build_query(['loginId' => 'shop-owner']),
@@ -820,7 +783,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-secure-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title&title=%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E5%B1%A5%E6%AD%B4%E3%81%8B%E3%82%89%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E8%A8%AD%E5%AE%9A%E3%81%B8%E9%80%B2%E3%82%93%E3%81%A7%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             'メンテナンスモードを有効にする' => [
                 'uri' => 'page://self/admin/content/maintenance#link=self:doToggleMaintenance?' . http_build_query(['enabled' => '1']),
@@ -829,7 +791,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title&title=%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E3%83%A2%E3%83%BC%E3%83%89%E3%82%92%E6%9C%89%E5%8A%B9%E3%81%AB%E3%81%99%E3%82%8B',
             ],
             'キャッシュを消す' => [
                 'uri' => 'page://self/admin/content/cache#link=self:doClearCache',
@@ -838,7 +799,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title&title=%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%92%E6%B6%88%E3%81%99',
             ],
             'キャッシュを消してメンテナンス画面へ進む' => [
                 'uri' => 'page://self/admin/content/cache#link=self:doClearCache,self:goMaintenance',
@@ -847,7 +807,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title&title=%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%92%E6%B6%88%E3%81%97%E3%81%A6%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E7%94%BB%E9%9D%A2%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからキャッシュ管理へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goContentCache',
@@ -864,7 +823,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-news',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%96%8B%E3%81%8D%E3%80%81%E3%81%BE%E3%81%9F%E4%B8%80%E8%A6%A7%E3%82%92%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B',
             ],
             'CSS を更新する' => [
                 'uri' => 'page://self/admin/content/css#link=self:doUpdateContentCss?' . http_build_query(['css' => 'body { color: red; }']),
@@ -888,7 +846,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-change-design',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title&title=%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E9%81%B8%E3%81%B3%E3%80%81%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E8%BF%BD%E5%8A%A0%E7%94%BB%E9%9D%A2%E3%82%92%E9%96%8B%E3%81%8F',
             ],
             '一覧からテンプレートを削除する' => [
                 'uri' => 'page://self/admin/template/template-list#link=self:doDeleteTemplate?' . http_build_query(['templateId' => 'tp-default-sp']),
@@ -940,7 +897,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-import-products',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%20CSV%20%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '商品規格の画面から商品と一覧へ進む' => [
                 'uri' => 'page://self/admin/product/product-class?' . http_build_query(['productCode' => 'admin-active-001'])
@@ -951,7 +907,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E8%A6%8F%E6%A0%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%E3%81%A8%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '商品規格を登録し、一覧を表示する' => [
                 'uri' => 'page://self/admin/product/product-class?' . http_build_query(['productCode' => 'admin-active-001'])
@@ -966,7 +921,6 @@ final class Stories
                 'body' => [],
                 'flow' => ['flow-admin-define-variations', 'flow-admin-publish-product'],
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations,flow-admin-publish-product&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E8%A6%8F%E6%A0%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%97%E3%80%81%E4%B8%80%E8%A6%A7%E3%82%92%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B',
             ],
             '規格名を作り、商品の画面から規格設定へ進み、規格を登録する' => [
                 'uri' => 'page://self/admin/class-name/class-name-list#link=self:doCreateClassName?' . http_build_query(['classNameLabel' => 'Story Class'])
@@ -982,7 +936,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E8%A6%8F%E6%A0%BC%E5%90%8D%E3%82%92%E4%BD%9C%E3%82%8A%E3%80%81%E5%95%86%E5%93%81%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E8%A6%8F%E6%A0%BC%E8%A8%AD%E5%AE%9A%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E8%A6%8F%E6%A0%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B',
             ],
             '商品の画面から規格設定へ進み、規格を登録する' => [
                 'uri' => 'page://self/admin/product?' . http_build_query(['productCode' => 'admin-active-001'])
@@ -997,7 +950,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E8%A6%8F%E6%A0%BC%E8%A8%AD%E5%AE%9A%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E8%A6%8F%E6%A0%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B',
             ],
             '管理画面トップから基本情報へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goBaseInfo',
@@ -1013,7 +965,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップから規格分類一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goClassCategoryList',
@@ -1022,7 +973,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップから規格一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goClassNameList',
@@ -1045,7 +995,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E9%85%8D%E9%80%81%E6%96%B9%E6%B3%95%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからレイアウト一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goLayoutList',
@@ -1054,7 +1003,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからログイン履歴へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goLoginHistoryList',
@@ -1063,7 +1011,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-secure-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E5%B1%A5%E6%AD%B4%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからメールテンプレート一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goMailTemplateList',
@@ -1100,7 +1047,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからプラグイン一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goPluginList',
@@ -1116,7 +1062,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからタグ一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goTagList',
@@ -1132,7 +1077,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E7%A8%8E%E7%8E%87%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '管理画面トップからテンプレート一覧へ進む' => [
                 'uri' => 'page://self/admin/index#link=self:goTemplateList',
@@ -1162,7 +1106,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-product',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%81%AE%E7%B7%A8%E9%9B%86%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'カテゴリ一覧から受注 CSV へ進む' => [
                 'uri' => 'page://self/admin/category/category-list#link=self:goExportOrder',
@@ -1199,7 +1142,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-open-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E3%80%81%E9%85%8D%E9%80%81%E6%96%B9%E6%B3%95%E3%80%81%E7%A8%8E%E7%8E%87%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E9%A0%86%E3%81%AB%E3%81%9F%E3%81%A9%E3%82%8A%E3%80%81%E5%96%B6%E6%A5%AD%E6%97%A5%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '新着情報、ページ、ブロック、レイアウトの一覧を順にたどる' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:goPageList,self:goBlockList,self:goLayoutList',
@@ -1208,7 +1150,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-publish-page',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%80%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%80%81%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%80%81%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E9%A0%86%E3%81%AB%E3%81%9F%E3%81%A9%E3%82%8B',
             ],
             '特定商取引法から CSS の画面と JS の画面へ進む' => [
                 'uri' => 'page://self/admin/trade-law#link=self:goContentCss,self:goContentJs',
@@ -1224,7 +1165,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title&title=%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E7%AE%A1%E7%90%86%E3%81%8B%E3%82%89%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E3%81%A8%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E6%83%85%E5%A0%B1%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る' => [
                 'uri' => 'page://self/admin/security#link=self:goTwoFactorAuthSet,self:goTwoFactorAuth',
@@ -1240,7 +1180,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-secure-shop',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title&title=%E6%A8%A9%E9%99%90%E3%81%8B%E3%82%89%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E5%B1%A5%E6%AD%B4%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             'タグの並び順を変える' => [
                 'uri' => 'page://self/admin/tag/tag-list#link=self:doSortNoMove?' . http_build_query([
@@ -1274,7 +1213,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E8%A6%8F%E6%A0%BC%E3%81%AB%E8%A6%8F%E6%A0%BC%E5%88%86%E9%A1%9E%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B',
             ],
             'CSV からカテゴリをインポートする' => [
                 'uri' => 'page://self/admin/category/category-list#link=self:doImportCategoryCsv?' . http_build_query(['csv' => "categoryId,categoryName\r\ncat-story,Story\r\n"]),
@@ -1290,7 +1228,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-import-products',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%20CSV%20%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E5%95%86%E5%93%81%E3%82%92%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B',
             ],
             'プラグインを有効にする' => [
                 'uri' => 'page://self/admin/plugin-list#link=self:doEnablePlugin?' . http_build_query(['pluginCode' => 'Sample/DisabledPlugin']),
@@ -1299,7 +1236,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-extend-with-plugin',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title&title=%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%82%92%E6%9C%89%E5%8A%B9%E3%81%AB%E3%81%99%E3%82%8B',
             ],
             'プラグインを無効にする' => [
                 'uri' => 'page://self/admin/plugin-list#link=self:doDisablePlugin?' . http_build_query(['pluginCode' => 'Sample/DisabledPlugin']),
@@ -1322,7 +1258,6 @@ final class Stories
                 'body' => ['imported' => 1],
                 'flow' => 'flow-admin-import-shipping',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title&title=%E5%87%BA%E8%8D%B7%20CSV%20%E3%82%92%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B',
             ],
             '受注一覧から出荷 CSV へ進み、出荷結果を取り込む' => [
                 'uri' => 'page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?' . http_build_query(['csv' => "orderNo,trackingNumber\r\n" . self::BUYER_ORDER_NO . ",TRK0002\r\n"]),
@@ -1331,7 +1266,6 @@ final class Stories
                 'body' => ['imported' => 1],
                 'flow' => 'flow-admin-import-shipping',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E5%87%BA%E8%8D%B7%20CSV%20%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E5%87%BA%E8%8D%B7%E7%B5%90%E6%9E%9C%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%80',
             ],
         ];
     }
@@ -1355,7 +1289,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-fulfill-order',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%81%B8%E3%82%93%E3%81%A7%E7%B7%A8%E9%9B%86%E3%81%97%E3%80%81%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B',
             ],
             '受注を一覧から編集画面で開いて更新する' => [
                 'uri' => 'page://self/admin/order-list#link=self:goOrderEdit?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1368,7 +1301,6 @@ final class Stories
                 'body' => [],
                 'flow' => ['flow-admin-create-order', 'flow-admin-fulfill-order'],
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order,flow-admin-fulfill-order&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E7%B7%A8%E9%9B%86%E7%94%BB%E9%9D%A2%E3%81%A7%E9%96%8B%E3%81%84%E3%81%A6%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '空の編集画面からの受注作成は、明細が不完全なので断られる' => [
                 'uri' => 'page://self/admin/order-list#link=self:goOrderEdit,self:doCreateOrder?' . http_build_query([
@@ -1381,7 +1313,6 @@ final class Stories
                 'body' => ['message' => 'orderItems'],
                 'flow' => 'flow-admin-create-order',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title&title=%E7%A9%BA%E3%81%AE%E7%B7%A8%E9%9B%86%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E3%81%AE%E5%8F%97%E6%B3%A8%E4%BD%9C%E6%88%90%E3%81%AF%E3%80%81%E6%98%8E%E7%B4%B0%E3%81%8C%E4%B8%8D%E5%AE%8C%E5%85%A8%E3%81%AA%E3%81%AE%E3%81%A7%E6%96%AD%E3%82%89%E3%82%8C%E3%82%8B',
             ],
             '受注の送り状番号を更新する' => [
                 'uri' => 'page://self/admin/order?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1394,7 +1325,6 @@ final class Stories
                 'body' => ['trackingNumber' => 'TRK0001'],
                 'flow' => 'flow-admin-fulfill-order',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%81%AE%E9%80%81%E3%82%8A%E7%8A%B6%E7%95%AA%E5%8F%B7%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
             '受注メールを作って確認し、送る' => [
                 'uri' => 'page://self/admin/order?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1406,7 +1336,6 @@ final class Stories
                 'body' => ['mailSubject' => '注文確認メール'],
                 'flow' => 'flow-admin-mail-customer',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%97%E3%80%81%E9%80%81%E3%82%8B',
             ],
             '受注ページから帳票 PDF を要求すると、未実装（501）が返る' => [
                 'uri' => 'page://self/admin/order?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1424,7 +1353,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-fulfill-order',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8B%E3%82%89%E5%87%BA%E8%8D%B7%E9%80%9A%E7%9F%A5%E3%82%92%E9%80%81%E3%82%8B',
             ],
             '受注のお届け先を更新する' => [
                 'uri' => 'page://self/admin/order?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1444,7 +1372,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-admin-fulfill-order',
                 'notes' => ['role' => '管理者'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title&title=%E5%8F%97%E6%B3%A8%E3%81%AE%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B',
             ],
         ];
     }
@@ -1467,7 +1394,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-find-product',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title&title=%E3%83%9E%E3%82%A4%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8B%E3%82%89%E5%95%86%E5%93%81%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '会員情報を変更して完了画面に着き、マイページに戻る' => [
                 'uri' => 'page://self/mypage#link=self:goMypageChange,self:doUpdateCustomer?' . http_build_query([
@@ -1488,7 +1414,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-change-profile',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E6%83%85%E5%A0%B1%E3%82%92%E5%A4%89%E6%9B%B4%E3%81%97%E3%81%A6%E5%AE%8C%E4%BA%86%E7%94%BB%E9%9D%A2%E3%81%AB%E7%9D%80%E3%81%8D%E3%80%81%E3%83%9E%E3%82%A4%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             '会員情報変更画面からマイページに戻る' => [
                 'uri' => 'page://self/mypage/change#link=self:goMypage',
@@ -1505,7 +1430,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-favorite',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title&title=%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E4%B8%80%E8%A6%A7%E3%81%A7%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%A6%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B',
             ],
             '退会を確認して完了する' => [
                 'uri' => 'page://self/mypage#link=self:goMypageWithdraw,self:goMypageWithdrawConfirm,self:doWithdrawCustomer',
@@ -1514,7 +1438,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-withdraw',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title&title=%E9%80%80%E4%BC%9A%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%A6%E5%AE%8C%E4%BA%86%E3%81%99%E3%82%8B',
             ],
             '退会確認からマイページに戻る' => [
                 'uri' => 'page://self/mypage/withdraw-confirm#link=self:goMypage',
@@ -1530,7 +1453,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-withdraw',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title&title=%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E9%80%80%E4%BC%9A%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '商品ページでお気に入りに追加する' => [
                 'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
@@ -1540,7 +1462,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-favorite',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title&title=%E5%95%86%E5%93%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A7%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B',
             ],
             '会員情報変更からお届け先一覧へ進み、お届け先を追加する' => [
                 'uri' => 'page://self/mypage/change-complete#link=self:goCustomerAddressList,self:doCreateCustomerAddress?' . http_build_query([
@@ -1557,7 +1478,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-manage-address',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E6%83%85%E5%A0%B1%E5%A4%89%E6%9B%B4%E3%81%8B%E3%82%89%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B',
             ],
             'お届け先一覧でお届け先を更新して削除する' => [
                 'uri' => 'page://self/mypage/address-list#link=self:doUpdateCustomerAddress?' . http_build_query([
@@ -1570,7 +1490,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-manage-address',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E4%B8%80%E8%A6%A7%E3%81%A7%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%97%E3%81%A6%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B',
             ],
             'お届け先画面からお届け先一覧に戻る' => [
                 'uri' => 'page://self/mypage/address?' . http_build_query(['addressId' => self::MEMBER_ADDRESS_ID])
@@ -1580,7 +1499,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-manage-address',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E4%B8%80%E8%A6%A7%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             'お届け先一覧からマイページを経てお気に入りへ進む' => [
                 'uri' => 'page://self/mypage/address-list#link=self:goMypage,self:goFavoriteList',
@@ -1589,7 +1507,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-favorite',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E3%83%9E%E3%82%A4%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E7%B5%8C%E3%81%A6%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '会員トップからお届け先一覧へ進み、お届け先を追加する' => [
                 'uri' => 'page://self/mypage#link=self:goCustomerAddressList,self:doCreateCustomerAddress?' . http_build_query([
@@ -1606,7 +1523,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-manage-address',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title&title=%E4%BC%9A%E5%93%A1%E3%83%88%E3%83%83%E3%83%97%E3%81%8B%E3%82%89%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E4%B8%80%E8%A6%A7%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B',
             ],
             'マイページからカートへ進み、商品を追加する' => [
                 'uri' => 'page://self/mypage#link=self:goCart,self:doAddCartItem?' . http_build_query([
@@ -1618,7 +1534,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%83%9E%E3%82%A4%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8B%E3%82%89%E3%82%AB%E3%83%BC%E3%83%88%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E5%95%86%E5%93%81%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B',
             ],
             'カートの数量を変える' => [
                 'uri' => 'page://self/cart#link=self:doUpdateCartItemQuantity?' . http_build_query([
@@ -1630,7 +1545,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AE%E6%95%B0%E9%87%8F%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B',
             ],
             'カートに商品を入れて外す' => [
                 'uri' => 'page://self/cart#link=self:doAddCartItem?' . http_build_query([
@@ -1643,7 +1557,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AB%E5%95%86%E5%93%81%E3%82%92%E5%85%A5%E3%82%8C%E3%81%A6%E5%A4%96%E3%81%99',
             ],
             '注文手続きで注文を確認して確定する' => [
                 'uri' => 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?' . http_build_query([
@@ -1656,7 +1569,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%A7%E6%B3%A8%E6%96%87%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%A6%E7%A2%BA%E5%AE%9A%E3%81%99%E3%82%8B',
             ],
             '決済の確認に失敗すると、エラー画面からカートに戻り、商品が残っている' => [
                 'uri' => 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?' . http_build_query([
@@ -1669,7 +1581,6 @@ final class Stories
                 'body' => ['carts.0.items.0.productCode' => 'sample-001'],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E6%B1%BA%E6%B8%88%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%81%AB%E5%A4%B1%E6%95%97%E3%81%99%E3%82%8B%E3%81%A8%E3%80%81%E3%82%A8%E3%83%A9%E3%83%BC%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AB%E6%88%BB%E3%82%8A%E3%80%81%E5%95%86%E5%93%81%E3%81%8C%E6%AE%8B%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B',
             ],
             '購入完了からマイページへ進む' => [
                 'uri' => 'page://self/mypage#link=self:goCart,self:goCheckoutEntry,self:doConfirmOrder?' . http_build_query([
@@ -1683,7 +1594,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E8%B3%BC%E5%85%A5%E5%AE%8C%E4%BA%86%E3%81%8B%E3%82%89%E3%83%9E%E3%82%A4%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '注文手続きでお届け先を選ぶ' => [
                 'uri' => 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShipping,self:doSelectShippingAddress?' . http_build_query(['shippingAddressId' => self::MEMBER_ADDRESS_ID]),
@@ -1692,7 +1602,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%A7%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E9%81%B8%E3%81%B6',
             ],
             '注文手続きでお届け先を編集する' => [
                 'uri' => 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShippingEdit,self:doUpdateShippingAddress?' . http_build_query([
@@ -1709,7 +1618,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%A7%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%82%92%E7%B7%A8%E9%9B%86%E3%81%99%E3%82%8B',
             ],
             'お届け先の選択から複数お届け先へ進み、注文手続きに戻る' => [
                 'uri' => 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShipping,self:goShoppingShippingMultiple,self:goShopping',
@@ -1718,7 +1626,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E9%81%B8%E6%8A%9E%E3%81%8B%E3%82%89%E8%A4%87%E6%95%B0%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%B8%E9%80%B2%E3%81%BF%E3%80%81%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
             'ログインした会員の注文手続きがエラー画面で終わり、カートに戻る' => [
                 'uri' => 'page://self/shopping#link=self:goShoppingError,self:goCart',
@@ -1727,7 +1634,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title&title=%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%97%E3%81%9F%E4%BC%9A%E5%93%A1%E3%81%AE%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%8C%E3%82%A8%E3%83%A9%E3%83%BC%E7%94%BB%E9%9D%A2%E3%81%A7%E7%B5%82%E3%82%8F%E3%82%8A%E3%80%81%E3%82%AB%E3%83%BC%E3%83%88%E3%81%AB%E6%88%BB%E3%82%8B',
             ],
         ];
     }
@@ -1743,7 +1649,6 @@ final class Stories
                 'body' => ['orderNo' => self::BUYER_ORDER_NO],
                 'flow' => 'flow-customer-reorder',
                 'notes' => ['role' => '注文したことのある会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title&title=%E6%B3%A8%E6%96%87%E5%B1%A5%E6%AD%B4%E3%81%8B%E3%82%89%E9%81%8E%E5%8E%BB%E3%81%AE%E6%B3%A8%E6%96%87%E3%82%92%E9%96%8B%E3%81%8F',
             ],
             '過去の注文からその商品へ進む' => [
                 'uri' => 'page://self/mypage/history?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1753,7 +1658,6 @@ final class Stories
                 'body' => ['productCode' => 'sample-001'],
                 'flow' => 'flow-customer-find-product',
                 'notes' => ['role' => '注文したことのある会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title&title=%E9%81%8E%E5%8E%BB%E3%81%AE%E6%B3%A8%E6%96%87%E3%81%8B%E3%82%89%E3%81%9D%E3%81%AE%E5%95%86%E5%93%81%E3%81%B8%E9%80%B2%E3%82%80',
             ],
             '過去の注文を買い直す' => [
                 'uri' => 'page://self/mypage/history?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1763,7 +1667,6 @@ final class Stories
                 'body' => [],
                 'flow' => 'flow-customer-reorder',
                 'notes' => ['role' => '注文したことのある会員'],
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title&title=%E9%81%8E%E5%8E%BB%E3%81%AE%E6%B3%A8%E6%96%87%E3%82%92%E8%B2%B7%E3%81%84%E7%9B%B4%E3%81%99',
             ],
         ];
     }
@@ -1781,20 +1684,17 @@ final class Stories
                 ]),
                 'exception' => LinkRelException::class,
                 'flow' => 'flow-customer-inquiry',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-inquiry&tagOnly=1&label=title&title=%E3%83%88%E3%83%83%E3%83%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E3%81%AF%E9%80%81%E4%BF%A1%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%8C%E3%81%AA%E3%81%84',
             ],
             'ストーリー中に作った ID は URI に入らない' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:doUpdateNews?' . http_build_query(['newsTitle' => 'Unreachable']),
                 'exception' => ParameterException::class,
                 'flow' => 'flow-admin-publish-news',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E4%B8%AD%E3%81%AB%E4%BD%9C%E3%81%A3%E3%81%9F%20ID%20%E3%81%AF%20URI%20%E3%81%AB%E5%85%A5%E3%82%89%E3%81%AA%E3%81%84',
             ],
             '書き込みメソッドにだけ宣言したリンクは、読む画面にない' => [
                 'uri' => 'page://self/admin/delivery/delivery?' . http_build_query(['deliveryId' => 'del-yamato'])
                     . '#link=self:goDeliveryList',
                 'exception' => LinkRelException::class,
                 'flow' => 'flow-admin-open-shop',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AB%E3%81%A0%E3%81%91%E5%AE%A3%E8%A8%80%E3%81%97%E3%81%9F%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%AF%E3%80%81%E8%AA%AD%E3%82%80%E7%94%BB%E9%9D%A2%E3%81%AB%E3%81%AA%E3%81%84',
             ],
             '送り状番号はお届け先の書き込みメソッドにだけ宣言されている' => [
                 'uri' => 'page://self/admin/order/shipping-address?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
@@ -1804,7 +1704,6 @@ final class Stories
                     ]),
                 'exception' => LinkRelException::class,
                 'flow' => 'flow-admin-fulfill-order',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title&title=%E9%80%81%E3%82%8A%E7%8A%B6%E7%95%AA%E5%8F%B7%E3%81%AF%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AB%E3%81%A0%E3%81%91%E5%AE%A3%E8%A8%80%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B',
             ],
             'パスワードフォームは送信リンクを宣言しない' => [
                 'uri' => 'page://self/admin/change-password#link=self:doChangePassword?' . http_build_query([
@@ -1822,7 +1721,6 @@ final class Stories
                     . '#link=self:goCustomer',
                 'exception' => LinkRelException::class,
                 'flow' => 'flow-admin-manage-customer',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title&title=%E3%81%8A%E5%B1%8A%E3%81%91%E5%85%88%E3%81%AE%E7%B7%A8%E9%9B%86%E3%81%AF%E4%BC%9A%E5%93%A1%E7%94%BB%E9%9D%A2%E3%82%92%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AB%E3%81%A0%E3%81%91%E5%AE%A3%E8%A8%80%E3%81%99%E3%82%8B',
             ],
             '非会員の注文手続きは未実装で、GET /shopping は客をログインへ送る' => [
                 'uri' => 'page://self/shopping/non-member#link=self:doSubmitNonMember?' . http_build_query([
@@ -1839,7 +1737,6 @@ final class Stories
                 ]),
                 'exception' => LinkException::class,
                 'flow' => 'flow-customer-guest-purchase',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title&title=%E9%9D%9E%E4%BC%9A%E5%93%A1%E3%81%AE%E6%B3%A8%E6%96%87%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%AF%E6%9C%AA%E5%AE%9F%E8%A3%85%E3%81%A7%E3%80%81GET%20%2Fshopping%20%E3%81%AF%E5%AE%A2%E3%82%92%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%B8%E9%80%81%E3%82%8B',
             ],
         ];
     }
@@ -1855,7 +1752,6 @@ final class Stories
                 'code' => 200,
                 'path' => '/admin/template/template-add',
                 'flow' => 'flow-admin-change-design',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title&title=%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E3%81%A8%E3%80%81%E3%81%BE%E3%81%9F%E8%BF%BD%E5%8A%A0%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%8C%E9%96%8B%E3%81%8F',
             ],
         ];
     }
@@ -1877,7 +1773,6 @@ final class Stories
                 'path' => '/admin/news/news',
                 'body' => ['newsTitle' => 'Story News'],
                 'flow' => 'flow-admin-publish-news',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '新着情報の ID で次のリンクの href テンプレートが埋まる' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:doCreateNews?' . http_build_query([
@@ -1900,7 +1795,6 @@ final class Stories
                 'path' => '/admin/news/news',
                 'body' => ['newsTitle' => 'Story News Updated'],
                 'flow' => 'flow-admin-publish-news',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%81%AE%20ID%20%E3%81%A7%E6%AC%A1%E3%81%AE%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%AE%20href%20%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%8C%E5%9F%8B%E3%81%BE%E3%82%8B',
             ],
             '削除した新着情報が一覧から消える' => [
                 'uri' => 'page://self/admin/news/news-list#link=self:doCreateNews?' . http_build_query([
@@ -1924,7 +1818,6 @@ final class Stories
                 'path' => '/admin/news/news-list',
                 'body' => [],
                 'flow' => 'flow-admin-publish-news',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title&title=%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E6%96%B0%E7%9D%80%E6%83%85%E5%A0%B1%E3%81%8C%E4%B8%80%E8%A6%A7%E3%81%8B%E3%82%89%E6%B6%88%E3%81%88%E3%82%8B',
             ],
             '客がトップページから会員登録する' => [
                 'uri' => 'page://self/#link=self:goCustomerRegistration,self:doRegisterCustomer?' . http_build_query([
@@ -1947,7 +1840,6 @@ final class Stories
                 'path' => '/entry/complete',
                 'body' => [],
                 'flow' => 'flow-customer-register',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title&title=%E5%AE%A2%E3%81%8C%E3%83%88%E3%83%83%E3%83%97%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8B%E3%82%89%E4%BC%9A%E5%93%A1%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B',
             ],
             '作成したページがその URL で表示される' => [
                 'uri' => 'page://self/admin/page/page-list#link=self:doCreatePage?' . http_build_query([
@@ -1960,7 +1852,6 @@ final class Stories
                 'path' => '/admin/page/page',
                 'body' => ['pageName' => 'Story Page'],
                 'flow' => 'flow-admin-publish-page',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成したブロックがその URL で表示される' => [
                 'uri' => 'page://self/admin/block/block-list#link=self:doCreateBlock?' . http_build_query([
@@ -1986,7 +1877,6 @@ final class Stories
                 'path' => '/admin/product',
                 'body' => ['productName' => 'Story Product'],
                 'flow' => 'flow-admin-publish-product',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E5%95%86%E5%93%81%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成した商品をコピーし、コピーがその URL で表示される' => [
                 'uri' => 'page://self/admin/product-new#link=self:doCreateProduct?' . http_build_query([
@@ -2007,7 +1897,6 @@ final class Stories
                 'path' => '/admin/product',
                 'body' => ['productCode' => 'story-product.copy', 'productName' => '(コピー) Story Product'],
                 'flow' => 'flow-admin-publish-product',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E5%95%86%E5%93%81%E3%82%92%E3%82%B3%E3%83%94%E3%83%BC%E3%81%97%E3%80%81%E3%82%B3%E3%83%94%E3%83%BC%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成したカテゴリがその URL で表示される' => [
                 'uri' => 'page://self/admin/category/category-list#link=self:doCreateCategory?' . http_build_query([
@@ -2028,7 +1917,6 @@ final class Stories
                 'path' => '/admin/class-name/class-name-list',
                 'body' => [],
                 'flow' => 'flow-admin-define-variations',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E8%A6%8F%E6%A0%BC%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成した支払方法がその URL で表示される' => [
                 'uri' => 'page://self/admin/payment/payment-list#link=self:doCreatePayment?' . http_build_query([
@@ -2043,7 +1931,6 @@ final class Stories
                 'path' => '/admin/payment/payment',
                 'body' => ['payment.paymentMethodName' => 'Story Pay'],
                 'flow' => 'flow-admin-open-shop',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E6%94%AF%E6%89%95%E6%96%B9%E6%B3%95%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成した配送方法がその URL で表示される' => [
                 'uri' => 'page://self/admin/delivery/delivery-list#link=self:doCreateDelivery?' . http_build_query([
@@ -2055,7 +1942,6 @@ final class Stories
                 'path' => '/admin/delivery/delivery',
                 'body' => ['delivery.deliveryName' => 'Story Delivery'],
                 'flow' => 'flow-admin-open-shop',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E9%85%8D%E9%80%81%E6%96%B9%E6%B3%95%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
             '作成したタグがその URL で表示される' => [
                 'uri' => 'page://self/admin/tag/tag-list#link=self:doCreateTag?' . http_build_query([
@@ -2085,7 +1971,6 @@ final class Stories
                 'path' => '/admin/customer',
                 'body' => ['email' => 'story-customer@example.com'],
                 'flow' => 'flow-admin-manage-customer',
-                'alps' => 'https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title&title=%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E4%BC%9A%E5%93%A1%E3%81%8C%E3%81%9D%E3%81%AE%20URL%20%E3%81%A7%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B',
             ],
         ];
     }

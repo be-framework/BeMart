@@ -7,7 +7,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/pages.yml'
-      - 'bin/story-coverage.php'
+      - 'composer.json'
       - 'composer.lock'
       - 'docs/**'
       - 'tests/Story/**'
@@ -51,7 +51,7 @@ jobs:
         run: cp alps.json docs/alps.json && cp docs/alps.json.html docs/alps.html
 
       - name: Story pages with the logs and the screenshots
-        run: php bin/story-coverage.php --pages
+        run: composer story:docs -- --http-log=tests/Http/log/http --html-log=tests/Http/log/html --screen-log=tests/Http/log/screen
 
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
