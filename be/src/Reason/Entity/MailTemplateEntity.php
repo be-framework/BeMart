@@ -19,10 +19,8 @@ namespace MyVendor\BeMart\Be\Reason\Entity;
  * fields that drifted from the schema and have been dropped; the mail
  * body is the on-disk Twig file, not a database column.
  *
- * doUpdateMailTemplate (Wave 8) only updates the subject — the
- * migration scope does NOT yet cover the create-new-template flow.
- * The mailTemplateId is therefore required input and MUST match an
- * existing row.
+ * doUpdateMailTemplate updates the subject only, and its mailTemplateId
+ * MUST match an existing row. doCreateMailTemplate assigns max(id) + 1.
  */
 final readonly class MailTemplateEntity implements \Ray\MediaQuery\ToScalarInterface
 {

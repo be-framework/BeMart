@@ -31,7 +31,7 @@ use Ray\InputQuery\Attribute\Input;
  *
  * Mass-assignment safety: mailTemplateName + fileName are NOT in the
  * Input, so this transition cannot rename the template or rebind it
- * to a different Twig file. Those fields are Phase 2 scope.
+ * to a different Twig file. Both are set by doCreateMailTemplate.
  */
 final readonly class MailTemplateUpdated
 {

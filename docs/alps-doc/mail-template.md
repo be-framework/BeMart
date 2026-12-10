@@ -38,10 +38,10 @@ BeMart 由来で schema から乖離していた `body` / `htmlBody` は削除�
 
 update は `mail_subject` と `update_date` のみを書き込む。`file_name` は作成時固定で、更新不可である。
 
-更新専用契約のため INSERT 経路はなく、ID generator も存在しない。未知 id は `MailTemplateNotFoundException` になる。
+`doCreateMailTemplate` は既存の最大 id + 1 で行を追加し、削除できる行（`deletable` = 1）にする。本文の Twig ファイルは作らない。未知 id の更新は `MailTemplateNotFoundException` になる。
 
 ## Implementation References
 
 - Phase 2b
 - `MailTemplateEntity`
-- `SqlMailTemplateStorage`
+- `MailTemplateStorageInterface`

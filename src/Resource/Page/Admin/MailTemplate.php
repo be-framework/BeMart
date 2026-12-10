@@ -34,11 +34,9 @@ use function assert;
  *   - GET  → goMailTemplateList (collection list, safe, admin, Wave 9ι)
  *   - POST → doUpdateMailTemplate (per-id update, idempotent, Wave 8ε)
  *
- * The migration scope only covers UPDATE of the subject — creating a
- * new template requires setting the underlying file_name, which is
- * Phase 2 scope. 厳密移植 alignment: dtb_mail_template has no body
- * columns (mail bodies are on-disk Twig files), so the former
- * mailBody / mailHtmlBody inputs were dropped.
+ * POST updates the subject only; file_name is set once by
+ * doCreateMailTemplate ({@see MailTemplate\Create}). dtb_mail_template has
+ * no body columns: mail bodies are on-disk Twig files.
  *
  * Failure mapping:
  *   - Invalid CSRF                          → 403 (POST only)

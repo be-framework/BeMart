@@ -1105,7 +1105,7 @@
 | [プラグインで機能を足す](#flow-admin-extend-with-plugin) | ✓ | 1 / 2 | `doInstallPlugin` |
 | [管理画面の守りを固める](#flow-admin-secure-shop) | ✓ | 4 / 4 | - |
 | [店を一時停止して作業する](#flow-admin-maintain-site) | ✓ | 3 / 3 | - |
-| ストーリーのない遷移 | - | 85 / 111 | `goShoppingLogin`<br>`doBulkDeleteOrder`<br>`goOrderPdf`<br>`doLogout`<br>`doResendActivationMail`<br>`doChangePassword`<br>`doDownloadTemplate`<br>`doUpdateOrderStatusList`<br>`goAdminTop`<br>`goAuthorityRole`<br>`goBlock`<br>`goChangePassword`<br>`goContactComplete`<br>`goCsv`<br>`goCustomerAddress`<br>`goCustomerRegistrationComplete`<br>`goImportShippingCsv`<br>`goMasterData`<br>`goMypageWithdrawComplete`<br>`goOrderStatusList`<br>`goPasswordReset`<br>`goPasswordResetRequest`<br>`goPasswordResetRequestComplete`<br>`goLog`<br>`goShoppingComplete`<br>`doUpdateCsv` |
+| ストーリーのない遷移 | - | 85 / 112 | `goShoppingLogin`<br>`doBulkDeleteOrder`<br>`goOrderPdf`<br>`doLogout`<br>`doResendActivationMail`<br>`doCreateMailTemplate`<br>`doChangePassword`<br>`doDownloadTemplate`<br>`doUpdateOrderStatusList`<br>`goAdminTop`<br>`goAuthorityRole`<br>`goBlock`<br>`goChangePassword`<br>`goContactComplete`<br>`goCsv`<br>`goCustomerAddress`<br>`goCustomerRegistrationComplete`<br>`goImportShippingCsv`<br>`goMasterData`<br>`goMypageWithdrawComplete`<br>`goOrderStatusList`<br>`goPasswordReset`<br>`goPasswordResetRequest`<br>`goPasswordResetRequestComplete`<br>`goLog`<br>`goShoppingComplete`<br>`doUpdateCsv` |
 
 ## 機能領域
 
