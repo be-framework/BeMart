@@ -54,7 +54,7 @@
         "doctrine/sql-formatter": "^1.5",
         "koriym/php-server": "^1.0",
         "koriym/sql-quality": "^0.2.0",
-        "phpunit/phpunit": "^10.0",
+        "phpunit/phpunit": "^11.5",
         "ray/fake-query": "dev-codex/fake-query-release-hardening as 1.x-dev",
         "squizlabs/php_codesniffer": "^3.10",
         "vimeo/psalm": "^6.16"

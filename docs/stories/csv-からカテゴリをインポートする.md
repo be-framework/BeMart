@@ -6,6 +6,10 @@ title: "CSV からカテゴリをインポートする"
 
 # CSV からカテゴリをインポートする
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/category/category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/CategoryList.php#L64)<br>

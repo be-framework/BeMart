@@ -6,6 +6,10 @@ title: "受注一覧から出荷 CSV へ進み、出荷結果を取り込む"
 
 # 受注一覧から出荷 CSV へ進み、出荷結果を取り込む
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-import-shipping`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)

@@ -6,6 +6,10 @@ title: "受注一覧から会員 CSV へ進む"
 
 # 受注一覧から会員 CSV へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/order\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/OrderList.php#L66)<br>

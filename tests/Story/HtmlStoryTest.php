@@ -32,20 +32,16 @@ final class HtmlStoryTest extends AbstractStoryTest
         );
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forGuests')]
     public function testFollows(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 }

@@ -6,6 +6,10 @@ title: "CSS を更新する"
 
 # CSS を更新する
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/content/css](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Content/Css.php#L53)<br>

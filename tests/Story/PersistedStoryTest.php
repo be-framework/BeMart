@@ -41,20 +41,16 @@ final class PersistedStoryTest extends AbstractStoryTest
         return $this->db->resource();
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'persisted')]
     public function testFollows(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 }

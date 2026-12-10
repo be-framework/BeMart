@@ -49,7 +49,7 @@
 - 確かめ方: 商品詳細ページが表示される。
 - 遷移図: [トップページ → 商品一覧 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title "Top → ProductList → Product")
 
-テスト「[客が一覧で商品を見つけてカートに入れる](stories/客が一覧で商品を見つけてカートに入れる.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L53)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）は、トップページ（`/`）から次の順に進む。
+テスト「[客が一覧で商品を見つけてカートに入れる](stories/客が一覧で商品を見つけてカートに入れる.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L56)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）は、トップページ（`/`）から次の順に進む。
 
 1. 商品一覧を見る（`nameKeyword` = sample）
 2. 商品詳細を見る（商品コード = sample-001）。ここで終わりの状態に着く ✓
@@ -71,9 +71,9 @@
 
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [商品詳細から一覧に戻り、カートへ進む](stories/商品詳細から一覧に戻り-カートへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L91)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品詳細から一覧に戻り-カートへ進む.stree.txt)）
-- [マイページから商品一覧へ進む](stories/マイページから商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1086)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページから商品一覧へ進む.stree.txt)）
-- [過去の注文からその商品へ進む](stories/過去の注文からその商品へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1287)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文からその商品へ進む.stree.txt)）
+- [商品詳細から一覧に戻り、カートへ進む](stories/商品詳細から一覧に戻り-カートへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L99)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品詳細から一覧に戻り-カートへ進む.stree.txt)）
+- [マイページから商品一覧へ進む](stories/マイページから商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1233)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページから商品一覧へ進む.stree.txt)）
+- [過去の注文からその商品へ進む](stories/過去の注文からその商品へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1458)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文からその商品へ進む.stree.txt)）
 
 </details>
 
@@ -87,7 +87,7 @@
 - 確かめ方: 購入完了ページに注文番号が出る。
 - 遷移図: [マイページ（注文履歴一覧） → カート → 購入手続き入口 → 注文確認 → 注文完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-purchase&tagOnly=1&label=title "Mypage → Cart → CheckoutEntry → ShoppingConfirm → ShoppingComplete")
 
-テスト「[注文手続きで注文を確認して確定する](stories/注文手続きで注文を確認して確定する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1210)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+テスト「[注文手続きで注文を確認して確定する](stories/注文手続きで注文を確認して確定する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1373)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きで注文を確認して確定する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. カートを見る
 2. 購入手続き入口へ進む
@@ -109,19 +109,19 @@
 
 <details markdown="1"><summary>ほかの行（13）</summary>
 
-- [購入完了からマイページへ進む](stories/購入完了からマイページへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1226)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/購入完了からマイページへ進む.stree.txt)）
-- [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](stories/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1250)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.stree.txt)）
-- [決済の確認に失敗すると、エラー画面からカートに戻り、商品が残っている](stories/決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1218)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.stree.txt)）
-- [注文手続きでお届け先を選ぶ](stories/注文手続きでお届け先を選ぶ.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1234)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を選ぶ.stree.txt)）
-- [注文手続きでお届け先を編集する](stories/注文手続きでお届け先を編集する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1242)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を編集する.stree.txt)）
-- [お届け先の画面どうしを行き来する](stories/お届け先の画面どうしを行き来する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L107)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の画面どうしを行き来する.stree.txt)）
-- [カートに商品を入れて外す](stories/カートに商品を入れて外す.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1202)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートに商品を入れて外す.stree.txt)）
-- [複数お届け先から新しいお届け先を追加し、複数お届け先に戻る](stories/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L123)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.stree.txt)）
-- [マイページからカートへ進み、商品を追加する](stories/マイページからカートへ進み-商品を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1186)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページからカートへ進み-商品を追加する.stree.txt)）
-- [ログインした会員の注文手続きがエラー画面で終わり、カートに戻る](stories/ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1258)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.stree.txt)）
-- [カートの数量を変える](stories/カートの数量を変える.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1194)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートの数量を変える.stree.txt)）
-- [複数お届け先の編集から一覧に戻る](stories/複数お届け先の編集から一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L115)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先の編集から一覧に戻る.stree.txt)）
-- [お届け先の変更からお届け先の選択に戻る](stories/お届け先の変更からお届け先の選択に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L149)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の変更からお届け先の選択に戻る.stree.txt)）
+- [購入完了からマイページへ進む](stories/購入完了からマイページへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1391)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/購入完了からマイページへ進む.stree.txt)）
+- [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](stories/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1418)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の選択から複数お届け先へ進み-注文手続きに戻る.stree.txt)）
+- [決済の確認に失敗すると、エラー画面からカートに戻り、商品が残っている](stories/決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1382)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.stree.txt)）
+- [注文手続きでお届け先を選ぶ](stories/注文手続きでお届け先を選ぶ.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1400)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を選ぶ.stree.txt)）
+- [注文手続きでお届け先を編集する](stories/注文手続きでお届け先を編集する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1409)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きでお届け先を編集する.stree.txt)）
+- [お届け先の画面どうしを行き来する](stories/お届け先の画面どうしを行き来する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L117)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の画面どうしを行き来する.stree.txt)）
+- [カートに商品を入れて外す](stories/カートに商品を入れて外す.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1364)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートに商品を入れて外す.stree.txt)）
+- [複数お届け先から新しいお届け先を追加し、複数お届け先に戻る](stories/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L135)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先から新しいお届け先を追加し-複数お届け先に戻る.stree.txt)）
+- [マイページからカートへ進み、商品を追加する](stories/マイページからカートへ進み-商品を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1346)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/マイページからカートへ進み-商品を追加する.stree.txt)）
+- [ログインした会員の注文手続きがエラー画面で終わり、カートに戻る](stories/ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1427)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.stree.txt)）
+- [カートの数量を変える](stories/カートの数量を変える.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1355)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カートの数量を変える.stree.txt)）
+- [複数お届け先の編集から一覧に戻る](stories/複数お届け先の編集から一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L126)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/複数お届け先の編集から一覧に戻る.stree.txt)）
+- [お届け先の変更からお届け先の選択に戻る](stories/お届け先の変更からお届け先の選択に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L165)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先の変更からお届け先の選択に戻る.stree.txt)）
 
 </details>
 
@@ -136,7 +136,7 @@
 - 保留: doSubmitNonMember の Location（/shopping?preOrderId=…）が、非会員ではさらにログインへ 303 する。リンクは Location を 1 つしか辿らないので、確認と確定に進めない。
 - 遷移図: [カート → 購入ログイン → 非会員購入情報入力](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "Cart → ShoppingLogin → ShoppingNonMember")
 
-テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](stories/客がカートに商品を入れ-非会員として注文手続きへ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L45)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
+テスト「[客がカートに商品を入れ、非会員として注文手続きへ進む](stories/客がカートに商品を入れ-非会員として注文手続きへ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L47)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客がカートに商品を入れ-非会員として注文手続きへ進む.stree.txt)）は、カート（`/cart`）から次の順に進む。
 
 1. カートに追加する（商品コード = sample-001、数量 = 1、`POST 201`）
 2. 購入手続き入口へ進む（`GET 303` で購入ログインに移る）
@@ -159,7 +159,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [客が一覧で商品を見つけてカートに入れる](stories/客が一覧で商品を見つけてカートに入れる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L53)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）
+- [客が一覧で商品を見つけてカートに入れる](stories/客が一覧で商品を見つけてカートに入れる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L56)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/客が一覧で商品を見つけてカートに入れる.stree.txt)）
 
 </details>
 
@@ -173,7 +173,7 @@
 - 確かめ方: 会員登録完了ページが表示される。
 - 遷移図: [トップページ → 会員登録 → 会員登録完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title "Top → CustomerRegistration → CustomerRegistrationComplete")
 
-テスト「[客がトップページから会員登録する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1409)」は、トップページ（`/`）から次の順に進む。
+テスト「[客がトップページから会員登録する](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1582)」は、トップページ（`/`）から次の順に進む。
 
 1. 会員登録フォームを見る
 2. 会員登録する（メールアドレス = story@example.com、`email_confirm` = story@example.com、パスワード = Story-pass-2026、`password_confirm` = Story-pass-2026、姓 = 物語、名 = 太郎、セイ = モノガタリ、メイ = タロウ、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 千代田1-1）。ここで終わりの状態に着く ✓
@@ -192,9 +192,9 @@
 
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [会員登録確認からトップに戻り、ログインへ進む](stories/会員登録確認からトップに戻り-ログインへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L67)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員登録確認からトップに戻り-ログインへ進む.stree.txt)）
-- [ログイン画面から会員登録フォームへ進む](stories/ログイン画面から会員登録フォームへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L75)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面から会員登録フォームへ進む.stree.txt)）
-- [注文手続きのログインから会員登録フォームへ進む](stories/注文手続きのログインから会員登録フォームへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L99)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きのログインから会員登録フォームへ進む.stree.txt)）
+- [会員登録確認からトップに戻り、ログインへ進む](stories/会員登録確認からトップに戻り-ログインへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L72)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員登録確認からトップに戻り-ログインへ進む.stree.txt)）
+- [ログイン画面から会員登録フォームへ進む](stories/ログイン画面から会員登録フォームへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L81)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面から会員登録フォームへ進む.stree.txt)）
+- [注文手続きのログインから会員登録フォームへ進む](stories/注文手続きのログインから会員登録フォームへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L108)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文手続きのログインから会員登録フォームへ進む.stree.txt)）
 
 </details>
 
@@ -222,7 +222,7 @@
 - 保留: パスワード再発行の依頼（ForgotPassword の POST）が宣言するリンクは goLogin だけ。doResetPassword は ForgotComplete と Reset が宣言し、Reset はメールのリンクで開くので、ログインから続けて辿れない。
 - 遷移図: [ログイン → パスワード再発行依頼 → ログイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "Login → PasswordResetRequest → Login")
 
-テスト「[ログイン画面からパスワードの再発行を依頼する](stories/ログイン画面からパスワードの再発行を依頼する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L83)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)）は、ログイン（`/login`）から次の順に進む。
+テスト「[ログイン画面からパスワードの再発行を依頼する](stories/ログイン画面からパスワードの再発行を依頼する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L90)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン画面からパスワードの再発行を依頼する.stree.txt)）は、ログイン（`/login`）から次の順に進む。
 
 1. パスワードリセットを依頼する（メールアドレス = alice@example.com、`POST 200`）
 2. ログイン画面を見る
@@ -252,7 +252,7 @@
 - 確かめ方: 会員情報変更の完了ページが表示される。
 - 遷移図: [マイページ（注文履歴一覧） → 会員情報変更 → 会員情報変更完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "Mypage → MypageChange → MypageChangeComplete")
 
-テスト「[会員情報を変更して完了画面に着き、マイページに戻る](stories/会員情報を変更して完了画面に着き-マイページに戻る.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1094)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+テスト「[会員情報を変更して完了画面に着き、マイページに戻る](stories/会員情報を変更して完了画面に着き-マイページに戻る.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1242)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報を変更して完了画面に着き-マイページに戻る.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. 会員情報変更画面を見る
 2. 会員情報を更新する（メールアドレス = alice@example.com、姓 = 山田、名 = アリス、セイ = ヤマダ、メイ = アリス、電話番号 = 0312345678、郵便番号 = 1500001、都道府県 = 13、市区町村 = 渋谷区、番地・建物名 = 神南1-1、`POST 200`）
@@ -283,7 +283,7 @@
 - 確かめ方: お届け先一覧に変更が出る。
 - 遷移図: [マイページ（注文履歴一覧） → 配送先住所一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title "Mypage → CustomerAddressList")
 
-テスト「[会員トップからお届け先一覧へ進み、お届け先を追加する](stories/会員トップからお届け先一覧へ進み-お届け先を追加する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1178)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員トップからお届け先一覧へ進み-お届け先を追加する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+テスト「[会員トップからお届け先一覧へ進み、お届け先を追加する](stories/会員トップからお届け先一覧へ進み-お届け先を追加する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1337)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員トップからお届け先一覧へ進み-お届け先を追加する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. 配送先一覧を見る
 2. 配送先を追加する（姓 = 山田、名 = 花子、郵便番号 = 1500001、都道府県 = 13、市区町村 = 渋谷区、番地・建物名 = 神南1-1、電話番号 = 0312345678、`POST 201`）。ここで終わりの状態に着く ✓
@@ -303,9 +303,9 @@
 
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [お届け先一覧でお届け先を更新して削除する](stories/お届け先一覧でお届け先を更新して削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1154)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)）
-- [会員情報変更からお届け先一覧へ進み、お届け先を追加する](stories/会員情報変更からお届け先一覧へ進み-お届け先を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1146)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報変更からお届け先一覧へ進み-お届け先を追加する.stree.txt)）
-- [お届け先画面からお届け先一覧に戻る](stories/お届け先画面からお届け先一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1162)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先画面からお届け先一覧に戻る.stree.txt)）
+- [お届け先一覧でお届け先を更新して削除する](stories/お届け先一覧でお届け先を更新して削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1310)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧でお届け先を更新して削除する.stree.txt)）
+- [会員情報変更からお届け先一覧へ進み、お届け先を追加する](stories/会員情報変更からお届け先一覧へ進み-お届け先を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1301)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員情報変更からお届け先一覧へ進み-お届け先を追加する.stree.txt)）
+- [お届け先画面からお届け先一覧に戻る](stories/お届け先画面からお届け先一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1319)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先画面からお届け先一覧に戻る.stree.txt)）
 
 </details>
 
@@ -319,7 +319,7 @@
 - 確かめ方: お気に入り一覧に商品が出る。
 - 遷移図: [商品 → お気に入り商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "Product → CustomerFavoriteProductList")
 
-テスト「[商品ページでお気に入りに追加する](stories/商品ページでお気に入りに追加する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1138)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品ページでお気に入りに追加する.stree.txt)）は、商品（`/product`）から次の順に進む。
+テスト「[商品ページでお気に入りに追加する](stories/商品ページでお気に入りに追加する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1292)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品ページでお気に入りに追加する.stree.txt)）は、商品（`/product`）から次の順に進む。
 
 1. お気に入りに追加する（商品コード = sample-001、`POST 201`）。ここで終わりの状態に着く ✓
 
@@ -338,8 +338,8 @@
 
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [お気に入り一覧でお気に入りを追加して削除する](stories/お気に入り一覧でお気に入りを追加して削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1108)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）
-- [お届け先一覧からマイページを経てお気に入りへ進む](stories/お届け先一覧からマイページを経てお気に入りへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1170)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧からマイページを経てお気に入りへ進む.stree.txt)）
+- [お気に入り一覧でお気に入りを追加して削除する](stories/お気に入り一覧でお気に入りを追加して削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1258)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧でお気に入りを追加して削除する.stree.txt)）
+- [お届け先一覧からマイページを経てお気に入りへ進む](stories/お届け先一覧からマイページを経てお気に入りへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1328)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お届け先一覧からマイページを経てお気に入りへ進む.stree.txt)）
 
 </details>
 
@@ -354,7 +354,7 @@
 - 保留: 注文履歴を持つ会員にプロフィールがなく、始まりの /mypage が UnauthenticatedException になる。
 - 遷移図: [注文履歴詳細 → カート](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "MypageHistory → Cart")
 
-テスト「[過去の注文を買い直す](stories/過去の注文を買い直す.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1295)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
+テスト「[過去の注文を買い直す](stories/過去の注文を買い直す.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1467)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/過去の注文を買い直す.stree.txt)）は、注文履歴詳細（`/mypage/history`）から次の順に進む。
 
 1. 再注文する（注文番号 = past00000000…、`POST 201`）
 
@@ -375,7 +375,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [注文履歴から過去の注文を開く](stories/注文履歴から過去の注文を開く.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1279)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文履歴から過去の注文を開く.stree.txt)）
+- [注文履歴から過去の注文を開く](stories/注文履歴から過去の注文を開く.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1449)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/注文履歴から過去の注文を開く.stree.txt)）
 
 </details>
 
@@ -389,7 +389,7 @@
 - 確かめ方: 退会完了ページが表示される。
 - 遷移図: [マイページ（注文履歴一覧） → 退会 → 退会実行確認 → 退会完了](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "Mypage → MypageWithdraw → MypageWithdrawConfirm → MypageWithdrawComplete")
 
-テスト「[退会を確認して完了する](stories/退会を確認して完了する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1116)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
+テスト「[退会を確認して完了する](stories/退会を確認して完了する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1267)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/退会を確認して完了する.stree.txt)）は、マイページ（注文履歴一覧、`/mypage`）から次の順に進む。
 
 1. 退会画面を見る
 2. 退会実行確認を見る
@@ -410,7 +410,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [お気に入り一覧から退会へ進む](stories/お気に入り一覧から退会へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1130)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧から退会へ進む.stree.txt)）
+- [お気に入り一覧から退会へ進む](stories/お気に入り一覧から退会へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1283)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/お気に入り一覧から退会へ進む.stree.txt)）
 
 </details>
 
@@ -444,7 +444,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [断られた問い合わせで遷移が止まる](stories/断られた問い合わせで遷移が止まる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L37)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/断られた問い合わせで遷移が止まる.stree.txt)）
+- [断られた問い合わせで遷移が止まる](stories/断られた問い合わせで遷移が止まる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L38)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/断られた問い合わせで遷移が止まる.stree.txt)）
 
 </details>
 
@@ -460,7 +460,7 @@
 - 確かめ方: 管理画面トップが表示される。
 - 遷移図: [管理画面ログイン → 二要素認証 → 管理画面トップ](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "AdminLogin → TwoFactorAuth → AdminTop")
 
-テスト「[管理者がログインし、2 段階認証を確かめて管理画面トップに着く](stories/管理者がログインし-2-段階認証を確かめて管理画面トップに着く.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L504)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を確かめて管理画面トップに着く.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
+テスト「[管理者がログインし、2 段階認証を確かめて管理画面トップに着く](stories/管理者がログインし-2-段階認証を確かめて管理画面トップに着く.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L571)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を確かめて管理画面トップに着く.stree.txt)）は、管理画面ログイン（`/admin/login`）から次の順に進む。
 
 1. 管理者ログインする（ログインID = test-admin、`POST 303` で二要素認証に移る）
 2. 二要素認証を確認する（`POST 303`）。ここで終わりの状態に着く ✓
@@ -480,7 +480,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [管理者がログインし、2 段階認証を求められる](stories/管理者がログインし-2-段階認証を求められる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L496)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）
+- [管理者がログインし、2 段階認証を求められる](stories/管理者がログインし-2-段階認証を求められる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L562)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理者がログインし-2-段階認証を求められる.stree.txt)）
 
 </details>
 
@@ -494,7 +494,7 @@
 - 確かめ方: 商品の編集ページに登録した商品が出る。
 - 遷移図: [商品一覧 → 商品](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ProductList → Product")
 
-テスト「[商品一覧から商品を開いて更新する](stories/商品一覧から商品を開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L250)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品を開いて更新する.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
+テスト「[商品一覧から商品を開いて更新する](stories/商品一覧から商品を開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L279)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品を開いて更新する.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
 
 1. 商品詳細を見る（商品コード = admin-active-001）
 2. 商品を更新する（商品コード = admin-active-001、商品名 = Story Product、販売価格 = 1500、`PUT 303`）。ここで終わりの状態に着く ✓
@@ -514,14 +514,14 @@
 
 <details markdown="1"><summary>ほかの行（8）</summary>
 
-- [商品規格を登録し、一覧を表示する](stories/商品規格を登録し-一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L690)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）
-- [商品規格の画面から商品と一覧へ進む](stories/商品規格の画面から商品と一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L682)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)）
-- [作成した商品をコピーし、コピーがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1439)
-- [更新した商品が表示される](stories/更新した商品が表示される.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L164)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した商品が表示される.stree.txt)）
-- [ステータスの一括変更ですべての商品コードを送る](stories/ステータスの一括変更ですべての商品コードを送る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L242)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ステータスの一括変更ですべての商品コードを送る.stree.txt)）
-- [管理画面トップから商品一覧へ進む](stories/管理画面トップから商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L810)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから商品一覧へ進む.stree.txt)）
-- [カテゴリの編集から商品一覧へ進む](stories/カテゴリの編集から商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L850)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリの編集から商品一覧へ進む.stree.txt)）
-- [作成した商品がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1431)
+- [商品規格を登録し、一覧を表示する](stories/商品規格を登録し-一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L784)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）
+- [商品規格の画面から商品と一覧へ進む](stories/商品規格の画面から商品と一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L775)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格の画面から商品と一覧へ進む.stree.txt)）
+- [作成した商品をコピーし、コピーがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1612)
+- [更新した商品が表示される](stories/更新した商品が表示される.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L181)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/更新した商品が表示される.stree.txt)）
+- [ステータスの一括変更ですべての商品コードを送る](stories/ステータスの一括変更ですべての商品コードを送る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L270)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ステータスの一括変更ですべての商品コードを送る.stree.txt)）
+- [管理画面トップから商品一覧へ進む](stories/管理画面トップから商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L921)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから商品一覧へ進む.stree.txt)）
+- [カテゴリの編集から商品一覧へ進む](stories/カテゴリの編集から商品一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L967)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/カテゴリの編集から商品一覧へ進む.stree.txt)）
+- [作成した商品がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1604)
 
 </details>
 
@@ -535,7 +535,7 @@
 - 確かめ方: 商品規格ページに規格が出る。
 - 遷移図: [規格名一覧 → 商品一覧 → 商品 → 商品規格](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title "ClassNameList → ProductList → Product → ProductClass")
 
-テスト「[規格名を作り、商品の画面から規格設定へ進み、規格を登録する](stories/規格名を作り-商品の画面から規格設定へ進み-規格を登録する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L698)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格名を作り-商品の画面から規格設定へ進み-規格を登録する.stree.txt)）は、規格名一覧（`/admin/class-name/class-name-list`）から次の順に進む。
+テスト「[規格名を作り、商品の画面から規格設定へ進み、規格を登録する](stories/規格名を作り-商品の画面から規格設定へ進み-規格を登録する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L793)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格名を作り-商品の画面から規格設定へ進み-規格を登録する.stree.txt)）は、規格名一覧（`/admin/class-name/class-name-list`）から次の順に進む。
 
 1. 規格名を作成する（規格名 = Story Class、`POST 201`）
 2. 商品一覧を見る
@@ -559,14 +559,14 @@
 
 <details markdown="1"><summary>ほかの行（8）</summary>
 
-- [商品規格を登録し、一覧を表示する](stories/商品規格を登録し-一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L690)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）
-- [商品の画面から規格設定へ進み、規格を登録する](stories/商品の画面から規格設定へ進み-規格を登録する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L706)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品の画面から規格設定へ進み-規格を登録する.stree.txt)）
-- [規格分類一覧を開き、また規格一覧を表示する](stories/規格分類一覧を開き-また規格一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L378)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)）
-- [規格に規格分類を追加する](stories/規格に規格分類を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L938)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)）
-- [リンクのクエリで href テンプレートが埋まる](stories/リンクのクエリで-href-テンプレートが埋まる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L178)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/リンクのクエリで-href-テンプレートが埋まる.stree.txt)）
-- [new リンクで規格一覧の横に規格分類一覧が並ぶ](stories/new-リンクで規格一覧の横に規格分類一覧が並ぶ.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L186)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/new-リンクで規格一覧の横に規格分類一覧が並ぶ.stree.txt)）
-- [管理画面トップから規格分類一覧へ進む](stories/管理画面トップから規格分類一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L728)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格分類一覧へ進む.stree.txt)）
-- [作成した規格がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1453)
+- [商品規格を登録し、一覧を表示する](stories/商品規格を登録し-一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L784)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品規格を登録し-一覧を表示する.stree.txt)）
+- [商品の画面から規格設定へ進み、規格を登録する](stories/商品の画面から規格設定へ進み-規格を登録する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L802)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品の画面から規格設定へ進み-規格を登録する.stree.txt)）
+- [規格分類一覧を開き、また規格一覧を表示する](stories/規格分類一覧を開き-また規格一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L426)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格分類一覧を開き-また規格一覧を表示する.stree.txt)）
+- [規格に規格分類を追加する](stories/規格に規格分類を追加する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1068)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/規格に規格分類を追加する.stree.txt)）
+- [リンクのクエリで href テンプレートが埋まる](stories/リンクのクエリで-href-テンプレートが埋まる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L197)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/リンクのクエリで-href-テンプレートが埋まる.stree.txt)）
+- [new リンクで規格一覧の横に規格分類一覧が並ぶ](stories/new-リンクで規格一覧の横に規格分類一覧が並ぶ.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L206)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/new-リンクで規格一覧の横に規格分類一覧が並ぶ.stree.txt)）
+- [管理画面トップから規格分類一覧へ進む](stories/管理画面トップから規格分類一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L827)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから規格分類一覧へ進む.stree.txt)）
+- [作成した規格がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1626)
 
 </details>
 
@@ -580,7 +580,7 @@
 - 確かめ方: 商品一覧に戻る。
 - 遷移図: [商品一覧 → 商品CSV → 商品一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title "ProductList → ProductCsv → ProductList")
 
-テスト「[商品一覧から商品 CSV へ進み、商品をインポートする](stories/商品一覧から商品-csv-へ進み-商品をインポートする.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L952)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
+テスト「[商品一覧から商品 CSV へ進み、商品をインポートする](stories/商品一覧から商品-csv-へ進み-商品をインポートする.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1084)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進み-商品をインポートする.stree.txt)）は、商品一覧（`/admin/product-list`）から次の順に進む。
 
 1. 商品CSVをエクスポートする
 2. 商品CSVをインポートする（`csv` = productCode,…、`POST 303`）。ここで終わりの状態に着く ✓
@@ -600,7 +600,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [商品一覧から商品 CSV へ進む](stories/商品一覧から商品-csv-へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L674)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進む.stree.txt)）
+- [商品一覧から商品 CSV へ進む](stories/商品一覧から商品-csv-へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L766)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/商品一覧から商品-csv-へ進む.stree.txt)）
 
 </details>
 
@@ -614,7 +614,7 @@
 - 確かめ方: 受注ページに更新した状態が出る。
 - 遷移図: [受注一覧 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "OrderList → Order")
 
-テスト「[受注を一覧から選んで編集し、ステータスを変える](stories/受注を一覧から選んで編集し-ステータスを変える.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1007)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
+テスト「[受注を一覧から選んで編集し、ステータスを変える](stories/受注を一覧から選んで編集し-ステータスを変える.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1145)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から選んで編集し-ステータスを変える.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
 1. 受注詳細を見る（注文番号 = past00000000…）
 2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）。ここで終わりの状態に着く ✓
@@ -636,10 +636,10 @@
 
 <details markdown="1"><summary>ほかの行（4）</summary>
 
-- [受注を一覧から編集画面で開いて更新する](stories/受注を一覧から編集画面で開いて更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1015)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）
-- [受注のお届け先を更新する](stories/受注のお届け先を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1061)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注のお届け先を更新する.stree.txt)）
-- [受注の送り状番号を更新する](stories/受注の送り状番号を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1031)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注の送り状番号を更新する.stree.txt)）
-- [受注ページから出荷通知を送る](stories/受注ページから出荷通知を送る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1053)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから出荷通知を送る.stree.txt)）
+- [受注を一覧から編集画面で開いて更新する](stories/受注を一覧から編集画面で開いて更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1154)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）
+- [受注のお届け先を更新する](stories/受注のお届け先を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1206)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注のお届け先を更新する.stree.txt)）
+- [受注の送り状番号を更新する](stories/受注の送り状番号を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1172)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注の送り状番号を更新する.stree.txt)）
+- [受注ページから出荷通知を送る](stories/受注ページから出荷通知を送る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1197)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注ページから出荷通知を送る.stree.txt)）
 
 </details>
 
@@ -654,7 +654,7 @@
 - 保留: Fake の受注は保存されず、作成の応答が指す受注の取得が OrderNotFoundException になる。MySQL では、テスト用データベースに会員と商品の行がなく、fk_order_customer（1452）で失敗する。
 - 遷移図: [受注一覧 → 管理受注編集画面 → 受注](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "OrderList → AdminOrderEditPage → Order")
 
-テスト「[受注を一覧から編集画面で開いて更新する](stories/受注を一覧から編集画面で開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1015)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
+テスト「[受注を一覧から編集画面で開いて更新する](stories/受注を一覧から編集画面で開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1154)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注を一覧から編集画面で開いて更新する.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
 1. 受注編集を見る（注文番号 = past00000000…）
 2. 受注を更新する（注文番号 = past00000000…、値引き額 = 100、`PUT 200`）
@@ -676,7 +676,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [空の編集画面からの受注作成は、明細が不完全なので断られる](stories/空の編集画面からの受注作成は-明細が不完全なので断られる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1023)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/空の編集画面からの受注作成は-明細が不完全なので断られる.stree.txt)）
+- [空の編集画面からの受注作成は、明細が不完全なので断られる](stories/空の編集画面からの受注作成は-明細が不完全なので断られる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1163)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/空の編集画面からの受注作成は-明細が不完全なので断られる.stree.txt)）
 
 </details>
 
@@ -690,7 +690,7 @@
 - 確かめ方: 送信の結果が表示される。
 - 遷移図: [受注 → 受注メール作成 → 受注メール確認 → メール送信履歴](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-mail-customer&tagOnly=1&label=title "Order → OrderMail → OrderMailConfirm → MailHistory")
 
-テスト「[受注メールを作って確認し、送る](stories/受注メールを作って確認し-送る.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1039)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注メールを作って確認し-送る.stree.txt)）は、受注（`/admin/order`）から次の順に進む。
+テスト「[受注メールを作って確認し、送る](stories/受注メールを作って確認し-送る.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1181)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注メールを作って確認し-送る.stree.txt)）は、受注（`/admin/order`）から次の順に進む。
 
 1. 受注メール作成を見る（注文番号 = past00000000…）
 2. 受注メール確認を見る（注文番号 = past00000000…）
@@ -719,7 +719,7 @@
 - 確かめ方: 出荷 CSV の取り込み結果が表示される。
 - 遷移図: [受注一覧 → 配送CSV → 出荷CSV取込](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "OrderList → ShippingCsv → ShippingCsvImport")
 
-テスト「[受注一覧から出荷 CSV へ進み、出荷結果を取り込む](stories/受注一覧から出荷-csv-へ進み-出荷結果を取り込む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L988)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注一覧から出荷-csv-へ進み-出荷結果を取り込む.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
+テスト「[受注一覧から出荷 CSV へ進み、出荷結果を取り込む](stories/受注一覧から出荷-csv-へ進み-出荷結果を取り込む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1125)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注一覧から出荷-csv-へ進み-出荷結果を取り込む.stree.txt)）は、受注一覧（`/admin/order-list`）から次の順に進む。
 
 1. 配送CSVをエクスポートする
 2. 配送CSVをインポートする（`csv` = orderNo,trackingNumber 、`POST 200`）。ここで終わりの状態に着く ✓
@@ -739,8 +739,8 @@
 
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](stories/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L482)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)）
-- [出荷 CSV をインポートする](stories/出荷-csv-をインポートする.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L980)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/出荷-csv-をインポートする.stree.txt)）
+- [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](stories/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L546)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/受注-csv-から出荷-csv-へ進み-受注一覧に戻る.stree.txt)）
+- [出荷 CSV をインポートする](stories/出荷-csv-をインポートする.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1116)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/出荷-csv-をインポートする.stree.txt)）
 
 </details>
 
@@ -754,7 +754,7 @@
 - 確かめ方: 会員ページに登録情報が出る。
 - 遷移図: [会員一覧 → 会員](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title "CustomerList → Customer")
 
-テスト「[作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1483)」は、会員一覧（`/admin/customer-list`）から次の順に進む。
+テスト「[作成した会員がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1656)」は、会員一覧（`/admin/customer-list`）から次の順に進む。
 
 1. 会員を作成する（メールアドレス = story-custom…、パスワード = Story-pass-2026、姓 = 管理、名 = 顧客、セイ = カンリ、メイ = コキャク、電話番号 = 0312345678、郵便番号 = 1000001、都道府県 = 13、市区町村 = 千代田区、番地・建物名 = 管理1-1）。ここで終わりの状態に着く ✓
 
@@ -772,8 +772,8 @@
 
 <details markdown="1"><summary>ほかの行（2）</summary>
 
-- [会員を一覧から開き、また一覧を表示する](stories/会員を一覧から開き-また一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L454)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員を一覧から開き-また一覧を表示する.stree.txt)）
-- [会員の登録情報を更新する](stories/会員の登録情報を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L462)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員の登録情報を更新する.stree.txt)）
+- [会員を一覧から開き、また一覧を表示する](stories/会員を一覧から開き-また一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L514)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員を一覧から開き-また一覧を表示する.stree.txt)）
+- [会員の登録情報を更新する](stories/会員の登録情報を更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L523)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/会員の登録情報を更新する.stree.txt)）
 
 </details>
 
@@ -787,7 +787,7 @@
 - 確かめ方: 新着情報ページに内容が出る。
 - 遷移図: [ニュース一覧 → ニュース](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title "NewsList → News")
 
-テスト「[新着情報を一覧から開いて更新する](stories/新着情報を一覧から開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L258)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開いて更新する.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
+テスト「[新着情報を一覧から開いて更新する](stories/新着情報を一覧から開いて更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L288)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開いて更新する.stree.txt)）は、ニュース一覧（`/admin/news/news-list`）から次の順に進む。
 
 1. ニュース詳細を見る（ニュースID = nw-welcome）
 2. ニュースを更新する（ニュースID = nw-welcome、ニュースタイトル = Story News、公開日 = 2027-03-02 00:00:00、ニュース本文 = Updated by a story.、新規ウィンドウで開く = 0、`PUT 303`）。ここで終わりの状態に着く ✓
@@ -807,11 +807,11 @@
 
 <details markdown="1"><summary>ほかの行（5）</summary>
 
-- [削除した新着情報が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1401)
-- [一覧から開いた新着情報を削除する](stories/一覧から開いた新着情報を削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L266)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた新着情報を削除する.stree.txt)）
-- [新着情報を一覧から開き、また一覧を表示する](stories/新着情報を一覧から開き-また一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L610)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開き-また一覧を表示する.stree.txt)）
-- [新着情報の ID で次のリンクの href テンプレートが埋まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1393)
-- [作成した新着情報がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1385)
+- [削除した新着情報が一覧から消える](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1574)
+- [一覧から開いた新着情報を削除する](stories/一覧から開いた新着情報を削除する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L297)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧から開いた新着情報を削除する.stree.txt)）
+- [新着情報を一覧から開き、また一覧を表示する](stories/新着情報を一覧から開き-また一覧を表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L692)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報を一覧から開き-また一覧を表示する.stree.txt)）
+- [新着情報の ID で次のリンクの href テンプレートが埋まる](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1566)
+- [作成した新着情報がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1558)
 
 </details>
 
@@ -825,7 +825,7 @@
 - 確かめ方: レイアウト一覧に戻る。
 - 遷移図: [ページ一覧 → ページ → ブロック一覧 → レイアウト一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-page&tagOnly=1&label=title "PageList → Page → BlockList → LayoutList")
 
-テスト「[ページを更新し、ブロックとレイアウトの一覧へ進む](stories/ページを更新し-ブロックとレイアウトの一覧へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L304)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ページを更新し-ブロックとレイアウトの一覧へ進む.stree.txt)）は、ページ一覧（`/admin/page/page-list`）から次の順に進む。
+テスト「[ページを更新し、ブロックとレイアウトの一覧へ進む](stories/ページを更新し-ブロックとレイアウトの一覧へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L341)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ページを更新し-ブロックとレイアウトの一覧へ進む.stree.txt)）は、ページ一覧（`/admin/page/page-list`）から次の順に進む。
 
 1. ページを更新する（ページID = pg-company、ページ名 = Story Page、`PUT 303` でページに移る）
 2. ブロック一覧を見る
@@ -846,13 +846,13 @@
 
 <details markdown="1"><summary>ほかの行（7）</summary>
 
-- [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](stories/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L890)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)）
-- [レイアウト一覧からレイアウトを開いて更新する](stories/レイアウト一覧からレイアウトを開いて更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L220)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)）
-- [GET の連鎖でレイアウト一覧を回って戻る](stories/get-の連鎖でレイアウト一覧を回って戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L228)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)）
-- [一覧からページを更新する](stories/一覧からページを更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L212)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からページを更新する.stree.txt)）
-- [管理画面トップからブロック一覧へ進む](stories/管理画面トップからブロック一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L720)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)）
-- [管理画面トップからレイアウト一覧へ進む](stories/管理画面トップからレイアウト一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L756)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)）
-- [作成したページがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1417)
+- [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](stories/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1013)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.stree.txt)）
+- [レイアウト一覧からレイアウトを開いて更新する](stories/レイアウト一覧からレイアウトを開いて更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L245)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/レイアウト一覧からレイアウトを開いて更新する.stree.txt)）
+- [GET の連鎖でレイアウト一覧を回って戻る](stories/get-の連鎖でレイアウト一覧を回って戻る.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L254)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/get-の連鎖でレイアウト一覧を回って戻る.stree.txt)）
+- [一覧からページを更新する](stories/一覧からページを更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L236)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からページを更新する.stree.txt)）
+- [管理画面トップからブロック一覧へ進む](stories/管理画面トップからブロック一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L818)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからブロック一覧へ進む.stree.txt)）
+- [管理画面トップからレイアウト一覧へ進む](stories/管理画面トップからレイアウト一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L859)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからレイアウト一覧へ進む.stree.txt)）
+- [作成したページがその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1590)
 
 </details>
 
@@ -866,7 +866,7 @@
 - 確かめ方: 税率一覧が表示される。
 - 遷移図: [基本情報 → 支払方法一覧 → 配送方法一覧 → 税率ルール一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title "BaseInfo → PaymentList → DeliveryList → TaxRuleList")
 
-テスト「[基本情報を更新し、支払方法、配送方法、税率の一覧へ進む](stories/基本情報を更新し-支払方法-配送方法-税率の一覧へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L358)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-支払方法-配送方法-税率の一覧へ進む.stree.txt)）は、基本情報（`/admin/base-info`）から次の順に進む。
+テスト「[基本情報を更新し、支払方法、配送方法、税率の一覧へ進む](stories/基本情報を更新し-支払方法-配送方法-税率の一覧へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L403)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-支払方法-配送方法-税率の一覧へ進む.stree.txt)）は、基本情報（`/admin/base-info`）から次の順に進む。
 
 1. 基本情報を更新する（ショップ名 = Story Shop、ショップ名フリガナ = ストーリーショップ、ショップ名英語 = Story Shop、会社名 = Story Company、郵便番号 = 1500001、都道府県 = 13、市区町村 = 渋谷区、番地・建物名 = 1-1、電話番号 = 0312345678、営業時間 = 10:00-18:00、送信元/BCC メールアドレス = shop@example.com、お問い合わせ用メールアドレス = shop@example.com、返信先メールアドレス = shop@example.com、Return-Path メールアドレス = shop@example.com、`POST 200`）
 2. 支払方法一覧を見る
@@ -888,15 +888,15 @@
 
 <details markdown="1"><summary>ほかの行（9）</summary>
 
-- [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](stories/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L882)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)）
-- [基本情報から一覧を経て支払方法へ進む](stories/基本情報から一覧を経て支払方法へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L320)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)）
-- [基本情報を更新し、もう一度表示する](stories/基本情報を更新し-もう一度表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L312)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-もう一度表示する.stree.txt)）
-- [メールテンプレートから支払方法一覧へ進む](stories/メールテンプレートから支払方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L446)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートから支払方法一覧へ進む.stree.txt)）
-- [管理画面トップから配送方法一覧へ進む](stories/管理画面トップから配送方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L748)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから配送方法一覧へ進む.stree.txt)）
-- [管理画面トップから支払方法一覧へ進む](stories/管理画面トップから支払方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L796)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから支払方法一覧へ進む.stree.txt)）
-- [管理画面トップから税率一覧へ進む](stories/管理画面トップから税率一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L824)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから税率一覧へ進む.stree.txt)）
-- [作成した支払方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1461)
-- [作成した配送方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1469)
+- [支払方法、配送方法、税率の一覧を順にたどり、営業日カレンダーへ進む](stories/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1004)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/支払方法-配送方法-税率の一覧を順にたどり-営業日カレンダーへ進む.stree.txt)）
+- [基本情報から一覧を経て支払方法へ進む](stories/基本情報から一覧を経て支払方法へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L359)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報から一覧を経て支払方法へ進む.stree.txt)）
+- [基本情報を更新し、もう一度表示する](stories/基本情報を更新し-もう一度表示する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L350)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/基本情報を更新し-もう一度表示する.stree.txt)）
+- [メールテンプレートから支払方法一覧へ進む](stories/メールテンプレートから支払方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L505)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メールテンプレートから支払方法一覧へ進む.stree.txt)）
+- [管理画面トップから配送方法一覧へ進む](stories/管理画面トップから配送方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L850)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから配送方法一覧へ進む.stree.txt)）
+- [管理画面トップから支払方法一覧へ進む](stories/管理画面トップから支払方法一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L905)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから支払方法一覧へ進む.stree.txt)）
+- [管理画面トップから税率一覧へ進む](stories/管理画面トップから税率一覧へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L937)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップから税率一覧へ進む.stree.txt)）
+- [作成した支払方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1634)
+- [作成した配送方法がその URL で表示される](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1642)
 
 </details>
 
@@ -910,7 +910,7 @@
 - 確かめ方: 権限ページが表示される。
 - 遷移図: [管理者メンバー一覧 → 権限ルール](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title "MemberList → AuthorityRole")
 
-テスト「[メンバー一覧から権限を変える](stories/メンバー一覧から権限を変える.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L550)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンバー一覧から権限を変える.stree.txt)）は、管理者メンバー一覧（`/admin/member-list`）から次の順に進む。
+テスト「[メンバー一覧から権限を変える](stories/メンバー一覧から権限を変える.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L624)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンバー一覧から権限を変える.stree.txt)）は、管理者メンバー一覧（`/admin/member-list`）から次の順に進む。
 
 1. 権限ルールを更新する（ログインID = shop-owner、権限 = 0、`POST 200`）。ここで終わりの状態に着く ✓
 
@@ -929,7 +929,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [一覧からメンバーを更新する](stories/一覧からメンバーを更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L558)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを更新する.stree.txt)）
+- [一覧からメンバーを更新する](stories/一覧からメンバーを更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L633)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/一覧からメンバーを更新する.stree.txt)）
 
 </details>
 
@@ -943,7 +943,7 @@
 - 確かめ方: テンプレート一覧に選んだものが出る。
 - 遷移図: [デザインテンプレート一覧](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title "TemplateList")
 
-テスト「[テンプレートを選び、テンプレート追加画面を開く](stories/テンプレートを選び-テンプレート追加画面を開く.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L630)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)）は、デザインテンプレート一覧（`/admin/template/template-list`）から次の順に進む。
+テスト「[テンプレートを選び、テンプレート追加画面を開く](stories/テンプレートを選び-テンプレート追加画面を開く.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L715)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/テンプレートを選び-テンプレート追加画面を開く.stree.txt)）は、デザインテンプレート一覧（`/admin/template/template-list`）から次の順に進む。
 
 1. テンプレートを選択する（テンプレートID = tp-default-sp、`PUT 303`）。ここで終わりの状態に着く ✓
 
@@ -964,7 +964,7 @@
 
 <details markdown="1"><summary>ほかの行（1）</summary>
 
-- [テンプレートを追加すると、また追加フォームが開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1365)
+- [テンプレートを追加すると、また追加フォームが開く](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1538)
 
 </details>
 
@@ -978,7 +978,7 @@
 - 確かめ方: 有効化の結果が表示される。
 - 遷移図: [プラグイン一覧 → プラグイン](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title "PluginList → Plugin")
 
-テスト「[プラグインを有効にする](stories/プラグインを有効にする.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L960)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを有効にする.stree.txt)）は、プラグイン一覧（`/admin/plugin-list`）から次の順に進む。
+テスト「[プラグインを有効にする](stories/プラグインを有効にする.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1093)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/プラグインを有効にする.stree.txt)）は、プラグイン一覧（`/admin/plugin-list`）から次の順に進む。
 
 1. プラグインを有効化する（プラグインコード = Sample/DisabledPlugin、`POST 200`）。ここで終わりの状態に着く ✓
 
@@ -1005,7 +1005,7 @@
 - 確かめ方: セキュリティページに設定が出る。
 - 遷移図: [二要素認証設定 → 管理画面トップ → ログイン履歴一覧 → セキュリティ設定](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-secure-shop&tagOnly=1&label=title "TwoFactorAuthSet → AdminTop → LoginHistoryList → Security")
 
-テスト「[2 段階認証を設定し、ログイン履歴からセキュリティ設定を更新する](stories/2-段階認証を設定し-ログイン履歴からセキュリティ設定を更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L512)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/2-段階認証を設定し-ログイン履歴からセキュリティ設定を更新する.stree.txt)）は、二要素認証設定（`/admin/two-factor-auth-set`）から次の順に進む。
+テスト「[2 段階認証を設定し、ログイン履歴からセキュリティ設定を更新する](stories/2-段階認証を設定し-ログイン履歴からセキュリティ設定を更新する.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L580)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/2-段階認証を設定し-ログイン履歴からセキュリティ設定を更新する.stree.txt)）は、二要素認証設定（`/admin/two-factor-auth-set`）から次の順に進む。
 
 1. 二要素認証を設定する（`PUT 303` で管理画面トップに移る）
 2. ログイン履歴を見る
@@ -1028,9 +1028,9 @@
 
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [ログイン履歴からセキュリティ設定へ進んで更新する](stories/ログイン履歴からセキュリティ設定へ進んで更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L572)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）
-- [管理画面トップからログイン履歴へ進む](stories/管理画面トップからログイン履歴へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L764)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからログイン履歴へ進む.stree.txt)）
-- [権限からログイン履歴へ進む](stories/権限からログイン履歴へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L918)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/権限からログイン履歴へ進む.stree.txt)）
+- [ログイン履歴からセキュリティ設定へ進んで更新する](stories/ログイン履歴からセキュリティ設定へ進んで更新する.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L649)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/ログイン履歴からセキュリティ設定へ進んで更新する.stree.txt)）
+- [管理画面トップからログイン履歴へ進む](stories/管理画面トップからログイン履歴へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L868)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/管理画面トップからログイン履歴へ進む.stree.txt)）
+- [権限からログイン履歴へ進む](stories/権限からログイン履歴へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1045)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/権限からログイン履歴へ進む.stree.txt)）
 
 </details>
 
@@ -1044,7 +1044,7 @@
 - 確かめ方: メンテナンスページに状態が出る。
 - 遷移図: [キャッシュ管理 → メンテナンス管理](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title "ContentCache → Maintenance")
 
-テスト「[キャッシュを消してメンテナンス画面へ進む](stories/キャッシュを消してメンテナンス画面へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L596)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消してメンテナンス画面へ進む.stree.txt)）は、キャッシュ管理（`/admin/content/cache`）から次の順に進む。
+テスト「[キャッシュを消してメンテナンス画面へ進む](stories/キャッシュを消してメンテナンス画面へ進む.md)」（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L676)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消してメンテナンス画面へ進む.stree.txt)）は、キャッシュ管理（`/admin/content/cache`）から次の順に進む。
 
 1. キャッシュを削除する（`PUT 303` でキャッシュ管理に移る）
 2. メンテナンス管理を見る。ここで終わりの状態に着く ✓
@@ -1064,9 +1064,9 @@
 
 <details markdown="1"><summary>ほかの行（3）</summary>
 
-- [キャッシュ管理からメンテナンスとシステム情報へ進む](stories/キャッシュ管理からメンテナンスとシステム情報へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L904)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)）
-- [メンテナンスモードを有効にする](stories/メンテナンスモードを有効にする.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L580)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンテナンスモードを有効にする.stree.txt)）
-- [キャッシュを消す](stories/キャッシュを消す.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L588)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消す.stree.txt)）
+- [キャッシュ管理からメンテナンスとシステム情報へ進む](stories/キャッシュ管理からメンテナンスとシステム情報へ進む.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L1029)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュ管理からメンテナンスとシステム情報へ進む.stree.txt)）
+- [メンテナンスモードを有効にする](stories/メンテナンスモードを有効にする.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L658)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/メンテナンスモードを有効にする.stree.txt)）
+- [キャッシュを消す](stories/キャッシュを消す.md)（[テスト](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/Stories.php#L667)・[記録](https://github.com/be-framework/BeMart/blob/1.x/tests/Story/golden/キャッシュを消す.stree.txt)）
 
 </details>
 

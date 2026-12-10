@@ -6,6 +6,10 @@ title: "規格一覧から規格分類 CSV へ進む"
 
 # 規格一覧から規格分類 CSV へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/class\-name/class\-name\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassName/ClassNameList.php#L57)<br>

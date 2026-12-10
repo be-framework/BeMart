@@ -6,6 +6,10 @@ title: "商品一覧からカテゴリ一覧とその CSV へ進む"
 
 # 商品一覧からカテゴリ一覧とその CSV へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/product\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ProductList.php#L63)<br>

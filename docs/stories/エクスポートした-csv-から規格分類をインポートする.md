@@ -6,6 +6,10 @@ title: "エクスポートした CSV から規格分類をインポートする"
 
 # エクスポートした CSV から規格分類をインポートする
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/class\-category/class\-category\-export](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassCategory/ClassCategoryExport.php#L43)<br>

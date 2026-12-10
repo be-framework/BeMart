@@ -36,10 +36,7 @@ class ResourceStoryTest extends AbstractStoryTest
         );
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forGuests')]
     #[DataProviderExternal(Stories::class, 'forAdmins')]
     public function testFollows(
@@ -47,87 +44,67 @@ class ResourceStoryTest extends AbstractStoryTest
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forAdminOrders')]
     public function testFollowsAdminOrders(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->assertStory($uri, $code, $path, $body);
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forMembers')]
     public function testFollowsAsMember(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->signIn(StoryModule::MEMBER_ID);
         $this->assertStory($uri, $code, $path, $body);
     }
 
-    /**
-     * @param array<string, mixed> $body
-     * @param string|list<string>  $flow
-     */
+    /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollowsAsBuyer(
         string $uri,
         int $code,
         string $path,
         array $body,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->signIn(StoryModule::BUYER_ID);
         $this->assertStory($uri, $code, $path, $body);
     }
 
-    /**
-     * @param class-string<\Throwable> $exception
-     * @param string|list<string>      $flow
-     */
+    /** @param class-string<\Throwable> $exception */
     #[DataProviderExternal(Stories::class, 'unfollowable')]
     public function testRefuses(
         string $uri,
         string $exception,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $this->expectException($exception);
 
         $this->resource()->get($uri);
     }
 
-    /**
-     * @param array<string, string> $query
-     * @param string|list<string>   $flow
-     */
+    /** @param array<string, string> $query */
     #[DataProviderExternal(Stories::class, 'uploads')]
     public function testUploads(
         string $uri,
@@ -135,10 +112,9 @@ class ResourceStoryTest extends AbstractStoryTest
         string $file,
         int $code,
         string $path,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
-        unset($flow, $alps);
+        unset($meta);
         $ro = $this->resource()->post($uri, $query + ['file' => FileUpload::fromFile(dirname(__DIR__, 2) . '/' . $file)]);
         $this->assertEnd($ro, $code, $path);
         $this->assertIsArray($ro->body);

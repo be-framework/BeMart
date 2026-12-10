@@ -6,6 +6,10 @@ title: "出荷 CSV をインポートする"
 
 # 出荷 CSV をインポートする
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-import-shipping`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title)

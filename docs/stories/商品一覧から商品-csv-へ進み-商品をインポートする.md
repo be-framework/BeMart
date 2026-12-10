@@ -6,6 +6,10 @@ title: "商品一覧から商品 CSV へ進み、商品をインポートする"
 
 # 商品一覧から商品 CSV へ進み、商品をインポートする
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-import-products`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title)

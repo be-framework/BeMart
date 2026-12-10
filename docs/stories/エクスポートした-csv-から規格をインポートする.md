@@ -6,6 +6,10 @@ title: "エクスポートした CSV から規格をインポートする"
 
 # エクスポートした CSV から規格をインポートする
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/class\-name/class\-name\-export](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/ClassName/ClassNameExport.php#L39)<br>

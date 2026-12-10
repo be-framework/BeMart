@@ -32,27 +32,23 @@ final class HttpStoryTest extends ResourceStoryTest
         return HttpResource::create($http . '/story-json-index.php', $this->storyLog($http . '/log/http'), $headers);
     }
 
-    /**
-     * @param class-string<\Throwable> $exception
-     * @param string|list<string>      $flow
-     */
+    /** @param class-string<\Throwable> $exception */
     #[Override]
     #[DataProviderExternal(Stories::class, 'unfollowable')]
     public function testRefuses(
         string $uri,
         string $exception,
-        string|array $flow = [],
-        string $alps = '',
+        mixed ...$meta,
     ): void {
         if ($exception === ParameterException::class) {
-            unset($flow, $alps);
+            unset($meta);
             // The server answers a request it cannot invoke with 400 instead of throwing to the client
             $this->assertSame(Code::BAD_REQUEST, $this->resource()->get($uri)->code);
 
             return;
         }
 
-        parent::testRefuses($uri, $exception, $flow, $alps);
+        parent::testRefuses($uri, $exception, ...$meta);
     }
 
     /** No guest row ends differently signed in as the buyer; the order history opens to a signed-in customer only */

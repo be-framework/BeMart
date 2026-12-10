@@ -6,6 +6,10 @@ title: "カテゴリ一覧から受注 CSV へ進む"
 
 # カテゴリ一覧から受注 CSV へ進む
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/category/category\-list](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Category/CategoryList.php#L64)<br>

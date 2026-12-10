@@ -6,6 +6,10 @@ title: "リンクのクエリで href テンプレートが埋まる"
 
 # リンクのクエリで href テンプレートが埋まる
 
+**Notes**
+
+- **role**: 管理者
+
 **Diagram**
 
 [`flow-admin-define-variations`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-define-variations&tagOnly=1&label=title)

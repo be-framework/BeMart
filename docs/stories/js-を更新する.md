@@ -6,6 +6,10 @@ title: "JS を更新する"
 
 # JS を更新する
 
+**Notes**
+
+- **role**: 管理者
+
 **Flow**
 
 [/admin/content/js](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Content/Js.php#L53)<br>
