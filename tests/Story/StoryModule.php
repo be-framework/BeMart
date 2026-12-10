@@ -18,7 +18,6 @@ use MyVendor\BeMart\Be\Reason\Service\InquiryTicketIssuerInterface;
 use MyVendor\BeMart\Be\Reason\Service\OrderNoIssuerInterface;
 use Override;
 use Ray\Di\AbstractModule;
-use Ray\Di\Scope;
 
 /** Story bindings */
 final class StoryModule extends AbstractModule
@@ -50,8 +49,8 @@ final class StoryModule extends AbstractModule
         $this->bind(CustomerSession::class)->toInstance(new FakeSession($this->customerId));
         $this->bind(AdminSession::class)->toInstance(new FakeAdminSession(self::ADMIN_ID));
         // Fixed time and numbering, so a run reproduces its golden
-        $this->bind(ClockInterface::class)->to(FakeClock::class)->in(Scope::SINGLETON);
-        $this->bind(OrderNoIssuerInterface::class)->to(FakeOrderNoIssuer::class)->in(Scope::SINGLETON);
-        $this->bind(InquiryTicketIssuerInterface::class)->to(FakeInquiryTicketIssuer::class)->in(Scope::SINGLETON);
+        $this->bind(ClockInterface::class)->to(FakeClock::class);
+        $this->bind(OrderNoIssuerInterface::class)->to(FakeOrderNoIssuer::class);
+        $this->bind(InquiryTicketIssuerInterface::class)->to(FakeInquiryTicketIssuer::class);
     }
 }
