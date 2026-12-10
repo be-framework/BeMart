@@ -21,11 +21,9 @@ use function sprintf;
 use function var_export;
 
 /**
- * Follows each story in-process, signed in as the customer of its `'notes'` `'role'` (StoryModule::CUSTOMER_OF_ROLE),
- * and compares its semantic log tree with tests/Story/golden.
+ * In-process story test against the golden files
  *
- * On mismatch or missing golden, the actual tree is saved under var/tmp/story-received/; review it and promote with
- * `composer story:accept`.
+ * @see https://bearsunday.github.io/manuals/1.0/en/test.html#story-test
  */
 class ResourceStoryTest extends AbstractStoryTest
 {
