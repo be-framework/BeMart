@@ -1910,7 +1910,7 @@
         "doc": {"value": "会員を物理削除する。受注は会員IDをNULLにして保持。"},
         "descriptor": [{"href": "#email"}]},
       {"id": "doResendActivationMail", "title": "認証メールを再送する", "type": "unsafe", "rt": "#CustomerList",
-        "tag": "account feature-admin-customer actor-admin src-router flow-admin-manage-customer",
+        "tag": "account feature-admin-customer actor-admin src-router",
         "doc": {"value": "会員一覧画面（admin/Customer/index.twig）から仮会員へメール認証（本登録）メールを再送する。EC-CUBE の admin_customer_resend ルートから導出。secretKey を含む認証リンクを再送し、顧客は doActivateCustomer で本会員に昇格する。送信のたびにメールが発生するため unsafe。"},
         "descriptor": [{"href": "#email"}]},
       {"id": "goExportCustomer", "title": "会員CSVをエクスポートする", "type": "safe", "rt": "#CustomerCsv",
@@ -1959,7 +1959,7 @@
         "doc": {"value": "商品を会員のお気に入りに追加する。重複追加は無視。"},
         "descriptor": [{"href": "#productName"}, {"href": "#doRemoveFavorite"}]},
       {"id": "doRemoveFavorite", "title": "お気に入りから削除する", "type": "idempotent", "rt": "#CustomerFavoriteProductList",
-        "tag": "favorite actor-customer src-router feature-favorite flow-customer-favorite",
+        "tag": "favorite actor-customer src-router feature-favorite",
         "doc": {"value": "お気に入りから商品を削除する。"},
         "descriptor": [{"href": "#productName"}, {"href": "#goMypageWithdraw"}]},
 
@@ -1995,13 +1995,13 @@
         "doc": {"value": "店舗基本情報を更新する。`BaseInfo` テーブルは 1 レコードのみで全店舗共通設定として参照される。"},
         "descriptor": [{"href": "#goPaymentList"}]},
       {"id": "doSortNoMove", "title": "並び順を変更する", "type": "idempotent", "rt": "#AdminTop",
-        "tag": "admin-system actor-admin src-router feature-admin-shop",
+        "tag": "admin-system actor-admin src-router feature-admin-shop feature-admin-catalog",
         "doc": {"value": "管理画面の一覧で表示順を並べ替える汎用遷移。sort_no を持つ複数マスタで共有する。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/do-sort-no-move.md"}
         ]},
       {"id": "doToggleVisible", "title": "表示・非表示を切り替える", "type": "idempotent", "rt": "#AdminTop",
-        "tag": "admin-system actor-admin src-router feature-admin-shop",
+        "tag": "admin-system actor-admin src-router feature-admin-shop feature-admin-catalog feature-admin-content",
         "doc": {"value": "管理画面の一覧画面で行の表示／非表示（visible）をインラインでトグルする汎用操作。EC-CUBE の *_visible(ity) ルート群（admin_setting_shop_payment_visible / admin_setting_shop_delivery_visibility 等）から導出した抽象遷移。トグルは可視状態を明示値に設定する冪等操作（同一値の再送は同一状態）。マスタごとの専用遷移ではなく、各 admin 一覧 src-template ディスクリプタから共有参照される。"}},
       {"id": "goPaymentList", "title": "支払方法一覧を見る", "type": "safe", "rt": "#PaymentList",
         "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",

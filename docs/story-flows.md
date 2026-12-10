@@ -1084,7 +1084,7 @@
 | [パスワードを再発行する](#flow-customer-reset-password) | 保留 | 1 / 2 | `doResetPassword` |
 | [登録情報を変える](#flow-customer-change-profile) | ✓ | 3 / 3 | - |
 | [お届け先を管理する](#flow-customer-manage-address) | ✓ | 4 / 4 | - |
-| [気になる商品を取っておく](#flow-customer-favorite) | ✓ | 3 / 3 | - |
+| [気になる商品を取っておく](#flow-customer-favorite) | ✓ | 2 / 2 | - |
 | [前と同じものを買い直す](#flow-customer-reorder) | 保留 | 2 / 2 | - |
 | [退会する](#flow-customer-withdraw) | ✓ | 3 / 3 | - |
 | [問い合わせる](#flow-customer-inquiry) | ✓ | 1 / 1 | - |
@@ -1096,7 +1096,7 @@
 | [電話などの注文を代わりに登録する](#flow-admin-create-order) | 保留 | 2 / 2 | - |
 | [受注について客にメールを送る](#flow-admin-mail-customer) | ✓ | 3 / 3 | - |
 | [出荷結果を CSV で取り込む](#flow-admin-import-shipping) | ✓ | 2 / 2 | - |
-| [会員を登録・修正する](#flow-admin-manage-customer) | ✓ | 3 / 8 | `doResendActivationMail`<br>`goCustomerDeliveryEdit`<br>`doCreateCustomerDeliveryAddress`<br>`doUpdateCustomerDeliveryAddress`<br>`doDeleteCustomerDeliveryAddress` |
+| [会員を登録・修正する](#flow-admin-manage-customer) | ✓ | 3 / 7 | `goCustomerDeliveryEdit`<br>`doCreateCustomerDeliveryAddress`<br>`doUpdateCustomerDeliveryAddress`<br>`doDeleteCustomerDeliveryAddress` |
 | [お知らせを出す](#flow-admin-publish-news) | ✓ | 3 / 3 | - |
 | [ページを作って画面に配置する](#flow-admin-publish-page) | ✓ | 6 / 6 | - |
 | [売れる状態に店を設定する](#flow-admin-open-shop) | ✓ | 6 / 7 | `doCreateTaxRule` |
@@ -1105,7 +1105,7 @@
 | [プラグインで機能を足す](#flow-admin-extend-with-plugin) | ✓ | 1 / 2 | `doInstallPlugin` |
 | [管理画面の守りを固める](#flow-admin-secure-shop) | ✓ | 4 / 4 | - |
 | [店を一時停止して作業する](#flow-admin-maintain-site) | ✓ | 3 / 3 | - |
-| ストーリーのない遷移 | - | 84 / 109 | `goShoppingLogin`<br>`doBulkDeleteOrder`<br>`goOrderPdf`<br>`doLogout`<br>`doChangePassword`<br>`doDownloadTemplate`<br>`doUpdateOrderStatusList`<br>`goAdminTop`<br>`goAuthorityRole`<br>`goBlock`<br>`goChangePassword`<br>`goContactComplete`<br>`goCsv`<br>`goCustomerAddress`<br>`goCustomerRegistrationComplete`<br>`goImportShippingCsv`<br>`goMasterData`<br>`goMypageWithdrawComplete`<br>`goOrderStatusList`<br>`goPasswordReset`<br>`goPasswordResetRequest`<br>`goPasswordResetRequestComplete`<br>`goLog`<br>`goShoppingComplete`<br>`doUpdateCsv` |
+| ストーリーのない遷移 | - | 85 / 111 | `goShoppingLogin`<br>`doBulkDeleteOrder`<br>`goOrderPdf`<br>`doLogout`<br>`doResendActivationMail`<br>`doChangePassword`<br>`doDownloadTemplate`<br>`doUpdateOrderStatusList`<br>`goAdminTop`<br>`goAuthorityRole`<br>`goBlock`<br>`goChangePassword`<br>`goContactComplete`<br>`goCsv`<br>`goCustomerAddress`<br>`goCustomerRegistrationComplete`<br>`goImportShippingCsv`<br>`goMasterData`<br>`goMypageWithdrawComplete`<br>`goOrderStatusList`<br>`goPasswordReset`<br>`goPasswordResetRequest`<br>`goPasswordResetRequestComplete`<br>`goLog`<br>`goShoppingComplete`<br>`doUpdateCsv` |
 
 ## 機能領域
 
