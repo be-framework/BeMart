@@ -53,7 +53,7 @@ class StoryCoverageTest extends TestCase
 
     public function testTheVocabularyDefinesEveryTagOfAlps(): void
     {
-        $this->assertSame([], StoryCoverage::forRepository()->vocabularyMismatch(), 'Make tags.html define exactly the tags of alps.json, put every state-changing transition in a story, and give each story a start, goal and start page that exist.');
+        $this->assertSame([], StoryCoverage::forRepository()->vocabularyMismatch(), 'Make tags.html define exactly the tags of alps.json, put every state-changing transition in a feature, and give each story a start, goal and start page that exist.');
     }
 
     public function testEveryStoryIsWalkedFromItsStartToItsGoalOrMarkedPending(): void

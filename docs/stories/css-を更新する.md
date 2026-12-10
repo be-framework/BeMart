@@ -6,12 +6,6 @@ title: "CSS を更新する"
 
 # CSS を更新する
 
-**Diagram**
-
-[`flow-admin-edit-site-parts`](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&tagOnly=1&label=title)
-
-<iframe src="https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-edit-site-parts&amp;tagOnly=1&amp;label=title&amp;embed=1" title="ALPS Diagram: flow-admin-edit-site-parts" loading="lazy" style="display:block;width:100%;height:120px;border:0;margin-bottom:16px"></iframe>
-
 **Flow**
 
 [/admin/content/css](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Content/Css.php#L53)<br>

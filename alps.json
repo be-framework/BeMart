@@ -264,7 +264,7 @@
       {"id": "updateDate", "title": "更新日時","def": "https://schema.org/dateModified", "tag": "src-entity", "doc": {"value": "最終更新日時"}},
 
 
-      {"id": "Top", "title": "トップページ","tag": "front src-router src-template page page-storefront page-dashboard feature-browse flow-customer-find-product flow-customer-register flow-customer-sign-in",
+      {"id": "Top", "title": "トップページ","tag": "front src-router src-template page page-storefront page-dashboard feature-browse flow-customer-find-product flow-customer-register",
         "doc": {"value": "ショップのトップページ。ニュース一覧、新着商品、カテゴリナビゲーション等を表示"},
         "descriptor": [
           {"href": "#shopMessage"},
@@ -353,7 +353,7 @@
           {"href": "#doDeleteProduct"}
         ]
       },
-      {"id": "ProductList", "title": "商品一覧","tag": "catalog src-template page page-storefront page-list feature-admin-catalog feature-browse flow-customer-find-product flow-admin-publish-product flow-admin-exchange-csv",
+      {"id": "ProductList", "title": "商品一覧","tag": "catalog src-template page page-storefront page-list feature-admin-catalog feature-browse flow-customer-find-product flow-admin-publish-product flow-admin-import-products",
         "descriptor": [
           {"href": "#Product"},
           {"href": "#goProduct"},
@@ -367,7 +367,7 @@
         ]
       },
 
-      {"id": "Category", "title": "カテゴリ","tag": "catalog src-entity src-template flow-admin-organize-catalog",
+      {"id": "Category", "title": "カテゴリ","tag": "catalog src-entity src-template",
         "doc": {"value": "商品カテゴリ。親子階層と表示順を持つ catalog taxonomy の管理単位。商品割当との結合表は別スコープとして扱う。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/category.md"}
@@ -386,7 +386,7 @@
           {"href": "#doDeleteCategory"}
         ]
       },
-      {"id": "CategoryList", "title": "カテゴリ一覧","tag": "catalog src-template flow-admin-organize-catalog flow-admin-exchange-csv",
+      {"id": "CategoryList", "title": "カテゴリ一覧","tag": "catalog src-template",
         "descriptor": [
           {"href": "#Category"},
           {"href": "#goCategory"},
@@ -394,7 +394,7 @@
         ]
       },
 
-      {"id": "Tag", "title": "タグ","tag": "catalog src-entity src-template flow-admin-organize-catalog",
+      {"id": "Tag", "title": "タグ","tag": "catalog src-entity src-template",
         "doc": {"value": "dtb_tag 1行を平坦化した投影。BeMart の TagEntity と1:1 (2項目: tagId / tagName)。dtb_tag は id / name / sort_no / discriminator_type の4列のみで FK 制約なし、UNIQUE インデックスなし。SqlTagStorage は entity に存在しない sort_no を INSERT 時に 0 で固定する（並び順は admin 画面の Wave 9 スコープ外）。createDate / updateDate も dtb_tag には無いため hydrate しない（src-template 派生だが Tag テーブルには時刻列なし）。所有者キーなし（admin 全体で共有）。Phase 2b で SqlTagStorage が src-entity として参照"},
         "descriptor": [
           {"href": "#tagId"},
@@ -403,7 +403,7 @@
           {"href": "#doDeleteTag"}
         ]
       },
-      {"id": "TagList", "title": "タグ一覧","tag": "catalog src-template flow-admin-organize-catalog",
+      {"id": "TagList", "title": "タグ一覧","tag": "catalog src-template",
         "descriptor": [
           {"href": "#Tag"},
           {"href": "#goTagList"},
@@ -412,7 +412,7 @@
         ]
       },
 
-      {"id": "ClassName", "title": "規格名","tag": "catalog src-entity src-template flow-admin-organize-catalog",
+      {"id": "ClassName", "title": "規格名","tag": "catalog src-entity src-template",
         "doc": {"value": "商品規格の軸名。カラー・サイズなど、商品バリエーションの分類軸を表す。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/class-name.md"}
@@ -428,7 +428,7 @@
           {"href": "#doDeleteClassName"}
         ]
       },
-      {"id": "ClassNameList", "title": "規格名一覧","tag": "catalog src-template flow-admin-define-variations flow-admin-organize-catalog flow-admin-exchange-csv",
+      {"id": "ClassNameList", "title": "規格名一覧","tag": "catalog src-template flow-admin-define-variations",
         "descriptor": [
           {"href": "#ClassName"},
           {"href": "#goClassNameList"},
@@ -440,7 +440,7 @@
         ]
       },
 
-      {"id": "ClassCategory", "title": "規格分類","tag": "catalog src-entity src-template flow-admin-organize-catalog",
+      {"id": "ClassCategory", "title": "規格分類","tag": "catalog src-entity src-template",
         "doc": {"value": "商品規格軸に属する具体値。カラーの赤・青、サイズのS/M/Lなどを表す。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/class-category.md"}
@@ -458,7 +458,7 @@
           {"href": "#doDeleteClassCategory"}
         ]
       },
-      {"id": "ClassCategoryList", "title": "規格分類一覧","tag": "catalog src-template flow-admin-define-variations flow-admin-organize-catalog flow-admin-exchange-csv",
+      {"id": "ClassCategoryList", "title": "規格分類一覧","tag": "catalog src-template flow-admin-define-variations",
         "descriptor": [
           {"href": "#ClassCategory"},
           {"href": "#goClassCategoryList"},
@@ -767,7 +767,7 @@
           {"href": "#phoneNumber"}
         ]
       },
-      {"id": "OrderList", "title": "受注一覧","tag": "order src-template page page-admin page-list feature-admin-order flow-admin-fulfill-order flow-admin-create-order flow-admin-import-shipping flow-admin-exchange-csv",
+      {"id": "OrderList", "title": "受注一覧","tag": "order src-template page page-admin page-list feature-admin-order flow-admin-fulfill-order flow-admin-create-order flow-admin-import-shipping",
         "descriptor": [
           {"href": "#Order"},
           {"href": "#goOrder"},
@@ -832,7 +832,7 @@
           {"href": "#goCustomerDeliveryEdit"}
         ]
       },
-      {"id": "CustomerList", "title": "会員一覧","tag": "account src-template page page-admin page-list flow-admin-manage-customer flow-admin-exchange-csv",
+      {"id": "CustomerList", "title": "会員一覧","tag": "account src-template page page-admin page-list flow-admin-manage-customer",
         "descriptor": [
           {"href": "#Customer"},
           {"href": "#AdminCustomerEditPage"},
@@ -1178,7 +1178,7 @@
         ]
       },
 
-      {"id": "Payment", "title": "支払方法","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+      {"id": "Payment", "title": "支払方法","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "管理画面で保守する支払方法マスタ。dtb_payment の管理スライスを PaymentMethodAdminEntity として投影する。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/payment.md"}
@@ -1198,7 +1198,7 @@
           {"href": "#doDeletePayment"}
         ]
       },
-      {"id": "PaymentList", "title": "支払方法一覧","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+      {"id": "PaymentList", "title": "支払方法一覧","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "支払方法マスタ (dtb_payment) の管理一覧。AdminPaymentListFetched が PaymentMethodAdminStorageInterface::list() を id 昇順で投影する。Payment ディスクリプタを参照。"},
         "descriptor": [
           {"href": "#Payment"},
@@ -1211,7 +1211,7 @@
         ]
       },
 
-      {"id": "Delivery", "title": "配送方法","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+      {"id": "Delivery", "title": "配送方法","tag": "shop src-entity src-template feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "管理画面で保守する配送方法マスタ。dtb_delivery の配送方法本体を扱い、送料・時間帯などの子モデルとは分ける。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/delivery.md"}
@@ -1249,7 +1249,7 @@
           {"href": "#doDeleteDelivery"}
         ]
       },
-      {"id": "DeliveryList", "title": "配送方法一覧","tag": "shop src-template feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+      {"id": "DeliveryList", "title": "配送方法一覧","tag": "shop src-template feature-admin-shop flow-admin-open-shop",
         "descriptor": [
           {"href": "#Delivery"},
           {"href": "#goDeliveryList"},
@@ -1261,7 +1261,7 @@
         ]
       },
 
-      {"id": "TaxRule", "title": "税率ルール","tag": "shop src-entity src-template feature-admin-shop flow-admin-change-shop-terms",
+      {"id": "TaxRule", "title": "税率ルール","tag": "shop src-entity src-template feature-admin-shop",
         "doc": {"value": "管理画面で保守する税率ルール。dtb_tax_rule の全体適用ルールを BeMart の TaxRuleEntity として投影する。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/tax-rule.md"}
@@ -1277,7 +1277,7 @@
           {"href": "#doDeleteTaxRule"}
         ]
       },
-      {"id": "TaxRuleList", "title": "税率ルール一覧","tag": "shop src-template feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+      {"id": "TaxRuleList", "title": "税率ルール一覧","tag": "shop src-template feature-admin-shop flow-admin-open-shop",
         "descriptor": [
           {"href": "#TaxRule"},
           {"href": "#goTaxRuleList"},
@@ -1407,7 +1407,7 @@
         ]
       },
 
-      {"id": "MailTemplate", "title": "メールテンプレート","tag": "mail src-entity src-template feature-admin-mail flow-admin-mail-customer",
+      {"id": "MailTemplate", "title": "メールテンプレート","tag": "mail src-entity src-template feature-admin-mail",
         "doc": {"value": "管理画面で保守するメールテンプレート設定。本文ファイルではなく、テンプレート名・ファイル名・件名の登録情報を扱う。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/mail-template.md"}
@@ -1424,7 +1424,7 @@
           {"href": "#goOrderMail"}
         ]
       },
-      {"id": "MailTemplateList", "title": "メールテンプレート一覧","tag": "mail src-template feature-admin-mail flow-admin-mail-customer",
+      {"id": "MailTemplateList", "title": "メールテンプレート一覧","tag": "mail src-template feature-admin-mail",
         "descriptor": [
           {"href": "#MailTemplate"},
           {"href": "#goMailTemplateList"}
@@ -1460,7 +1460,7 @@
         ]
       },
 
-      {"id": "Csv", "title": "CSV出力設定","tag": "admin-system src-template feature-admin-system flow-admin-exchange-csv",
+      {"id": "Csv", "title": "CSV出力設定","tag": "admin-system src-template feature-admin-system",
         "descriptor": [
           {"href": "#csvEntityName"},
           {"href": "#csvFieldName"},
@@ -1533,7 +1533,7 @@
         ]
       },
 
-      {"id": "Layout", "title": "レイアウト","tag": "cms src-entity src-template feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+      {"id": "Layout", "title": "レイアウト","tag": "cms src-entity src-template feature-admin-cms flow-admin-publish-page",
         "doc": {"value": "CMSで保守するページレイアウト。PC標準・スマホ標準などのレイアウト名とデバイス種別を管理する。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/layout.md"}
@@ -1549,7 +1549,7 @@
           {"href": "#goLayoutList"}
         ]
       },
-      {"id": "LayoutList", "title": "レイアウト一覧","tag": "cms src-template feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+      {"id": "LayoutList", "title": "レイアウト一覧","tag": "cms src-template feature-admin-cms flow-admin-publish-page",
         "descriptor": [
           {"href": "#Layout"},
           {"href": "#goLayoutList"},
@@ -1557,7 +1557,7 @@
         ]
       },
 
-      {"id": "Block", "title": "ブロック","tag": "cms src-entity src-template feature-admin-cms flow-admin-edit-site-parts",
+      {"id": "Block", "title": "ブロック","tag": "cms src-entity src-template feature-admin-cms",
         "doc": {"value": "CMSで保守する画面ブロック。ブロック本体を扱い、レイアウト上の配置情報は別スコープとして分ける。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/block.md"}
@@ -1575,7 +1575,7 @@
           {"href": "#goLayoutList"}
         ]
       },
-      {"id": "BlockList", "title": "ブロック一覧","tag": "cms src-template feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+      {"id": "BlockList", "title": "ブロック一覧","tag": "cms src-template feature-admin-cms flow-admin-publish-page",
         "descriptor": [
           {"href": "#Block"},
           {"href": "#goBlockList"},
@@ -1585,7 +1585,7 @@
         ]
       },
 
-      {"id": "TradeLaw", "title": "特定商取引法","tag": "cms src-template feature-admin-cms flow-admin-edit-site-parts",
+      {"id": "TradeLaw", "title": "特定商取引法","tag": "cms src-template feature-admin-cms",
         "doc": {"value": "特定商取引法ページの項目。EC-CUBE 4.3 では dtb_tradelaw の1行（tradeLawName / tradeLawDescription / sortNo / displayOrderScreen）。Wave 8 の移植スコープではページ全体を tradeLawBody 単一ブロブとして扱い、TradeLawStorageInterface の get/update がその本文を読み書きする。Phase 2b の SqlTradeLawStorage は本文を単一キャリア行 dtb_tradelaw.id=1 の description に格納（src-entity 参照）。Phase 2 で項目ごとの行へ分割予定"},
         "descriptor": [
           {"href": "#tradeLawName"},
@@ -1595,7 +1595,7 @@
           {"href": "#displayOrderScreen"}
         ]
       },
-      {"id": "TradeLawList", "title": "特定商取引法一覧","tag": "cms src-template feature-admin-cms flow-admin-edit-site-parts",
+      {"id": "TradeLawList", "title": "特定商取引法一覧","tag": "cms src-template feature-admin-cms",
         "descriptor": [
           {"href": "#TradeLaw"},
           {"href": "#goTradeLawList"},
@@ -1628,7 +1628,7 @@
         "doc": {"value": "商品マスタを更新する。基本情報・規格・在庫・画像・カテゴリ・タグを変更。"},
         "descriptor": [{"href": "#productName"}, {"href": "#goProductList"}]},
       {"id": "doDeleteProduct", "title": "商品を削除する", "type": "idempotent", "rt": "#ProductList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-publish-product",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "商品をステータス変更による論理削除する（visible=false）。受注履歴側のスナップショットには影響しない。"},
         "descriptor": [{"href": "#productName"}]},
       {"id": "doCopyProduct", "title": "商品をコピーする", "type": "unsafe", "rt": "#Product",
@@ -1646,37 +1646,37 @@
         "doc": {"value": "選択した商品のステータス（公開・非公開・廃止）を一括変更する。"},
         "descriptor": [{"href": "#productStatus"}]},
       {"id": "goExportProduct", "title": "商品CSVをエクスポートする", "type": "safe", "rt": "#ProductCsv",
-        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-import-products",
         "doc": {"value": "商品マスタをCSV形式でダウンロードする。検索条件で絞り込み可能。"}},
       {"id": "doImportProductCsv", "title": "商品CSVをインポートする", "type": "unsafe", "rt": "#ProductList",
-        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-import-products",
         "doc": {"value": "商品マスタをCSVから一括登録／更新する。新規・更新の両方に対応、商品ID指定で既存商品を更新。"}},
       {"id": "doImportCategoryCsv", "title": "カテゴリCSVをインポートする", "type": "unsafe", "rt": "#CategoryList",
-        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "catalog actor-admin src-router feature-admin-catalog",
         "doc": {"value": "カテゴリマスタをCSVから一括登録／更新する。階層構造はparent_idで指定。"},
         "descriptor": [{"href": "#goExportOrder"}]},
 
       {"id": "goCategoryList", "title": "カテゴリ一覧を見る", "type": "safe", "rt": "#CategoryList",
-        "tag": "catalog feature-browse src-router feature-admin-catalog flow-admin-organize-catalog",
+        "tag": "catalog feature-browse src-router feature-admin-catalog",
         "doc": {"value": "カテゴリ一覧をツリー構造で表示する。並べ替え・編集・削除・新規追加の起点。"}},
       {"id": "goCategory", "title": "カテゴリ詳細を見る", "type": "safe", "rt": "#Category",
-        "tag": "catalog feature-browse src-router feature-admin-catalog flow-admin-organize-catalog",
+        "tag": "catalog feature-browse src-router feature-admin-catalog",
         "doc": {"value": "カテゴリ詳細を表示する。所属商品一覧・子カテゴリ・編集フォームを含む。"},
         "descriptor": [{"href": "#categoryName"}]},
       {"id": "doCreateCategory", "title": "カテゴリを作成する", "type": "unsafe", "rt": "#Category",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "新規カテゴリを作成する。親カテゴリ指定で階層化可能。"},
         "descriptor": [{"href": "#categoryName"}]},
       {"id": "doUpdateCategory", "title": "カテゴリを更新する", "type": "idempotent", "rt": "#Category",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "カテゴリマスタを更新する。名称・階層位置・並び順を変更。"},
         "descriptor": [{"href": "#categoryName"}]},
       {"id": "doDeleteCategory", "title": "カテゴリを削除する", "type": "idempotent", "rt": "#CategoryList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "カテゴリを削除する。子カテゴリは親へ繰り上げ、商品の所属カテゴリは解除。"},
         "descriptor": [{"href": "#categoryName"}]},
       {"id": "goExportCategory", "title": "カテゴリCSVをエクスポートする", "type": "safe", "rt": "#CategoryCsv",
-        "tag": "catalog actor-admin src-router feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "catalog actor-admin src-router feature-admin-catalog",
         "doc": {"value": "カテゴリマスタをCSV形式でダウンロードする。"}},
 
       {"id": "goCart", "title": "カートを見る", "type": "safe", "rt": "#Cart",
@@ -1748,7 +1748,7 @@
         "doc": {"value": "PurchaseFlow(shoppingフロー)による税計算・送料計算・在庫引当・ポイント減算を実行。PaymentMethod::checkout()で決済確定後、dtb_order を登録し、カート明細を dtb_order_item にスナップショットとして凍結（注文時点の商品名・単価を固定）、注文確認メールを送信しカートをクリア。処理中はorderStatus=PROCESSING(8)->PENDING(7)->NEW(1)と遷移。同じ明細スナップショット凍結は管理画面の doCreateOrder も行う。"},
         "descriptor": [{"href": "#paymentMethod"}]},
       {"id": "goShoppingError", "title": "購入エラー画面を表示する", "type": "safe", "rt": "#ShoppingError",
-        "tag": "checkout actor-customer src-router src-controller feature-purchase",
+        "tag": "checkout actor-customer src-router src-controller feature-purchase flow-customer-purchase",
         "doc": {"value": "在庫不足、決済失敗、セッション切れなどのエラー発生時にリダイレクトされる。"}},
 
       {"id": "goOrderList", "title": "受注一覧を見る", "type": "safe", "rt": "#OrderList",
@@ -1793,10 +1793,10 @@
         "doc": {"value": "Symfony Workflowステートマシンによるステータス遷移。許可された遷移のみ実行可能。cancel時: 在庫戻し・利用ポイント戻し。ship時: 加算ポイント付与。return時: 加算ポイント取消。back_to_in_progress時: キャンセル取消（在庫・ポイント再引当）。"},
         "descriptor": [{"href": "#orderNo"}, {"href": "#orderStatus"}, {"href": "#goOrderShippingAddress"}]},
       {"id": "doBulkDeleteOrder", "title": "受注を一括削除する", "type": "unsafe", "rt": "#OrderList",
-        "tag": "order feature-admin-order actor-admin src-router flow-admin-fulfill-order",
+        "tag": "order feature-admin-order actor-admin src-router",
         "doc": {"value": "選択した受注を物理削除する。明細・配送・お支払い情報も連動削除。"}},
       {"id": "goExportOrder", "title": "受注CSVをエクスポートする", "type": "safe", "rt": "#OrderCsv",
-        "tag": "order actor-admin src-router feature-admin-order flow-admin-exchange-csv",
+        "tag": "order actor-admin src-router feature-admin-order",
         "doc": {"value": "受注データをCSV形式でダウンロードする。検索条件で絞り込み可能。"}},
       {"id": "goExportShipping", "title": "配送CSVをエクスポートする", "type": "safe", "rt": "#ShippingCsv",
         "tag": "order actor-admin src-router feature-admin-order flow-admin-import-shipping",
@@ -1812,13 +1812,13 @@
       {"id": "doSendShippingNotifyMail", "title": "出荷通知メールを送信する", "type": "unsafe", "rt": "#Order",
         "tag": "order actor-admin src-router feature-admin-order flow-admin-fulfill-order",
         "doc": {"value": "受注一覧画面（admin/Order/index.twig）から配送（Shipping）単位の出荷通知メールを顧客へ送信する。EC-CUBE の admin_shipping_notify_mail ルートから導出。受注メール手動送信（doSendOrderMail）とは別物で、出荷済みの配送に対する顧客通知。送信のたびにメールが発生するため unsafe。"}},
-      {"id": "OrderPdf", "title": "帳票PDF出力オプション", "tag": "order src-template feature-admin-order actor-admin flow-admin-fulfill-order",
+      {"id": "OrderPdf", "title": "帳票PDF出力オプション", "tag": "order src-template feature-admin-order actor-admin",
         "doc": {"value": "納品書PDFのタイトル・挨拶文・備考・発行日を設定するオプション画面。実際のPDF生成は goExportOrderPdf が担う。"}},
       {"id": "goOrderPdf", "title": "帳票PDF出力オプションを見る", "type": "safe", "rt": "#OrderPdf",
-        "tag": "order actor-admin src-router feature-admin-order flow-admin-fulfill-order",
+        "tag": "order actor-admin src-router feature-admin-order",
         "doc": {"value": "納品書PDFのタイトル・挨拶文・備考・発行日を設定するオプションフォームを表示する（管理画面）。"}},
       {"id": "goExportOrderPdf", "title": "帳票PDFをエクスポートする", "type": "safe", "rt": "#OrderList",
-        "tag": "order actor-admin src-router feature-admin-order flow-admin-fulfill-order",
+        "tag": "order actor-admin src-router feature-admin-order",
         "doc": {"value": "選択受注の納品書・領収書PDFを出力する。テンプレートは設定で変更可能。"},
         "descriptor": [{"href": "#goExportOrder"}]},
       {"id": "doReorder", "title": "再注文する", "type": "unsafe", "rt": "#Cart",
@@ -1842,14 +1842,14 @@
         "doc": {"value": "会員認証を行う。成功時はマイページへ遷移、失敗時はログイン画面にエラー表示。Symfony Securityでセッション管理。"},
         "descriptor": [{"href": "#email"}, {"href": "#password"}]},
       {"id": "doLogout", "title": "ログアウトする", "type": "idempotent", "rt": "#Top",
-        "tag": "account src-router flow-customer-sign-in",
+        "tag": "account src-router feature-account",
         "doc": {"value": "セッションを破棄してトップページへ遷移。カート内容はセッション破棄により消去。"}},
       {"id": "doAdminLogin", "title": "管理者ログインする", "type": "unsafe", "rt": "#TwoFactorAuth",
         "tag": "account feature-admin-auth actor-admin src-router flow-admin-sign-in",
         "doc": {"value": "管理者がloginIdとpasswordで認証する。顧客側doLoginとは別firewallのAAA境界。"},
         "descriptor": [{"href": "#loginId"}, {"href": "#password"}, {"href": "#goAdminTop"}]},
       {"id": "doAdminLogout", "title": "管理者ログアウトする", "type": "idempotent", "rt": "#AdminLogin",
-        "tag": "account actor-admin src-router feature-admin-auth flow-admin-sign-in",
+        "tag": "account actor-admin src-router feature-admin-auth",
         "doc": {"value": "管理者セッションを破棄。"}},
       {"id": "AdminLogin", "title": "管理画面ログイン",
         "tag": "account feature-admin-auth actor-admin src-template page page-admin page-login flow-admin-sign-in",
@@ -1906,7 +1906,7 @@
         "doc": {"value": "管理画面から会員を新規作成する。仮会員フラグなしで即時本会員として登録。"},
         "descriptor": [{"href": "#email"}, {"href": "#password"}, {"href": "#name01"}, {"href": "#name02"}]},
       {"id": "doDeleteCustomer", "title": "会員を削除する", "type": "idempotent", "rt": "#CustomerList",
-        "tag": "account feature-admin-customer actor-admin src-router flow-admin-manage-customer",
+        "tag": "account feature-admin-customer actor-admin src-router",
         "doc": {"value": "会員を物理削除する。受注は会員IDをNULLにして保持。"},
         "descriptor": [{"href": "#email"}]},
       {"id": "doResendActivationMail", "title": "認証メールを再送する", "type": "unsafe", "rt": "#CustomerList",
@@ -1914,7 +1914,7 @@
         "doc": {"value": "会員一覧画面（admin/Customer/index.twig）から仮会員へメール認証（本登録）メールを再送する。EC-CUBE の admin_customer_resend ルートから導出。secretKey を含む認証リンクを再送し、顧客は doActivateCustomer で本会員に昇格する。送信のたびにメールが発生するため unsafe。"},
         "descriptor": [{"href": "#email"}]},
       {"id": "goExportCustomer", "title": "会員CSVをエクスポートする", "type": "safe", "rt": "#CustomerCsv",
-        "tag": "account actor-admin src-router feature-admin-customer flow-admin-exchange-csv",
+        "tag": "account actor-admin src-router feature-admin-customer",
         "doc": {"value": "会員データをCSV形式でダウンロードする。検索条件で絞り込み可能。"}},
       {"id": "CustomerDeliveryEdit", "title": "お届け先編集", "tag": "account src-template feature-admin-customer actor-admin flow-admin-manage-customer",
         "doc": {"value": "管理画面での会員お届け先（配送先住所）編集画面。氏名・フリガナ・会社名・郵便番号・都道府県・住所・電話番号を保持し、追加・更新・削除を行う。"},
@@ -1995,53 +1995,53 @@
         "doc": {"value": "店舗基本情報を更新する。`BaseInfo` テーブルは 1 レコードのみで全店舗共通設定として参照される。"},
         "descriptor": [{"href": "#goPaymentList"}]},
       {"id": "doSortNoMove", "title": "並び順を変更する", "type": "idempotent", "rt": "#AdminTop",
-        "tag": "admin-system actor-admin src-router feature-admin-shop flow-admin-organize-catalog flow-admin-change-shop-terms",
+        "tag": "admin-system actor-admin src-router feature-admin-shop",
         "doc": {"value": "管理画面の一覧で表示順を並べ替える汎用遷移。sort_no を持つ複数マスタで共有する。"},
         "link": [
           {"rel": "describedby", "href": "alps-doc/do-sort-no-move.md"}
         ]},
       {"id": "doToggleVisible", "title": "表示・非表示を切り替える", "type": "idempotent", "rt": "#AdminTop",
-        "tag": "admin-system actor-admin src-router feature-admin-shop flow-admin-organize-catalog flow-admin-change-shop-terms flow-admin-publish-news",
+        "tag": "admin-system actor-admin src-router feature-admin-shop",
         "doc": {"value": "管理画面の一覧画面で行の表示／非表示（visible）をインラインでトグルする汎用操作。EC-CUBE の *_visible(ity) ルート群（admin_setting_shop_payment_visible / admin_setting_shop_delivery_visibility 等）から導出した抽象遷移。トグルは可視状態を明示値に設定する冪等操作（同一値の再送は同一状態）。マスタごとの専用遷移ではなく、各 admin 一覧 src-template ディスクリプタから共有参照される。"}},
       {"id": "goPaymentList", "title": "支払方法一覧を見る", "type": "safe", "rt": "#PaymentList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "支払方法のマスタ一覧を表示する。各支払方法には対応する PaymentMethod クラス（クレカ/コンビニ/代引等）が紐づく。"}},
       {"id": "doCreatePayment", "title": "支払方法を作成する", "type": "unsafe", "rt": "#Payment",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "新しい支払方法をマスタに追加する。手数料・利用可能金額範囲・対応 PaymentMethod クラスを指定。"},
         "descriptor": [{"href": "#paymentMethodName"}, {"href": "#paymentCharge"}]},
       {"id": "doUpdatePayment", "title": "支払方法を更新する", "type": "idempotent", "rt": "#Payment",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop",
         "doc": {"value": "支払方法マスタを更新する。既存受注の支払方法スナップショットには影響しない。"},
         "descriptor": [{"href": "#paymentMethodName"}]},
       {"id": "doDeletePayment", "title": "支払方法を削除する", "type": "idempotent", "rt": "#PaymentList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop",
         "doc": {"value": "支払方法を論理削除する（visible=false）。配送方法との紐付けは保持。"},
         "descriptor": [{"href": "#paymentMethodName"}, {"href": "#goDeliveryList"}]},
       {"id": "goDeliveryList", "title": "配送方法一覧を見る", "type": "safe", "rt": "#DeliveryList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "配送方法のマスタ一覧を表示する。各配送方法は販売種別・支払方法・都道府県別料金と紐づく。"}},
       {"id": "doCreateDelivery", "title": "配送方法を作成する", "type": "unsafe", "rt": "#Delivery",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "新しい配送方法をマスタに追加する。販売種別・対応支払方法・都道府県別送料・配送時間を設定。"},
         "descriptor": [{"href": "#deliveryMethodName"}, {"href": "#serviceName"}]},
       {"id": "doUpdateDelivery", "title": "配送方法を更新する", "type": "idempotent", "rt": "#Delivery",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop",
         "doc": {"value": "配送方法マスタを更新する。送料金額・対応支払方法・配送時間帯の編集。既存受注のスナップショットには影響しない。"},
         "descriptor": [{"href": "#deliveryMethodName"}]},
       {"id": "doDeleteDelivery", "title": "配送方法を削除する", "type": "idempotent", "rt": "#DeliveryList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop",
         "doc": {"value": "配送方法を論理削除する（visible=false）。"},
         "descriptor": [{"href": "#deliveryMethodName"}, {"href": "#goTaxRuleList"}]},
       {"id": "goTaxRuleList", "title": "税率ルール一覧を見る", "type": "safe", "rt": "#TaxRuleList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "税率ルールの一覧を表示する。標準税率・軽減税率・商品別/カテゴリ別の例外ルールを含む。"}},
       {"id": "doCreateTaxRule", "title": "税率ルールを作成する", "type": "unsafe", "rt": "#TaxRule",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-open-shop",
         "doc": {"value": "新しい税率ルールを追加する。適用開始日 `applyDate` を持ち、複数ルールは適用日順で評価される。"},
         "descriptor": [{"href": "#taxRuleRate"}, {"href": "#applyDate"}, {"href": "#roundingType"}]},
       {"id": "doDeleteTaxRule", "title": "税率ルールを削除する", "type": "idempotent", "rt": "#TaxRuleList",
-        "tag": "shop actor-admin src-router feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "shop actor-admin src-router feature-admin-shop",
         "doc": {"value": "税率ルールを削除する。標準税率（id=1）は削除不可。"},
         "descriptor": [{"href": "#goCalendar"}]},
 
@@ -2061,7 +2061,7 @@
         "doc": {"value": "ニュースを編集する。公開日を変更すると公開順序が変わる。"},
         "descriptor": [{"href": "#newsTitle"}]},
       {"id": "doDeleteNews", "title": "ニュースを削除する", "type": "idempotent", "rt": "#NewsList",
-        "tag": "content actor-admin src-router feature-admin-content flow-admin-publish-news",
+        "tag": "content actor-admin src-router feature-admin-content",
         "doc": {"value": "ニュースを論理削除する。"},
         "descriptor": [{"href": "#newsTitle"}, {"href": "#goPageList"}]},
 
@@ -2081,7 +2081,7 @@
         "doc": {"value": "管理者情報を更新する。パスワード変更は別画面、本画面は名前・権限・部署のみ。"},
         "descriptor": [{"href": "#loginId"}]},
       {"id": "doDeleteMember", "title": "管理者を削除する", "type": "idempotent", "rt": "#MemberList",
-        "tag": "admin-system actor-admin src-router feature-admin-system flow-admin-manage-staff",
+        "tag": "admin-system actor-admin src-router feature-admin-system",
         "doc": {"value": "管理者アカウントを論理削除する。自身は削除不可。最後のシステム管理者も削除不可。"},
         "descriptor": [{"href": "#loginId"}]},
       {"id": "goLoginHistoryList", "title": "ログイン履歴を見る", "type": "safe", "rt": "#LoginHistoryList",
@@ -2093,11 +2093,11 @@
         "descriptor": [{"href": "#denyUrl"}, {"href": "#authority"}, {"href": "#goLoginHistoryList"}]},
 
       {"id": "goMailTemplateList", "title": "メールテンプレート一覧を見る", "type": "safe", "rt": "#MailTemplateList",
-        "tag": "mail actor-admin src-router feature-admin-mail flow-admin-mail-customer",
+        "tag": "mail actor-admin src-router feature-admin-mail",
         "doc": {"value": "通知メールテンプレートの一覧を表示する。会員登録・注文確認・出荷通知・パスワード再発行等の各テンプレート。"},
         "descriptor": [{"href": "#goOrderMail"}]},
       {"id": "doUpdateMailTemplate", "title": "メールテンプレートを更新する", "type": "idempotent", "rt": "#MailTemplate",
-        "tag": "mail actor-admin src-router feature-admin-mail flow-admin-mail-customer",
+        "tag": "mail actor-admin src-router feature-admin-mail",
         "doc": {"value": "メールテンプレートの件名・本文・HTML 版を編集する。本文は Twig 変数を含む。"},
         "descriptor": [{"href": "#mailSubject"}, {"href": "#doDeleteMailTemplate"}, {"href": "#goOrderMail"}]},
       {"id": "doSendOrderMail", "title": "受注メールを送信する", "type": "unsafe", "rt": "#MailHistory",
@@ -2117,41 +2117,41 @@
         "doc": {"value": "プラグインを有効化する。`enable` フラグを true にし、container/routes を再生成。"},
         "descriptor": [{"href": "#pluginCode"}]},
       {"id": "doDisablePlugin", "title": "プラグインを無効化する", "type": "idempotent", "rt": "#Plugin",
-        "tag": "plugin feature-admin-plugin actor-admin src-router flow-admin-extend-with-plugin",
+        "tag": "plugin feature-admin-plugin actor-admin src-router",
         "doc": {"value": "プラグインを無効化する。コードは残し、ロード対象から外す。"},
         "descriptor": [{"href": "#pluginCode"}]},
       {"id": "doUninstallPlugin", "title": "プラグインをアンインストールする", "type": "idempotent", "rt": "#PluginList",
-        "tag": "plugin feature-admin-plugin actor-admin src-router flow-admin-extend-with-plugin",
+        "tag": "plugin feature-admin-plugin actor-admin src-router",
         "doc": {"value": "プラグインをアンインストールする。マイグレーションのロールバック・ファイル削除・キャッシュクリアを実行。"},
         "descriptor": [{"href": "#pluginCode"}]},
 
       {"id": "goLayoutList", "title": "レイアウト一覧を見る", "type": "safe", "rt": "#LayoutList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page",
         "doc": {"value": "ページレイアウトの一覧を表示する。レイアウトは PC/SP・ヘッダー/フッター/サイドカラム等のブロック配置を定義する。"}},
       {"id": "doUpdateLayout", "title": "レイアウトを更新する", "type": "idempotent", "rt": "#LayoutList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page",
         "doc": {"value": "レイアウトのブロック配置を編集する。各位置（pc/sp × header/contents_top/side_left etc.）に Block を配置。"},
         "descriptor": [{"href": "#layoutName"}, {"href": "#goTradeLawList"}]},
       {"id": "goBlockList", "title": "ブロック一覧を見る", "type": "safe", "rt": "#BlockList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-publish-page",
         "doc": {"value": "再利用可能な UI ブロックの一覧を表示する。Twig テンプレート部品としてレイアウトに配置される。"}},
       {"id": "doCreateBlock", "title": "ブロックを作成する", "type": "unsafe", "rt": "#Block",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms",
         "doc": {"value": "新しい UI ブロックを作成する。Twig テンプレートを生成し、レイアウトから参照可能にする。"},
         "descriptor": [{"href": "#blockName"}, {"href": "#blockFileName"}]},
       {"id": "doUpdateBlock", "title": "ブロックを更新する", "type": "idempotent", "rt": "#BlockList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms",
         "doc": {"value": "ブロック名・Twig テンプレート内容を編集する。"},
         "descriptor": [{"href": "#blockName"}]},
       {"id": "doDeleteBlock", "title": "ブロックを削除する", "type": "idempotent", "rt": "#BlockList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms",
         "doc": {"value": "ブロックを論理削除する。レイアウトでの参照は事前に解除が必要。"},
         "descriptor": [{"href": "#blockName"}, {"href": "#goLayoutList"}]},
       {"id": "goTradeLawList", "title": "特定商取引法一覧を見る", "type": "safe", "rt": "#TradeLawList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms",
         "doc": {"value": "特定商取引法の表示項目一覧（事業者名・住所・返品ポリシー等の各項目）を表示する。"}},
       {"id": "doUpdateTradeLaw", "title": "特定商取引法を更新する", "type": "idempotent", "rt": "#TradeLawList",
-        "tag": "cms actor-admin src-router feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "cms actor-admin src-router feature-admin-cms",
         "doc": {"value": "特定商取引法の表記項目を一括更新する。各項目は name/description ペアで構成。"},
         "descriptor": [{"href": "#goContentCss"}]},
 
@@ -2171,51 +2171,51 @@
         "doc": {"value": "ページ名・メタ情報・Twig 本文を更新する。システムページ（pageEditType=2）は名前・URL 編集不可。"},
         "descriptor": [{"href": "#pageName"}]},
       {"id": "doDeletePage", "title": "ページを削除する", "type": "idempotent", "rt": "#PageList",
-        "tag": "content actor-admin src-router feature-admin-content flow-admin-publish-page",
+        "tag": "content actor-admin src-router feature-admin-content",
         "doc": {"value": "ユーザー作成ページのみ削除可能。システムページは削除不可。"},
         "descriptor": [{"href": "#pageName"}, {"href": "#goBlockList"}]},
 
       {"id": "goTagList", "title": "タグ一覧を見る", "type": "safe", "rt": "#TagList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "商品タグマスタの一覧を表示する。タグは商品の自由分類軸として複数付与可能。"}},
       {"id": "doCreateTag", "title": "タグを作成する", "type": "unsafe", "rt": "#Tag",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "新しい商品タグを作成する。タグ名のみ。商品検索・絞り込みで使用。"},
         "descriptor": [{"href": "#tagName"}]},
       {"id": "doDeleteTag", "title": "タグを削除する", "type": "idempotent", "rt": "#TagList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "タグを論理削除する。商品との紐付け（ProductTag）は自動的に解除。"},
         "descriptor": [{"href": "#tagName"}]},
 
       {"id": "goClassNameList", "title": "規格名一覧を見る", "type": "safe", "rt": "#ClassNameList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "商品規格の軸名（カラー・サイズ等の `ClassName`）一覧を表示する。EC-CUBE の \"class\" は商品規格の意味。"}},
       {"id": "doCreateClassName", "title": "規格名を作成する", "type": "unsafe", "rt": "#ClassNameList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations",
         "doc": {"value": "新しい規格軸を作成する（例: 「カラー」「サイズ」）。後で `ClassCategory` で具体値を登録。"},
         "descriptor": [{"href": "#classNameLabel"}]},
       {"id": "doUpdateClassName", "title": "規格名を更新する", "type": "idempotent", "rt": "#ClassName",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "規格軸名を編集する。既存の `ProductClass` には影響しない。"},
         "descriptor": [{"href": "#classNameLabel"}]},
       {"id": "doDeleteClassName", "title": "規格名を削除する", "type": "idempotent", "rt": "#ClassNameList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "規格軸を論理削除する。配下の `ClassCategory` と参照中の `ProductClass` がある場合は削除不可。"},
         "descriptor": [{"href": "#classNameLabel"}]},
 
       {"id": "goClassCategoryList", "title": "規格分類一覧を見る", "type": "safe", "rt": "#ClassCategoryList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations",
         "doc": {"value": "規格軸ごとの具体値（赤・青・S/M/L 等の `ClassCategory`）の一覧を表示する。"}},
       {"id": "doCreateClassCategory", "title": "規格分類を作成する", "type": "unsafe", "rt": "#ClassCategoryList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-define-variations",
         "doc": {"value": "規格軸に新しい具体値を追加する（例: カラー軸に「赤」）。`ProductClass` 生成時の選択肢となる。"},
         "descriptor": [{"href": "#classCategoryName"}]},
       {"id": "doUpdateClassCategory", "title": "規格分類を更新する", "type": "idempotent", "rt": "#ClassCategory",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "規格分類の名前・表示順を更新する。受注スナップショット (`classCategoryName`) には影響しない。"},
         "descriptor": [{"href": "#classCategoryName"}]},
       {"id": "doDeleteClassCategory", "title": "規格分類を削除する", "type": "idempotent", "rt": "#ClassCategoryList",
-        "tag": "catalog feature-admin-catalog actor-admin src-router flow-admin-organize-catalog",
+        "tag": "catalog feature-admin-catalog actor-admin src-router",
         "doc": {"value": "規格分類を論理削除する。参照中の `ProductClass` がある場合は削除不可。"},
         "descriptor": [{"href": "#classCategoryName"}]},
 
@@ -2224,10 +2224,10 @@
         "doc": {"value": "インストール済みテンプレート（テーマ）の一覧を表示する。デフォルトテンプレート切り替えと ZIP インポート/エクスポートが可能。"}},
 
 
-      {"id": "Calendar", "title": "営業日カレンダー", "tag": "src-template alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+      {"id": "Calendar", "title": "営業日カレンダー", "tag": "src-template alps-route-gate feature-admin-shop",
         "doc": {"value": "営業日カレンダーを表す画面状態。"},
         "descriptor": [{"href": "#goCalendar"}, {"href": "#doCreateCalendarHoliday"}, {"href": "#doUpdateCalendar"}, {"href": "#doDeleteCalendarHoliday"}]},
-      {"id": "ChangePassword", "title": "パスワード変更", "tag": "src-template alps-route-gate feature-admin-system flow-admin-secure-shop",
+      {"id": "ChangePassword", "title": "パスワード変更", "tag": "src-template alps-route-gate feature-admin-system",
         "doc": {"value": "パスワード変更を表す画面状態。"},
         "descriptor": [
           {"href": "#goChangePassword"},
@@ -2236,10 +2236,10 @@
       {"id": "ContentCache", "title": "キャッシュ管理", "tag": "src-template alps-route-gate feature-admin-system flow-admin-maintain-site",
         "doc": {"value": "キャッシュ管理を表す画面状態。"},
         "descriptor": [{"href": "#doClearCache"}, {"href": "#goMaintenance"}]},
-      {"id": "ContentCss", "title": "CSS管理", "tag": "src-template alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+      {"id": "ContentCss", "title": "CSS管理", "tag": "src-template alps-route-gate feature-admin-cms",
         "doc": {"value": "CSS管理を表す画面状態。"},
         "descriptor": [{"href": "#doUpdateContentCss"}, {"href": "#goContentJs"}]},
-      {"id": "ContentJs", "title": "JavaScript管理", "tag": "src-template alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+      {"id": "ContentJs", "title": "JavaScript管理", "tag": "src-template alps-route-gate feature-admin-cms",
         "doc": {"value": "JavaScript管理を表す画面状態。"},
         "descriptor": [{"href": "#doUpdateContentJs"}]},
       {"id": "CustomerRegistrationConfirm", "title": "会員登録確認", "tag": "src-template alps-route-gate feature-register flow-customer-register",
@@ -2248,7 +2248,7 @@
       {"id": "Maintenance", "title": "メンテナンス管理", "tag": "src-template alps-route-gate feature-admin-system flow-admin-maintain-site",
         "doc": {"value": "メンテナンス管理を表す画面状態。"},
         "descriptor": [{"href": "#doToggleMaintenance"}]},
-      {"id": "MasterData", "title": "マスタデータ管理", "tag": "src-template alps-route-gate feature-admin-system flow-admin-change-shop-terms flow-admin-organize-catalog",
+      {"id": "MasterData", "title": "マスタデータ管理", "tag": "src-template alps-route-gate feature-admin-system",
         "doc": {"value": "マスタデータ管理を表す画面状態。"},
         "descriptor": [
           {"href": "#doSelectMasterData"},
@@ -2267,28 +2267,28 @@
       {"id": "ShippingCsvImport", "title": "出荷CSV取込", "tag": "src-template feature-admin-order flow-admin-import-shipping",
         "doc": {"value": "配送CSVから伝票番号・出荷日を一括登録する画面状態（管理画面）。"},
         "descriptor": [{"href": "#doImportShippingCsv"}, {"href": "#goExportShipping"}, {"href": "#goImportShippingCsv"}]},
-      {"id": "CategoryCsv", "title": "カテゴリCSV", "tag": "catalog src-template feature-admin-catalog flow-admin-exchange-csv",
+      {"id": "CategoryCsv", "title": "カテゴリCSV", "tag": "catalog src-template feature-admin-catalog",
         "doc": {"value": "カテゴリをCSVで出力し、CSVから取り込む画面状態（管理画面）。"},
         "descriptor": [{"href": "#doImportCategoryCsv"}, {"href": "#goCategoryList"}]},
-      {"id": "OrderCsv", "title": "受注CSV", "tag": "order src-template feature-admin-order flow-admin-exchange-csv",
+      {"id": "OrderCsv", "title": "受注CSV", "tag": "order src-template feature-admin-order",
         "doc": {"value": "受注をCSVで出力する画面状態（管理画面）。"},
         "descriptor": [{"href": "#goOrderList"}, {"href": "#goExportShipping"}]},
-      {"id": "CustomerCsv", "title": "会員CSV", "tag": "account src-template feature-admin-customer flow-admin-exchange-csv",
+      {"id": "CustomerCsv", "title": "会員CSV", "tag": "account src-template feature-admin-customer",
         "doc": {"value": "会員をCSVで出力する画面状態（管理画面）。"},
         "descriptor": [{"href": "#goCustomerList"}, {"href": "#goExportClassName"}]},
-      {"id": "ClassNameCsv", "title": "規格名CSV", "tag": "catalog src-template feature-admin-catalog flow-admin-exchange-csv",
+      {"id": "ClassNameCsv", "title": "規格名CSV", "tag": "catalog src-template feature-admin-catalog",
         "doc": {"value": "規格名をCSVで出力し、CSVから取り込む画面状態（管理画面）。"},
         "descriptor": [{"href": "#doImportClassNameCsv"}]},
-      {"id": "ClassCategoryCsv", "title": "規格分類CSV", "tag": "catalog src-template feature-admin-catalog flow-admin-exchange-csv",
+      {"id": "ClassCategoryCsv", "title": "規格分類CSV", "tag": "catalog src-template feature-admin-catalog",
         "doc": {"value": "規格分類をCSVで出力し、CSVから取り込む画面状態（管理画面）。"},
         "descriptor": [{"href": "#doImportClassCategoryCsv"}]},
       {"id": "ShippingCsv", "title": "配送CSV", "tag": "order src-template feature-admin-order flow-admin-import-shipping",
         "doc": {"value": "配送情報をCSVで出力し、CSVから取り込む画面状態（管理画面）。"},
         "descriptor": [{"href": "#goOrderList"}, {"href": "#doImportShippingCsv"}]},
-      {"id": "ProductCsv", "title": "商品CSV", "tag": "catalog src-template feature-admin-catalog flow-admin-exchange-csv",
+      {"id": "ProductCsv", "title": "商品CSV", "tag": "catalog src-template feature-admin-catalog flow-admin-import-products",
         "doc": {"value": "商品をCSVで出力し、CSVから取り込む画面状態（管理画面）。"},
         "descriptor": [{"href": "#doImportProductCsv"}, {"href": "#goProductList"}, {"href": "#goExportCategory"}]},
-      {"id": "OrderStatusList", "title": "対応状況一覧", "tag": "src-template alps-route-gate feature-admin-order flow-admin-fulfill-order",
+      {"id": "OrderStatusList", "title": "対応状況一覧", "tag": "src-template alps-route-gate feature-admin-order",
         "doc": {"value": "対応状況一覧を表す画面状態。"},
         "descriptor": [
           {"href": "#doUpdateOrderStatusList"}
@@ -2324,35 +2324,35 @@
         "doc": {"value": "二要素認証設定を表す画面状態。"},
         "descriptor": [{"href": "#doSetTwoFactorAuth"}, {"href": "#goAdminLogin"}]},
       {"id": "doChangePassword", "title": "パスワードを変更する", "type": "unsafe", "rt": "#AdminTop",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-secure-shop",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doClearCache", "title": "キャッシュを削除する", "type": "idempotent", "rt": "#ContentCache",
         "tag": "src-router alps-route-gate feature-admin-system flow-admin-maintain-site",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goMaintenance"}]},
       {"id": "doCreateCalendarHoliday", "title": "休日を作成する", "type": "unsafe", "rt": "#Calendar",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doDeleteCalendarHoliday", "title": "休日を削除する", "type": "idempotent", "rt": "#Calendar",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doDeleteMailTemplate", "title": "メールテンプレートを削除する", "type": "idempotent", "rt": "#MailTemplateList",
-        "tag": "src-router alps-route-gate feature-admin-mail flow-admin-mail-customer",
+        "tag": "src-router alps-route-gate feature-admin-mail",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goMailTemplateList"}]},
       {"id": "doDeleteTemplate", "title": "テンプレートを削除する", "type": "idempotent", "rt": "#TemplateList",
-        "tag": "src-router alps-route-gate feature-admin-plugin flow-admin-change-design",
+        "tag": "src-router alps-route-gate feature-admin-plugin",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goTemplateList"}]},
       {"id": "doDownloadTemplate", "title": "テンプレートをダウンロードする", "type": "unsafe", "rt": "#TemplateList",
-        "tag": "src-router alps-route-gate feature-admin-plugin flow-admin-change-design",
+        "tag": "src-router alps-route-gate feature-admin-plugin",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#doDeleteTemplate"}]},
       {"id": "doImportClassCategoryCsv", "title": "規格分類CSVをインポートする", "type": "unsafe", "rt": "#ClassCategoryList",
-        "tag": "src-router alps-route-gate feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "src-router alps-route-gate feature-admin-catalog",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doImportClassNameCsv", "title": "規格名CSVをインポートする", "type": "unsafe", "rt": "#ClassNameList",
-        "tag": "src-router alps-route-gate feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "src-router alps-route-gate feature-admin-catalog",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goExportClassCategory"}]},
       {"id": "doInstallTemplate", "title": "テンプレートを追加する", "type": "unsafe", "rt": "#TemplateList",
@@ -2360,7 +2360,7 @@
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#doSelectTemplate"}]},
       {"id": "doSelectMasterData", "title": "マスタデータを選択する", "type": "idempotent", "rt": "#MasterData",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-change-shop-terms flow-admin-organize-catalog",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doSelectTemplate", "title": "テンプレートを選択する", "type": "idempotent", "rt": "#TemplateList",
         "tag": "src-router alps-route-gate feature-admin-plugin flow-admin-change-design",
@@ -2375,24 +2375,24 @@
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goSystemInfo"}]},
       {"id": "doUpdateCalendar", "title": "営業日カレンダーを更新する", "type": "idempotent", "rt": "#Calendar",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doUpdateContentCss", "title": "CSSを更新する", "type": "idempotent", "rt": "#ContentCss",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#goContentJs"}]},
       {"id": "doUpdateContentJs", "title": "JavaScriptを更新する", "type": "idempotent", "rt": "#ContentJs",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doUpdateMasterData", "title": "マスタデータを更新する", "type": "idempotent", "rt": "#MasterData",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-change-shop-terms flow-admin-organize-catalog",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doUpdateOrderShippingAddress", "title": "受注配送先を更新する", "type": "idempotent", "rt": "#Order",
         "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"},
         "descriptor": [{"href": "#doUpdateTrackingNumber"}]},
       {"id": "doUpdateOrderStatusList", "title": "対応状況一覧を更新する", "type": "idempotent", "rt": "#OrderStatusList",
-        "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
+        "tag": "src-router alps-route-gate feature-admin-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "doUpdateSecurity", "title": "セキュリティ設定を更新する", "type": "idempotent", "rt": "#Security",
         "tag": "src-router alps-route-gate feature-admin-system flow-admin-secure-shop",
@@ -2412,13 +2412,13 @@
         "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goBlock", "title": "ブロック詳細を見る", "type": "safe", "rt": "#Block",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goCalendar", "title": "営業日カレンダーを見る", "type": "safe", "rt": "#Calendar",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goChangePassword", "title": "パスワード変更を見る", "type": "safe", "rt": "#ChangePassword",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-secure-shop",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goContactComplete", "title": "お問い合わせ完了を見る", "type": "safe", "rt": "#ContactComplete",
         "tag": "src-router alps-route-gate feature-inquiry",
@@ -2427,13 +2427,13 @@
         "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goContentCss", "title": "CSS管理を見る", "type": "safe", "rt": "#ContentCss",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goContentJs", "title": "JavaScript管理を見る", "type": "safe", "rt": "#ContentJs",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goCsv", "title": "CSV出力設定を見る", "type": "safe", "rt": "#Csv",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-exchange-csv",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goCustomerAddress", "title": "配送先を見る", "type": "safe", "rt": "#CustomerAddress",
         "tag": "src-router alps-route-gate",
@@ -2445,25 +2445,25 @@
         "tag": "src-router alps-route-gate feature-register flow-customer-register",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goDelivery", "title": "配送方法詳細を見る", "type": "safe", "rt": "#Delivery",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goExportClassCategory", "title": "規格分類CSVをエクスポートする", "type": "safe", "rt": "#ClassCategoryCsv",
-        "tag": "src-router alps-route-gate feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "src-router alps-route-gate feature-admin-catalog",
         "doc": {"value": "規格分類をCSV形式でダウンロードする。"}},
       {"id": "goExportClassName", "title": "規格名CSVをエクスポートする", "type": "safe", "rt": "#ClassNameCsv",
-        "tag": "src-router alps-route-gate feature-admin-catalog flow-admin-exchange-csv",
+        "tag": "src-router alps-route-gate feature-admin-catalog",
         "doc": {"value": "規格名をCSV形式でダウンロードする。"}},
       {"id": "goImportShippingCsv", "title": "配送CSVインポートを見る", "type": "safe", "rt": "#ShippingCsvImport",
         "tag": "src-router alps-route-gate feature-admin-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goLayout", "title": "レイアウト詳細を見る", "type": "safe", "rt": "#Layout",
-        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-publish-page flow-admin-edit-site-parts",
+        "tag": "src-router alps-route-gate feature-admin-cms flow-admin-publish-page",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goMaintenance", "title": "メンテナンス管理を見る", "type": "safe", "rt": "#Maintenance",
         "tag": "src-router alps-route-gate feature-admin-system flow-admin-maintain-site",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goMasterData", "title": "マスタデータ管理を見る", "type": "safe", "rt": "#MasterData",
-        "tag": "src-router alps-route-gate feature-admin-system flow-admin-change-shop-terms flow-admin-organize-catalog",
+        "tag": "src-router alps-route-gate feature-admin-system",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goMypageChangeComplete", "title": "会員情報変更完了を見る", "type": "safe", "rt": "#MypageChangeComplete",
         "tag": "src-router alps-route-gate feature-account flow-customer-change-profile",
@@ -2481,7 +2481,7 @@
         "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goOrderStatusList", "title": "対応状況一覧を見る", "type": "safe", "rt": "#OrderStatusList",
-        "tag": "src-router alps-route-gate feature-admin-order flow-admin-fulfill-order",
+        "tag": "src-router alps-route-gate feature-admin-order",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goPasswordReset", "title": "パスワード再設定を見る", "type": "safe", "rt": "#PasswordReset",
         "tag": "src-router alps-route-gate",
@@ -2493,7 +2493,7 @@
         "tag": "src-router alps-route-gate",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goPayment", "title": "支払方法詳細を見る", "type": "safe", "rt": "#Payment",
-        "tag": "src-router alps-route-gate feature-admin-shop flow-admin-change-shop-terms",
+        "tag": "src-router alps-route-gate feature-admin-shop",
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
       {"id": "goSecurity", "title": "セキュリティ設定を見る", "type": "safe", "rt": "#Security",
         "tag": "src-router alps-route-gate feature-admin-system flow-admin-secure-shop",
@@ -2518,7 +2518,7 @@
         "doc": {"value": "ユーザーが見る状態または行う操作をALPS上で表す。"}},
 
       {"id": "doUpdateCsv", "title": "CSV出力設定を更新する", "type": "idempotent", "rt": "#Csv",
-        "tag": "admin-system actor-admin src-router feature-admin-system flow-admin-exchange-csv",
+        "tag": "admin-system actor-admin src-router feature-admin-system",
         "doc": {"value": "CSV 出力フォーマット設定を更新する。受注・商品・顧客 CSV 各種について列の表示有無と順序を構成。"},
         "descriptor": [{"href": "#goExportProduct"}]}
     ],

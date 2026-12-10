@@ -109,6 +109,7 @@ final class StoryCoverage
     private const TRANSITION_TYPES = ['safe', 'unsafe', 'idempotent'];
     /** The tags a row declares and the checks compare */
     private const TAG_PREFIX = 'flow-';
+    private const FEATURE_PREFIX = 'feature-';
     private const DIAGRAM_URL_TEMPLATE = 'https://be-framework.github.io/BeMart/alps.json.html{?tag,tagOnly,label,title}';
     private const GITHUB = 'https://github.com/be-framework/BeMart/blob/1.x/';
     private const GOLDEN_SUFFIX = '.stree.txt';
@@ -137,6 +138,9 @@ final class StoryCoverage
 
     /** @var list<string> the transitions that change state (unsafe or idempotent) */
     private array $changes = [];
+
+    /** @var list<string> the transitions that change state and carry no `feature-*` */
+    private array $unfeatured = [];
 
     /** @var list<string> every tag of any descriptor */
     private array $tags = [];
@@ -167,6 +171,9 @@ final class StoryCoverage
             $this->targets[$id] = ltrim((string) ($descriptor['rt'] ?? ''), '#');
             if (($descriptor['type'] ?? null) !== 'safe') {
                 $this->changes[] = $id;
+                if (array_filter($tags, static fn (string $tag): bool => str_starts_with($tag, self::FEATURE_PREFIX)) === []) {
+                    $this->unfeatured[] = $id;
+                }
             }
         }
 
@@ -400,7 +407,7 @@ final class StoryCoverage
         $untagged = $coverage[self::NO_FLOW]['unfollowed'] ?? [];
         $lines[] = sprintf('| ストーリーのない遷移 | - | %d / %d | %s |', count($coverage[self::NO_FLOW]['followed'] ?? []), count($coverage[self::NO_FLOW]['followed'] ?? []) + count($untagged), $this->cell($untagged, '`'));
 
-        $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、網羅の対象ではない。', ''];
+        $lines = [...$lines, '', '## 機能領域', '', '`feature-*` は図を絞り込むための機能領域で、状態を変える遷移はどれかに入る。網羅の対象ではない。', ''];
         foreach ($this->definitions('feature-') as $tag => $definition) {
             $lines[] = sprintf('- [%s](%s) <sub><code>%s</code></sub>', $definition['title'], $this->diagramUrl([$tag]), $tag);
         }
@@ -1275,7 +1282,7 @@ final class StoryCoverage
     }
 
     /**
-     * `alps.json` で使うのに語彙にないタグ、語彙にあるのにどの descriptor も使わないタグ、状態を変えるのにどのストーリーにも
+     * `alps.json` で使うのに語彙にないタグ、語彙にあるのにどの descriptor も使わないタグ、状態を変えるのにどの機能領域にも
      * 入らない遷移、始まりか終わりが `alps.json` にないストーリー。
      *
      * @return list<string>
@@ -1294,10 +1301,8 @@ final class StoryCoverage
             $mismatch[] = sprintf('%s is defined in %s but no descriptor of alps.json uses it', $tag, self::VOCABULARY);
         }
 
-        foreach ($this->changes as $id) {
-            if ($this->transitions[$id] === []) {
-                $mismatch[] = sprintf('%s changes state but is in no story', $id);
-            }
+        foreach ($this->unfeatured as $id) {
+            $mismatch[] = sprintf('%s changes state but is in no feature', $id);
         }
 
         foreach ($this->userStories() as $flow => $story) {
@@ -1419,7 +1424,7 @@ final class StoryCoverage
     {
         $stories = $this->followingStories();
         foreach (LinkStories::unfollowable() as $name => $row) {
-            $stories[$name] = [$row['uri'], $this->flows($row['flow']), $this->relsOf($row['uri'])];
+            $stories[$name] = [$row['uri'], $this->flows($row['flow'] ?? []), $this->relsOf($row['uri'])];
         }
 
         return $stories;
