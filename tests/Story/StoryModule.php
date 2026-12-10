@@ -29,6 +29,18 @@ final class StoryModule extends AbstractModule
     public const string MEMBER_ID = '0123456789abcdef0123456789abcdef';
     public const string BUYER_ID = 'customer-001';
 
+    /**
+     * The customer a story row signs in as, by its `'notes'` `'role'`; the admin is signed in for every role
+     *
+     * @var array<non-empty-string, non-empty-string|null>
+     */
+    public const array CUSTOMER_OF_ROLE = [
+        'ログインしていない客' => null,
+        '管理者' => null,
+        'ログインした会員' => self::MEMBER_ID,
+        '注文したことのある会員' => self::BUYER_ID,
+    ];
+
     public function __construct(
         AbstractModule $module,
         private readonly string|null $customerId = null,

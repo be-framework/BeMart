@@ -14,10 +14,15 @@ use MyVendor\BeMart\Module\TestModule;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
+use function array_key_exists;
 use function dirname;
+use function is_string;
+use function sprintf;
+use function var_export;
 
 /**
- * Follows each story in-process and compares its semantic log tree with tests/Story/golden.
+ * Follows each story in-process, signed in as the customer of its `'notes'` `'role'` (StoryModule::CUSTOMER_OF_ROLE),
+ * and compares its semantic log tree with tests/Story/golden.
  *
  * On mismatch or missing golden, the actual tree is saved under var/tmp/story-received/; review it and promote with
  * `composer story:accept`.
@@ -36,10 +41,28 @@ class ResourceStoryTest extends AbstractStoryTest
         );
     }
 
+    /** A row without a role walks as a guest */
+    #[Override]
+    protected function setUp(): void
+    {
+        $role = $this->providedData()['notes']['role'] ?? null;
+        if ($role === null) {
+            return;
+        }
+
+        if (! is_string($role) || ! array_key_exists($role, StoryModule::CUSTOMER_OF_ROLE)) {
+            self::fail(sprintf('Unknown role %s; use a role of StoryModule::CUSTOMER_OF_ROLE', var_export($role, true)));
+        }
+
+        $this->customerId = StoryModule::CUSTOMER_OF_ROLE[$role];
+    }
+
     /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forGuests')]
     #[DataProviderExternal(Stories::class, 'forAdmins')]
     #[DataProviderExternal(Stories::class, 'forAdminOrders')]
+    #[DataProviderExternal(Stories::class, 'forMembers')]
+    #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollows(
         string $uri,
         int $code,
@@ -48,34 +71,6 @@ class ResourceStoryTest extends AbstractStoryTest
         mixed ...$meta,
     ): void {
         unset($meta);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /** @param array<string, mixed> $body */
-    #[DataProviderExternal(Stories::class, 'forMembers')]
-    public function testFollowsAsMember(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        mixed ...$meta,
-    ): void {
-        unset($meta);
-        $this->signIn(StoryModule::MEMBER_ID);
-        $this->assertStory($uri, $code, $path, $body);
-    }
-
-    /** @param array<string, mixed> $body */
-    #[DataProviderExternal(Stories::class, 'forBuyers')]
-    public function testFollowsAsBuyer(
-        string $uri,
-        int $code,
-        string $path,
-        array $body,
-        mixed ...$meta,
-    ): void {
-        unset($meta);
-        $this->signIn(StoryModule::BUYER_ID);
         $this->assertStory($uri, $code, $path, $body);
     }
 

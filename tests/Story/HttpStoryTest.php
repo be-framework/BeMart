@@ -15,7 +15,7 @@ use function dirname;
 
 /**
  * Follows the same stories as ResourceStoryTest over HTTP on the Fake HAL app with an admin signed in,
- * from the links the representations carry, as a guest unless a test signs a customer in.
+ * from the links the representations carry, as the customer of the row's role (a guest without one).
  */
 final class HttpStoryTest extends ResourceStoryTest
 {

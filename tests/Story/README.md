@@ -4,8 +4,8 @@
 
 | テスト | 流し方 | 行 |
 |---|---|---|
-| `ResourceStoryTest` | in-process、Fake。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、セマンティックログのツリーを `golden/<ストーリー名>.stree.txt` と照合する | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
-| `HttpStoryTest` | HTTP、Fake の HAL（`tests/Http/story-json-index.php`、管理者がログイン済み）。`ResourceStoryTest` を継承して HTTP トランスポートと `ParameterException`→400 の差分だけを差し替える。in-process と同じ FakeQuery の fixture を読み、顧客はヘッダ `X-BeMart-Test-Customer-Id` で決まる（なければゲスト）。リンクは HAL の `_links` から読む | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
+| `ResourceStoryTest` | in-process、Fake。行の `'notes'` の `'role'` の顧客としてログインして辿る（「行の足し方」の 1）。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、セマンティックログのツリーを `golden/<ストーリー名>.stree.txt` と照合する | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
+| `HttpStoryTest` | HTTP、Fake の HAL（`tests/Http/story-json-index.php`、管理者がログイン済み）。`ResourceStoryTest` を継承して HTTP トランスポートと `ParameterException`→400 の差分だけを差し替える。in-process と同じ FakeQuery の fixture を読み、行の `'role'` の顧客をヘッダ `X-BeMart-Test-Customer-Id` で送る（なければゲスト）。リンクは HAL の `_links` から読む | `forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()`・`unfollowable()`・`uploads()` |
 | `HtmlStoryTest` | HTTP、Fake の HTML（`tests/Http/index.php`）。リンクはページの `<a>`・`<form>` から読む | `forGuests()` だけ（管理者のフォームは PUT・DELETE を `_method` 付きの POST で送り、クライアントはそれを辿らない） |
 | `PersistedStoryTest` | in-process、SQL（tests/Hypermedia と同じ MySQL が要る） | `persisted()` |
 
@@ -36,14 +36,14 @@ Fake の fixture にある値:
 
 ## 行の足し方
 
-1. `Stories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。辿る遷移のどれにも `flow-*` タグがない行（例: `'どのヘルプページからもトップに戻る'`）は `'flow'` を省く。`'notes'` の `'role'` には辿る人を書く（`forGuests()` はログインしていない客、`forAdmins()`・`forAdminOrders()` は管理者、`forMembers()` はログインした会員、`forBuyers()` は注文したことのある会員）。`story-docs` が行のページに載せる。`'alps'`（遷移図 URL）は `composer story:flows` が最後の要素として付ける。テストは `'flow'`・`'notes'`・`'alps'` を確かめず、`...$meta` で受けて捨てる。
+1. `Stories::forGuests()`（ゲストが辿る）か `forAdmins()`（管理者が辿る）に行を足す。会員として辿る行は `forMembers()`・`forBuyers()` に、注文を読み書きする管理者の行は `forAdminOrders()` に足す。キーは、使う人がすることと起きることを書いた日本語の文にする（例: `'受注を一覧から編集画面で開いて更新する'`）。キーはほかの行と重ねない。値は名前付き配列で `'uri'`・`'code'`・`'path'`・`'body'`（部分一致、キーの `.` で入れ子の配列を指す）・**`'flow'`（そのストーリーが辿る `flow-*` タグ）**を書く。タグは `alps.json` の遷移に付いたもので、2 つのフローを辿るなら配列で書く。辿る遷移のどれにも `flow-*` タグがない行（例: `'どのヘルプページからもトップに戻る'`）は `'flow'` を省く。`'notes'` の `'role'` には辿る人を書く（`forGuests()` はログインしていない客、`forAdmins()`・`forAdminOrders()` は管理者、`forMembers()` はログインした会員、`forBuyers()` は注文したことのある会員）。テストは、`StoryModule::CUSTOMER_OF_ROLE` がその role に対応させた顧客としてログインして辿る（管理者はどの行でもログインしている）。対応表にない role の行は失敗し、role のない行はゲストとして辿る。`story-docs` が role を行のページに載せる。`'alps'`（遷移図 URL）は `composer story:flows` が最後の要素として付ける。テストは `'flow'`・`'alps'` と、`'role'` 以外の `'notes'` を確かめず、`...$meta` で受けて捨てる。
 2. `vendor/bin/phpunit tests/Story/ResourceStoryTest.php --filter '受注を一覧から編集画面で開いて更新する'` を実行すると、未記録または差分のツリーが `var/tmp/story-received/` に保存されて失敗する。中身を読み、意図どおりなら `composer story:accept` で `tests/Story/golden/` に昇格して再実行する（部分一致フィルタも渡せる）。golden のファイル名はキーから作る: どの文字種でも文字とその結合記号と数字は残し、ほかの並びを `-` にして、NFC にそろえる（`StoryCoverage::goldenFile()`）。
 3. 昇格した golden の diff を確かめ、再実行で通ってから commit する。`forGuests()`・`forAdmins()`・`forAdminOrders()`・`forMembers()`・`forBuyers()` の行は、golden がないと失敗する。行のない golden、ファイル名が NFC でない golden、2 つの行が同じ golden に書く名前（大文字と小文字や記号だけが違う名前）は、`composer cs:story` が失敗にする。
 4. `composer story:flows` で `docs/story-flows.md`、`docs/stories`、各行の `'alps'` URL を作り直す。行は `'<ストーリー名>' => [` で始め、複数行に書く（そうでない行には `'alps'` を付けられず、`composer cs:story` が失敗する）。
 
 `forAdminOrders()` は、注文を読み書きする管理者の行。注文は Fake の fixture にある。
 
-`forMembers()` は `StoryModule::MEMBER_ID`（プロフィール・住所・カート・購入前の注文がある会員）、`forBuyers()` は `StoryModule::BUYER_ID`（注文履歴だけがある会員。プロフィールがないので `/mypage` には入れず、履歴のページから始める）としてログインして辿る。`ResourceStoryTest` と `HttpStoryTest` は、どの行も宣言した顧客（ほかはゲスト）として流す。
+ログインした会員は `StoryModule::MEMBER_ID`（プロフィール・住所・カート・購入前の注文がある会員）、注文したことのある会員は `StoryModule::BUYER_ID`（注文履歴だけがある会員。プロフィールがないので `/mypage` には入れず、履歴のページから始める）としてログインして辿る。
 
 辿れないことを示すストーリーは `unfollowable()`（URI、例外、あれば `flow-*`）に、最初のリクエストでファイルを送るストーリーは `uploads()`（URI、query、プロジェクトの根からのファイルのパス、code、path、`flow-*`）に書く。作ったものを読み戻すストーリー（201 の Location など）は Fake では保存されないので `persisted()` に書く（DB が付ける ID が毎回変わるので、ツリーは照合しない）。
 
