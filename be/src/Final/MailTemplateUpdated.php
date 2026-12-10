@@ -29,7 +29,7 @@ use Ray\InputQuery\Attribute\Input;
  * 4.3 stores mail bodies as on-disk Twig files. The former mailBody /
  * mailHtmlBody fields were BeMart-only and have been dropped.
  *
- * Mass-assignment safety: mailTemplateName + fileName are NOT in the
+ * Mass-assignment safety: mailTemplateName + mailTemplateFileName are NOT in the
  * Input, so this transition cannot rename the template or rebind it
  * to a different Twig file. Both are set by doCreateMailTemplate.
  */
@@ -37,7 +37,7 @@ final readonly class MailTemplateUpdated
 {
     public int $mailTemplateId;
     public string $mailTemplateName;
-    public string $fileName;
+    public string $mailTemplateFileName;
     public string $mailSubject;
     public bool $changed;
 
@@ -59,7 +59,7 @@ final readonly class MailTemplateUpdated
         $next = new MailTemplateEntity(
             mailTemplateId: $existing->mailTemplateId,
             mailTemplateName: $existing->mailTemplateName,
-            fileName: $existing->fileName,
+            mailTemplateFileName: $existing->mailTemplateFileName,
             subject: $mailSubject,
             deletable: $existing->deletable,
         );
@@ -72,7 +72,7 @@ final readonly class MailTemplateUpdated
 
         $this->mailTemplateId = $next->mailTemplateId;
         $this->mailTemplateName = $next->mailTemplateName;
-        $this->fileName = $next->fileName;
+        $this->mailTemplateFileName = $next->mailTemplateFileName;
         $this->mailSubject = $next->subject;
         $this->changed = $changed;
     }

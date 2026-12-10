@@ -288,7 +288,7 @@ use function dirname;
  *       admin mail-template list + per-id subject UPDATE against
  *       dtb_mail_template. list / findById / update. After the 厳密移植
  *       narrowing (MailTemplate Phase A) the 4-field MailTemplateEntity
- *       (mailTemplateId / mailTemplateName / fileName / subject) is 1:1
+ *       (mailTemplateId / mailTemplateName / mailTemplateFileName / subject) is 1:1
  *       with dtb_mail_template's modeled columns — the table has no body
  *       columns (EC-CUBE 4.3 stores mail bodies as on-disk Twig files),
  *       so MailTemplateStorageInterface touches none. update writes only

@@ -28,15 +28,15 @@
       "description": "メールテンプレートの表示名 Fake観察文字長 7〜9; 観察値 '注文完了メール', '会員登録完了メール'。",
       "example": "注文完了メール"
     },
-    "fileName": {
+    "mailTemplateFileName": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 1,
       "maxLength": 255,
-      "title": "ファイル名",
-      "description": "商品画像のファイル名 Fake観察文字長 12〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig', 'sample-a.jpg', 'sample-b.jpg'。",
+      "title": "テンプレートファイルパス",
+      "description": "メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig'。",
       "example": "Mail/order.twig"
     },
     "changed": {
@@ -273,7 +273,7 @@
   "required": [
     "mailTemplateId",
     "mailTemplateName",
-    "fileName",
+    "mailTemplateFileName",
     "changed",
     "mailSubject"
   ]

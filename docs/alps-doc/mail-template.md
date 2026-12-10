@@ -17,7 +17,7 @@ BeMart の `MailTemplateEntity` は厳密移植の整合のため、次の 4 項
 
 - `mailTemplateId`
 - `mailTemplateName`
-- `fileName`
+- `mailTemplateFileName`
 - `mailSubject`
 
 これは `dtb_mail_template` の `id` / `name` / `file_name` / `mail_subject` と 1:1 に対応する。

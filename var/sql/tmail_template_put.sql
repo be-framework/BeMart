@@ -15,7 +15,7 @@ SELECT
   ),
   JSON_VALUE(
     CAST(:entity AS CHAR),
-    '$.fileName'
+    '$.mailTemplateFileName'
   ),
   JSON_VALUE(
     CAST(:entity AS CHAR),

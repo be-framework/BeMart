@@ -559,7 +559,7 @@ EC-CUBE handles the customer-inquiry form by emailing the shop directly (Symfony
 |---|---|---|
 | mailTemplateId | id | opaque-vs-autoinc; BeMart uses raw int |
 | mailTemplateName | name | varchar(255) NULL — BeMart non-null |
-| fileName | file_name | varchar(255) NULL — BeMart non-null |
+| mailTemplateFileName | file_name | varchar(255) NULL — BeMart non-null |
 | subject | mail_subject | varchar(255) NULL — BeMart non-null |
 | body | (no column) | **dtb_mail_template has no body column.** EC-CUBE stores body as a Twig file on disk (`app/template/.../*.twig`). |
 | htmlBody | (no column) | same — filesystem-backed |

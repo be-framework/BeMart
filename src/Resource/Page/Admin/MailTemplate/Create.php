@@ -46,7 +46,7 @@ class Create extends ResourceObject
     #[SameOrigin]
     public function onPost(
         string $mailTemplateName,
-        string $fileName,
+        string $mailTemplateFileName,
         string $mailSubject,
     ): static {
         if ($this->adminSession->adminId === null) {
@@ -60,7 +60,7 @@ class Create extends ResourceObject
         $this->mailTemplates->put(new MailTemplateEntity(
             mailTemplateId: $mailTemplateId,
             mailTemplateName: $mailTemplateName,
-            fileName: $fileName,
+            mailTemplateFileName: $mailTemplateFileName,
             subject: $mailSubject,
             deletable: 1,
         ));
@@ -69,7 +69,7 @@ class Create extends ResourceObject
         $this->body = [
             'mailTemplateId' => $mailTemplateId,
             'mailTemplateName' => $mailTemplateName,
-            'fileName' => $fileName,
+            'mailTemplateFileName' => $mailTemplateFileName,
             'mailSubject' => $mailSubject,
         ];
 

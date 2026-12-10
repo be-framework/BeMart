@@ -5137,7 +5137,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', '/admin/mail-template/create', {
       mailTemplateName,
-      fileName: `Mail/web-e2e-mail-${taxonomySuffix}.twig`,
+      mailTemplateFileName: `Mail/web-e2e-mail-${taxonomySuffix}.twig`,
       mailSubject: mailTemplateInitialSubject,
       csrfToken,
     });

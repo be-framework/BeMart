@@ -71,15 +71,17 @@ class AdminMailTemplateWorkflowTest extends AbstractWorkflowTest
     #[Depends('testMailTemplateList')]
     public function testCreatesMailTemplate(ResourceObject $response): ResourceObject
     {
+        $mailTemplateFileName = 'Mail/workflow-' . bin2hex(random_bytes(4)) . '.twig';
         $created = $this->resource->post($this->linkHref($response, 'doCreateMailTemplate'), [
             'mailTemplateName' => self::$mailTemplateName,
-            'fileName' => 'Mail/workflow-' . bin2hex(random_bytes(4)) . '.twig',
+            'mailTemplateFileName' => $mailTemplateFileName,
             'mailSubject' => 'Workflow mail template subject',
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
         $this->assertSame(Code::CREATED, $created->code);
         $this->assertSame(self::$mailTemplateName, $this->bodyValue($created, 'mailTemplateName'));
+        $this->assertSame($mailTemplateFileName, $this->bodyValue($created, 'mailTemplateFileName'));
 
         return $created;
     }
