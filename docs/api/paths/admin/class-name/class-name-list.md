@@ -45,6 +45,7 @@ _No parameters required_
 | goClassCategoryList | [<code>page://self/admin/class-category/class-category-list{?classNameId}</code>](/admin/class-category/class-category-list.md) |
 | doSortNoMove | [<code>page://self/admin/sort-no-move</code>](/admin/sort-no-move.md) |
 | goExportClassCategory | [<code>page://self/admin/class-category/class-category-export</code>](/admin/class-category/class-category-export.md) |
+| goProductList | [<code>page://self/admin/product-list</code>](/admin/product-list.md) |
 ## POST
 ALPS `doCreateClassName` に対応する POST 操作。
 

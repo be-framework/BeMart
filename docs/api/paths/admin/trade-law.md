@@ -56,7 +56,6 @@ ALPS `doUpdateTradeLaw` に対応する POST 操作。
 | Name | Type | Description | Default | Required | Constraints | Example |
 |------|------|-------------|---------|----------|-------------|---------|
 | tradeLawBody | string | 特定商取引法本文（入力） - 特定商取引法ページ本文の単一ブロブ投影。項目別行ではなく、ページ全体を1本の本文として扱う。 |  | Optional | {"minLength":0,"maxLength":65535,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} |  |
-| mode | string | HTMLフォーム送信時のPRG mode。 |  | Optional | {"enum":["trade_law_form",null]} |  |
 | trade_law_1_name | string |  |  | Optional |  |  |
 | trade_law_1_description | string |  |  | Optional |  |  |
 | trade_law_1_displayOrderScreen | string |  |  | Optional |  |  |
@@ -90,5 +89,5 @@ ALPS `doUpdateTradeLaw` に対応する POST 操作。
 
 | Relation | URL |
 |----------|-----|
-| goTop | [<code>page://self/admin</code>](/admin.md) |
+| goTop | [<code>page://self/admin/index</code>](/admin/index.md) |
 | goContentCss | [<code>page://self/admin/content/css</code>](/admin/content/css.md) |

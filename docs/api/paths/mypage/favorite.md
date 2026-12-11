@@ -41,7 +41,7 @@ ALPS `doAddFavorite` に対応する POST 操作。
 | Relation | URL |
 |----------|-----|
 | doRemoveFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
-| goProduct | [<code>page://self/product</code>](/product.md) |
+| goProduct | [<code>page://self/product{?productCode}</code>](/product.md) |
 ## DELETE
 EC-CUBE doRemoveFavorite — お気に入りから削除 (idempotent inverse
 of Pilot 13). DELETE is idempotent (ALPS type=idempotent):

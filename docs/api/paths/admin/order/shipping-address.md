@@ -96,7 +96,7 @@ doSelectShippingAddress — pick an address-book row for the order.
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | doUpdateOrderShippingAddress | [<code>page://self/admin/order/shipping-address</code>](/admin/order/shipping-address.md) |
 ## PUT
 doUpdateShippingAddress — overwrite the order's shipping fields.
@@ -138,6 +138,6 @@ doUpdateShippingAddress — overwrite the order's shipping fields.
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | doSelectShippingAddress | [<code>page://self/admin/order/shipping-address</code>](/admin/order/shipping-address.md) |
 | doUpdateTrackingNumber | [<code>page://self/admin/order/tracking-number</code>](/admin/order/tracking-number.md) |

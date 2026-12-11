@@ -53,7 +53,6 @@ Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.
 | Name | Type | Description | Default | Required | Constraints | Example |
 |------|------|-------------|---------|----------|-------------|---------|
 | css | string | 処理一覧（入力） - /admin/content/css のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。 |  | Optional | {"minLength":0,"maxLength":1000000,"default":"","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} |  |
-| mode | string | フォーム送信モード |  | Optional | {"minLength":0,"maxLength":32,"$comment":"HTML form submit marker; Resource workflow calls omit it."} |  |
 
 
 ### Response

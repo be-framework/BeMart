@@ -78,7 +78,7 @@ ALPS `doUpdateCategory` に対応する PUT 操作。
 
 | Relation | URL |
 |----------|-----|
-| goCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
+| goCategory | [<code>page://self/admin/category/category{?categoryId}</code>](/admin/category/category.md) |
 ## DELETE
 ALPS `doDeleteCategory` に対応する DELETE 操作。
 

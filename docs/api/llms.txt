@@ -459,7 +459,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | limit, offset | href(goOrder), href(goOrderEdit), href(goExportCustomer) |
+| GET | limit, offset | href(goOrder), href(goOrderEdit), href(goExportCustomer), href(goExportOrder), href(goExportShipping) |
 
 ### Page/Admin/OrderStatus
 `/admin/order-status`
@@ -504,7 +504,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | productCode* | href(goProductList), href(doUpdateProduct), href(doDeleteProduct), href(doCopyProduct), href(goCategory) |
+| GET | productCode* | href(goProductList), href(doUpdateProduct), href(doDeleteProduct), href(doCopyProduct), href(goCategory), href(goProductClass) |
 | POST | productCode*, productName*, price02*, stock, productStatus, description, searchWord, note | - |
 | PUT | productCode*, productName, price02, stock, productStatus, description, searchWord, note | href(goProductList) |
 | DELETE | productCode* | - |
@@ -580,7 +580,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateTradeLaw), href(goContentCss) |
-| POST | tradeLawBody, mode, trade_law_1_name, trade_law_1_description, trade_law_1_displayOrderScreen, trade_law_2_name, trade_law_2_description, trade_law_2_displayOrderScreen, trade_law_3_name, trade_law_3_description, trade_law_3_displayOrderScreen, trade_law_4_name, trade_law_4_description, trade_law_4_displayOrderScreen, trade_law_5_name, trade_law_5_description, trade_law_5_displayOrderScreen, trade_law_6_name, trade_law_6_description, trade_law_6_displayOrderScreen | href(goTop), href(goContentCss) |
+| POST | tradeLawBody, trade_law_1_name, trade_law_1_description, trade_law_1_displayOrderScreen, trade_law_2_name, trade_law_2_description, trade_law_2_displayOrderScreen, trade_law_3_name, trade_law_3_description, trade_law_3_displayOrderScreen, trade_law_4_name, trade_law_4_description, trade_law_4_displayOrderScreen, trade_law_5_name, trade_law_5_description, trade_law_5_displayOrderScreen, trade_law_6_name, trade_law_6_description, trade_law_6_displayOrderScreen | href(goTop), href(goContentCss) |
 
 ### Page/Admin/TwoFactorAuth
 `/admin/two-factor-auth`
@@ -588,7 +588,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doVerifyTwoFactorAuth), href(goAdminLogin), href(goContentCache) |
-| POST | deviceToken*, loginId, mode | href(goContentCache), href(goAdminHome) |
+| POST | deviceToken*, loginId | href(goContentCache), href(goAdminHome) |
 
 ### Page/Admin/TwoFactorAuthEdit
 `/admin/two-factor-auth-edit`
@@ -603,7 +603,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doSetTwoFactorAuth), href(goAdminLogin), href(goTwoFactorAuth) |
-| PUT | deviceToken*, loginId, authKey, mode | href(goTwoFactorAuth), href(goAdminHome) |
+| PUT | deviceToken*, loginId, authKey | href(goTwoFactorAuth), href(goAdminHome) |
 
 ### Page/Admin/UnsupportedRoute
 `/admin/unsupported-route`
@@ -951,7 +951,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(doCreateClassName), href(doUpdateClassName), href(doDeleteClassName), href(goClassCategoryList), href(doSortNoMove), href(goExportClassCategory) |
+| GET | - | href(doCreateClassName), href(doUpdateClassName), href(doDeleteClassName), href(goClassCategoryList), href(doSortNoMove), href(goExportClassCategory), href(goProductList) |
 | POST | classNameLabel* | href(goClassNameList) |
 
 ### Page/Admin/Content/Cache
@@ -960,7 +960,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doClearCache), href(goMaintenance) |
-| PUT | mode | href(goMaintenance) |
+| PUT | - | href(goMaintenance) |
 
 ### Page/Admin/Content/Css
 `/admin/content/css`
@@ -968,7 +968,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateContentCss), href(goContentJs) |
-| PUT | css, mode | href(goContentJs) |
+| PUT | css | href(goContentJs) |
 
 ### Page/Admin/Content/FileManager
 `/admin/content/file-manager`
@@ -983,7 +983,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateContentJs) |
-| PUT | js, mode | - |
+| PUT | js | - |
 
 ### Page/Admin/Content/Maintenance
 `/admin/content/maintenance`
@@ -991,7 +991,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doToggleMaintenance), href(goSystemInfo) |
-| PUT | enabled*, mode | href(goSystemInfo) |
+| PUT | enabled* | href(goSystemInfo) |
 
 ### Page/Admin/Customer/ResendActivationMail
 `/admin/customer/resend-activation-mail`
@@ -1037,7 +1037,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| POST | mailTemplateName*, fileName*, mailSubject* | href(goMailTemplateList), href(doUpdateMailTemplate), href(doDeleteMailTemplate) |
+| POST | mailTemplateName*, mailTemplateFileName*, mailSubject* | href(goMailTemplateList), href(doUpdateMailTemplate), href(doDeleteMailTemplate) |
 
 ### Page/Admin/News/News
 `/admin/news/news`
@@ -1061,7 +1061,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| POST | orderNos, ids, mode | href(goOrderList) |
+| POST | orderNos, ids | href(goOrderList) |
 
 ### Page/Admin/Order/Create
 `/admin/order/create`
@@ -1222,7 +1222,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | productCode | href(doCreateProduct), href(doUpdateProduct), href(doDeleteProduct), href(goProductList) |
+| GET | productCode | href(doCreateProduct), href(doUpdateProduct), href(doDeleteProduct), href(goProductList), href(goProductClass) |
 
 ### Page/Admin/Product/ProductClass
 `/admin/product/product-class`
@@ -1336,8 +1336,8 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-admin-login-history | get-admin-login-history.json | entries, count |
 | Post-admin-logout | post-admin-logout.json | message, wasLoggedIn, adminId |
 | Get-admin-mail-template | get-admin-mail-template.json | form, mailTemplates, id, count, Mail |
-| Post-admin-mail-template | post-admin-mail-template.json | mailTemplateId, mailTemplateName, fileName, changed, mailSubject |
-| Delete-admin-mail-template | delete-admin-mail-template.json | mailTemplateId, mailTemplateName, fileName, message, transitionId |
+| Post-admin-mail-template | post-admin-mail-template.json | mailTemplateId, mailTemplateName, mailTemplateFileName, changed, mailSubject |
+| Delete-admin-mail-template | delete-admin-mail-template.json | mailTemplateId, mailTemplateName, mailTemplateFileName, message, transitionId |
 | Get-admin-master-data | get-admin-master-data.json | form, submitTo, masterTypes, selectedMaster, rows |
 | Put-admin-master-data | put-admin-master-data.json | message, form, submitTo, masterTypes, transitionId, selectedMaster, rows |
 | Put-admin-master-data-edit | put-admin-master-data-edit.json | message, transitionId, masterType, count |
@@ -1469,7 +1469,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-admin-layout-layout | get-admin-layout-layout.json | layoutId, layoutName, deviceType, form |
 | Put-admin-layout-layout | put-admin-layout-layout.json | deviceType, layoutId, layoutName |
 | Get-admin-layout-layout-list | get-admin-layout-layout-list.json | count, layouts |
-| Post-admin-mail-template-create | post-admin-mail-template-create.json | mailTemplateId, mailTemplateName, fileName, mailSubject |
+| Post-admin-mail-template-create | post-admin-mail-template-create.json | mailTemplateId, mailTemplateName, mailTemplateFileName, mailSubject |
 | Get-admin-news-news | get-admin-news-news.json | form, newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
 | Put-admin-news-news | put-admin-news-news.json | newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
 | Delete-admin-news-news | delete-admin-news-news.json | newsId |
@@ -1525,7 +1525,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Delete-admin-template-template-list | delete-admin-template-template-list.json | message, transitionId, templateId |
 | Post-admin-template-template-list | post-admin-template-template-list.json | message, value |
 
-## SQL (168)
+## SQL (169)
 
 | File | Query |
 |------|-------|
@@ -1996,6 +1996,11 @@ INSERT INTO dtb_product (
 | product_status_bulk_update.sql | `UPDATE
   dtb_product p
   INNER JOIN dtb_product_class pc ON pc.product_id = p...` |
+| product_stocks.sql | `SELECT
+  pc.product_code AS productCode,
+  pc.stock
+FROM
+  dtb_product_class ...` |
 | product_update.sql | `UPDATE
   dtb_product p
   INNER JOIN dtb_product_class pc ON pc.product_id = p...` |

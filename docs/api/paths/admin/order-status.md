@@ -124,6 +124,6 @@ from a dropdown of dtb_order_status values).
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | goOrderList | [<code>page://self/admin/order-list</code>](/admin/order-list.md) |
 | goOrderShippingAddress | [<code>page://self/admin/order/shipping-address</code>](/admin/order/shipping-address.md) |

@@ -50,5 +50,5 @@ ALPS `goOrderHistory` に対応する GET 操作。
 
 | Relation | URL |
 |----------|-----|
-| goMypageHistory | [<code>page://self/mypage/history</code>](/mypage/history.md) |
+| goMypageHistory | [<code>page://self/mypage/history{?orderNo}</code>](/mypage/history.md) |
 | goMypage | [<code>page://self/mypage</code>](/mypage.md) |

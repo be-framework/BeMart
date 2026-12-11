@@ -57,6 +57,8 @@ discipline as Wave 5 / Wave 6 admin resources.
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | goOrderEdit | [<code>page://self/admin/order/edit{?orderNo}</code>](/admin/order/edit.md) |
 | goExportCustomer | [<code>page://self/admin/customer-csv</code>](/admin/customer-csv.md) |
+| goExportOrder | [<code>page://self/admin/order/export-order</code>](/admin/order/export-order.md) |
+| goExportShipping | [<code>page://self/admin/order/export-shipping</code>](/admin/order/export-shipping.md) |

@@ -46,7 +46,7 @@ _No parameters required_
 | Relation | URL |
 |----------|-----|
 | doCreateCategory | [<code>page://self/admin/category/category-list</code>](/admin/category/category-list.md) |
-| goCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
+| goCategory | [<code>page://self/admin/category/category{?categoryId}</code>](/admin/category/category.md) |
 | doUpdateCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
 | doDeleteCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
 | doImportCategoryCsv | [<code>page://self/admin/category/csv</code>](/admin/category/csv.md) |

@@ -13,7 +13,7 @@
       "minimum": 0,
       "maximum": 2147483647,
       "title": "メールテンプレートID",
-      "description": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約） Fake観察数値 1〜2; 観察値 '1', '2'。",
+      "description": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 '1', '2'。",
       "example": 1,
       "$comment": "EC-CUBE側の採番IDとして扱う。"
     },
@@ -28,15 +28,15 @@
       "description": "メールテンプレートの表示名 Fake観察文字長 7〜9; 観察値 '注文完了メール', '会員登録完了メール'。",
       "example": "注文完了メール"
     },
-    "fileName": {
+    "mailTemplateFileName": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 1,
       "maxLength": 255,
-      "title": "ファイル名",
-      "description": "商品画像のファイル名 Fake観察文字長 12〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig', 'sample-a.jpg', 'sample-b.jpg'。",
+      "title": "テンプレートファイルパス",
+      "description": "メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig'。",
       "example": "Mail/order.twig"
     },
     "message": {
@@ -273,7 +273,7 @@
   "required": [
     "mailTemplateId",
     "mailTemplateName",
-    "fileName",
+    "mailTemplateFileName",
     "transitionId"
   ]
 }

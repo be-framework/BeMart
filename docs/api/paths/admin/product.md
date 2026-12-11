@@ -67,6 +67,7 @@ goProduct (admin variant) — fetch full product detail.
 | doDeleteProduct | [<code>page://self/admin/product</code>](/admin/product.md) |
 | doCopyProduct | [<code>page://self/admin/product-copy</code>](/admin/product-copy.md) |
 | goCategory | [<code>page://self/admin/category/category{?categoryId}</code>](/admin/category/category.md) |
+| goProductClass | [<code>page://self/admin/product/product-class{?productCode}</code>](/admin/product/product-class.md) |
 ## POST
 doCreateProduct — create a new product.
 

@@ -91,5 +91,5 @@ column names so the taint mark applies to the whole payload.
 
 | Relation | URL |
 |----------|-----|
-| goTop | [<code>page://self/admin</code>](/admin.md) |
+| goTop | [<code>page://self/admin/index</code>](/admin/index.md) |
 | goExportProduct | [<code>page://self/admin/product-csv</code>](/admin/product-csv.md) |
