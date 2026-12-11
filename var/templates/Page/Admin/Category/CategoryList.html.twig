@@ -172,11 +172,15 @@
       <i class="fa fa-cloud-download" aria-hidden="true"></i>
       CSV出力
     </a>
-    {# doImportCategoryCsv — POST /admin/category/csv (separate CSV upload page) #}
-    <a class="idea-admin-action" href="/admin/category/csv#import" rel="doImportCategoryCsv">
-      <i class="fa fa-cloud-upload" aria-hidden="true"></i>
-      CSV取込
-    </a>
+    {# doImportCategoryCsv — POST /admin/category/csv #}
+    <form method="post" action="/admin/category/csv" rel="doImportCategoryCsv" enctype="multipart/form-data">
+      {{ csrf_field() }}
+      <textarea name="csv" rows="2" cols="40" aria-label="カテゴリCSV"></textarea>
+      <button type="submit" class="idea-admin-action">
+        <i class="fa fa-cloud-upload" aria-hidden="true"></i>
+        CSV取込
+      </button>
+    </form>
   </div>
 </div>
 

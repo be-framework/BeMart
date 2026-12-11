@@ -1,0 +1,21 @@
+{% extends 'admin-base.html.twig' %}
+
+{% set route = 'admin-index' %}
+{% set title = '表示・非表示を切り替える' %}
+{% set sub_title = '管理画面' %}
+
+{% block main %}
+<div class="idea-admin-content">
+    <h2 class="idea-admin-content__title">表示・非表示を切り替える</h2>
+    <div class="idea-admin-section">
+        <dl class="idea-admin-dl">
+            <dt>種類</dt>
+            <dd><code>{{ masterType|default('') }}</code></dd>
+            <dt>ID</dt>
+            <dd><code>{{ rowId|default('') }}</code></dd>
+            <dt>表示</dt>
+            <dd>{{ visible ? "表示" : "非表示" }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

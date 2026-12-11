@@ -1,0 +1,22 @@
+{% extends 'admin-base.html.twig' %}
+
+{% set route = 'admin-store-plugin' %}
+{% set title = 'プラグインを無効にする' %}
+{% set sub_title = 'プラグイン管理' %}
+
+{% block main %}
+<div class="idea-admin-content">
+    <h2 class="idea-admin-content__title">プラグインを無効にする</h2>
+    <div class="idea-admin-section">
+        <dl class="idea-admin-dl">
+            <dt>プラグインコード</dt>
+            <dd><code>{{ pluginCode|default('') }}</code></dd>
+            <dt>状態</dt>
+            <dd>{{ enabled ? "有効" : "無効" }}</dd>
+            <dt>変更</dt>
+            <dd>{{ changed ? "変更した" : "変更なし（すでにその状態）" }}</dd>
+        </dl>
+        <a href="/admin/plugin-list" rel="goPluginList">プラグイン一覧</a>
+    </div>
+</div>
+{% endblock %}

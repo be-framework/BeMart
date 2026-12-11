@@ -85,7 +85,7 @@ Story (173) · Flow (28)
 | [会員の登録情報を更新する](会員の登録情報を更新する.md) | /admin/customer<br>/admin/customer `200` |
 | **flow-admin-import-shipping** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](受注-csv-から出荷-csv-へ進み-受注一覧に戻る.md) | /admin/order/export\-order<br>/admin/order/export\-shipping (1)<br>/admin/order\-list `200` |
-| [出荷 CSV をインポートする](出荷-csv-をインポートする.md) | /admin/order/export\-shipping<br>/admin/order/import\-shipping `200` |
+| [出荷 CSV をインポートする](出荷-csv-をインポートする.md) | /admin/order/import\-shipping<br>/admin/order/import\-shipping `200` |
 | [受注一覧から出荷 CSV へ進み、出荷結果を取り込む](受注一覧から出荷-csv-へ進み-出荷結果を取り込む.md) | /admin/order\-list<br>/admin/order/export\-shipping (1)<br>/admin/order/import\-shipping `200` |
 | **flow-admin-sign-in** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "ALPS Diagram") | |
 | [管理者がログインし、2 段階認証を求められる](管理者がログインし-2-段階認証を求められる.md) | /admin/login<br>/admin/two\-factor\-auth `200` |

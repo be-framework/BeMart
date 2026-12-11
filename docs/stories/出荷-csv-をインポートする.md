@@ -18,37 +18,26 @@ title: "出荷 CSV をインポートする"
 
 **Flow**
 
-[/admin/order/export\-shipping](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ExportShipping.php#L44)<br>
+[/admin/order/import\-shipping](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ImportShipping.php#L81)<br>
 [/admin/order/import\-shipping](https://github.com/be-framework/BeMart/blob/1.x/src/Resource/Page/Admin/Order/ImportShipping.php#L81) `200`
 
 **Story URI**
 
 ```text
-page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Aorder-001%2CTRK0002%0D%0A
+page://self/admin/order/import-shipping#link=self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Aorder-001%2CTRK0002%0D%0A
 ```
 
-<details open markdown="1"><summary>Semantic Log (51 lines)</summary>
+<details open markdown="1"><summary>Semantic Log (40 lines)</summary>
 
 ```text
-link_request get 'page://self/admin/order/export-shipping#link=self:doImportShippingCsv'
-├── uri: page://self/admin/order/export-shipping
+link_request get 'page://self/admin/order/import-shipping#link=self:doImportShippingCsv'
+├── uri: page://self/admin/order/import-shipping
 ├── method: GET
 ├── links[0]: self:doImportShippingCsv
-├── resource_request get 'page://self/admin/order/export-shipping'
-│   ├── uri: page://self/admin/order/export-shipping
+├── resource_request get 'page://self/admin/order/import-shipping'
+│   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: GET
 │   ├── replayable: true
-│   ├── becoming AdminExportShippingInput
-│   │   ├── being_final AdminShippingCsvExported inject=[adminSession, shippingAddresses +1 items]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
-│   │   │   ├── inject.csvColumnConfig: MyVendor\BeMart\Be\Reason\Query\CsvColumnConfigStorageInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── csv: orderNo,name01,name02,postalCode,pref,addr01,addr02,phoneNumber,trackingNumber
-
-│   │   │       └── rowCount: 0
-│   │   └── close becoming_close
-│   │       └── exit: success
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]

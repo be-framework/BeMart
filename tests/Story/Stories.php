@@ -1252,7 +1252,7 @@ final class Stories
                 'notes' => ['role' => '管理者'],
             ],
             '出荷 CSV をインポートする' => [
-                'uri' => 'page://self/admin/order/export-shipping#link=self:doImportShippingCsv?' . http_build_query(['csv' => "orderNo,trackingNumber\r\n" . self::BUYER_ORDER_NO . ",TRK0002\r\n"]),
+                'uri' => 'page://self/admin/order/import-shipping#link=self:doImportShippingCsv?' . http_build_query(['csv' => "orderNo,trackingNumber\r\n" . self::BUYER_ORDER_NO . ",TRK0002\r\n"]),
                 'code' => 200,
                 'path' => '/admin/order/import-shipping',
                 'body' => ['imported' => 1],
