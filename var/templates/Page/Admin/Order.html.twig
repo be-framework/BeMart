@@ -25,10 +25,10 @@
 
   FORM CONTRACT (src/Form/AdminOrderEditForm.php):
     editable fields: discount, charge, usePoint
-    (name01/name02/email/message are in the form class but not consumed by PUT /admin/order)
+    (name01/name02/email/message are in the form class but not consumed by POST /admin/order)
 
   ACTIONS (derived from Resource #[Link] declarations):
-    PUT  /admin/order          (save adjustments: discount/charge/usePoint)
+    POST /admin/order          (save adjustments: discount/charge/usePoint, rel=doUpdateOrder)
     POST /admin/order-status   (flip order status: orderNo + orderStatus)
     GET  /admin/order/shipping-address?orderNo=... (rel=goOrderShippingAddress)
     GET  /admin/order-list     (rel=goOrderList — back nav)
@@ -37,8 +37,8 @@
     - KPI strip: status badge + paymentTotal + itemCount + addPoint
     - Two-column layout (idea-admin-layout): primary = line items + payment breakdown;
       side = status-change panel + adjustments form + customer info
-    - Status change is a dedicated POST form in the side panel (distinct from PUT)
-    - PUT form wraps only the adjustable money fields + the line-items read-only view
+    - Status change is a dedicated POST form in the side panel (distinct from the adjustments form)
+    - Adjustments form wraps only the adjustable money fields + the line-items read-only view
     - Sticky side panel for quick status action while scrolling line items
     - All monetary values formatted via |price Twig filter
     - Vanilla JS only (no jQuery/Bootstrap/EC-CUBE bundle)
@@ -155,7 +155,7 @@
 
 </div>
 
-{# ── Main PUT form (adjustments + read-only view) ─────────────────────────── #}
+{# ── Main adjustments form (adjustments + read-only view) ─────────────────────────── #}
 <form
   id="order_edit_form"
   method="post"
@@ -163,7 +163,6 @@
   rel="doUpdateOrder"
   novalidate
 >
-  <input type="hidden" name="_method" value="put">
   {{ csrf_field() }}
   <input type="hidden" name="orderNo" value="{{ orderNo }}">
 

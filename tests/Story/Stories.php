@@ -770,10 +770,10 @@ final class Stories
                 'notes' => ['role' => '管理者'],
             ],
             '一覧からメンバーを削除する' => [
-                'uri' => 'page://self/admin/member-list#link=self:doDeleteMember?' . http_build_query(['loginId' => 'shop-owner']),
+                'uri' => 'page://self/admin/member-list#link=self:doDeleteMember?' . http_build_query(['loginId' => 'shop-owner', 'mode' => 'member_form']),
                 'code' => 200,
-                'path' => '/admin/member',
-                'body' => ['loginId' => 'shop-owner'],
+                'path' => '/admin/member-list',
+                'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
             'ログイン履歴からセキュリティ設定へ進んで更新する' => [
@@ -1247,7 +1247,7 @@ final class Stories
             'プラグインをアンインストールする' => [
                 'uri' => 'page://self/admin/plugin-list#link=self:doUninstallPlugin?' . http_build_query(['pluginCode' => 'Sample/DisabledPlugin']),
                 'code' => 200,
-                'path' => '/admin/plugin',
+                'path' => '/admin/plugin-uninstall',
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
@@ -1368,7 +1368,7 @@ final class Stories
                         'phoneNumber' => '0312345678',
                     ]),
                 'code' => 200,
-                'path' => '/admin/order/shipping-address',
+                'path' => '/admin/order/shipping-address-update',
                 'body' => [],
                 'flow' => 'flow-admin-fulfill-order',
                 'notes' => ['role' => '管理者'],

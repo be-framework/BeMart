@@ -181,7 +181,7 @@ class AdminCustomerWorkflowTest extends AbstractWorkflowTest
             'customerId' => self::$customerId,
         ]);
 
-        $deleted = $this->resource->delete($this->linkHref($editForm, 'doDeleteCustomerDeliveryAddress'), [
+        $deleted = $this->resource->post($this->linkHref($editForm, 'doDeleteCustomerDeliveryAddress'), [
             'customerId' => self::$customerId,
             'addressId' => self::$addressId,
             'csrfToken' => self::CSRF_TOKEN,

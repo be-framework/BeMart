@@ -76,7 +76,7 @@ final class AdminSecurityResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID);
 
-        $ro = $this->resource->put('page://self/admin/security', [
+        $ro = $this->resource->post('page://self/admin/security', [
             'adminAllowHosts' => '192.168.0.0/24',
             'trustedHosts' => '^example\\.com$',
         ]);
@@ -91,7 +91,7 @@ final class AdminSecurityResourceTest extends TestCase
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException::class);
 
-        $this->resource->put('page://self/admin/security', [
+        $this->resource->post('page://self/admin/security', [
             'adminAllowHosts' => '192.168.0.0/24',
         ]);
     }

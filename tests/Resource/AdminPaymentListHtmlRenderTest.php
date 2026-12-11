@@ -195,18 +195,17 @@ final class AdminPaymentListHtmlRenderTest extends TestCase
 
     /**
      * L2 — delete affordance: each row carries its own POST form, because the
-     * router honours `_method` only on POST (a GET anchor re-renders the list).
+     * a GET anchor would only re-render the list.
      */
     public function testPaymentListExposesDeleteAffordance(): void
     {
         $html = $this->resource->get('page://self/admin/payment/payment-list')->toString();
 
         $this->assertMatchesRegularExpression(
-            '#<form method="post"\s+action="/admin/payment/payment"\s+rel="doDeletePayment"#',
+            '#<form method="post"\s+action="/admin/payment/payment-delete"\s+rel="doDeletePayment"#',
             $html,
             'delete form missing or malformed',
         );
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $html);
         $this->assertMatchesRegularExpression(
             '#<input type="hidden" name="paymentId" value="[^"]+">#',
             $html,

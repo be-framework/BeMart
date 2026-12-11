@@ -251,7 +251,7 @@
     </div>
     {% endif %}
 
-    <form method="post" action="/admin/two-factor-auth-set?_method=put" novalidate
+    <form method="post" action="/admin/two-factor-auth-set" novalidate
           aria-label="認証コード登録フォーム" rel="doSetTwoFactorAuth">
       {{ csrf_field() }}
       <input type="hidden" name="mode" value="set">

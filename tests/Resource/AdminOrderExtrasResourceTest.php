@@ -520,7 +520,7 @@ final class AdminOrderExtrasResourceTest extends TestCase
 
     public function testUpdateShippingAddressHappyPath(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => self::ORDER_NO_A,
             'name01' => '田中',
             'name02' => '花子',
@@ -542,7 +542,7 @@ final class AdminOrderExtrasResourceTest extends TestCase
 
     public function testUpdateShippingAddressUnknownOrderReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => 'nonexistent-zzz000000000000000zz',
             'name01' => 'X',
             'name02' => 'Y',
@@ -560,7 +560,7 @@ final class AdminOrderExtrasResourceTest extends TestCase
         $this->rebindAdminSession(null);
         $this->seedOrders();
 
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => self::ORDER_NO_A,
             'name01' => 'X',
             'name02' => 'Y',

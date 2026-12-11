@@ -69,7 +69,7 @@ final class HttpAdminLoginCookieFlowTest extends TestCase
         $this->assertSame(Code::OK, $setupForm->code, $setupForm->toString());
         $authKey = $this->bodyString($setupForm, 'authKey');
 
-        return $resource->put($location, [
+        return $resource->post($location, [
             'deviceToken' => $this->deviceToken($authKey),
             'csrfToken' => self::CSRF_TOKEN,
         ]);

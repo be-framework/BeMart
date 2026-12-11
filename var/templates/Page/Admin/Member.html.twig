@@ -24,12 +24,11 @@
 
   ACTIONS (#[Link] on Member resource):
     POST   /admin/member                           — doCreateMember (create)
-    PUT    /admin/member?_method=put               — doUpdateMember (edit, name only)
-    DELETE /admin/member?loginId=…&_method=delete  — doDeleteMember (edit)
+    POST   /admin/member-update                    — doUpdateMember (edit, name only)
+    POST   /admin/member-delete                    — doDeleteMember (edit)
   Back: goMemberList → /admin/member-list
 
   CSRF: hidden field "csrfToken" rendered by csrf_field().
-  _method tunnel: hidden input in form action query.
   mode: name="mode" value="member_form" — signals browser-form path in resource.
 
   MODES:
@@ -267,7 +266,8 @@
   id="member_form"
   role="form"
   method="post"
-  action="/admin/member?_method=put"
+  action="/admin/member-update"
+  rel="doUpdateMember"
   novalidate
 >
   {{ csrf_field() }}
@@ -279,7 +279,7 @@
     {# ── Primary column ────────────────────────────────────────────── #}
     <div class="idea-admin-primary">
 
-      {# Section: 表示名 (the only mutable field on PUT) #}
+      {# Section: 表示名 (the only mutable field on update) #}
       <section class="idea-admin-panel" aria-labelledby="section-name">
         <div class="idea-admin-panel__head">
           <h3 id="section-name">表示名</h3>
@@ -382,7 +382,8 @@
 <form
   id="member-delete-form"
   method="post"
-  action="/admin/member?loginId={{ loginId|url_encode }}&_method=delete"
+  action="/admin/member-delete"
+  rel="doDeleteMember"
   aria-hidden="true"
 >
   {{ csrf_field() }}

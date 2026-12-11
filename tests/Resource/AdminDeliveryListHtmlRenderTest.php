@@ -147,7 +147,7 @@ final class AdminDeliveryListHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — per-row delete button: data-delete-url and rel="doDeleteDelivery" on form.
+     * L2 — per-row delete form: posts to delivery-delete with rel="doDeleteDelivery" on form.
      */
     public function testDeliveryListRowDeleteAffordanceContract(): void
     {
@@ -159,10 +159,11 @@ final class AdminDeliveryListHtmlRenderTest extends TestCase
         }
 
         $this->assertStringContainsString(
-            'data-delete-url="/admin/delivery/delivery?deliveryId=',
+            'action="/admin/delivery/delivery-delete"',
             $html,
-            'delete button data-delete-url required',
+            'delete form action required',
         );
+        $this->assertStringNotContainsString('_method', $html);
         $this->assertStringContainsString(
             'rel="doDeleteDelivery"',
             $html,

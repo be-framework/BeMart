@@ -12,13 +12,8 @@ use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
-use Be\Framework\Exception\SemanticVariableException;
-use MyVendor\BeMart\Be\Exception\DeliveryNotFoundException;
-use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminDeliveryListFetched;
-use MyVendor\BeMart\Be\Final\DeliveryDeleted;
 use MyVendor\BeMart\Be\Final\DeliveryUpdated;
-use MyVendor\BeMart\Be\Input\DeleteDeliveryInput;
 use MyVendor\BeMart\Be\Input\GetAdminDeliveryListInput;
 use MyVendor\BeMart\Be\Input\UpdateDeliveryInput;
 use MyVendor\BeMart\Form\AdminDeliveryForm;
@@ -30,12 +25,11 @@ use function sprintf;
 use function urlencode;
 
 /**
- * EC-CUBE doUpdateDelivery + doDeleteDelivery — single-row endpoint
+ * EC-CUBE doUpdateDelivery — single-row endpoint
  * (Wave 9θ).
  *
  *   - GET    → goDeliveryEdit (safe read, admin AUTHZ, Setting/Shop Tier-2)
- *   - PUT    → doUpdateDelivery (admin edits a delivery master — idempotent)
- *   - DELETE → doDeleteDelivery (admin removes a delivery master — idempotent)
+ *   - POST   → doUpdateDelivery (admin edits a delivery master — idempotent)
  */
 class Delivery extends ResourceObject
 {
@@ -58,8 +52,8 @@ class Delivery extends ResourceObject
      */
     #[Alps('doUpdateDelivery')]
     #[JsonSchema(schema: 'get-admin-delivery-delivery.json', params: 'get-admin-delivery-delivery.param.json')]
-    #[Link(rel: 'doUpdateDelivery', href: 'page://self/admin/delivery/delivery', method: 'put')]
-    #[Link(rel: 'doDeleteDelivery', href: 'page://self/admin/delivery/delivery', method: 'delete')]
+    #[Link(rel: 'doUpdateDelivery', href: 'page://self/admin/delivery/delivery', method: 'post')]
+    #[Link(rel: 'doDeleteDelivery', href: 'page://self/admin/delivery/delivery-delete', method: 'post')]
     public function onGet(string $deliveryId = ''): static
     {
         $final = ($this->becoming)(new GetAdminDeliveryListInput());
@@ -102,17 +96,17 @@ class Delivery extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateDelivery` に対応する PUT 操作。
+     * ALPS `doUpdateDelivery` に対応する POST 操作。
      * @psalm-taint-source input $deliveryId
      * @psalm-taint-source input $deliveryName
      * @psalm-taint-source input $visible
      */
     #[Alps('doUpdateDelivery')]
-    #[JsonSchema(schema: 'put-admin-delivery-delivery.json', params: 'put-admin-delivery-delivery.param.json')]
+    #[JsonSchema(schema: 'post-admin-delivery-delivery.json', params: 'post-admin-delivery-delivery.param.json')]
     #[Link(rel: 'goDeliveryList', href: 'page://self/admin/delivery/delivery-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $deliveryId,
         string|null $deliveryName = null,
         bool|null $visible = null,
@@ -131,28 +125,6 @@ class Delivery extends ResourceObject
             'deliveryName' => $final->deliveryName,
             'visible' => $final->visible,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteDelivery` に対応する DELETE 操作。
-     * @psalm-taint-source input $deliveryId
-     */
-    #[Alps('doDeleteDelivery')]
-    #[JsonSchema(schema: 'delete-admin-delivery-delivery.json', params: 'delete-admin-delivery-delivery.param.json')]
-    #[Link(rel: 'goDeliveryList', href: 'page://self/admin/delivery/delivery-list')]
-    #[Link(rel: 'goTaxRuleList', href: 'page://self/admin/tax-rule/tax-rule-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $deliveryId): static
-    {
-        $final = ($this->becoming)(new DeleteDeliveryInput(deliveryId: $deliveryId));
-
-        assert($final instanceof DeliveryDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/delivery/delivery-list');
-        $this->body = ['deliveryId' => $final->deliveryId];
 
         return $this;
     }

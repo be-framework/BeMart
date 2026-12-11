@@ -62,7 +62,7 @@
   "GET page://self/admin/customer-delivery-edit doDeleteCustomerDeliveryAddress": {
     "classification": "resourceOnly",
     "note": "このエディタに削除 form は無い。お届け先の削除導線は未実装（別スコープ）",
-    "reason": "method-mismatch"
+    "reason": "target-missing"
   },
   "GET page://self/admin/customer-list doCreateCustomer": {
     "classification": "resourceOnly",
@@ -86,7 +86,7 @@
   },
   "GET page://self/admin/delivery/delivery doUpdateDelivery": {
     "classification": "resourceOnly",
-    "note": "deliveryId 無しの新規モードでは PUT form を描画しない",
+    "note": "deliveryId 無しの新規モードでは 更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/delivery/delivery-list doSortNoMove": {
@@ -101,7 +101,7 @@
   },
   "GET page://self/admin/delivery/delivery-list doUpdateDelivery": {
     "classification": "resourceOnly",
-    "note": "一覧の編集アイコンリンク（rel=\"goDelivery\", GET, パス /admin/delivery/delivery が一致）が auditor に doUpdateDelivery（PUT）の候補として拾われ method-mismatch になる。一覧に PUT の affordance は元々無く、更新は編集ページ（Delivery.html.twig）の役割 — #130 で Block/Payment の doUpdateBlock/doUpdatePayment に適用したのと同じ再分類",
+    "note": "一覧の編集アイコンリンク（rel=\"goDelivery\", GET, パス /admin/delivery/delivery が一致）が auditor に doUpdateDelivery（POST）の候補として拾われ method-mismatch になる。一覧に更新の affordance は元々無く、更新は編集ページ（Delivery.html.twig）の役割 — #130 で Block/Payment の doUpdateBlock/doUpdatePayment に適用したのと同じ再分類",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/index goLoginHistoryList": {
@@ -142,12 +142,12 @@
   "GET page://self/admin/member doDeleteMember": {
     "classification": "resourceOnly",
     "note": "loginId 無しの新規モードでは削除 form を描画しない",
-    "reason": "method-mismatch"
+    "reason": "target-missing"
   },
   "GET page://self/admin/member doUpdateMember": {
     "classification": "resourceOnly",
-    "note": "loginId 無しの新規モードでは PUT form を描画しない",
-    "reason": "method-mismatch"
+    "note": "loginId 無しの新規モードでは 更新 form を描画しない",
+    "reason": "target-missing"
   },
   "GET page://self/admin/member-list doCreateMember": {
     "classification": "resourceOnly",
@@ -161,8 +161,8 @@
   },
   "GET page://self/admin/member-list doUpdateMember": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
-    "reason": "method-mismatch"
+    "note": "一覧からは GET で編集ページへ遷移する。直接の 更新 form は無い",
+    "reason": "target-missing"
   },
   "GET page://self/admin/news/news-list doCreateNews": {
     "classification": "resourceOnly",
@@ -206,7 +206,7 @@
   },
   "GET page://self/admin/order/edit doUpdateOrder": {
     "classification": "resourceOnly",
-    "note": "orderNo 無しの新規モードでは action が /admin/order/create になり、PUT の target /admin/order 自体が無い。orderNo 付きの編集モードでは PUT に action が変わり rel=\"doUpdateOrder\" も付与済み — 新規モード限定の話",
+    "note": "orderNo 無しの新規モードでは action が /admin/order/create になり、更新の target /admin/order 自体が無い。orderNo 付きの編集モードでは action が /admin/order に変わり rel=\"doUpdateOrder\" も付与済み — 新規モード限定の話",
     "reason": "target-missing"
   },
   "GET page://self/admin/order/send-mail goExportOrderPdf": {
@@ -231,7 +231,7 @@
   },
   "GET page://self/admin/payment/payment doUpdatePayment": {
     "classification": "resourceOnly",
-    "note": "paymentId 無しの新規モードでは PUT form を描画しない",
+    "note": "paymentId 無しの新規モードでは 更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/payment/payment-list doCreatePayment": {

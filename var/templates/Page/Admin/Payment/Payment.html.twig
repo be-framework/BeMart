@@ -16,12 +16,11 @@
 
   ACTIONS (#[Link] on Payment resource):
     POST   /admin/payment/payment-list                       — doCreatePayment (create)
-    PUT    /admin/payment/payment?paymentId=…&_method=put    — doUpdatePayment (edit)
-    DELETE /admin/payment/payment?paymentId=…&_method=delete — doDeletePayment (edit)
+    POST   /admin/payment/payment                            — doUpdatePayment (edit)
+    POST   /admin/payment/payment-delete                     — doDeletePayment (edit)
   Back: goPaymentList → /admin/payment/payment-list
 
   CSRF: hidden field "csrfToken" rendered by csrf_field().
-  _method tunnel: hidden input + action query string.
 
   MODES:
     Create (paymentId empty) — narrow single-column form:
@@ -244,12 +243,12 @@
   id="payment_edit_form"
   role="form"
   method="post"
-  action="/admin/payment/payment?paymentId={{ paymentId|url_encode }}&amp;_method=put"
+  action="/admin/payment/payment"
+  rel="doUpdatePayment"
   novalidate
 >
   {{ csrf_field() }}
   <input type="hidden" name="paymentId" value="{{ paymentId }}">
-  <input type="hidden" name="_method" value="put">
 
   <div class="idea-admin-layout">
 
@@ -445,12 +444,12 @@
 <form
   id="payment-delete-form"
   method="post"
-  action="/admin/payment/payment?paymentId={{ paymentId|url_encode }}&amp;_method=delete"
+  action="/admin/payment/payment-delete"
+  rel="doDeletePayment"
   aria-hidden="true"
 >
   {{ csrf_field() }}
   <input type="hidden" name="paymentId" value="{{ paymentId }}">
-  <input type="hidden" name="_method" value="delete">
 </form>
 
 {% endif %}{# isEdit #}

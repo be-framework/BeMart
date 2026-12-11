@@ -15,8 +15,8 @@
   ACTIONS (resource #[Link] annotations):
     POST   /admin/payment/payment-list                — doCreatePayment (create new)
     GET    /admin/payment/payment?paymentId=…         — goPayment (edit row)
-    PUT    /admin/payment/payment?paymentId=…         — doUpdatePayment (update row; also toggle visible)
-    DELETE /admin/payment/payment?paymentId=…         — doDeletePayment (delete row)
+    POST   /admin/payment/payment                     — doUpdatePayment (update row)
+    POST   /admin/payment/payment-delete              — doDeletePayment (delete row)
     GET    /admin/sort-no-move?masterType=payment&_method=put  — reorder (PUT via POST override)
 
   IdeaStore admin design vocabulary (idea-admin-*):
@@ -250,10 +250,9 @@ tr.is-hidden-payment { opacity: .55; }
                         </button>
                     </form>
                     <form method="post"
-                          action="/admin/payment/payment"
+                          action="/admin/payment/payment-delete"
                           rel="doDeletePayment"
                           style="display:inline;">
-                        <input type="hidden" name="_method" value="delete">
                         <input type="hidden" name="paymentId" value="{{ Payment.paymentId }}">
                         {{ csrf_field() }}
                         <button type="submit"

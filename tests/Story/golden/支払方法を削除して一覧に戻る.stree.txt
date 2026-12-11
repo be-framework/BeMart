@@ -26,9 +26,9 @@ link_request get 'page://self/admin/payment/payment#link=self:doDeletePayment'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/payment/payment?paymentId=pay-cod'
-│   ├── uri: page://self/admin/payment/payment
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/payment/payment-delete?paymentId=pay-cod'
+│   ├── uri: page://self/admin/payment/payment-delete
+│   ├── method: POST
 │   ├── params.paymentId: pay-cod
 │   ├── replayable: true
 │   ├── becoming DeletePaymentMethodAdminInput

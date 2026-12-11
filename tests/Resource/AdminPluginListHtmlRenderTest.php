@@ -184,7 +184,7 @@ final class AdminPluginListHtmlRenderTest extends TestCase
     }
 
     /**
-     * Uninstall affordance must POST to /admin/plugin with _method=delete
+     * Uninstall affordance must POST to /admin/plugin-uninstall
      * (doUninstallPlugin). Only the disabled plugin shows the delete button.
      *
      * @group plugin-html-l2
@@ -193,8 +193,8 @@ final class AdminPluginListHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/plugin-list')->toString();
 
-        $this->assertStringContainsString('action="/admin/plugin"', $html);
-        $this->assertStringContainsString('name="_method" value="delete"', $html);
+        $this->assertStringContainsString('action="/admin/plugin-uninstall"', $html);
+        $this->assertStringNotContainsString('_method', $html);
     }
 
     /**

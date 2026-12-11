@@ -24,11 +24,11 @@ use function assert;
  * EC-CUBE doUpdateTrackingNumber — 伝票番号を更新する (Phase 3
  * ALPS-audit remediation).
  *
- *   PUT /admin/order/tracking-number
+ *   POST /admin/order/tracking-number
  *
  * Inline single-row update of an order's shipping tracking number,
  * derived from EC-CUBE's `admin_shipping_update_tracking_number` route.
- * ALPS marks it `idempotent`; PUT is the matching verb.
+ * ALPS marks it `idempotent`.
  *
  * Failure mapping:
  *   - Invalid CSRF                          → 403
@@ -44,17 +44,17 @@ class TrackingNumber extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateTrackingNumber` に対応する PUT 操作。
+     * ALPS `doUpdateTrackingNumber` に対応する POST 操作。
      * @psalm-taint-source input $orderNo
      * @psalm-taint-source input $trackingNumber
      */
     #[Alps('doUpdateTrackingNumber')]
-    #[JsonSchema(schema: 'put-admin-order-tracking-number.json', params: 'put-admin-order-tracking-number.param.json')]
+    #[JsonSchema(schema: 'post-admin-order-tracking-number.json', params: 'post-admin-order-tracking-number.param.json')]
     #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $orderNo,
         string $trackingNumber,
     ): static {

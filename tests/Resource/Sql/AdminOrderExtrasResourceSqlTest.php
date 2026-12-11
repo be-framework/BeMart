@@ -225,7 +225,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $orderNo = $this->seedOrder('SQL-SHIP-UPD-1', $this->aliceId);
 
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => $orderNo,
             'name01' => '田中',
             'name02' => '花子',
@@ -251,7 +251,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
         // dtb_shipping row, and the export still has exactly one row.
         $orderNo = $this->seedOrder('SQL-SHIP-UPD-2', $this->aliceId);
 
-        $this->resource->put('page://self/admin/order/shipping-address', [
+        $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => $orderNo,
             'name01' => 'V1',
             'name02' => 'Name',
@@ -261,7 +261,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
             'addr02' => 'B',
             'phoneNumber' => '0312345678',
         ]);
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => $orderNo,
             'name01' => 'V2',
             'name02' => 'Name',
@@ -281,7 +281,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testUpdateShippingAddressUnknownOrderReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => 'nonexistentordernononononononono',
             'name01' => 'X',
             'name02' => 'Y',
@@ -301,7 +301,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
 
         $this->rebindAdminSession(null);
 
-        $ro = $this->resource->put('page://self/admin/order/shipping-address', [
+        $ro = $this->resource->post('page://self/admin/order/shipping-address-update', [
             'orderNo' => $orderNo,
             'name01' => 'X',
             'name02' => 'Y',
@@ -334,7 +334,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
         $orderA = $this->seedOrder('SQL-SHIP-EXP-A', $this->aliceId);
         $orderB = $this->seedOrder('SQL-SHIP-EXP-B', $this->aliceId);
         foreach ([$orderA, $orderB] as $orderNo) {
-            $this->resource->put('page://self/admin/order/shipping-address', [
+            $this->resource->post('page://self/admin/order/shipping-address-update', [
                 'orderNo' => $orderNo,
                 'name01' => '山田',
                 'name02' => '太郎',

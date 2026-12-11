@@ -106,7 +106,7 @@ final class AdminDeliveryResourceTest extends TestCase
     {
         $id = $this->seed('ヤマト');
 
-        $ro = $this->resource->put('page://self/admin/delivery/delivery', [
+        $ro = $this->resource->post('page://self/admin/delivery/delivery', [
             'deliveryId' => $id,
             'deliveryName' => 'ヤマト宅急便',
             'visible' => false,
@@ -121,7 +121,7 @@ final class AdminDeliveryResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\DeliveryNotFoundException::class);
 
-        $this->resource->put('page://self/admin/delivery/delivery', [
+        $this->resource->post('page://self/admin/delivery/delivery', [
             'deliveryId' => 'nonexistent-zzz',
             'deliveryName' => 'X',
         ]);
@@ -131,7 +131,7 @@ final class AdminDeliveryResourceTest extends TestCase
     {
         $id = $this->seed('ヤマト宅急便');
 
-        $ro = $this->resource->delete('page://self/admin/delivery/delivery', [
+        $ro = $this->resource->post('page://self/admin/delivery/delivery-delete', [
             'deliveryId' => $id,
         ]);
 

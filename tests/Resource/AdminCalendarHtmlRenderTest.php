@@ -129,7 +129,7 @@ final class AdminCalendarHtmlRenderTest extends TestCase
 
     /**
      * The create form posts to the doCreateCalendarHoliday endpoint
-     * derived from #[Link(rel: 'doCreateCalendarHoliday', href: 'page://self/admin/calendar', method: 'post')].
+     * derived from #[Link(rel: 'doCreateCalendarHoliday', href: 'page://self/admin/calendar-holiday-delete', method: 'post')].
      */
     public function testCreateFormActionAndMethod(): void
     {
@@ -145,20 +145,20 @@ final class AdminCalendarHtmlRenderTest extends TestCase
 
     /**
      * The delete affordance href encodes the doDeleteCalendarHoliday endpoint.
-     * #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar', method: 'delete')]
+     * #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar-holiday-delete', method: 'post')]
      */
     public function testDeleteAffordanceHref(): void
     {
         $html = $this->resource->get('page://self/admin/calendar')->toString();
 
-        // The delete form uses _method=delete tunneling (BEAR.Sunday convention).
         // Only assert the pattern when the list is populated.
         if (! str_contains($html, 'idea-admin-table')) {
             $this->markTestSkipped('No holiday rows present in fake data; delete affordance not rendered.');
         }
 
-        $this->assertStringContainsString('_method=delete', $html);
-        $this->assertStringContainsString('/admin/calendar?calendarId=', $html);
+        $this->assertStringNotContainsString('_method', $html);
+        $this->assertStringContainsString('action="/admin/calendar-holiday-delete"', $html);
+        $this->assertStringContainsString('name="calendarId"', $html);
     }
 
     /**

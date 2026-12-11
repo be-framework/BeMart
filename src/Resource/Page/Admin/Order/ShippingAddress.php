@@ -16,9 +16,7 @@ use MyVendor\BeMart\Be\Exception\AddressNotFoundException;
 use MyVendor\BeMart\Be\Exception\OrderNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminShippingAddressSelected;
-use MyVendor\BeMart\Be\Final\AdminShippingAddressUpdated;
 use MyVendor\BeMart\Be\Input\AdminSelectShippingAddressInput;
-use MyVendor\BeMart\Be\Input\AdminUpdateShippingAddressInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Form\AdminOrderShippingForm;
 use Ray\WebFormModule\FormFactory;
@@ -27,18 +25,14 @@ use BEAR\Resource\Annotation\JsonSchema;
 use function assert;
 
 /**
- * EC-CUBE doSelectShippingAddress + doUpdateShippingAddress (admin
- * side) — 受注の配送先を操作する (Wave 9η).
+ * EC-CUBE doSelectShippingAddress (admin side) — 受注の配送先を
+ * アドレス帳から選ぶ (Wave 9η).
  *
  *   POST /admin/order/shipping-address → doSelectShippingAddress
- *   PUT  /admin/order/shipping-address → doUpdateShippingAddress
  *
- * Why a single resource for both transitions: they target the same
- * underlying state (the order's shipping-address row). POST means
- * "pick from the address book" (lookup by addressId, copy fields);
- * PUT means "overwrite the row with explicit fields". The collapse
- * mirrors the Wave 6R address-book resource which carries POST /
- * GET / PUT / DELETE on the same shape.
+ * POST means "pick from the address book" (lookup by addressId, copy
+ * fields). Overwriting the row with explicit fields
+ * (doUpdateShippingAddress) is {@see ShippingAddressUpdate}.
  *
  * Note on actor scope: ALPS marks the two transitions `actor-customer`
  * (checkout flow). The Wave 9η iteration adds an admin-side entry
@@ -67,8 +61,8 @@ class ShippingAddress extends ResourceObject
      * EC-CUBE 出荷登録 / 配送先編集 — Order Tier-2.
      *
      * Thin GET renderer for `admin/Order/shipping.twig` (~709 lines).
-     * The POST / PUT methods below carry the address-book-pick and the
-     * explicit-overwrite transitions; this GET serves the editor shell
+     * The POST method below carries the address-book-pick
+     * transition; this GET serves the editor shell
      * keyed by the order being shipped. BeMart has no Be transition to
      * READ an order's current shipping target, so the editor renders a
      * blank shipping form — the render-smoke test exercises this with
@@ -79,7 +73,7 @@ class ShippingAddress extends ResourceObject
      */
     #[Alps('doSelectShippingAddress')]
     #[JsonSchema(schema: 'get-admin-order-shipping-address.json', params: 'get-admin-order-shipping-address.param.json')]
-    #[Link(rel: 'doUpdateOrderShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'put')]
+    #[Link(rel: 'doUpdateOrderShippingAddress', href: 'page://self/admin/order/shipping-address-update', method: 'post')]
     #[Link(rel: 'doSelectShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'post')]
     public function onGet(string $orderNo = ''): static
     {
@@ -115,7 +109,7 @@ class ShippingAddress extends ResourceObject
     #[Alps('doSelectShippingAddress')]
     #[JsonSchema(schema: 'post-admin-order-shipping-address.json', params: 'post-admin-order-shipping-address.param.json')]
     #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
-    #[Link(rel: 'doUpdateOrderShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'put')]
+    #[Link(rel: 'doUpdateOrderShippingAddress', href: 'page://self/admin/order/shipping-address-update', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(
@@ -132,52 +126,7 @@ class ShippingAddress extends ResourceObject
         return $this->respond($final);
     }
 
-    /**
-     * doUpdateShippingAddress — overwrite the order's shipping fields.
-     *
-     * @psalm-taint-source input $orderNo
-     * @psalm-taint-source input $name01
-     * @psalm-taint-source input $name02
-     * @psalm-taint-source input $postalCode
-     * @psalm-taint-source input $pref
-     * @psalm-taint-source input $addr01
-     * @psalm-taint-source input $addr02
-     * @psalm-taint-source input $phoneNumber
-     */
-    #[Alps('doUpdateOrderShippingAddress')]
-    #[JsonSchema(schema: 'put-admin-order-shipping-address.json', params: 'put-admin-order-shipping-address.param.json')]
-    #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
-    #[Link(rel: 'doSelectShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'post')]
-    #[Link(rel: 'doUpdateTrackingNumber', href: 'page://self/admin/order/tracking-number', method: 'put')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onPut(
-        string $orderNo,
-        string $name01,
-        string $name02,
-        string $postalCode,
-        int $pref,
-        string $addr01,
-        string $addr02,
-        string $phoneNumber,
-    ): static {
-        $final = ($this->becoming)(new AdminUpdateShippingAddressInput(
-            orderNo: $orderNo,
-            name01: $name01,
-            name02: $name02,
-            postalCode: $postalCode,
-            pref: $pref,
-            addr01: $addr01,
-            addr02: $addr02,
-            phoneNumber: $phoneNumber,
-        ));
-
-        assert($final instanceof AdminShippingAddressUpdated);
-
-        return $this->respond($final);
-    }
-
-    private function respond(AdminShippingAddressSelected|AdminShippingAddressUpdated $final): static
+    private function respond(AdminShippingAddressSelected $final): static
     {
         $this->code = Code::OK;
         $this->body = [

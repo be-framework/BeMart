@@ -45,9 +45,9 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order/tracking-number?orderNo=order-001&trackingNumber=TRK0001'
+├── resource_request post 'page://self/admin/order/tracking-number?orderNo=order-001&trackingNumber=TRK0001'
 │   ├── uri: page://self/admin/order/tracking-number
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.orderNo: order-001
 │   ├── params.trackingNumber: TRK0001
 │   ├── replayable: true

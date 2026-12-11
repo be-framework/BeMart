@@ -28,7 +28,7 @@ use function assert;
  *
  * Hard ActionRedirect completion: `onGet` renders the current settings
  * read through the {@see SecurityConfigWriterInterface} boundary, and
- * `onPut` drives the Be `doUpdateSecurity` transition
+ * `onPost` drives the Be `doUpdateSecurity` transition
  * ({@see UpdateSecurityInput} → {@see SecuritySettingsUpdated}) — the host
  * allow/deny lists and trusted-hosts pattern are written behind that
  * boundary (config/firewall side-effect isolated).
@@ -46,7 +46,7 @@ class Security extends ResourceObject
     /** ALPS `doUpdateSecurity` に対応する GET 操作。 */
     #[Alps('doUpdateSecurity')]
     #[JsonSchema(schema: 'get-admin-security.json')]
-    #[Link(rel: 'doUpdateSecurity', href: 'page://self/admin/security', method: 'put')]
+    #[Link(rel: 'doUpdateSecurity', href: 'page://self/admin/security', method: 'post')]
     #[Link(rel: 'goTwoFactorAuthSet', href: 'page://self/admin/two-factor-auth-set')]
     public function onGet(): static
     {
@@ -79,8 +79,7 @@ class Security extends ResourceObject
     }
 
     /**
-     * Updates the security settings (doUpdateSecurity). ALPS marks this
-     * `idempotent` → PUT.
+     * Updates the security settings (doUpdateSecurity).
      *
      * Failure mapping:
      *   - Invalid CSRF                     → 403 (interceptor)
@@ -94,11 +93,11 @@ class Security extends ResourceObject
      * @psalm-taint-source input $trustedHosts
      */
     #[Alps('doUpdateSecurity')]
-    #[JsonSchema(schema: 'put-admin-security.json', params: 'put-admin-security.param.json')]
+    #[JsonSchema(schema: 'post-admin-security.json', params: 'post-admin-security.param.json')]
     #[Link(rel: 'goTwoFactorAuthSet', href: 'page://self/admin/two-factor-auth-set')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $adminAllowHosts = '',
         string $adminDenyHosts = '',
         string $frontAllowHosts = '',

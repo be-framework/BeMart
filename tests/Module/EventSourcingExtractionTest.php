@@ -292,7 +292,7 @@ final class EventSourcingExtractionTest extends TestCase
         // default credential substring.
         [$resource, $extractor, $logger] = $this->buildGraph(null);
 
-        $ro = $resource->put('page://self/admin/two-factor-auth-set', [
+        $ro = $resource->post('page://self/admin/two-factor-auth-set', [
             'deviceToken' => '123456',
             'authKey' => 'legacy-client-supplied-authkey-must-never-be-logged',
             'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,

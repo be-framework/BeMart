@@ -134,7 +134,7 @@ final class AdminMemberResourceTest extends TestCase
 
     public function testOnPutUpdatesAdmin(): void
     {
-        $ro = $this->resource->put('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'shop-owner',
             'name' => '新店舗オーナー',
         ]);
@@ -148,7 +148,7 @@ final class AdminMemberResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\AdminNotFoundException::class);
 
-        $this->resource->put('page://self/admin/member', [
+        $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'no-such-admin',
             'name' => 'irrelevant',
         ]);
@@ -156,7 +156,7 @@ final class AdminMemberResourceTest extends TestCase
 
     public function testOnDeleteSoftDeletesAdmin(): void
     {
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
         ]);
 
@@ -171,7 +171,7 @@ final class AdminMemberResourceTest extends TestCase
         // test-admin tries to delete themselves.
         $this->expectException(\MyVendor\BeMart\Be\Exception\InsufficientAuthorityException::class);
 
-        $this->resource->delete('page://self/admin/member', [
+        $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'test-admin',
         ]);
     }
@@ -181,7 +181,7 @@ final class AdminMemberResourceTest extends TestCase
         // Fake context is static-fixture based; replay-after-mutation is
         // covered by the SQL suite. This fixture directly exercises the
         // idempotent already-deleted branch.
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => self::DELETED_LOGIN_ID,
         ]);
 

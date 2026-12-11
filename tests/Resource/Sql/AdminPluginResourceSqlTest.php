@@ -65,7 +65,7 @@ final class AdminPluginResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $this->seedPlugins();
 
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/DisabledPlugin',
         ]);
 
@@ -84,7 +84,7 @@ final class AdminPluginResourceSqlTest extends AbstractResourceSqlTestCase
         $this->seedPlugins();
 
         // Idempotent: unknown plugin → 200, wasInstalled=false.
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'NoSuch/Plugin',
         ]);
 
@@ -97,12 +97,12 @@ final class AdminPluginResourceSqlTest extends AbstractResourceSqlTestCase
         $this->seedPlugins();
 
         // First call: actually uninstalls.
-        $this->resource->delete('page://self/admin/plugin', [
+        $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/SamplePlugin',
         ]);
 
         // Replay: now wasInstalled=false.
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/SamplePlugin',
         ]);
 
@@ -115,7 +115,7 @@ final class AdminPluginResourceSqlTest extends AbstractResourceSqlTestCase
         $this->seedPlugins();
         $this->rebindAdminSession(null);
 
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/DisabledPlugin',
         ]);
 

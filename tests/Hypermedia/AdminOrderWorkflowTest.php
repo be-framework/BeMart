@@ -323,7 +323,7 @@ class AdminOrderWorkflowTest extends AbstractWorkflowTest
     #[Depends('testOrder')]
     public function testUpdatesOrder(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateOrder'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateOrder'), [
             'orderNo' => self::$orderNo,
             'discount' => 100,
             'charge' => 50,
@@ -365,7 +365,7 @@ class AdminOrderWorkflowTest extends AbstractWorkflowTest
     #[Depends('testOrderShippingAddress')]
     public function testUpdatesOrderShippingAddress(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateOrderShippingAddress'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateOrderShippingAddress'), [
             'orderNo' => self::$orderNo,
             'name01' => '配送',
             'name02' => '太郎',
@@ -387,7 +387,7 @@ class AdminOrderWorkflowTest extends AbstractWorkflowTest
     #[Depends('testUpdatesOrderShippingAddress')]
     public function testUpdatesTrackingNumber(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateTrackingNumber'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateTrackingNumber'), [
             'orderNo' => self::$orderNo,
             'trackingNumber' => 'TRK' . self::$paymentId,
             'csrfToken' => self::CSRF_TOKEN,

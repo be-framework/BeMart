@@ -84,7 +84,7 @@ final class AdminTwoFactorAuthSetHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/two-factor-auth-set')->toString();
 
-        $this->assertStringContainsString('action="/admin/two-factor-auth-set?_method=put"', $html);
+        $this->assertStringContainsString('action="/admin/two-factor-auth-set"', $html);
         $this->assertStringContainsString('method="post"', $html);
     }
 
