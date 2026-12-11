@@ -25,7 +25,6 @@ use function assert;
 use function preg_match;
 use function sprintf;
 use function str_replace;
-use function urlencode;
 
 /**
  * EC-CUBE goTaxRuleList + doCreateTaxRule — collection endpoint
@@ -37,12 +36,9 @@ use function urlencode;
  * Per the alps.json profile, there is NO `doUpdateTaxRule` — edits flow
  * as delete + create so the applyDate audit trail remains explicit.
  *
- * `doDeleteTaxRule`'s href (`page://self/admin/tax-rule/tax-rule`) is declared here, on the
- * list, unlike doUpdateBlock/doDeleteBlock/doUpdatePayment/doDeletePayment (see #136), which
- * moved to their single-row Block/Payment GET views. TaxRule has no such view - only onDelete,
- * no onGet - so there is nowhere else to declare it without inventing a goTaxRule state ALPS
- * doesn't have. alps.json's TaxRuleList descriptor connects #doDeleteTaxRule accordingly, so the
- * list is the ALPS-correct - not merely convenient - place for this one.
+ * `doDeleteTaxRule` is declared here, on the list, and posts to
+ * `page://self/admin/tax-rule/tax-rule-delete` (TaxRuleDelete); the list is the page that shows
+ * each rule, so the ALPS TaxRuleList descriptor connects #doDeleteTaxRule.
  */
 class TaxRuleList extends ResourceObject
 {
@@ -107,7 +103,7 @@ class TaxRuleList extends ResourceObject
         assert($final instanceof TaxRuleCreated);
 
         $this->code = Code::CREATED;
-        $this->headers['Location'] = sprintf('/admin/tax-rule/tax-rule?taxRuleId=%s', urlencode($final->taxRuleId));
+        $this->headers['Location'] = '/admin/tax-rule/tax-rule-list';
         $this->body = [
             'taxRuleId' => $final->taxRuleId,
             'taxRate' => $final->taxRate,

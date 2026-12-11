@@ -11,17 +11,8 @@ use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\ResourceObject;
-use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
-use Be\Framework\BecomingInterface;
-use Be\Framework\Exception\SemanticVariableException;
-use MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException;
-use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
-use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
-use MyVendor\BeMart\Be\Final\AdminProductFetched;
-use MyVendor\BeMart\Be\Input\GetAdminProductInput;
 use BEAR\Resource\Annotation\JsonSchema;
 
-use function assert;
 use function sprintf;
 use function urlencode;
 
@@ -31,8 +22,6 @@ use function urlencode;
 class ProductUpdate extends ResourceObject
 {
     public function __construct(
-        private readonly BecomingInterface $becoming,
-        private readonly MutationResponseInterface $mutationResponse,
         private readonly ResourceInterface $resource,
     ) {
     }

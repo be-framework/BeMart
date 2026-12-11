@@ -17,8 +17,8 @@ use Ray\Di\Injector;
 use function dirname;
 
 /**
- * Resource coverage for the masterdata select (PUT on /master-data) and
- * edit (PUT on /master-data-edit) transitions.
+ * Resource coverage for the masterdata select (POST on /master-data) and
+ * edit (POST on /master-data-edit) transitions.
  */
 final class AdminMasterDataEditResourceTest extends TestCase
 {

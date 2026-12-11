@@ -215,7 +215,7 @@ final class AdminPaymentListHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — the visibility toggle is doToggleVisible (PUT /admin/toggle-visible),
+     * L2 — the visibility toggle is doToggleVisible (POST /admin/toggle-visible),
      * which is the transition alps.json gives PaymentList; doUpdatePayment
      * belongs to the Payment edit state.
      */
