@@ -398,7 +398,7 @@ final class AdminOrderExtrasResourceTest extends TestCase
     {
         $ro = $this->resource->post('page://self/admin/order/import-shipping', [
             'csv' => "受注番号,お問い合わせ番号\n"
-                . "past0000000000000000000000000001,XY-123\n"
+                . "order-001,XY-123\n"
                 . "no-such-order,ZZ-999\n",
         ]);
 

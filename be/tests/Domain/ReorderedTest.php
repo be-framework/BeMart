@@ -78,13 +78,13 @@ final class ReorderedTest extends TestCase
         //   sample-001 × 1 (price02=1200, stock=50, saleTypeId=1)
         //   sample-002 × 1 (price02=9800, stockUnlimited, saleTypeId=1)
         $final = ($this->becoming)(new ReorderInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
             sessionPrefix: self::SESSION_PREFIX,
         ));
 
         $this->assertInstanceOf(Reordered::class, $final);
         $this->assertSame('customer-001', $final->customerId);
-        $this->assertSame('past0000000000000000000000000001', $final->orderNo);
+        $this->assertSame('order-001', $final->orderNo);
         // Both items survive → addedCount sums the adjustedQuantities (1 + 1).
         $this->assertSame(2, $final->addedCount);
         $this->assertSame(0, $final->skippedCount);
@@ -187,7 +187,7 @@ final class ReorderedTest extends TestCase
 
         $this->expectException(UnauthorizedOrderAccessException::class);
         ($this->becoming)(new ReorderInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
             sessionPrefix: self::SESSION_PREFIX,
         ));
     }
@@ -198,7 +198,7 @@ final class ReorderedTest extends TestCase
 
         $this->expectException(UnauthenticatedException::class);
         ($this->becoming)(new ReorderInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
             sessionPrefix: self::SESSION_PREFIX,
         ));
     }

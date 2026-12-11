@@ -22,7 +22,7 @@
       ],
       "title": "配送先ID",
       "description": "更新対象の配送先ID。空文字なら新規作成。",
-      "example": "addr00000000000000000000000000a1",
+      "example": "address-001",
       "minLength": 0,
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9._:@/-]*$",

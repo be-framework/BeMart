@@ -12,7 +12,7 @@
       ],
       "title": "配送先ID",
       "description": "dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。",
-      "example": "addr00000000000000000000000000a1",
+      "example": "address-001",
       "minLength": 0,
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9._:@/-]*$"

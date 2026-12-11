@@ -24,9 +24,9 @@ use function http_build_query;
 final class Stories
 {
     // The IDs and payment methods of the Fake fixtures
-    private const string MEMBER_ADDRESS_ID = 'addr00000000000000000000000000a1';
+    private const string MEMBER_ADDRESS_ID = 'address-001';
     private const string MEMBER_PRE_ORDER_ID = 'aceface0000000000000000000000000000a11ce';
-    private const string BUYER_ORDER_NO = 'past0000000000000000000000000001';
+    private const string BUYER_ORDER_NO = 'order-001';
     private const string CREDIT_CARD_PAYMENT = '2';
     private const string VERIFY_FAILING_PAYMENT = '9';
 

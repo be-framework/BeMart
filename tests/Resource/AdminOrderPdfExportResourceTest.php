@@ -18,7 +18,7 @@ use function dirname;
 
 final class AdminOrderPdfExportResourceTest extends TestCase
 {
-    private const ORDER_NO = 'past0000000000000000000000000001';
+    private const ORDER_NO = 'order-001';
     private const TEST_ADMIN_ID = 'ad000000000000000000000000000001';
 
     private ResourceInterface $resource;

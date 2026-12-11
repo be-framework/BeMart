@@ -87,7 +87,7 @@ const FLOWS = [
     // cached, and the flow asserts that nothing about the page is stored. Its child is uncached too,
     // so the "child answers from cache" half does not apply - this flow only pins the negative.
     'shopping-complete' => [
-        'read' => 'page://self/shopping/complete?orderNo=past0000000000000000000000000001',
+        'read' => 'page://self/shopping/complete?orderNo=order-001',
         'write' => null,
         'embeds' => false,
         'mode' => 'per-request',

@@ -2,18 +2,18 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 ├── uri: page://self/mypage/history
 ├── method: GET
 ├── links[0]: self:doReorder
-├── resource_request get 'page://self/mypage/history?orderNo=past0000000000000000000000000001'
+├── resource_request get 'page://self/mypage/history?orderNo=order-001'
 │   ├── uri: page://self/mypage/history
 │   ├── method: GET
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── replayable: true
 │   ├── becoming GetMypageHistoryInput
-│   │   ├── orderNo: past0000000000000000000000000001
+│   │   ├── orderNo: order-001
 │   │   ├── being_final MypageHistoryFetched input=[orderNo] inject=[session, orderQuery]
 │   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderHistoryQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       ├── customerId: customer-001
 │   │   │       ├── message: 配送は平日希望です。
 │   │   │       ├── paymentMethod: 銀行振込
@@ -58,13 +58,13 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/mypage/reorder?orderNo=past0000000000000000000000000001'
+├── resource_request post 'page://self/mypage/reorder?orderNo=order-001'
 │   ├── uri: page://self/mypage/reorder
 │   ├── method: POST
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── replayable: true
 │   ├── becoming ReorderInput
-│   │   ├── orderNo: past0000000000000000000000000001
+│   │   ├── orderNo: order-001
 │   │   ├── sessionPrefix: session-prefix-1
 │   │   ├── being ReorderResolving input=[orderNo, sessionPrefix] inject=[session, orderQuery, orderItems +1 items]
 │   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
@@ -74,7 +74,7 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 │   │   │   └── close being_close
 │   │   │       ├── customerId: customer-001
 │   │   │       ├── sessionPrefix: session-prefix-1
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       ├── included[0].productCode: sample-001
 │   │   │       ├── included[0].productName: サンプル商品 A
 │   │   │       ├── included[0].requestedQuantity: 1
@@ -100,7 +100,7 @@ link_request get 'page://self/mypage/history#link=self:doReorder'
 │   │   │   ├── inject.productClassQuery: MyVendor\BeMart\Be\Reason\Query\ProductClassQueryInterface<Null>
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: customer-001
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       ├── addedCount: 2
 │   │   │       ├── skippedCount: 0
 │   │   │       └── cartKeys[0]: session-prefix-1_1

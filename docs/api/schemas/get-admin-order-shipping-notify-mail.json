@@ -14,7 +14,7 @@
       "maxLength": 64,
       "title": "出荷通知対象の注文番号",
       "description": "出荷通知メールを送信する対象注文の顧客向け注文番号。画面では確認表示とPOST hidden inputに使用する。",
-      "example": "past0000000000000000000000000001"
+      "example": "order-001"
     },
     "customerId": {
       "type": [

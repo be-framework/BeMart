@@ -56,12 +56,12 @@ final class ReorderResourceTest extends TestCase
     public function testOnPostHappyPathReturns201(): void
     {
         $ro = $this->resource->post('page://self/mypage/reorder', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
 
         $this->assertSame(Code::CREATED, $ro->code);
         $this->assertSame('customer-001', $ro->body['customerId']);
-        $this->assertSame('past0000000000000000000000000001', $ro->body['orderNo']);
+        $this->assertSame('order-001', $ro->body['orderNo']);
         $this->assertSame(2, $ro->body['addedCount']);
         $this->assertSame(0, $ro->body['skippedCount']);
         $this->assertSame([], $ro->body['skippedProductCodes']);
@@ -77,7 +77,7 @@ final class ReorderResourceTest extends TestCase
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedOrderAccessException::class);
 
         $this->resource->post('page://self/mypage/reorder', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
     }
 
@@ -97,7 +97,7 @@ final class ReorderResourceTest extends TestCase
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthenticatedException::class);
 
         $this->resource->post('page://self/mypage/reorder', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
     }
 
@@ -110,11 +110,11 @@ final class ReorderResourceTest extends TestCase
     {
         $first = $this->resourceWithCartPrefix('reorder-sess-a')
             ->post('page://self/mypage/reorder', [
-                'orderNo' => 'past0000000000000000000000000001',
+                'orderNo' => 'order-001',
             ]);
         $second = $this->resourceWithCartPrefix('reorder-sess-b')
             ->post('page://self/mypage/reorder', [
-                'orderNo' => 'past0000000000000000000000000001',
+                'orderNo' => 'order-001',
             ]);
 
         $this->assertSame(['reorder-sess-a_1'], $first->body['cartKeys']);

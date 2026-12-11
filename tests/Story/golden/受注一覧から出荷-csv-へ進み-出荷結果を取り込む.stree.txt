@@ -14,7 +14,7 @@ link_request get 'page://self/admin/order-list#link=self:goExportShipping,self:d
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orders[0].orderNo: past0000000000000000000000000001
+│   │   │       ├── orders[0].orderNo: order-001
 │   │   │       ├── orders[0].customerId: customer-001
 │   │   │       ├── orders[0].total: 12700
 │   │   │       ├── orders[0].paymentTotal: 12700
@@ -46,16 +46,16 @@ link_request get 'page://self/admin/order-list#link=self:goExportShipping,self:d
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A'
+├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Aorder-001%2CTRK0002%0D%0A'
 │   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: POST
 │   ├── params.csv: orderNo,trackingNumber
-past0000000000000000000000000001,TRK0002
+order-001,TRK0002
 
 │   ├── replayable: true
 │   ├── becoming AdminImportShippingCsvInput
 │   │   ├── csv: orderNo,trackingNumber
-past0000000000000000000000000001,TRK0002
+order-001,TRK0002
 
 │   │   ├── being_final AdminShippingCsvImported input=[csv] inject=[adminSession, orderQuery +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession

@@ -27,7 +27,7 @@ use Ray\Di\AbstractModule;
 final class AdminOrderMailHtmlRenderTest extends TestCase
 {
     private const TEST_ADMIN_ID = 'ad000000000000000000000000000001';
-    private const TEST_ORDER_NO = 'past0000000000000000000000000001';
+    private const TEST_ORDER_NO = 'order-001';
 
     private ResourceInterface $resource;
 

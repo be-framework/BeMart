@@ -2,20 +2,20 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber'
 ├── uri: page://self/admin/order
 ├── method: GET
 ├── links[0]: self:doUpdateTrackingNumber
-├── resource_request get 'page://self/admin/order?orderNo=past0000000000000000000000000001'
+├── resource_request get 'page://self/admin/order?orderNo=order-001'
 │   ├── uri: page://self/admin/order
 │   ├── method: GET
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── replayable: true
 │   ├── becoming GetAdminOrderInput
-│   │   ├── orderNo: past0000000000000000000000000001
+│   │   ├── orderNo: order-001
 │   │   ├── being_final AdminOrderFetched input=[orderNo] inject=[adminSession, orderQuery, orderItems +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       ├── preOrderId: past00000000000000000000000000000000past
 │   │   │       ├── customerId: customer-001
 │   │   │       ├── paymentMethodId: 2
@@ -45,21 +45,21 @@ link_request get 'page://self/admin/order#link=self:doUpdateTrackingNumber'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order/tracking-number?orderNo=past0000000000000000000000000001&trackingNumber=TRK0001'
+├── resource_request put 'page://self/admin/order/tracking-number?orderNo=order-001&trackingNumber=TRK0001'
 │   ├── uri: page://self/admin/order/tracking-number
 │   ├── method: PUT
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── params.trackingNumber: TRK0001
 │   ├── replayable: true
 │   ├── becoming UpdateTrackingNumberInput
-│   │   ├── orderNo: past0000000000000000000000000001
+│   │   ├── orderNo: order-001
 │   │   ├── trackingNumber: TRK0001
 │   │   ├── being_final TrackingNumberUpdated input=[orderNo, trackingNumber] inject=[adminSession, orderQuery +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       └── trackingNumber: TRK0001
 │   │   └── close becoming_close
 │   │       └── exit: success

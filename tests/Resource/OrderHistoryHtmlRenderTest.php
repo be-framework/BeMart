@@ -30,7 +30,7 @@ use function str_contains;
  * The OrderHistory resource requires AUTHN; CustomerSession is rebound to
  * the fixture customer 'customer-001' whose order appears in
  * be/var/fake/query/order_list_by_customer.jsonl
- * (orderNo: past0000000000000000000000000001, paymentTotal: 12700,
+ * (orderNo: order-001, paymentTotal: 12700,
  *  orderDate: 2026-04-01 10:00:00, orderStatus: 1).
  */
 final class OrderHistoryHtmlRenderTest extends TestCase
@@ -39,7 +39,7 @@ final class OrderHistoryHtmlRenderTest extends TestCase
     private const CUSTOMER_ID = 'customer-001';
 
     /** Fixture order from be/var/fake/query/order_list_by_customer.jsonl */
-    private const ORDER_NO = 'past0000000000000000000000000001';
+    private const ORDER_NO = 'order-001';
 
     private ResourceInterface $resource;
 

@@ -37,12 +37,12 @@ final class ShoppingCompleteResourceTest extends TestCase
     public function testOnGetWithKnownOrderNoCarriesOrderNumber(): void
     {
         $ro = $this->resource->get('page://self/shopping/complete', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
 
         $this->assertSame(Code::OK, $ro->code);
         $this->assertIsArray($ro->body);
-        $this->assertSame('past0000000000000000000000000001', $ro->body['orderNo']);
+        $this->assertSame('order-001', $ro->body['orderNo']);
         $this->assertSame('goShoppingComplete', $ro->body['transitionId']);
         // Pilot 5's CheckoutCompleted produces no plugin-appended message.
         $this->assertSame('', $ro->body['completeMessage']);

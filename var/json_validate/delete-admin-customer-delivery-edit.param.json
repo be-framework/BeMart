@@ -19,7 +19,7 @@
       "type": "string",
       "title": "配送先ID",
       "description": "削除対象の配送先ID。",
-      "example": "addr00000000000000000000000000a1",
+      "example": "address-001",
       "minLength": 1,
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9._:@/-]+$",

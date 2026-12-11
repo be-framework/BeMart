@@ -14,7 +14,7 @@ link_request get 'page://self/admin/order/export-order#link=self:goExportShippin
 │   │   │   ├── inject.csvColumnConfig: MyVendor\BeMart\Be\Reason\Query\CsvColumnConfigStorageInterface<Null>
 │   │   │   └── close being_final_close
 │   │   │       ├── csv: orderNo,customerId,orderStatus,orderDate,total,paymentTotal,subtotal,deliveryFeeTotal,charge,discount,tax
-past0000000000000000000000000001,customer-001,1,"2026-04-01 10:00:00",12700,12700,11000,600,0,0,1100
+order-001,customer-001,1,"2026-04-01 10:00:00",12700,12700,11000,600,0,0,1100
 
 │   │   │       └── rowCount: 1
 │   │   └── close becoming_close
@@ -51,7 +51,7 @@ past0000000000000000000000000001,customer-001,1,"2026-04-01 10:00:00",12700,1270
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orders[0].orderNo: past0000000000000000000000000001
+│   │   │       ├── orders[0].orderNo: order-001
 │   │   │       ├── orders[0].customerId: customer-001
 │   │   │       ├── orders[0].total: 12700
 │   │   │       ├── orders[0].paymentTotal: 12700

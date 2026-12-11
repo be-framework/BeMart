@@ -38,7 +38,7 @@ final class AdminCustomerDeliveryEditResourceTest extends TestCase
     private const SEEDED_CUSTOMER_ID = '0123456789abcdef0123456789abcdef';
 
     /** Seeded fixture address owned by SEEDED_CUSTOMER_ID (address_get.jsonl). */
-    private const SEEDED_ADDRESS_ID = 'addr00000000000000000000000000a1';
+    private const SEEDED_ADDRESS_ID = 'address-001';
 
     /** A different seeded fixture customer — not the owner of SEEDED_ADDRESS_ID. */
     private const OTHER_CUSTOMER_ID = 'fedcba9876543210fedcba9876543210';

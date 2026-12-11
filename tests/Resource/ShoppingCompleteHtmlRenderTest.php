@@ -76,10 +76,10 @@ final class ShoppingCompleteHtmlRenderTest extends TestCase
     {
         // Use the orderNo that exists in the fake data fixture.
         $html = $this->resource
-            ->get('page://self/shopping/complete', ['orderNo' => 'past0000000000000000000000000001'])
+            ->get('page://self/shopping/complete', ['orderNo' => 'order-001'])
             ->toString();
 
-        $this->assertStringContainsString('past0000000000000000000000000001', $html);
+        $this->assertStringContainsString('order-001', $html);
     }
 
     public function testOrderNoBlockAbsentWhenEmpty(): void

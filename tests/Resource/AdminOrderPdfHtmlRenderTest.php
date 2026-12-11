@@ -92,10 +92,10 @@ final class AdminOrderPdfHtmlRenderTest extends TestCase
     public function testOrderNoPassedThroughToHiddenInput(): void
     {
         $html = $this->resource
-            ->get('page://self/admin/order/order-pdf', ['orderNo' => 'past0000000000000000000000000001'])
+            ->get('page://self/admin/order/order-pdf', ['orderNo' => 'order-001'])
             ->toString();
 
-        $this->assertStringContainsString('past0000000000000000000000000001', $html);
+        $this->assertStringContainsString('order-001', $html);
     }
 
     // ─────────────────────────────────────────────────────────────────

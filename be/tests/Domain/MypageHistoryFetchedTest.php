@@ -62,11 +62,11 @@ final class MypageHistoryFetchedTest extends TestCase
     public function testHappyPathReturnsOrderHeaderAndItems(): void
     {
         $final = ($this->becoming)(new GetMypageHistoryInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
         ));
 
         $this->assertInstanceOf(MypageHistoryFetched::class, $final);
-        $this->assertSame('past0000000000000000000000000001', $final->orderNo);
+        $this->assertSame('order-001', $final->orderNo);
         $this->assertSame('customer-001', $final->customerId);
         $this->assertSame(12700, $final->total);
         $this->assertSame(12700, $final->paymentTotal);
@@ -93,7 +93,7 @@ final class MypageHistoryFetchedTest extends TestCase
     public function testHappyPathComposesEnrichedHistoryProjection(): void
     {
         $final = ($this->becoming)(new GetMypageHistoryInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
         ));
 
         $this->assertInstanceOf(MypageHistoryFetched::class, $final);
@@ -135,7 +135,7 @@ final class MypageHistoryFetchedTest extends TestCase
 
         $this->expectException(UnauthorizedOrderAccessException::class);
         ($this->becoming)(new GetMypageHistoryInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
         ));
     }
 
@@ -145,7 +145,7 @@ final class MypageHistoryFetchedTest extends TestCase
 
         $this->expectException(UnauthenticatedException::class);
         ($this->becoming)(new GetMypageHistoryInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
         ));
     }
 }

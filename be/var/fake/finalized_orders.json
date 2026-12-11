@@ -1,6 +1,6 @@
 [
   {
-    "orderNo": "past0000000000000000000000000001",
+    "orderNo": "order-001",
     "preOrderId": "past00000000000000000000000000000000past",
     "customerId": "customer-001",
     "paymentMethodId": 2,

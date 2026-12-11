@@ -1884,7 +1884,7 @@ customer / address ownership before writing.</div><div class="method-alps"><a hr
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 
 </tr>
@@ -1958,7 +1958,7 @@ route-param customer before deleting.</div><div class="method-alps"><a href="../
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]+$</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 
 </tr>
@@ -2463,12 +2463,12 @@ discipline as the customer-list and order-list variants.</div><div class="method
 row, or pasted into the URL).</div><div class="method-alps"><a href="../alps.json.html#goOrder" class="alps-link">goOrder</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/orderresponse" class="schema-link">GET /admin/order response</a></td>
 </tr>
@@ -2479,12 +2479,12 @@ selector is also admin-controlled. Same taint discipline as the
 Wave 5 / Wave 6 admin resources.</div><div class="method-alps"><a href="../alps.json.html#doUpdateOrder" class="alps-link">doUpdateOrder</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="4"><a href="#PUT/admin/orderresponse" class="schema-link">PUT /admin/order response</a></td>
 </tr>
@@ -2595,12 +2595,12 @@ full EC-CUBE master-data persistence yet.</div><div class="method-alps"><a href=
 from a dropdown of dtb_order_status values).</div><div class="method-alps"><a href="../alps.json.html#doUpdateOrderStatus" class="alps-link">doUpdateOrderStatus</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="2"><a href="#POST/admin/order-statusresponse" class="schema-link">POST /admin/order-status response</a></td>
 </tr>
@@ -3899,12 +3899,12 @@ STAYS WITH the Be Framework Becoming chain (onPost). The JSON
 contexts ignore `body[&#039;form&#039;]`.</div><div class="method-alps"><a href="../alps.json.html#goCustomerAddress" class="alps-link">goCustomerAddress</a></div></td>
   <td><a href="../alps.json.html#addressId" class="param alps-param" title="配送先住所ID">addressId</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/mypage/addressresponse" class="schema-link">GET /mypage/address response</a></td>
 </tr>
@@ -3913,12 +3913,12 @@ contexts ignore `body[&#039;form&#039;]`.</div><div class="method-alps"><a href=
   <td rowspan="11" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">ALPS `doUpdateCustomerAddress` に対応する PUT 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateCustomerAddress" class="alps-link">doUpdateCustomerAddress</a></div></td>
   <td><a href="../alps.json.html#addressId" class="param alps-param" title="配送先住所ID">addressId</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
   <td rowspan="11"><a href="#PUT/mypage/addressresponse" class="schema-link">PUT /mypage/address response</a></td>
 </tr>
@@ -4063,12 +4063,12 @@ contexts ignore `body[&#039;form&#039;]`.</div><div class="method-alps"><a href=
   <td rowspan="1" class="method-cell"><span class="ti idempotent"></span>DELETE<div class="method-title">ALPS `doUpdateCustomerAddress` に対応する DELETE 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateCustomerAddress" class="alps-link">doUpdateCustomerAddress</a></div></td>
   <td><a href="../alps.json.html#addressId" class="param alps-param" title="配送先住所ID">addressId</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
   <td rowspan="1"><a href="#DELETE/mypage/addressresponse" class="schema-link">DELETE /mypage/address response</a></td>
 </tr>
@@ -4439,12 +4439,12 @@ a real product — DELETE removes a stored row, not a product.</div><div class="
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goMypageHistory` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goMypageHistory" class="alps-link">goMypageHistory</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/mypage/historyresponse" class="schema-link">GET /mypage/history response</a></td>
 </tr>
@@ -4477,12 +4477,12 @@ a real product — DELETE removes a stored row, not a product.</div><div class="
   <td rowspan="1" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doReorder` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doReorder" class="alps-link">doReorder</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#POST/mypage/reorderresponse" class="schema-link">POST /mypage/reorder response</a></td>
 </tr>
@@ -4545,13 +4545,13 @@ the BEAR.Csrf CsrfToken attribute.</div><div class="method-alps"><a href="../alp
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goShoppingComplete` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goShoppingComplete" class="alps-link">goShoppingComplete</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/shopping/completeresponse" class="schema-link">GET /shopping/complete response</a></td>
 </tr>
@@ -6245,13 +6245,13 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goOrderEdit` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goOrderEdit" class="alps-link">goOrderEdit</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/editresponse" class="schema-link">GET /admin/order/edit response</a></td>
 </tr>
@@ -6280,13 +6280,13 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
 
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 
 </tr>
@@ -6351,13 +6351,13 @@ the GET path); a non-admin firewall is refused with 403.</div><div class="method
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goOrderMailConfirm` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goOrderMailConfirm" class="alps-link">goOrderMailConfirm</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/mail-confirmresponse" class="schema-link">GET /admin/order/mail-confirm response</a></td>
 </tr>
@@ -6366,13 +6366,13 @@ the GET path); a non-admin firewall is refused with 403.</div><div class="method
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goOrderPdf` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goOrderPdf" class="alps-link">goOrderPdf</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/order-pdfresponse" class="schema-link">GET /admin/order/order-pdf response</a></td>
 </tr>
@@ -6386,13 +6386,13 @@ transition is invoked on the GET path). The composition fields
 render blank so the page is faithful with empty JSON-backed fake storage.</div><div class="method-alps"><a href="../alps.json.html#doSendOrderMail" class="alps-link">doSendOrderMail</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/send-mailresponse" class="schema-link">GET /admin/order/send-mail response</a></td>
 </tr>
@@ -6401,12 +6401,12 @@ render blank so the page is faithful with empty JSON-backed fake storage.</div><
   <td rowspan="1" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doSendOrderMail` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doSendOrderMail" class="alps-link">doSendOrderMail</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#POST/admin/order/send-mailresponse" class="schema-link">POST /admin/order/send-mail response</a></td>
 </tr>
@@ -6422,13 +6422,13 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
 (Pattern B — no Be transition is invoked on the GET path).</div><div class="method-alps"><a href="../alps.json.html#doSelectShippingAddress" class="alps-link">doSelectShippingAddress</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/shipping-addressresponse" class="schema-link">GET /admin/order/shipping-address response</a></td>
 </tr>
@@ -6437,12 +6437,12 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
   <td rowspan="2" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">doSelectShippingAddress — pick an address-book row for the order.</div><div class="method-alps"><a href="../alps.json.html#doSelectShippingAddress" class="alps-link">doSelectShippingAddress</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="2"><a href="#POST/admin/order/shipping-addressresponse" class="schema-link">POST /admin/order/shipping-address response</a></td>
 </tr>
@@ -6451,12 +6451,12 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
 
   <td><a href="../alps.json.html#addressId" class="param alps-param" title="配送先住所ID">addressId</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID（入力） - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 
 </tr>
@@ -6465,12 +6465,12 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
   <td rowspan="8" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">doUpdateShippingAddress — overwrite the order&#039;s shipping fields.</div><div class="method-alps"><a href="../alps.json.html#doUpdateOrderShippingAddress" class="alps-link">doUpdateOrderShippingAddress</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="8"><a href="#PUT/admin/order/shipping-addressresponse" class="schema-link">PUT /admin/order/shipping-address response</a></td>
 </tr>
@@ -6573,13 +6573,13 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
   <td rowspan="1" class="method-cell"><span class="ti safe"></span>GET<div class="method-title">Displays the shipping-notification confirmation form.</div><div class="method-alps"><a href="../alps.json.html#doSendShippingNotifyMail" class="alps-link">doSendShippingNotifyMail</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
       <span class="badge constraint">default: </span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#GET/admin/order/shipping-notify-mailresponse" class="schema-link">GET /admin/order/shipping-notify-mail response</a></td>
 </tr>
@@ -6588,12 +6588,12 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
   <td rowspan="1" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doSendShippingNotifyMail` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doSendShippingNotifyMail" class="alps-link">doSendShippingNotifyMail</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="1"><a href="#POST/admin/order/shipping-notify-mailresponse" class="schema-link">POST /admin/order/shipping-notify-mail response</a></td>
 </tr>
@@ -6602,12 +6602,12 @@ empty JSON-backed fake storage. AUTHZ is a direct admin-session check
   <td rowspan="2" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">ALPS `doUpdateTrackingNumber` に対応する PUT 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateTrackingNumber" class="alps-link">doUpdateTrackingNumber</a></div></td>
   <td><a href="../alps.json.html#orderNo" class="param alps-param" title="注文番号">orderNo</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号（入力） - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
   <td rowspan="2"><a href="#PUT/admin/order/tracking-numberresponse" class="schema-link">PUT /admin/order/tracking-number response</a></td>
 </tr>
@@ -10591,7 +10591,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr>
@@ -10744,7 +10744,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr>
@@ -12453,11 +12453,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -12732,11 +12732,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -13054,11 +13054,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -15888,13 +15888,13 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">addressId</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -16065,13 +16065,13 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">addressId</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -16110,13 +16110,13 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">addressId</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -16357,13 +16357,13 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">addressId</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;addr00000000000000000000000000a1&#039;。</td>
+  <td class="param-desc">配送先住所ID - dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施 Fake観察文字長 32〜32; 観察値 &#039;address-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">pattern: ^[A-Za-z0-9._:@/-]*$</span>
       <span class="badge constraint">$comment: BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。</span>
-      <span class="badge example">example: addr00000000000000000000000000a1</span>
+      <span class="badge example">example: address-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -16987,11 +16987,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -17275,11 +17275,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -17646,11 +17646,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -17748,11 +17748,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="embed-row">
@@ -21942,11 +21942,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -22139,11 +22139,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22250,11 +22250,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -22505,11 +22505,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22554,11 +22554,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22603,11 +22603,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22705,11 +22705,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -22786,11 +22786,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22928,11 +22928,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -23021,7 +23021,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -23109,11 +23109,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr>
@@ -23180,11 +23180,11 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">orderNo</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;past0000000000000000000000000001&#039;。</td>
+  <td class="param-desc">注文番号 - 顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 &#039;order-001&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 64</span>
-      <span class="badge example">example: past0000000000000000000000000001</span>
+      <span class="badge example">example: order-001</span>
     </div></td>
 </tr>
 <tr class="link-row">

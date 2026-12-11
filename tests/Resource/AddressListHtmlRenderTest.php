@@ -117,7 +117,7 @@ final class AddressListHtmlRenderTest extends TestCase
 
         // Edit link targets /mypage/address with the seed addressId
         $this->assertStringContainsString(
-            'href="/mypage/address?addressId=addr00000000000000000000000000a1"',
+            'href="/mypage/address?addressId=address-001"',
             $html,
             'edit link href with addressId',
         );
@@ -134,7 +134,7 @@ final class AddressListHtmlRenderTest extends TestCase
             'HTTP method override: delete',
         );
         $this->assertStringContainsString(
-            'name="addressId" value="addr00000000000000000000000000a1"',
+            'name="addressId" value="address-001"',
             $html,
             'delete form carries addressId',
         );

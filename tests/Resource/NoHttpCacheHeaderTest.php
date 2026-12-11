@@ -40,7 +40,7 @@ final class NoHttpCacheHeaderTest extends TestCase
     {
         return [
             'admin customer' => ['page://self/admin/customer?email=alice%40example.com'],
-            'admin order' => ['page://self/admin/order?orderNo=past0000000000000000000000000001'],
+            'admin order' => ['page://self/admin/order?orderNo=order-001'],
             'cart' => ['page://self/cart'],
             'mypage' => ['page://self/mypage'],
             'login' => ['page://self/login'],

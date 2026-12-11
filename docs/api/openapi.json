@@ -2529,7 +2529,7 @@
                                         ],
                                         "title": "\u914d\u9001\u5148ID",
                                         "description": "\u66f4\u65b0\u5bfe\u8c61\u306e\u914d\u9001\u5148ID\u3002\u7a7a\u6587\u5b57\u306a\u3089\u65b0\u898f\u4f5c\u6210\u3002",
-                                        "example": "addr00000000000000000000000000a1",
+                                        "example": "address-001",
                                         "minLength": 0,
                                         "maxLength": 128,
                                         "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -2625,7 +2625,7 @@
                             "type": "string"
                         },
                         "description": "\u914d\u9001\u5148ID - \u524a\u9664\u5bfe\u8c61\u306e\u914d\u9001\u5148ID\u3002",
-                        "example": "addr00000000000000000000000000a1"
+                        "example": "address-001"
                     }
                 ],
                 "responses": {
@@ -3558,8 +3558,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -3595,8 +3595,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     },
                                     "discount": {
@@ -3824,8 +3824,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     },
                                     "orderStatus": {
@@ -5773,8 +5773,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09 - dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1"
+                        "description": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09 - dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001"
                     }
                 ],
                 "responses": {
@@ -5808,8 +5808,8 @@
                                             "null"
                                         ],
                                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09",
-                                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                        "example": "addr00000000000000000000000000a1",
+                                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                        "example": "address-001",
                                         "minLength": 0,
                                         "maxLength": 128,
                                         "$comment": "BeMart/Fake\u5883\u754c\u3067\u89b3\u5bdf\u3055\u308c\u308b\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217ID\u3002DB\u63a1\u756a\u5024\u3068\u3057\u3066\u306e\u6570\u5024\u6f14\u7b97\u306b\u306f\u4f7f\u308f\u306a\u3044\u3002 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
@@ -5966,8 +5966,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09 - dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1"
+                        "description": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09 - dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001"
                     }
                 ],
                 "responses": {
@@ -6467,8 +6467,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -6547,8 +6547,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     }
                                 },
@@ -6712,8 +6712,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -7347,8 +7347,8 @@
                                                         "null"
                                                     ],
                                                     "title": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09",
-                                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                                    "example": "addr00000000000000000000000000a1",
+                                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                                    "example": "address-001",
                                                     "minLength": 0,
                                                     "maxLength": 128,
                                                     "$comment": "BeMart/Fake\u5883\u754c\u3067\u89b3\u5bdf\u3055\u308c\u308b\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217ID\u3002DB\u63a1\u756a\u5024\u3068\u3057\u3066\u306e\u6570\u5024\u6f14\u7b97\u306b\u306f\u4f7f\u308f\u306a\u3044\u3002 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
@@ -9790,8 +9790,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -9850,8 +9850,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -9998,8 +9998,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -10031,8 +10031,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -10065,8 +10065,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -10102,8 +10102,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     }
                                 },
@@ -10145,8 +10145,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -10182,8 +10182,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     },
                                     "addressId": {
@@ -10192,8 +10192,8 @@
                                             "null"
                                         ],
                                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID\uff08\u5165\u529b\uff09",
-                                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                        "example": "addr00000000000000000000000000a1",
+                                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                        "example": "address-001",
                                         "minLength": 0,
                                         "maxLength": 128,
                                         "$comment": "BeMart/Fake\u5883\u754c\u3067\u89b3\u5bdf\u3055\u308c\u308b\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217ID\u3002DB\u63a1\u756a\u5024\u3068\u3057\u3066\u306e\u6570\u5024\u6f14\u7b97\u306b\u306f\u4f7f\u308f\u306a\u3044\u3002 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
@@ -10241,8 +10241,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     },
                                     "name01": {
@@ -10370,8 +10370,8 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09 - \u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 ],
                 "responses": {
@@ -10407,8 +10407,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     }
                                 },
@@ -10455,8 +10455,8 @@
                                         "minLength": 0,
                                         "maxLength": 64,
                                         "title": "\u6ce8\u6587\u756a\u53f7\uff08\u5165\u529b\uff09",
-                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                        "example": "past0000000000000000000000000001",
+                                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                        "example": "order-001",
                                         "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
                                     },
                                     "trackingNumber": {
@@ -15762,8 +15762,8 @@
                                     "minLength": 0,
                                     "maxLength": 64,
                                     "title": "\u6ce8\u6587\u756a\u53f7",
-                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                    "example": "past0000000000000000000000000001"
+                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                    "example": "order-001"
                                 },
                                 "orderStatus": {
                                     "title": "\u53d7\u6ce8\u30b9\u30c6\u30fc\u30bf\u30b9",
@@ -22247,8 +22247,8 @@
                                 "minLength": 0,
                                 "maxLength": 255,
                                 "title": "\u6ce8\u6587\u756a\u53f7",
-                                "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                "example": "past0000000000000000000000000001",
+                                "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                "example": "order-001",
                                 "$comment": "CSV\u8a2d\u5b9a\u306e\u5217\u30e9\u30d9\u30eb\u3002property\u540d\u306f\u696d\u52d9\u30d5\u30a3\u30fc\u30eb\u30c9\u3060\u304c\u5024\u306f\u51fa\u529b\u5217\u540d\u306e\u8868\u793a\u6587\u5b57\u5217\u3002"
                             }
                         },
@@ -23130,8 +23130,8 @@
                                     "minLength": 0,
                                     "maxLength": 64,
                                     "title": "\u6ce8\u6587\u756a\u53f7",
-                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                    "example": "past0000000000000000000000000001"
+                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                    "example": "order-001"
                                 },
                                 "orderStatus": {
                                     "title": "\u53d7\u6ce8\u30b9\u30c6\u30fc\u30bf\u30b9",
@@ -24193,7 +24193,7 @@
                         ],
                         "title": "\u914d\u9001\u5148ID",
                         "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002\u30b5\u30fc\u30d0\u63a1\u756a\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$"
@@ -24554,7 +24554,7 @@
                         ],
                         "title": "\u914d\u9001\u5148ID",
                         "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002\u30b5\u30fc\u30d0\u63a1\u756a\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$"
@@ -25736,8 +25736,8 @@
                                     "minLength": 0,
                                     "maxLength": 64,
                                     "title": "\u6ce8\u6587\u756a\u53f7",
-                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                    "example": "past0000000000000000000000000001"
+                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                    "example": "order-001"
                                 },
                                 "orderStatus": {
                                     "title": "\u53d7\u6ce8\u30b9\u30c6\u30fc\u30bf\u30b9",
@@ -30976,8 +30976,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "orderStatus": {
                         "title": "\u53d7\u6ce8\u30b9\u30c6\u30fc\u30bf\u30b9",
@@ -31457,8 +31457,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -31860,8 +31860,8 @@
                                     "minLength": 0,
                                     "maxLength": 64,
                                     "title": "\u6ce8\u6587\u756a\u53f7",
-                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                    "example": "past0000000000000000000000000001"
+                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                    "example": "order-001"
                                 },
                                 "customerId": {
                                     "type": [
@@ -32738,8 +32738,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "orderStatus": {
                         "title": "\u53d7\u6ce8\u30b9\u30c6\u30fc\u30bf\u30b9",
@@ -45263,8 +45263,8 @@
                             "null"
                         ],
                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -45622,8 +45622,8 @@
                             "null"
                         ],
                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -45872,8 +45872,8 @@
                             "null"
                         ],
                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -46254,8 +46254,8 @@
                                         "null"
                                     ],
                                     "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                    "example": "addr00000000000000000000000000a1",
+                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                    "example": "address-001",
                                     "minLength": 0,
                                     "maxLength": 128,
                                     "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -46633,8 +46633,8 @@
                             "null"
                         ],
                         "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                        "example": "addr00000000000000000000000000a1",
+                        "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                        "example": "address-001",
                         "minLength": 0,
                         "maxLength": 128,
                         "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -48745,8 +48745,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "deliveryFeeTotal": {
                         "title": "\u9001\u6599\u5408\u8a08",
@@ -49425,8 +49425,8 @@
                                     "minLength": 0,
                                     "maxLength": 64,
                                     "title": "\u6ce8\u6587\u756a\u53f7",
-                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                                    "example": "past0000000000000000000000000001"
+                                    "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                                    "example": "order-001"
                                 },
                                 "total": {
                                     "type": [
@@ -49764,8 +49764,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -51226,8 +51226,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -51551,8 +51551,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -53558,8 +53558,8 @@
                                         "null"
                                     ],
                                     "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                    "example": "addr00000000000000000000000000a1",
+                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                    "example": "address-001",
                                     "minLength": 0,
                                     "maxLength": 128,
                                     "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -54857,8 +54857,8 @@
                                         "null"
                                     ],
                                     "title": "\u914d\u9001\u5148\u4f4f\u6240ID",
-                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'addr00000000000000000000000000a1'\u3002",
-                                    "example": "addr00000000000000000000000000a1",
+                                    "description": "dtb_customer_address.id \u306e\u4e0d\u900f\u660e\u306a\u6587\u5b57\u5217\u30cf\u30f3\u30c9\u30eb\u3002BeMart \u306e AddressEntity \u5c64\u306f\u6570\u5024\u3067\u306f\u306a\u304f\u6587\u5b57\u5217\u3068\u3057\u3066\u4fdd\u6301\u3059\u308b\u3002Fake \u5b9f\u88c5\u306f 32\u6841hex \u3092\u751f\u6210\u3057\u3001SQL \u5b9f\u88c5\u306f dtb_customer_address.id (int unsigned AUTO_INCREMENT) \u3092\u6587\u5b57\u5217\u5316\u3057\u3066\u4f7f\u7528\uff08\u540c\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30a4\u30b9\u30fb\u7570 ID \u5f62\u72b6\uff09\u3002\u6240\u6709\u8005\u306f customerId\u3001AUTHZ \u691c\u67fb\u306f CustomerAddressUpdated / CustomerAddressDeleted \u3067 getById \u2192 customerId \u4e00\u81f4\u78ba\u8a8d\u306e\u9806\u3067\u5b9f\u65bd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'address-001'\u3002",
+                                    "example": "address-001",
                                     "minLength": 0,
                                     "maxLength": 128,
                                     "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -68572,8 +68572,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -69044,8 +69044,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -69530,8 +69530,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "orderNos": {
                         "type": "array",
@@ -70549,8 +70549,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -70790,8 +70790,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -71031,8 +71031,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -71292,8 +71292,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "mailSubject": {
                         "type": [
@@ -71561,8 +71561,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,
@@ -72086,8 +72086,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "name02": {
                         "type": [
@@ -72332,7 +72332,7 @@
                         "maxLength": 64,
                         "title": "\u51fa\u8377\u901a\u77e5\u5bfe\u8c61\u306e\u6ce8\u6587\u756a\u53f7",
                         "description": "\u51fa\u8377\u901a\u77e5\u30e1\u30fc\u30eb\u3092\u9001\u4fe1\u3059\u308b\u5bfe\u8c61\u6ce8\u6587\u306e\u9867\u5ba2\u5411\u3051\u6ce8\u6587\u756a\u53f7\u3002\u753b\u9762\u3067\u306f\u78ba\u8a8d\u8868\u793a\u3068POST hidden input\u306b\u4f7f\u7528\u3059\u308b\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -72637,8 +72637,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     },
                     "customerId": {
                         "type": [
@@ -72913,8 +72913,8 @@
                         "minLength": 0,
                         "maxLength": 64,
                         "title": "\u6ce8\u6587\u756a\u53f7",
-                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'past0000000000000000000000000001'\u3002",
-                        "example": "past0000000000000000000000000001"
+                        "description": "\u9867\u5ba2\u5411\u3051\u306e\u6ce8\u6587\u756a\u53f7\u3002\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306f\u30ab\u30b9\u30bf\u30de\u30a4\u30ba\u53ef\u80fd Fake\u89b3\u5bdf\u6587\u5b57\u9577 32\u301c32; \u89b3\u5bdf\u5024 'order-001'\u3002",
+                        "example": "order-001"
                     }
                 },
                 "additionalProperties": false,

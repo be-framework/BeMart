@@ -79,7 +79,7 @@ final class OrderHistoryFetchedTest extends TestCase
             $orderNos[] = $row['orderNo'];
         }
 
-        $this->assertContains('past0000000000000000000000000001', $orderNos);
+        $this->assertContains('order-001', $orderNos);
 
         // Projection is shallow — no preOrderId / addPoint / usePoint leak.
         foreach ($final->orders as $row) {
@@ -151,7 +151,7 @@ final class OrderHistoryFetchedTest extends TestCase
         $this->assertSame(1, $page3->orderCount);
         $this->assertSame(2, $page3->offset);
         $this->assertSame(
-            'past0000000000000000000000000001',
+            'order-001',
             $page3->orders[0]['orderNo'],
         );
     }

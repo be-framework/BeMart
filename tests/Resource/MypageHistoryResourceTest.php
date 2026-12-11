@@ -56,11 +56,11 @@ final class MypageHistoryResourceTest extends TestCase
     public function testOnGetHappyPathReturns200(): void
     {
         $ro = $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
 
         $this->assertSame(Code::OK, $ro->code);
-        $this->assertSame('past0000000000000000000000000001', $ro->body['orderNo']);
+        $this->assertSame('order-001', $ro->body['orderNo']);
         $this->assertSame(12700, $ro->body['total']);
         $this->assertSame(127, $ro->body['addPoint']);
     }
@@ -68,7 +68,7 @@ final class MypageHistoryResourceTest extends TestCase
     public function testOnGetHappyPathSurfacesEnrichedProjection(): void
     {
         $ro = $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
 
         $this->assertSame(Code::OK, $ro->code);
@@ -111,7 +111,7 @@ final class MypageHistoryResourceTest extends TestCase
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedOrderAccessException::class);
 
         $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
     }
 
@@ -122,7 +122,7 @@ final class MypageHistoryResourceTest extends TestCase
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthenticatedException::class);
 
         $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
     }
 }

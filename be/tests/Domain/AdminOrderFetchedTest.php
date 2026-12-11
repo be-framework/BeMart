@@ -128,11 +128,11 @@ final class AdminOrderFetchedTest extends TestCase
         // an orphaned-customer order is still a real order, just
         // without a customer summary attached.
         $final = ($this->becoming)(new GetAdminOrderInput(
-            orderNo: 'past0000000000000000000000000001',
+            orderNo: 'order-001',
         ));
 
         $this->assertInstanceOf(AdminOrderFetched::class, $final);
-        $this->assertSame('past0000000000000000000000000001', $final->orderNo);
+        $this->assertSame('order-001', $final->orderNo);
         $this->assertSame('customer-001', $final->customerId);
         $this->assertNull($final->customer);
         // The order still has its items.

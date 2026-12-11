@@ -43,8 +43,8 @@
       "minLength": 0,
       "maxLength": 64,
       "title": "注文番号",
-      "description": "顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 'past0000000000000000000000000001'。",
-      "example": "past0000000000000000000000000001"
+      "description": "顧客向けの注文番号。フォーマットはカスタマイズ可能 Fake観察文字長 32〜32; 観察値 'order-001'。",
+      "example": "order-001"
     }
   },
   "additionalProperties": false,

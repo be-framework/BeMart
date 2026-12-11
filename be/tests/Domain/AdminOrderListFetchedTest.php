@@ -73,7 +73,7 @@ final class AdminOrderListFetchedTest extends TestCase
         $this->assertGreaterThanOrEqual(1, $final->count);
 
         $orderNos = array_column($final->orders, 'orderNo');
-        $this->assertContains('past0000000000000000000000000001', $orderNos);
+        $this->assertContains('order-001', $orderNos);
 
         // Shallow projection — sensitive internals do not leak.
         foreach ($final->orders as $row) {

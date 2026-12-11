@@ -38,7 +38,7 @@ link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:doCrea
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── count: 1
-│   │   │       ├── addresses[0].addressId: addr00000000000000000000000000a1
+│   │   │       ├── addresses[0].addressId: address-001
 │   │   │       ├── addresses[0].name01: 山田
 │   │   │       ├── addresses[0].name02: アリス
 │   │   │       ├── addresses[0].kana01: ヤマダ
@@ -103,7 +103,7 @@ link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:doCrea
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── count: 1
-│   │   │       ├── addresses[0].addressId: addr00000000000000000000000000a1
+│   │   │       ├── addresses[0].addressId: address-001
 │   │   │       ├── addresses[0].name01: 山田
 │   │   │       ├── addresses[0].name02: アリス
 │   │   │       ├── addresses[0].kana01: ヤマダ

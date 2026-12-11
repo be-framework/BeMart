@@ -46,7 +46,7 @@ link_request get 'page://self/admin/order/order-pdf#link=self:goOrderList'
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orders[0].orderNo: past0000000000000000000000000001
+│   │   │       ├── orders[0].orderNo: order-001
 │   │   │       ├── orders[0].customerId: customer-001
 │   │   │       ├── orders[0].total: 12700
 │   │   │       ├── orders[0].paymentTotal: 12700

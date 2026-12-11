@@ -47,7 +47,7 @@ final class MypageHistoryHtmlRenderTest extends TestCase
     private function fetchHtml(): string
     {
         return $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ])->toString();
     }
 
@@ -58,7 +58,7 @@ final class MypageHistoryHtmlRenderTest extends TestCase
     public function testRendersValidHtmlDocument(): void
     {
         $ro = $this->resource->get('page://self/mypage/history', [
-            'orderNo' => 'past0000000000000000000000000001',
+            'orderNo' => 'order-001',
         ]);
 
         $this->assertSame(Code::OK, $ro->code);
@@ -86,7 +86,7 @@ final class MypageHistoryHtmlRenderTest extends TestCase
     public function testOutputsOrderNumber(): void
     {
         $html = $this->fetchHtml();
-        $this->assertStringContainsString('past0000000000000000000000000001', $html);
+        $this->assertStringContainsString('order-001', $html);
     }
 
     public function testOutputsOrderDate(): void
@@ -186,7 +186,7 @@ final class MypageHistoryHtmlRenderTest extends TestCase
     {
         $html = $this->fetchHtml();
         $this->assertStringContainsString('name="orderNo"', $html);
-        $this->assertStringContainsString('past0000000000000000000000000001', $html);
+        $this->assertStringContainsString('order-001', $html);
     }
 
     /**

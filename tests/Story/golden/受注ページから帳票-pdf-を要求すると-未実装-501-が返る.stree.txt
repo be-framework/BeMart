@@ -2,20 +2,20 @@ link_request get 'page://self/admin/order#link=self:goExportOrderPdf' : Failed
 ├── uri: page://self/admin/order
 ├── method: GET
 ├── links[0]: self:goExportOrderPdf
-├── resource_request get 'page://self/admin/order?orderNo=past0000000000000000000000000001'
+├── resource_request get 'page://self/admin/order?orderNo=order-001'
 │   ├── uri: page://self/admin/order
 │   ├── method: GET
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── replayable: true
 │   ├── becoming GetAdminOrderInput
-│   │   ├── orderNo: past0000000000000000000000000001
+│   │   ├── orderNo: order-001
 │   │   ├── being_final AdminOrderFetched input=[orderNo] inject=[adminSession, orderQuery, orderItems +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── orderNo: past0000000000000000000000000001
+│   │   │       ├── orderNo: order-001
 │   │   │       ├── preOrderId: past00000000000000000000000000000000past
 │   │   │       ├── customerId: customer-001
 │   │   │       ├── paymentMethodId: 2
@@ -45,13 +45,13 @@ link_request get 'page://self/admin/order#link=self:goExportOrderPdf' : Failed
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request get 'page://self/admin/order/export-order-pdf?orderNo=past0000000000000000000000000001' : Failed
+├── resource_request get 'page://self/admin/order/export-order-pdf?orderNo=order-001' : Failed
 │   ├── uri: page://self/admin/order/export-order-pdf
 │   ├── method: GET
-│   ├── params.orderNo: past0000000000000000000000000001
+│   ├── params.orderNo: order-001
 │   ├── replayable: true
 │   ├── becoming AdminExportOrderPdfInput : Failed
-│   │   ├── orderNos[0]: past0000000000000000000000000001
+│   │   ├── orderNos[0]: order-001
 │   │   ├── being_final AdminOrderPdfExported input=[orderNos] inject=[adminSession, orderQuery, orderItems +2 items] : Failed
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>

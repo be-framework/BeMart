@@ -92,7 +92,7 @@ customer / address ownership before writing.
 | addr01 | string | 市区町村 - 市区町村名。 |  | Required | {"minLength":0,"maxLength":255,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | 渋谷区 |
 | addr02 | string | 番地・建物名 - 番地・建物名。 |  | Required | {"minLength":0,"maxLength":255,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | 神宮前1-1-1 |
 | phoneNumber | string | 電話番号 - 配送先の電話番号。 |  | Required | {"minLength":0,"maxLength":13,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | 0312345678 |
-| addressId | string | 配送先ID - 更新対象の配送先ID。空文字なら新規作成。 |  | Optional | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | addr00000000000000000000000000a1 |
+| addressId | string | 配送先ID - 更新対象の配送先ID。空文字なら新規作成。 |  | Optional | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | address-001 |
 | kana01 | string | セイ - 姓のカナ。null 許容。 |  | Optional | {"minLength":0,"maxLength":255,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | ヤマダ |
 | kana02 | string | メイ - 名のカナ。null 許容。 |  | Optional | {"minLength":0,"maxLength":255,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | タロウ |
 | companyName | string | 会社名 - 会社名。null 許容。 |  | Optional | {"minLength":0,"maxLength":255,"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | Acme Corp. |
@@ -104,7 +104,7 @@ customer / address ownership before writing.
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|
-| addressId | string|null | 配送先ID - dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | addr00000000000000000000000000a1 |
+| addressId | string|null | 配送先ID - dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | address-001 |
 | customerId | string|null | 会員ID - dtb_customer.id の不透明な文字列ハンドル。管理画面では route param 由来。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | 0123456789abcdef0123456789abcdef |
 | name01 | string|null | 姓 - 配送先の姓。 | Required | {"minLength":0,"maxLength":255} | 山田 |
 | name02 | string|null | 名 - 配送先の名。 | Required | {"minLength":0,"maxLength":255} | 太郎 |
@@ -137,7 +137,7 @@ route-param customer before deleting.
 | Name | Type | Description | Default | Required | Constraints | Example |
 |------|------|-------------|---------|----------|-------------|---------|
 | customerId | string | 会員ID - 対象会員の不透明ID（route param）。 |  | Required | {"minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]+$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | 0123456789abcdef0123456789abcdef |
-| addressId | string | 配送先ID - 削除対象の配送先ID。 |  | Required | {"minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]+$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | addr00000000000000000000000000a1 |
+| addressId | string | 配送先ID - 削除対象の配送先ID。 |  | Required | {"minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]+$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | address-001 |
 
 
 ### Response
@@ -146,7 +146,7 @@ route-param customer before deleting.
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|
-| addressId | string|null | 配送先ID - dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | addr00000000000000000000000000a1 |
+| addressId | string|null | 配送先ID - dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | address-001 |
 | customerId | string|null | 会員ID - dtb_customer.id の不透明な文字列ハンドル。管理画面では route param 由来。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | 0123456789abcdef0123456789abcdef |
 
 #### Links

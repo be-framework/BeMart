@@ -36,12 +36,12 @@ final class OrderItemQueryTest extends TestCase
 
     public function testSeededPastOrderExposesItems(): void
     {
-        $items = $this->orderQuery->listByOrderNo('past0000000000000000000000000001');
+        $items = $this->orderQuery->listByOrderNo('order-001');
 
         $this->assertNotEmpty($items, 'Seed fixture must install at least one item for the past order.');
         foreach ($items as $item) {
             $this->assertInstanceOf(OrderItemEntity::class, $item);
-            $this->assertSame('past0000000000000000000000000001', $item->orderNo);
+            $this->assertSame('order-001', $item->orderNo);
         }
 
         $codes = array_map(static fn (OrderItemEntity $i): string => $i->productCode, $items);

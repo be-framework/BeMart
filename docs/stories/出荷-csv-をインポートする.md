@@ -24,7 +24,7 @@ title: "出荷 CSV をインポートする"
 **Story URI**
 
 ```text
-page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A
+page://self/admin/order/export-shipping#link=self:doImportShippingCsv?csv=orderNo%2CtrackingNumber%0D%0Aorder-001%2CTRK0002%0D%0A
 ```
 
 <details open markdown="1"><summary>Semantic Log (51 lines)</summary>
@@ -52,16 +52,16 @@ link_request get 'page://self/admin/order/export-shipping#link=self:doImportShip
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Apast0000000000000000000000000001%2CTRK0002%0D%0A'
+├── resource_request post 'page://self/admin/order/import-shipping?csv=orderNo%2CtrackingNumber%0D%0Aorder-001%2CTRK0002%0D%0A'
 │   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: POST
 │   ├── params.csv: orderNo,trackingNumber
-past0000000000000000000000000001,TRK0002
+order-001,TRK0002
 
 │   ├── replayable: true
 │   ├── becoming AdminImportShippingCsvInput
 │   │   ├── csv: orderNo,trackingNumber
-past0000000000000000000000000001,TRK0002
+order-001,TRK0002
 
 │   │   ├── being_final AdminShippingCsvImported input=[csv] inject=[adminSession, orderQuery +1 items]
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
