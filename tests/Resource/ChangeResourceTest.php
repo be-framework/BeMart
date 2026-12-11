@@ -75,14 +75,15 @@ final class ChangeResourceTest extends TestCase
         $this->resource->get('page://self/mypage/change');
     }
 
-    public function testOnPostPatchesAndReturns200(): void
+    public function testOnPostPatchesAndRedirectsToComplete(): void
     {
         $ro = $this->resource->post('page://self/mypage/change', [
             'email' => 'alice@example.com',
             'phoneNumber' => '0309998888',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/mypage/change-complete', $ro->headers['Location']);
         $this->assertSame(self::ALICE_ID, $ro->body['customerId']);
         $this->assertSame('alice@example.com', $ro->body['email']);
     }

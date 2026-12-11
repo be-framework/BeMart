@@ -10,6 +10,7 @@ use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
+use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\EmailAlreadyRegisteredException;
@@ -43,6 +44,7 @@ class Change extends ResourceObject
     public function __construct(
         private readonly BecomingInterface $becoming,
         private readonly FormFactory $formFactory,
+        private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
 
@@ -167,6 +169,7 @@ class Change extends ResourceObject
             'name01' => $final->name01,
             'name02' => $final->name02,
         ];
+        ($this->mutationResponse)($this, Code::OK, '/mypage/change-complete');
 
         return $this;
     }

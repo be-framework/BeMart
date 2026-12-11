@@ -1,11 +1,11 @@
 {#
   BeMart — account nav partial.
 
-  Included by every Mypage page. Does not extend a layout.
+  Does not extend a layout.
   Variables supplied by the including template:
     mypageno  string  active section key: index | favorite | change | delivery | withdraw
-    name01    string  given name from resource body (Mypage.onGet → MypageFetched.name01)
-    name02    string  family name from resource body (Mypage.onGet → MypageFetched.name02)
+    name01    string  (optional) given name from resource body (Mypage.onGet → MypageFetched.name01)
+    name02    string  (optional) family name from resource body (Mypage.onGet → MypageFetched.name02)
 
   Navigation items derive from Mypage.php #[Link] declarations:
     goMypage              /mypage
@@ -40,9 +40,11 @@
   </ul>
 </nav>
 
+{% if name01|default('') != '' or name02|default('') != '' %}
 <div class="idea-account-welcome">
   <span class="idea-eyebrow">アカウント</span>
   <p class="idea-account-welcome__name">
     {{ name01|default('') }}{{ name02|default('') }}
   </p>
 </div>
+{% endif %}

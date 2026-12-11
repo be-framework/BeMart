@@ -45,6 +45,8 @@ final class HtmlStoryTest extends AbstractStoryTest
         $headers = ['Sec-Fetch-Site' => 'same-origin'];
         if ($this->customerId !== null) {
             $headers['X-BeMart-Test-Customer-Id'] = $this->customerId;
+        } else {
+            $headers['X-BeMart-Test-Guest'] = '1';
         }
 
         return HttpResource::create($http . '/index.php', $this->storyLog($http . '/log/html'), $headers);

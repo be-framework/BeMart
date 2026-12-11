@@ -26,8 +26,13 @@ $_SESSION['cart_session_prefix'] ??= 'session-prefix-1';
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-// HtmlStoryTest names the customer of a signed-in role in this header
+// HtmlStoryTest names the customer of a signed-in role or marks a guest; with neither header, FakeModule signs in customer-001
 $customerId = $_SERVER['HTTP_X_BEMART_TEST_CUSTOMER_ID'] ?? null;
-$override = is_string($customerId) && $customerId !== '' ? new HttpStoryModule($customerId) : null;
+$isGuest = isset($_SERVER['HTTP_X_BEMART_TEST_GUEST']);
+$override = match (true) {
+    $isGuest => new HttpStoryModule(null),
+    is_string($customerId) && $customerId !== '' => new HttpStoryModule($customerId),
+    default => null,
+};
 
 exit((new Bootstrap())('html-test-hal-app', $GLOBALS, $_SERVER, $override));

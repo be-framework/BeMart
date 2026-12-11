@@ -6,7 +6,7 @@ title: "Story Docs"
 
 [![ALPS Diagram](../alps.svg)](../alps.svg)
 
-Story (173) · Flow (28)
+Story (172) · Flow (28)
 
 | Story | Flow |
 | --- | --- |
@@ -14,7 +14,7 @@ Story (173) · Flow (28)
 | [問い合わせに受付番号が返る](問い合わせに受付番号が返る.md) | /<br>/contact (1)<br>/contact/complete `200` |
 | [断られた問い合わせで遷移が止まる](断られた問い合わせで遷移が止まる.md) | /<br>/contact `400` |
 | **flow-customer-guest-purchase** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-guest-purchase&tagOnly=1&label=title "ALPS Diagram") | |
-| [客がカートに商品を入れ、非会員として注文手続きへ進む](客がカートに商品を入れ-非会員として注文手続きへ進む.md) | /cart<br>/cart/item (4)<br>/shopping/non\-member `200` |
+| [客がカートに商品を入れ、非会員として注文手続きへ進む](客がカートに商品を入れ-非会員として注文手続きへ進む.md) | /product<br>/cart/item (4)<br>/shopping/non\-member `200` |
 | [客が一覧で商品を見つけてカートに入れる](客が一覧で商品を見つけてカートに入れる.md) | /<br>/products (3)<br>/cart `200` |
 | **flow-customer-find-product** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-find-product&tagOnly=1&label=title "ALPS Diagram") | |
 | [客が一覧で商品を見つけてカートに入れる](客が一覧で商品を見つけてカートに入れる.md) | /<br>/products (3)<br>/cart `200` |
@@ -22,7 +22,7 @@ Story (173) · Flow (28)
 | [マイページから商品一覧へ進む](マイページから商品一覧へ進む.md) | /mypage<br>/products `200` |
 | [過去の注文からその商品へ進む](過去の注文からその商品へ進む.md) | /mypage/history<br>/product `200` |
 | **flow-customer-register** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-register&tagOnly=1&label=title "ALPS Diagram") | |
-| [会員登録確認からトップに戻り、ログインへ進む](会員登録確認からトップに戻り-ログインへ進む.md) | /entry<br>/entry/confirm (2)<br>/login `200` |
+| [会員登録確認からトップに戻り、ログインへ進む](会員登録確認からトップに戻り-ログインへ進む.md) | /entry/confirm<br>/ (1)<br>/login `200` |
 | [ログイン画面から会員登録フォームへ進む](ログイン画面から会員登録フォームへ進む.md) | /login<br>/entry `200` |
 | [注文手続きのログインから会員登録フォームへ進む](注文手続きのログインから会員登録フォームへ進む.md) | /shopping/login<br>/entry `200` |
 | **flow-customer-reset-password** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reset-password&tagOnly=1&label=title "ALPS Diagram") | |
@@ -39,9 +39,8 @@ Story (173) · Flow (28)
 | [決済の確認に失敗すると、エラー画面からカートに戻り、商品が残っている](決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.md) | /mypage<br>/cart (4)<br>/cart `200` |
 | [購入完了からマイページへ進む](購入完了からマイページへ進む.md) | /mypage<br>/cart (5)<br>/mypage `200` |
 | [注文手続きでお届け先を選ぶ](注文手続きでお届け先を選ぶ.md) | /cart<br>/shopping (2)<br>/shopping `200` |
-| [注文手続きでお届け先を編集する](注文手続きでお届け先を編集する.md) | /cart<br>/shopping (2)<br>/shopping `200` |
+| [注文手続きでお届け先を編集する](注文手続きでお届け先を編集する.md) | /cart<br>/shopping (3)<br>/shopping `200` |
 | [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](お届け先の選択から複数お届け先へ進み-注文手続きに戻る.md) | /cart<br>/shopping (3)<br>/shopping `200` |
-| [ログインした会員の注文手続きがエラー画面で終わり、カートに戻る](ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.md) | /shopping<br>/shopping/error (1)<br>/cart `200` |
 | **flow-admin-publish-product** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ALPS Diagram") | |
 | [更新した商品が表示される](更新した商品が表示される.md) | /admin/product<br>/admin/product\-update (1)<br>/admin/product `200` |
 | [ステータスの一括変更ですべての商品コードを送る](ステータスの一括変更ですべての商品コードを送る.md) | /admin/product\-list<br>/admin/product\-bulk\-status (1)<br>/admin/product\-list `200` |
@@ -124,17 +123,17 @@ Story (173) · Flow (28)
 | **flow-customer-change-profile** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "ALPS Diagram") | |
 | [会員情報を変更して完了画面に着き、マイページに戻る](会員情報を変更して完了画面に着き-マイページに戻る.md) | /mypage<br>/mypage/change (2)<br>/mypage `200` |
 | **flow-customer-favorite** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "ALPS Diagram") | |
-| [お気に入り一覧でお気に入りを追加して削除する](お気に入り一覧でお気に入りを追加して削除する.md) | /mypage<br>/mypage/favorite\-list (4)<br>/mypage/favorite\-list `200` |
+| [お気に入り一覧でお気に入りを削除する](お気に入り一覧でお気に入りを削除する.md) | /mypage<br>/mypage/favorite\-list (2)<br>/mypage/favorite\-list `200` |
 | [商品ページでお気に入りに追加する](商品ページでお気に入りに追加する.md) | /product<br>/mypage/favorite (1)<br>/mypage/favorite\-list `200` |
 | [お届け先一覧からマイページを経てお気に入りへ進む](お届け先一覧からマイページを経てお気に入りへ進む.md) | /mypage/address\-list<br>/mypage (1)<br>/mypage/favorite\-list `200` |
 | **flow-customer-withdraw** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "ALPS Diagram") | |
 | [退会を確認して完了する](退会を確認して完了する.md) | /mypage<br>/mypage/withdraw (3)<br>/mypage/withdraw\-complete `200` |
 | [お気に入り一覧から退会へ進む](お気に入り一覧から退会へ進む.md) | /mypage/favorite\-list<br>/mypage/withdraw `200` |
 | **flow-customer-manage-address** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-manage-address&tagOnly=1&label=title "ALPS Diagram") | |
-| [会員情報変更からお届け先一覧へ進み、お届け先を追加する](会員情報変更からお届け先一覧へ進み-お届け先を追加する.md) | /mypage/change\-complete<br>/mypage/address\-list `200` |
+| [会員情報変更からお届け先一覧へ進み、お届け先を追加する](会員情報変更からお届け先一覧へ進み-お届け先を追加する.md) | /mypage/change\-complete<br>/mypage/address\-list (2)<br>/mypage/address\-list `200` |
 | [お届け先一覧でお届け先を更新して削除する](お届け先一覧でお届け先を更新して削除する.md) | /mypage/address\-list<br>/mypage/address (3)<br>/mypage/address\-list `200` |
 | [お届け先画面からお届け先一覧に戻る](お届け先画面からお届け先一覧に戻る.md) | /mypage/address<br>/mypage/address\-list `200` |
-| [会員トップからお届け先一覧へ進み、お届け先を追加する](会員トップからお届け先一覧へ進み-お届け先を追加する.md) | /mypage<br>/mypage/address\-list `200` |
+| [会員トップからお届け先一覧へ進み、お届け先を追加する](会員トップからお届け先一覧へ進み-お届け先を追加する.md) | /mypage<br>/mypage/address\-list (2)<br>/mypage/address\-list `200` |
 | **flow-customer-reorder** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-reorder&tagOnly=1&label=title "ALPS Diagram") | |
 | [注文履歴から過去の注文を開く](注文履歴から過去の注文を開く.md) | /mypage/order\-history<br>/mypage/history `200` |
 | [過去の注文を買い直す](過去の注文を買い直す.md) | /mypage/history<br>/mypage/reorder (1)<br>/cart `200` |
@@ -212,6 +211,6 @@ Story (173) · Flow (28)
 | [プラグインを無効にする](プラグインを無効にする.md) | /admin/plugin\-list<br>/admin/plugin\-disable `200` |
 | [プラグインをアンインストールする](プラグインをアンインストールする.md) | /admin/plugin\-list<br>/admin/plugin\-uninstall `200` |
 | [受注ページから帳票 PDF を要求すると、未実装（501）が返る](受注ページから帳票-pdf-を要求すると-未実装-501-が返る.md) | /admin/order<br>/admin/order/export\-order\-pdf `501` |
-| [マイページから注文履歴へ進む](マイページから注文履歴へ進む.md) | /mypage<br>/mypage/order\-history `200` |
 | [会員情報変更画面からマイページに戻る](会員情報変更画面からマイページに戻る.md) | /mypage/change<br>/mypage `200` |
 | [退会確認からマイページに戻る](退会確認からマイページに戻る.md) | /mypage/withdraw\-confirm<br>/mypage `200` |
+| [マイページから注文履歴へ進む](マイページから注文履歴へ進む.md) | /mypage<br>/mypage/order\-history `200` |

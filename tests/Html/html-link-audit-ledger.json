@@ -364,29 +364,14 @@
     "note": "fixture のお気に入りが空で削除 form が描画されない",
     "reason": "target-missing"
   },
-  "GET page://self/mypage/favorite-list goMypageWithdraw": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 退会手続き への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/mypage/history goProduct": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 商品詳細 への導線を描画しない",
-    "reason": "target-missing"
-  },
   "GET page://self/mypage/withdraw doWithdrawCustomer": {
     "classification": "resourceOnly",
     "note": "退会は最終確認画面（goMypageWithdrawConfirm）で実行する。この画面に退会の form は無い",
     "reason": "method-mismatch"
   },
-  "GET page://self/product doAddFavorite": {
-    "classification": "resourceOnly",
-    "note": "未ログインの fixture ではお気に入り form を描画しない",
-    "reason": "target-missing"
-  },
   "GET page://self/product doRemoveFavorite": {
     "classification": "resourceOnly",
-    "note": "未ログインの fixture ではお気に入り form を描画しない",
+    "note": "商品ページの body はお気に入りの状態を持たないので、削除 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/shopping goShopping": {
@@ -402,11 +387,6 @@
   "GET page://self/shopping goShoppingNonMember": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に ゲスト購入 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/shopping goShoppingShipping": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 配送先の選択 への導線を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/shopping goShoppingShippingEdit": {
