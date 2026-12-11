@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 use function dirname;
 use function is_dir;
+use function preg_match;
 
 /**
  * Cart page — HTML render verification.
@@ -144,6 +145,43 @@ final class CartHtmlRenderTest extends TestCase
 
         // L2 — productCode field on mutation forms
         $this->assertStringContainsString('name="productCode"', $html, 'productCode field must be present');
+    }
+
+    public function testCartItemRowFormsCarryTheirFields(): void
+    {
+        $this->resource->post('page://self/cart/item', [
+            'productCode' => 'sample-001',
+            'quantity' => 2,
+        ]);
+
+        $html = $this->resource->get('page://self/cart', [
+            'sessionPrefix' => 'session-prefix-1',
+        ])->toString();
+
+        $add = $this->formByRel($html, 'doAddCartItem');
+        $this->assertStringContainsString('action="/cart/item"', $add);
+        $this->assertStringContainsString('name="operation" value="add"', $add);
+        $this->assertStringContainsString('name="quantity" value="1"', $add);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $add);
+
+        $update = $this->formByRel($html, 'doUpdateCartItemQuantity');
+        $this->assertStringContainsString('action="/cart/item-update"', $update);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $update);
+        $this->assertStringContainsString('name="quantity" value="', $update);
+        $this->assertStringNotContainsString('name="operation"', $update);
+
+        $remove = $this->formByRel($html, 'doRemoveCartItem');
+        $this->assertStringContainsString('action="/cart/item-remove"', $remove);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $remove);
+        $this->assertStringNotContainsString('name="operation"', $remove);
+        $this->assertStringNotContainsString('name="quantity"', $remove);
+    }
+
+    private function formByRel(string $html, string $rel): string
+    {
+        $this->assertSame(1, preg_match('#<form[^>]*rel="' . $rel . '".*?</form>#s', $html, $m), $rel . ' form');
+
+        return $m[0];
     }
 
     public function testCheckoutLinkAffordance(): void

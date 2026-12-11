@@ -14,7 +14,7 @@ use BEAR\Resource\Code;
  * — every `page://self/cart/item` POST runs QuantityAdjusted, whose
  * only injected dependency is the ProductClassQuery (rebound to
  * {@see \MyVendor\BeMart\Be\Reason\Query\SqlProductClassQuery} in the
- * parent base class). The PUT / DELETE affordances and the CSRF cases
+ * parent base class). The quantity-update and remove affordances and the CSRF cases
  * are already covered Fake-side and exercise the cart-write reasons
  * (SqlCartCommand / SqlCartQuery) rather than ProductClassQuery, so they
  * are not re-mirrored here — this sibling is the ProductClassQuery

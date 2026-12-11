@@ -124,7 +124,7 @@ Story (173) · Flow (28)
 | **flow-customer-change-profile** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-change-profile&tagOnly=1&label=title "ALPS Diagram") | |
 | [会員情報を変更して完了画面に着き、マイページに戻る](会員情報を変更して完了画面に着き-マイページに戻る.md) | /mypage<br>/mypage/change (2)<br>/mypage `200` |
 | **flow-customer-favorite** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-favorite&tagOnly=1&label=title "ALPS Diagram") | |
-| [お気に入り一覧でお気に入りを追加して削除する](お気に入り一覧でお気に入りを追加して削除する.md) | /product<br>/mypage/favorite (3)<br>/mypage/favorite\-list `200` |
+| [お気に入り一覧でお気に入りを追加して削除する](お気に入り一覧でお気に入りを追加して削除する.md) | /mypage<br>/mypage/favorite\-list (4)<br>/mypage/favorite\-list `200` |
 | [商品ページでお気に入りに追加する](商品ページでお気に入りに追加する.md) | /product<br>/mypage/favorite (1)<br>/mypage/favorite\-list `200` |
 | [お届け先一覧からマイページを経てお気に入りへ進む](お届け先一覧からマイページを経てお気に入りへ進む.md) | /mypage/address\-list<br>/mypage (1)<br>/mypage/favorite\-list `200` |
 | **flow-customer-withdraw** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-customer-withdraw&tagOnly=1&label=title "ALPS Diagram") | |

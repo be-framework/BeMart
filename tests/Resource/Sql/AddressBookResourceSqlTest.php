@@ -208,7 +208,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::BAD_REQUEST, $ro->code);
     }
 
-    // ---- doUpdateCustomerAddress (PUT) ----
+    // ---- doUpdateCustomerAddress (POST) ----
 
     public function testUpdateMergesPartialUpdate(): void
     {
@@ -251,7 +251,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::FORBIDDEN, $ro->code);
     }
 
-    // ---- doDeleteCustomerAddress (DELETE) ----
+    // ---- doDeleteCustomerAddress (POST) ----
 
     public function testRemoveRemovesAndReturns200(): void
     {

@@ -1423,8 +1423,7 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'お気に入り一覧でお気に入りを追加して削除する' => [
-                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
-                    . '#link=self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001'])
+                'uri' => 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001'])
                     . ',self:doRemoveFavorite?' . http_build_query(['productCode' => 'sample-001']),
                 'code' => 200,
                 'path' => '/mypage/favorite-list',

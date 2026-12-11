@@ -414,9 +414,14 @@
     "note": "この画面の HTML に 退会確認 への導線を描画しない",
     "reason": "target-missing"
   },
+  "GET page://self/product doAddFavorite": {
+    "classification": "resourceOnly",
+    "note": "未ログインの fixture ではお気に入り form を描画しない",
+    "reason": "target-missing"
+  },
   "GET page://self/product doRemoveFavorite": {
     "classification": "resourceOnly",
-    "note": "商品ページには削除 form を描画しない",
+    "note": "未ログインの fixture ではお気に入り form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/shopping goShopping": {
