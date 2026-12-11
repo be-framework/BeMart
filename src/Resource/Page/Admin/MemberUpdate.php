@@ -15,7 +15,9 @@ use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\LoginIdFormatException;
 use MyVendor\BeMart\Be\Exception\MemberNameFormatException;
+use MyVendor\BeMart\Be\Final\MemberFetched;
 use MyVendor\BeMart\Be\Final\MemberUpdated;
+use MyVendor\BeMart\Be\Input\GetMemberInput;
 use MyVendor\BeMart\Be\Input\UpdateMemberInput;
 use MyVendor\BeMart\Form\AdminMemberForm;
 use Ray\WebFormModule\FormFactory;
@@ -105,6 +107,9 @@ class MemberUpdate extends ResourceObject
 
     private function rejectForm(string $loginId, string $name, string $field, string $message): static
     {
+        $stored = ($this->becoming)(new GetMemberInput(loginId: $loginId));
+        assert($stored instanceof MemberFetched);
+
         $form = $this->formFactory->newInstance(AdminMemberForm::class);
         assert($form instanceof AdminMemberForm);
         $form->fillValues(['loginId' => $loginId, 'name' => $name]);
@@ -112,12 +117,12 @@ class MemberUpdate extends ResourceObject
 
         $this->code = Code::BAD_REQUEST;
         $this->body = [
-            'adminId' => '',
-            'loginId' => $loginId,
+            'adminId' => $stored->adminId,
+            'loginId' => $stored->loginId,
             'name' => $name,
-            'authority' => 1,
-            'work' => 0,
-            'sortNo' => 0,
+            'authority' => $stored->authority,
+            'work' => $stored->work,
+            'sortNo' => $stored->sortNo,
             'message' => $message,
             'errors' => [$field => $message],
             'form' => $form,

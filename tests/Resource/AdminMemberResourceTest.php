@@ -144,6 +144,22 @@ final class AdminMemberResourceTest extends TestCase
         $this->assertArrayNotHasKey('mailAddress', $ro->body);
     }
 
+    public function testRejectedMemberFormShowsTheStoredMember(): void
+    {
+        $stored = $this->resource->get('page://self/admin/member', ['loginId' => 'test-admin'])->body;
+        $ro = $this->resource->post('page://self/admin/member-update', [
+            'loginId' => 'test-admin',
+            'name' => '',
+            'mode' => 'member_form',
+        ]);
+
+        $this->assertSame(Code::BAD_REQUEST, $ro->code);
+        $this->assertSame(
+            [$stored['adminId'], $stored['authority'], $stored['work'], $stored['sortNo'], '', '入力してください。'],
+            [$ro->body['adminId'], $ro->body['authority'], $ro->body['work'], $ro->body['sortNo'], $ro->body['name'], $ro->body['errors']['name']],
+        );
+    }
+
     public function testMemberUpdateUnknownLoginIdReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\AdminNotFoundException::class);
