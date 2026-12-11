@@ -1,22 +1,11 @@
-link_request get 'page://self/admin/order/export-shipping#link=self:doImportShippingCsv'
-├── uri: page://self/admin/order/export-shipping
+link_request get 'page://self/admin/order/import-shipping#link=self:doImportShippingCsv'
+├── uri: page://self/admin/order/import-shipping
 ├── method: GET
 ├── links[0]: self:doImportShippingCsv
-├── resource_request get 'page://self/admin/order/export-shipping'
-│   ├── uri: page://self/admin/order/export-shipping
+├── resource_request get 'page://self/admin/order/import-shipping'
+│   ├── uri: page://self/admin/order/import-shipping
 │   ├── method: GET
 │   ├── replayable: true
-│   ├── becoming AdminExportShippingInput
-│   │   ├── being_final AdminShippingCsvExported inject=[adminSession, shippingAddresses +1 items]
-│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
-│   │   │   ├── inject.shippingAddresses: MyVendor\BeMart\Be\Reason\Query\ShippingAddressStorageInterface<Null>
-│   │   │   ├── inject.csvColumnConfig: MyVendor\BeMart\Be\Reason\Query\CsvColumnConfigStorageInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── csv: orderNo,name01,name02,postalCode,pref,addr01,addr02,phoneNumber,trackingNumber
-
-│   │   │       └── rowCount: 0
-│   │   └── close becoming_close
-│   │       └── exit: success
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
