@@ -103,7 +103,7 @@ final class AdminClassNameResourceTest extends TestCase
     {
         $id = $this->seed('Color');
 
-        $ro = $this->resource->put('page://self/admin/class-name/class-name', [
+        $ro = $this->resource->post('page://self/admin/class-name/class-name', [
             'classNameId' => $id,
             'classNameLabel' => 'Colour',
         ]);
@@ -116,7 +116,7 @@ final class AdminClassNameResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ClassNameNotFoundException::class);
 
-        $this->resource->put('page://self/admin/class-name/class-name', [
+        $this->resource->post('page://self/admin/class-name/class-name', [
             'classNameId' => 'nonexistent-zzz',
             'classNameLabel' => 'X',
         ]);
@@ -126,7 +126,7 @@ final class AdminClassNameResourceTest extends TestCase
     {
         $id = $this->seed('Color');
 
-        $ro = $this->resource->delete('page://self/admin/class-name/class-name', [
+        $ro = $this->resource->post('page://self/admin/class-name/class-name-delete', [
             'classNameId' => $id,
         ]);
 

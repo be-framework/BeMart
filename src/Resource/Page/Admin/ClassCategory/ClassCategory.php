@@ -26,13 +26,8 @@ use function sprintf;
 use function urlencode;
 
 /**
- * EC-CUBE doUpdateClassCategory + doDeleteClassCategory — single-row
- * endpoint (Wave 7).
- *
- *   - PUT    → doUpdateClassCategory (admin renames a value —
- *                                     idempotent)
- *   - DELETE → doDeleteClassCategory (admin removes a value —
- *                                     idempotent)
+ * EC-CUBE doUpdateClassCategory — POST renames a value (idempotent).
+ * Removal is {@see ClassCategoryDelete}.
  */
 class ClassCategory extends ResourceObject
 {
@@ -43,16 +38,16 @@ class ClassCategory extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateClassCategory` に対応する PUT 操作。
+     * ALPS `doUpdateClassCategory` に対応する POST 操作。
      * @psalm-taint-source input $classCategoryId
      * @psalm-taint-source input $classCategoryName
      */
     #[Alps('doUpdateClassCategory')]
-    #[JsonSchema(schema: 'put-admin-class-category-class-category.json', params: 'put-admin-class-category-class-category.param.json')]
+    #[JsonSchema(schema: 'post-admin-class-category-class-category.json', params: 'post-admin-class-category-class-category.param.json')]
     #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $classCategoryId,
         string|null $classCategoryName = null,
     ): static {
@@ -76,34 +71,6 @@ class ClassCategory extends ResourceObject
             'classNameId' => $final->classNameId,
             'name' => $final->name,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteClassCategory` に対応する DELETE 操作。
-     * @psalm-taint-source input $classCategoryId
-     */
-    #[Alps('doDeleteClassCategory')]
-    #[JsonSchema(schema: 'delete-admin-class-category-class-category.json', params: 'delete-admin-class-category-class-category.param.json')]
-    #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $classCategoryId): static
-    {
-        $final = ($this->becoming)(new DeleteClassCategoryInput(classCategoryId: $classCategoryId));
-
-        assert($final instanceof ClassCategoryDeleted);
-
-        ($this->mutationResponse)(
-            $this,
-            Code::OK,
-            sprintf(
-                '/admin/class-category/class-category-list?classNameId=%s',
-                urlencode($final->classNameId),
-            ),
-        );
-        $this->body = ['classCategoryId' => $final->classCategoryId];
 
         return $this;
     }

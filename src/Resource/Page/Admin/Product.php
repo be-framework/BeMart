@@ -11,12 +11,7 @@ use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceInterface;
 use BEAR\Resource\ResourceObject;
-use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
-use Be\Framework\Exception\SemanticVariableException;
-use MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException;
-use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
-use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminProductFetched;
 use MyVendor\BeMart\Be\Input\GetAdminProductInput;
 use BEAR\Resource\Annotation\JsonSchema;
@@ -27,14 +22,12 @@ use function urlencode;
 
 /**
  * EC-CUBE admin product surface — combines goProduct (admin variant),
- * doCreateProduct, doUpdateProduct, doDeleteProduct in one
+ * doCreateProduct in one
  * ResourceObject keyed at `page://self/admin/product`.
  *
  * Method routing:
  *   - onGet    — goProduct (admin variant) → 200 / 403 / 404
  *   - onPost   — doCreateProduct           → 201 / 400 / 403 / 409
- *   - onPut    — doUpdateProduct           → 200 / 400 / 403 / 404
- *   - onDelete — doDeleteProduct           → 200 (incl. alreadyDeleted) / 400 / 403 / 404
  *
  * The customer-facing Product.php (Pilot 1) lives at
  * `page://self/product` — a sibling resource for the consumer path
@@ -42,7 +35,7 @@ use function urlencode;
  * ProductEntity including the admin-only columns (note, searchWord,
  * productStatus).
  *
- * CSRF: enforced on every state-changing method (POST/PUT/DELETE).
+ * CSRF: enforced on every state-changing method (POST).
  * The onGet path is read-only and skips CSRF (same convention as
  * AdminCustomer onGet).
  */
@@ -50,7 +43,6 @@ class Product extends ResourceObject
 {
     public function __construct(
         private readonly BecomingInterface $becoming,
-        private readonly MutationResponseInterface $mutationResponse,
         private readonly ResourceInterface $resource,
     ) {
     }
@@ -63,8 +55,8 @@ class Product extends ResourceObject
     #[Alps('goProduct')]
     #[JsonSchema(schema: 'get-admin-product.json', params: 'get-admin-product.param.json')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
-    #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product', method: 'put')]
-    #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product', method: 'delete')]
+    #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product-update', method: 'post')]
+    #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product-delete', method: 'post')]
     #[Link(rel: 'doCopyProduct', href: 'page://self/admin/product-copy', method: 'post')]
     #[Link(rel: 'goCategory', href: 'page://self/admin/category/category{?categoryId}')]
     #[Link(rel: 'goProductClass', href: 'page://self/admin/product/product-class{?productCode}')]
@@ -138,75 +130,6 @@ class Product extends ResourceObject
         $this->code = Code::CREATED;
         $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode((string) $created->body['productCode']));
         $this->body = $created->body;
-
-        return $this;
-    }
-
-    /**
-     * doUpdateProduct — edit an existing product (partial overwrite).
-     *
-     * @psalm-taint-source input $productCode
-     * @psalm-taint-source input $productName
-     * @psalm-taint-source input $price02
-     * @psalm-taint-source input $stock
-     * @psalm-taint-source input $productStatus
-     * @psalm-taint-source input $description
-     * @psalm-taint-source input $searchWord
-     * @psalm-taint-source input $note
-     */
-    #[Alps('doUpdateProduct')]
-    #[JsonSchema(schema: 'put-admin-product.json', params: 'put-admin-product.param.json')]
-    #[Link(rel: 'goProductList', href: 'page://self/products')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onPut(
-        string $productCode,
-        string|null $productName = null,
-        int|null $price02 = null,
-        int|null $stock = null,
-        int|null $productStatus = null,
-        string|null $description = null,
-        string|null $searchWord = null,
-        string|null $note = null,
-    ): static {
-        $updated = $this->resource->put('app://self/product', [
-            'productCode' => $productCode,
-            'productName' => $productName,
-            'price02' => $price02,
-            'stock' => $stock,
-            'productStatus' => $productStatus,
-            'description' => $description,
-            'searchWord' => $searchWord,
-            'note' => $note,
-        ]);
-
-        $this->code = Code::SEE_OTHER;
-        $this->headers['Location'] = sprintf('/admin/product?productCode=%s', urlencode((string) $updated->body['productCode']));
-        $this->body = $updated->body;
-
-        return $this;
-    }
-
-    /**
-     * doDeleteProduct — soft-delete (status=3). Idempotent replay
-     * surfaces `alreadyDeleted=true`.
-     *
-     * @psalm-taint-source input $productCode
-     */
-    #[Alps('doDeleteProduct')]
-    #[JsonSchema(schema: 'delete-admin-product.json', params: 'delete-admin-product.param.json')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(
-        string $productCode,
-    ): static {
-        $deleted = $this->resource->delete('app://self/product', ['productCode' => $productCode]);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/product-list');
-        $this->body = $deleted->body;
-        $this->body['message'] = $deleted->body['alreadyDeleted']
-            ? '指定された商品は既に削除されています。'
-            : '商品を削除しました。';
 
         return $this;
     }

@@ -148,7 +148,7 @@ final class AdminProductEditHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — form method must be POST (PUT is tunnelled via _method).
+     * L2 — form method must be POST.
      */
     public function testL2FormMethodPost(): void
     {
@@ -297,8 +297,7 @@ final class AdminProductEditHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — the delete affordance is a POST form, since the router honours
-     * `_method` only on POST. It lives outside the edit form because HTML
+     * L2 — the delete affordance is a POST form to the delete resource. It lives outside the edit form because HTML
      * forbids nested forms; the toolbar button reaches it by id.
      */
     public function testDeleteAffordanceIsAPostFormOutsideTheEditForm(): void
@@ -306,12 +305,12 @@ final class AdminProductEditHtmlRenderTest extends TestCase
         $html = $this->fetchEditModeHtml('p-test-001');
 
         $this->assertMatchesRegularExpression(
-            '#<form id="product-delete-form"\s+method="post"\s+action="/admin/product"\s+rel="doDeleteProduct">#',
+            '#<form id="product-delete-form"\s+method="post"\s+action="/admin/product-delete"\s+rel="doDeleteProduct">#',
             $html,
             'delete form missing or malformed',
         );
         $this->assertStringContainsString('form="product-delete-form"', $html);
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('<input type="hidden" name="productCode" value="p-test-001">', $html);
         // Nested forms are invalid HTML and browsers drop the inner one, so
         // every form opened before the delete form must already be closed.

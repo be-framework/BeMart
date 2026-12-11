@@ -47,10 +47,10 @@ class PaymentList extends ResourceObject
     #[JsonSchema(schema: 'get-admin-payment-payment-list.json')]
     #[Link(rel: 'doCreatePayment', href: 'page://self/admin/payment/payment-list', method: 'post')]
     #[Link(rel: 'goPayment', href: 'page://self/admin/payment/payment', method: 'get')]
-    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'put')]
+    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'post')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     #[Link(rel: 'goOrderList', href: 'page://self/admin/order-list')]
-    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'put')]
+    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'post')]
     #[Link(rel: 'goDeliveryList', href: 'page://self/admin/delivery/delivery-list')]
     public function onGet(): static
     {

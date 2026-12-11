@@ -133,7 +133,7 @@ final class AdminProductResourceTest extends TestCase
 
     public function testOnPutPartialUpdateReturns200(): void
     {
-        $ro = $this->resource->put('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'admin-active-001',
             'productName' => '更新後',
         ]);
@@ -148,7 +148,7 @@ final class AdminProductResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ProductNotFoundException::class);
 
-        $this->resource->put('page://self/admin/product', [
+        $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'does-not-exist',
             'productName' => 'whatever',
         ]);
@@ -160,7 +160,7 @@ final class AdminProductResourceTest extends TestCase
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException::class);
 
-        $this->resource->put('page://self/admin/product', [
+        $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'admin-active-001',
             'productName' => 'no admin',
         ]);
@@ -170,7 +170,7 @@ final class AdminProductResourceTest extends TestCase
 
     public function testOnDeleteHappyPathReturns200(): void
     {
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'admin-active-001',
         ]);
 
@@ -182,7 +182,7 @@ final class AdminProductResourceTest extends TestCase
     public function testOnDeleteHtmlContextRedirectsToProductList(): void
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
                 'productCode' => 'admin-active-001',
             ]);
 
@@ -196,7 +196,7 @@ final class AdminProductResourceTest extends TestCase
         // Fake context is static-fixture based; replay-after-mutation is
         // covered by the SQL suite. The withdrawn fixture directly
         // exercises the idempotent already-deleted branch.
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'admin-withdrawn-001',
         ]);
 
@@ -208,7 +208,7 @@ final class AdminProductResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ProductNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/product', [
+        $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'does-not-exist',
         ]);
     }

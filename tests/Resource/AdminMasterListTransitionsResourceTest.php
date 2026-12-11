@@ -70,7 +70,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
     {
         $this->tags->put(new TagEntity('t1', 'New'));
 
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'tag',
             'rowId' => 't1',
             'sortNo' => 9,
@@ -87,7 +87,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
         $this->rebindAdminSession(null);
         $this->tags->put(new TagEntity('t1', 'New'));
 
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'tag',
             'rowId' => 't1',
             'sortNo' => 1,
@@ -98,7 +98,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
 
     public function testSortNoMoveUnknownRowReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'tag',
             'rowId' => 'no-such-row',
             'sortNo' => 1,
@@ -109,7 +109,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
 
     public function testSortNoMoveUnknownMasterReturns400(): void
     {
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'bogusMaster',
             'rowId' => 'x',
             'sortNo' => 1,
@@ -121,7 +121,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
     public function testSortNoMoveOnNewsReturns400(): void
     {
         // `news` is a known master but has no sort_no column.
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'news',
             'rowId' => 'nw-welcome',
             'sortNo' => 1,
@@ -136,7 +136,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
     {
         $this->deliveries->put(new DeliveryEntity('d1', '宅配便', true));
 
-        $ro = $this->resource->put('page://self/admin/toggle-visible', [
+        $ro = $this->resource->post('page://self/admin/toggle-visible', [
             'masterType' => 'delivery',
             'rowId' => 'd1',
             'visible' => false,
@@ -155,7 +155,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
         $this->rebindAdminSession(null);
         $this->deliveries->put(new DeliveryEntity('d1', '宅配便', true));
 
-        $ro = $this->resource->put('page://self/admin/toggle-visible', [
+        $ro = $this->resource->post('page://self/admin/toggle-visible', [
             'masterType' => 'delivery',
             'rowId' => 'd1',
             'visible' => false,
@@ -166,7 +166,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
 
     public function testToggleVisibleUnknownRowReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/toggle-visible', [
+        $ro = $this->resource->post('page://self/admin/toggle-visible', [
             'masterType' => 'delivery',
             'rowId' => 'no-such-row',
             'visible' => true,
@@ -180,7 +180,7 @@ final class AdminMasterListTransitionsResourceTest extends TestCase
         // `tag` is a known master but dtb_tag has no visible column.
         $this->tags->put(new TagEntity('t1', 'New'));
 
-        $ro = $this->resource->put('page://self/admin/toggle-visible', [
+        $ro = $this->resource->post('page://self/admin/toggle-visible', [
             'masterType' => 'tag',
             'rowId' => 't1',
             'visible' => false,

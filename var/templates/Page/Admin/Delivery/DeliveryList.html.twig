@@ -153,6 +153,25 @@
                   </a>
                   <form
                     method="post"
+                    action="/admin/toggle-visible"
+                    rel="doToggleVisible"
+                    style="display:inline;"
+                  >
+                    <input type="hidden" name="masterType" value="delivery">
+                    <input type="hidden" name="rowId" value="{{ delivery.deliveryId }}">
+                    <input type="hidden" name="visible" value="{{ delivery.visible ? '0' : '1' }}">
+                    {{ csrf_field() }}
+                    <button
+                      type="submit"
+                      class="idea-admin-icon-btn"
+                      aria-label="{{ delivery.visible ? '非表示にする' : '表示する' }}"
+                      title="{{ delivery.visible ? '非表示にする' : '表示する' }}"
+                    >
+                      <i class="fa fa-{{ delivery.visible ? 'eye' : 'eye-slash' }}" aria-hidden="true"></i>
+                    </button>
+                  </form>
+                  <form
+                    method="post"
                     action="/admin/delivery/delivery?deliveryId={{ delivery.deliveryId }}"
                     rel="doDeleteDelivery"
                     data-delivery-id="{{ delivery.deliveryId }}"

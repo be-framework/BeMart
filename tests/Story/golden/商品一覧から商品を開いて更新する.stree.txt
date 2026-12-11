@@ -111,9 +111,9 @@ link_request get 'page://self/admin/product-list#link=self:goProduct,self:doUpda
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/product?productCode=admin-active-001&productName=Story+Product&price02=1500'
-│   ├── uri: page://self/admin/product
-│   ├── method: PUT
+├── resource_request post 'page://self/admin/product-update?productCode=admin-active-001&productName=Story+Product&price02=1500'
+│   ├── uri: page://self/admin/product-update
+│   ├── method: POST
 │   ├── params.productCode: admin-active-001
 │   ├── params.productName: Story Product
 │   ├── params.price02: 1500

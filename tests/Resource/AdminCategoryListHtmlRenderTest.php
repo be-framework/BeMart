@@ -145,14 +145,15 @@ final class AdminCategoryListHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — Delete forms carry method override "_method=delete" and the
-     *       category ID.  doDeleteCategory: DELETE /admin/category/category
+     * L2 — Delete forms POST to the delete resource with the category ID.
+     *       doDeleteCategory: POST /admin/category/category-delete
      */
-    public function testDeleteFormsCarryMethodOverrideAndCategoryId(): void
+    public function testDeleteFormsPostCategoryId(): void
     {
         $html = $this->fetchHtml();
 
-        $this->assertStringContainsString('name="_method" value="delete"', $html);
+        $this->assertStringContainsString('action="/admin/category/category-delete"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('cat-food', $html);
     }
 

@@ -80,7 +80,8 @@
                 return fetch(cb.dataset.deleteUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: 'csrfToken=' + encodeURIComponent(cb.getAttribute('token-for-anchor')),
+                    body: 'productCode=' + encodeURIComponent(cb.value)
+                        + '&csrfToken=' + encodeURIComponent(cb.getAttribute('token-for-anchor')),
                 }).then(function (r) { return r.json(); }).finally(function () {
                     done++;
                     if (bar) { bar.style.width = (done / total * 100) + '%'; }
@@ -275,7 +276,7 @@
                                name="productCodes[]"
                                value="{{ Product.productCode }}"
                                id="check_{{ Product.productCode }}"
-                               data-delete-url="/admin/product?productCode={{ Product.productCode }}&_method=delete"
+                               data-delete-url="/admin/product-delete"
                                token-for-anchor="{{ csrf_token() }}">
                     </td>
                     <td class="idea-admin-table__thumb">

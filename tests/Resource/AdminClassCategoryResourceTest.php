@@ -141,7 +141,7 @@ final class AdminClassCategoryResourceTest extends TestCase
         $classNameId = $this->seedClassName('Color');
         $id = $this->seedClassCategory($classNameId, 'Red');
 
-        $ro = $this->resource->put('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category', [
             'classCategoryId' => $id,
             'classCategoryName' => 'Crimson',
         ]);
@@ -154,7 +154,7 @@ final class AdminClassCategoryResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ClassCategoryNotFoundException::class);
 
-        $this->resource->put('page://self/admin/class-category/class-category', [
+        $this->resource->post('page://self/admin/class-category/class-category', [
             'classCategoryId' => 'nonexistent-zzz',
             'classCategoryName' => 'X',
         ]);
@@ -165,7 +165,7 @@ final class AdminClassCategoryResourceTest extends TestCase
         $classNameId = $this->seedClassName('Color');
         $id = $this->seedClassCategory($classNameId, 'Red');
 
-        $ro = $this->resource->delete('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category-delete', [
             'classCategoryId' => $id,
         ]);
 
@@ -177,7 +177,7 @@ final class AdminClassCategoryResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ClassCategoryNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/class-category/class-category', [
+        $this->resource->post('page://self/admin/class-category/class-category-delete', [
             'classCategoryId' => 'nonexistent-zzz',
         ]);
     }

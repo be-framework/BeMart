@@ -98,7 +98,7 @@ class AdminProductWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReadsCreatedProductInAdmin')]
     public function testUpdatesProduct(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateProduct'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateProduct'), [
             'productCode' => self::$productCode,
             'productName' => self::$updatedProductName,
             'price02' => 3579,
@@ -198,7 +198,7 @@ class AdminProductWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReadsUnpublishedCopiedProductInAdmin')]
     public function testDeletesCopiedProduct(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteProduct'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteProduct'), [
             'productCode' => self::$copiedProductCode,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
