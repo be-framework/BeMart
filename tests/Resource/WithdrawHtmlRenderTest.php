@@ -34,11 +34,10 @@ use function trim;
  * (GET /mypage/withdraw — ALPS goMypageWithdraw).
  *
  * L1 — required fields / data output: the page must surface the
- *   authenticated customer's name, email, and the POST form with the
- *   CSRF hidden field pointing to /mypage/withdraw.
+ *   authenticated customer's name and email.
  *
- * L2 — form action / method + link rel / href: the form must POST to
- *   /mypage/withdraw and the mypage back-link must point to /mypage.
+ * L2 — link rel / href: the page leads to the final confirmation page and
+ *   back to /mypage, and offers no form that withdraws.
  *
  * The Withdraw::onGet endpoint requires AUTHN, so CustomerSession is
  * rebound to fixture customer alice (id=ALICE_ID) via HtmlTestInjector.
@@ -167,28 +166,20 @@ final class WithdrawHtmlRenderTest extends TestCase
     // L2 — form action / method · link href
     // -----------------------------------------------------------------------
 
-    /**
-     * The withdrawal form posts to /mypage/withdraw via POST,
-     * as declared by Withdraw::onPost and the #[Link] on onGet.
-     */
-    public function testWithdrawFormActionAndMethod(): void
+    public function testWithdrawLeadsToFinalConfirmation(): void
     {
         $html = $this->resource->get('page://self/mypage/withdraw')->toString();
 
-        $this->assertStringContainsString('method="post"', $html);
-        $this->assertStringContainsString('action="/mypage/withdraw"', $html);
+        $this->assertStringContainsString('href="/mypage/withdraw-confirm" rel="goMypageWithdrawConfirm"', $html);
     }
 
-    /**
-     * The CSRF hidden input is present in the form.
-     * The field name is "csrfToken" (matching Withdraw::onPost's param name).
-     */
-    public function testWithdrawFormHasCsrfHiddenInput(): void
+    /** The page promises a confirmation step, so one click here must not withdraw. */
+    public function testWithdrawHasNoFormThatWithdraws(): void
     {
         $html = $this->resource->get('page://self/mypage/withdraw')->toString();
 
-        $this->assertStringContainsString('name="csrfToken"', $html);
-        $this->assertStringContainsString('type="hidden"', $html);
+        $this->assertStringNotContainsString('action="/mypage/withdraw"', $html);
+        $this->assertStringNotContainsString('rel="doWithdrawCustomer"', $html);
     }
 
     /**

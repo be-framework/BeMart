@@ -374,10 +374,10 @@
     "note": "この画面の HTML に 商品詳細 への導線を描画しない",
     "reason": "target-missing"
   },
-  "GET page://self/mypage/withdraw goMypageWithdrawConfirm": {
+  "GET page://self/mypage/withdraw doWithdrawCustomer": {
     "classification": "resourceOnly",
-    "note": "この画面の HTML に 退会確認 への導線を描画しない",
-    "reason": "target-missing"
+    "note": "退会は最終確認画面（goMypageWithdrawConfirm）で実行する。この画面に退会の form は無い",
+    "reason": "method-mismatch"
   },
   "GET page://self/product doAddFavorite": {
     "classification": "resourceOnly",
