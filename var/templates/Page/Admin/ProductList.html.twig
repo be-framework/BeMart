@@ -32,30 +32,15 @@
     });
 
     /* ── Bulk status submit ── */
-    document.querySelectorAll('.action-submit').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            var form = document.getElementById('form_bulk');
-            if (!form) { return; }
-            var checked = form.querySelectorAll('input[type=checkbox][name^="productCodes"]:checked');
-            if (!checked.length) { alert('please check'); return; }
-
-            var csrfInput = document.createElement('input');
-            csrfInput.type = 'hidden';
-            csrfInput.name = 'csrfToken';
-            csrfInput.value = btn.getAttribute('token-for-anchor');
-            form.appendChild(csrfInput);
-
-            var statusInput = document.createElement('input');
-            statusInput.type = 'hidden';
-            statusInput.name = 'productStatus';
-            statusInput.value = btn.dataset.productStatus;
-            form.appendChild(statusInput);
-
-            form.action = btn.dataset.action;
-            form.submit();
+    var bulkForm = document.getElementById('form_bulk');
+    if (bulkForm) {
+        bulkForm.addEventListener('submit', function (e) {
+            if (!bulkForm.querySelector('input[type=checkbox][name^="productCodes"]:checked')) {
+                e.preventDefault();
+                alert('please check');
+            }
         });
-    });
+    }
 
     /* ── Bulk delete modal ── */
     var bulkDeleteBtn = document.getElementById('bulkDelete');
@@ -204,27 +189,9 @@
         <div class="idea-admin-list-toolbar__left">
             <span class="idea-admin-count">一括操作</span>
             <div class="idea-admin-btn-group" role="group">
-                <button type="button"
-                        class="idea-admin-action action-submit"
-                        data-action="/admin/product-bulk-status"
-                        data-product-status="1"
-                        token-for-anchor="{{ csrf_token() }}">
-                    公開
-                </button>
-                <button type="button"
-                        class="idea-admin-action action-submit"
-                        data-action="/admin/product-bulk-status"
-                        data-product-status="2"
-                        token-for-anchor="{{ csrf_token() }}">
-                    非公開
-                </button>
-                <button type="button"
-                        class="idea-admin-action action-submit"
-                        data-action="/admin/product-bulk-status"
-                        data-product-status="3"
-                        token-for-anchor="{{ csrf_token() }}">
-                    廃止
-                </button>
+                <button type="submit" name="productStatus" value="1" class="idea-admin-action">公開</button>
+                <button type="submit" name="productStatus" value="2" class="idea-admin-action">非公開</button>
+                <button type="submit" name="productStatus" value="3" class="idea-admin-action">廃止</button>
             </div>
             <button type="button"
                     class="idea-admin-action idea-admin-action--destructive"

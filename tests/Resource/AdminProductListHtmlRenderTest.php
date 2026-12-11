@@ -13,6 +13,7 @@ use MyVendor\BeMart\Tests\Support\HtmlTestInjector;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
 
+use function preg_match;
 use function preg_quote;
 
 /**
@@ -30,8 +31,8 @@ use function preg_quote;
  *        in the rendered HTML.
  *
  *   L2 — Functional/semantic correctness: the search-form action/method, the
- *        product-detail link hrefs/rels, the bulk-status
- *        data-action/data-product-status attributes, and the CSRF affordances
+ *        product-detail link hrefs/rels, the bulk-status form and its status
+ *        buttons, and the CSRF affordances
  *        must match the resource-layer contracts declared in
  *        src/Resource/Page/Admin/ProductList.php (#[Link] annotations).
  *
@@ -41,6 +42,7 @@ use function preg_quote;
 final class AdminProductListHtmlRenderTest extends TestCase
 {
     private const TEST_ADMIN_ID = 'ad000000000000000000000000000001';
+    private const BULK_FORM = '#<form id="form_bulk" method="post" action="/admin/product-bulk-status" rel="doBulkUpdateProductStatus">.*?</form>#s';
 
     private ResourceInterface $resource;
 
@@ -212,41 +214,38 @@ final class AdminProductListHtmlRenderTest extends TestCase
         $this->assertStringNotContainsString('_method', $html);
     }
 
-    public function testBulkStatusButtonsExposeThreeStatusValues(): void
+    public function testBulkStatusButtonsSubmitThreeStatusValues(): void
     {
-        $html = $this->resource->get('page://self/admin/product-list')->toString();
+        $form = $this->bulkForm();
 
-        // doBulkUpdateProductStatus: POST /admin/product-bulk-status
-        $this->assertStringContainsString('data-action="/admin/product-bulk-status"', $html);
-        $this->assertStringContainsString('data-product-status="1"', $html);  // 公開
-        $this->assertStringContainsString('data-product-status="2"', $html);  // 非公開
-        $this->assertStringContainsString('data-product-status="3"', $html);  // 廃止
+        foreach (['1', '2', '3'] as $status) {
+            $this->assertStringContainsString(
+                '<button type="submit" name="productStatus" value="' . $status . '"',
+                $form,
+            );
+        }
     }
 
-    public function testBulkStatusButtonsCarryCsrfToken(): void
+    public function testBulkFormCarriesCsrfToken(): void
     {
-        $html = $this->resource->get('page://self/admin/product-list')->toString();
-
-        // At least one action-submit button must carry the CSRF token.
-        // Attributes may be rendered on separate lines (s-flag for dotall).
-        $this->assertMatchesRegularExpression(
-            '/<button[^>]*class="[^"]*action-submit[^"]*"[^>]*>/s',
-            $html,
-            'action-submit button is missing',
-        );
         $this->assertStringContainsString(
-            'token-for-anchor="' . FakeCsrfToken::DEFAULT_TOKEN . '"',
-            $html,
-            'CSRF token (token-for-anchor) is missing on bulk-action button',
+            '<input type="hidden" name="csrfToken" value="' . FakeCsrfToken::DEFAULT_TOKEN . '">',
+            $this->bulkForm(),
         );
     }
 
     public function testBulkFormCheckboxesCarryProductCodesName(): void
     {
-        $html = $this->resource->get('page://self/admin/product-list')->toString();
+        $this->assertStringContainsString('name="productCodes[]"', $this->bulkForm());
+    }
 
-        // JS reads `input:checkbox[name^="productCodes"]`
-        $this->assertStringContainsString('name="productCodes[]"', $html);
+    private function bulkForm(): string
+    {
+        $html = $this->resource->get('page://self/admin/product-list')->toString();
+        $this->assertMatchesRegularExpression(self::BULK_FORM, $html);
+        preg_match(self::BULK_FORM, $html, $match);
+
+        return $match[0];
     }
 
     // ── EC-CUBE parity tests (archived) ──────────────────────────────────────
