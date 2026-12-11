@@ -37,7 +37,7 @@
             e.preventDefault();
             var form = document.getElementById('form_bulk');
             if (!form) { return; }
-            var checked = form.querySelectorAll('input:checkbox[name^="productCodes"]:checked');
+            var checked = form.querySelectorAll('input[type=checkbox][name^="productCodes"]:checked');
             if (!checked.length) { alert('please check'); return; }
 
             var csrfInput = document.createElement('input');
