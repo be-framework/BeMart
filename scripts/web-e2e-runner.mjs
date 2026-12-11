@@ -272,7 +272,7 @@ function deriveTargetUrl(row, baselineRow, setup = null) {
     return `/admin/order?orderNo=${encodeURIComponent(business.memberOrderNo)}`;
   }
 
-  if (business.memberOrderNo && /\bPOST\s+\/admin\/order-status\b/.test(row.resource)) {
+  if (business.memberOrderNo && /\bPOST\s+\/admin\/order-status(?:\s|;|$)/.test(row.resource)) {
     return `/admin/order?orderNo=${encodeURIComponent(business.memberOrderNo)}`;
   }
 
@@ -5868,7 +5868,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, '/admin/order-status'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     csrfToken = await readCsrf(page) || csrfToken;
-    const action = (await formAction(page, '#form')).replaceAll('&amp;', '&');
+    const action = (await formAction(page, '#order_status_form')).replaceAll('&amp;', '&');
     if (!safePath(action).includes('/admin/order-status-list-update')) {
       throw new Error(`order status settings form action was not exposed: ${action || '(empty)'}`);
     }
@@ -5890,7 +5890,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, location), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const snap = await snapshotPage(page);
-    const rowInputCount = await page.locator('#form input[name^="order_status_"]').count();
+    const rowInputCount = await page.locator('#order_status_form input[name^="order_status_"]').count();
     const readbackName = await inputValue(page, 'input[name="order_status_1_name"]');
     if (!snap.pageText.includes('受注対応状況') || rowInputCount === 0 || readbackName !== '新規受付') {
       throw new Error(`order status settings readback did not render settings rows: inputs=${rowInputCount} name=${readbackName || '(empty)'} text=${truncate(snap.pageText, 400)}`);
