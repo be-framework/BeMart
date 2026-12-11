@@ -132,7 +132,7 @@ final class AdminMemberResourceTest extends TestCase
         ]);
     }
 
-    public function testOnPutUpdatesAdmin(): void
+    public function testMemberUpdateUpdatesAdmin(): void
     {
         $ro = $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'shop-owner',
@@ -144,7 +144,7 @@ final class AdminMemberResourceTest extends TestCase
         $this->assertArrayNotHasKey('mailAddress', $ro->body);
     }
 
-    public function testOnPutUnknownLoginIdReturns404(): void
+    public function testMemberUpdateUnknownLoginIdReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\AdminNotFoundException::class);
 
@@ -154,7 +154,7 @@ final class AdminMemberResourceTest extends TestCase
         ]);
     }
 
-    public function testOnDeleteSoftDeletesAdmin(): void
+    public function testMemberDeleteSoftDeletesAdmin(): void
     {
         $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
@@ -167,7 +167,7 @@ final class AdminMemberResourceTest extends TestCase
         $this->assertStringContainsString('削除', $ro->body['message']);
     }
 
-    public function testOnDeleteSelfReturns403(): void
+    public function testMemberDeleteSelfReturns403(): void
     {
         // test-admin tries to delete themselves.
         $this->expectException(\MyVendor\BeMart\Be\Exception\InsufficientAuthorityException::class);
@@ -177,7 +177,7 @@ final class AdminMemberResourceTest extends TestCase
         ]);
     }
 
-    public function testOnDeleteAlreadyDeletedReturns200WithFlag(): void
+    public function testOnPostAlreadyDeletedRedirectsWithFlag(): void
     {
         // Fake context is static-fixture based; replay-after-mutation is
         // covered by the SQL suite. This fixture directly exercises the

@@ -22,7 +22,7 @@ use function assert;
 /**
  * EC-CUBE doDeleteMember — soft-delete (work=0) of an admin member.
  *
- * Idempotent replay returns 200 with `alreadyDeleted=true`. The caller's own
+ * Idempotent replay answers like the first call, with `alreadyDeleted=true`. The caller's own
  * account, and any target that outranks the caller, raise
  * {@see InsufficientAuthorityException} → 403.
  */

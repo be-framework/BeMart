@@ -20,7 +20,7 @@ use function str_contains;
  * {@see \MyVendor\BeMart\Tests\Resource\AdminOrderExtrasResourceTest}:
  *
  *   - POST /admin/order/shipping-address   doSelectShippingAddress
- *   - PUT  /admin/order/shipping-address   doUpdateOrderShippingAddress
+ *   - POST /admin/order/shipping-address-update doUpdateOrderShippingAddress
  *   - GET  /admin/order/export-shipping    goExportShipping
  *
  * Those three URIs are the ones that exercise
@@ -218,7 +218,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
     }
 
     // ------------------------------------------------------------------
-    // doUpdateShippingAddress (PUT)
+    // doUpdateShippingAddress (POST)
     // ------------------------------------------------------------------
 
     public function testUpdateShippingAddressHappyPath(): void
@@ -247,7 +247,7 @@ final class AdminOrderExtrasResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testUpdateShippingAddressOverwritesExistingRow(): void
     {
-        // A second PUT to the same order UPDATEs in place — no second
+        // A second POST to the same order UPDATEs in place — no second
         // dtb_shipping row, and the export still has exactly one row.
         $orderNo = $this->seedOrder('SQL-SHIP-UPD-2', $this->aliceId);
 

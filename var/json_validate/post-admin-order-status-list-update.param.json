@@ -1,10 +1,60 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-order-status.json",
-  "title": "PUT /admin/order-status response",
-  "description": "PUT /admin/order-status response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-order-status-list-update.param.json",
+  "title": "POST /admin/order-status-list-update request parameters",
+  "description": "POST /admin/order-status-list-update request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
+    "orderStatuses": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "title": "注文ステータス一覧（入力）",
+      "description": "/admin/order-status-list-update のレスポンスで扱う注文ステータス一覧。配列要素はALPS意味とFake観察に基づき、固定できない動的列は例外理由を台帳化する。",
+      "items": {
+        "type": "object",
+        "title": "注文ステータス（入力）",
+        "description": "/admin/order-status-list-update のレスポンスに含まれる注文ステータス。親コレクション `orderStatuses` の1行を表し、固定できる業務列はschema propertyで明示する。",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 32,
+            "title": "処理表示名（入力）",
+            "description": "Fake観察文字長 1〜7; 観察値 'テスト管理者', '副管理者', '店舗オーナー', '削除済み管理者', 'Red', 'Blue', 'S', 'Color'。",
+            "example": "テスト管理者",
+            "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 255,
+            "title": "表示項目（入力）",
+            "description": "/admin/order-status-list-update の画面表示に使う表示項目。業務エンティティそのものではなくテンプレート/一覧表示の補助値。",
+            "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "title": "件数",
+            "description": "/admin/order-status-list-update の入力で返す件数。一覧・集計・処理結果の規模を表す非負整数。",
+            "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+          }
+        },
+        "$comment": "配列要素はマスタ/CSV/option mapの動的行であり、列集合が対象種別により変わるため固定shape化しない。既知propertyは契約し、追加列は該当サービス境界で扱う。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+      },
+      "minItems": 0,
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+    },
     "orderStatusRows": {
       "type": [
         "string",
@@ -12,38 +62,9 @@
       ],
       "minLength": 0,
       "maxLength": 255,
-      "title": "受注ステータス",
-      "description": "1=新規受付, 3=注文取消, 4=対応中, 5=発送済み, 6=入金済み, 7=決済処理中, 8=購入処理中, 9=返品。Symfony Workflowステートマシンで遷移を制御。許可される遷移: pay(1->6), packing(1,6->4), cancel(1,4,6->3), back_to_in_progress(3->4), ship(1,6,4->5), return(5->9), cancel_return(9->5)。7と8はPurchaseFlow内で直接セットされステートマシン遷移の対象外"
-    },
-    "message": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "注文メッセージ",
-      "description": "/admin/order-status のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
-    },
-    "count": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "title": "件数",
-      "description": "/admin/order-status のレスポンスで返す件数。一覧・集計・処理結果の規模を表す非負整数。"
-    },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
+      "title": "受注ステータス（入力）",
+      "description": "1=新規受付, 3=注文取消, 4=対応中, 5=発送済み, 6=入金済み, 7=決済処理中, 8=購入処理中, 9=返品。Symfony Workflowステートマシンで遷移を制御。許可される遷移: pay(1->6), packing(1,6->4), cancel(1,4,6->3), back_to_in_progress(3->4), ship(1,6,4->5), return(5->9), cancel_return(9->5)。7と8はPurchaseFlow内で直接セットされステートマシン遷移の対象外",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     }
   },
   "additionalProperties": false,
@@ -255,10 +276,9 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
   "required": [
-    "orderStatusRows",
-    "count",
-    "transitionId"
+    "orderStatuses",
+    "orderStatusRows"
   ]
 }

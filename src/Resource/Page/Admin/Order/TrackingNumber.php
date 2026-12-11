@@ -70,7 +70,6 @@ class TrackingNumber extends ResourceObject
         assert($final instanceof TrackingNumberUpdated);
 
         ($this->mutationResponse)($this, Code::OK, sprintf('/admin/order?orderNo=%s', urlencode($final->orderNo)));
-        $this->headers['Content-Type'] = 'application/json; charset=utf-8';
         $this->body = [
             'status' => 'OK',
             'orderNo' => $final->orderNo,

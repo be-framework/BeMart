@@ -5869,7 +5869,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     csrfToken = await readCsrf(page) || csrfToken;
     const action = (await formAction(page, '#form')).replaceAll('&amp;', '&');
-    if (!safePath(action).includes('/admin/order-status')) {
+    if (!safePath(action).includes('/admin/order-status-list-update')) {
       throw new Error(`order status settings form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -5881,7 +5881,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       orderStatusRows: 'browser-form-submit',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/admin/order-status', response, { action });
+    recordOperation(operationEvidence, 'POST', '/admin/order-status-list-update', response, { action });
     if (response.status() >= 400) {
       throw new Error(`order status settings update failed status=${response.status()} body=${truncate(await response.text().catch(() => ''), 300)}`);
     }
@@ -5896,12 +5896,12 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`order status settings readback did not render settings rows: inputs=${rowInputCount} name=${readbackName || '(empty)'} text=${truncate(snap.pageText, 400)}`);
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/order-status')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/order-status-list-update')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-order-status-settings-update');
       evidence.finalUrl = page.url();
       evidence.pageText = truncate(snap.pageText, 600);
-      evidence.readback = 'admin order status settings form returns to settings page after PUT and row input value is visible';
+      evidence.readback = 'admin order status settings form returns to settings page after POST and row input value is visible';
     }
 
     return {

@@ -10,7 +10,6 @@ use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
-use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\OrderNotFoundException;
@@ -23,7 +22,6 @@ use Ray\WebFormModule\FormFactory;
 use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
-use function count;
 
 /**
  * EC-CUBE doUpdateOrderStatus — 受注ステータス変更 (Wave 7).
@@ -49,6 +47,8 @@ use function count;
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  *   - OrderNotFoundException                → 404 (unknown orderNo)
  *
+ * doUpdateOrderStatusList (the settings list) lives at {@see OrderStatusListUpdate}.
+ *
  * Idempotency: when the supplied `orderStatus` matches the persisted
  * value, the projection carries `changed=false` and the storage is
  * untouched. A replay returns 200 with the same body shape — mirrors
@@ -64,7 +64,6 @@ class OrderStatus extends ResourceObject
         private readonly BecomingInterface $becoming,
         private readonly AdminSession $adminSession,
         private readonly FormFactory $formFactory,
-        private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
 
@@ -77,6 +76,7 @@ class OrderStatus extends ResourceObject
      */
     #[Alps('goOrderStatusList')]
     #[JsonSchema(schema: 'get-admin-order-status.json')]
+    #[Link(rel: 'doUpdateOrderStatusList', href: 'page://self/admin/order-status-list-update', method: 'post')]
     public function onGet(): static
     {
         if ($this->adminSession->adminId === null) {
@@ -93,46 +93,6 @@ class OrderStatus extends ResourceObject
         $this->body = [
             'form' => $form,
             'orderStatuses' => AdminOrderStatusForm::rows(),
-        ];
-
-        return $this;
-    }
-
-    /**
-     * EC-CUBE doUpdateOrderStatusList — settings-side status list update.
-     *
-     * This is intentionally separate from {@see onPost()}, which
-     * updates one order's workflow status. The settings screen submits
-     * the master-list shape; this wave exposes a concrete CSRF/AUTHZ
-     * surface and returns the accepted payload count without claiming
-     * full EC-CUBE master-data persistence yet.
-     *
-     * @param array<array-key, mixed> $orderStatuses
-     *
-     * @psalm-taint-source input $orderStatuses
-     * @psalm-taint-source input $orderStatusRows
-     */
-    #[Alps('doUpdateOrderStatusList')]
-    #[JsonSchema(schema: 'put-admin-order-status.json', params: 'put-admin-order-status.param.json')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onPut(
-        array $orderStatuses = [],
-        string|null $orderStatusRows = null,
-    ): static {
-        if ($this->adminSession->adminId === null) {
-            $this->code = Code::FORBIDDEN;
-            $this->body = ['message' => 'この操作には管理者ログインが必要です。'];
-
-            return $this;
-        }
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/order-status');
-        $this->body = [
-            'transitionId' => 'doUpdateOrderStatusList',
-            'count' => count($orderStatuses),
-            'orderStatusRows' => $orderStatusRows,
-            'message' => '対応状況一覧更新Resourceへ到達しました。',
         ];
 
         return $this;

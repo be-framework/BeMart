@@ -19,8 +19,8 @@ use Ray\Di\AbstractModule;
  *     admin-frame HTML document and contains the required form fields
  *     and list columns for the holiday calendar feature.
  *
- * L2: hypermedia contracts — form action/method and delete href are
- *     derived from the #[Link] annotations on Calendar resource.
+ * L2: hypermedia contracts — the create and delete forms post to the paths
+ *     declared by the #[Link] annotations of the Calendar resource.
  *
  * EC-CUBE 4.3 pixel-diff rendering (previously testCalendarPreservesEcCubeAdminMarkupStructure)
  * is archived below as it compares against EC-CUBE admin markup that has been
