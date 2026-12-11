@@ -1919,6 +1919,27 @@ final class Stories
                 'body' => ['productCode' => 'story-product.copy', 'productName' => '(コピー) Story Product'],
                 'flow' => 'flow-admin-publish-product',
             ],
+            '作成した商品を更新し、新しい値で表示される' => [
+                'uri' => 'page://self/admin/product-new#link=self:doCreateProduct?' . http_build_query([
+                    'productCode' => 'story-product',
+                    'productName' => 'Story Product',
+                    'price02' => '2468',
+                    'stock' => '8',
+                    'productStatus' => '1',
+                    'description' => 'Created by a story.',
+                    'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+                ])
+                    . ',self:doUpdateProduct?' . http_build_query([
+                        'productCode' => 'story-product',
+                        'productName' => 'Story Product Updated',
+                        'price02' => '1500',
+                        'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+                    ]),
+                'code' => 200,
+                'path' => '/admin/product',
+                'body' => ['productCode' => 'story-product', 'productName' => 'Story Product Updated', 'price02' => 1500, 'stock' => 8],
+                'flow' => 'flow-admin-publish-product',
+            ],
             '作成したカテゴリがその URL で表示される' => [
                 'uri' => 'page://self/admin/category/category-list#link=self:doCreateCategory?' . http_build_query([
                     'categoryName' => 'Story Category',
