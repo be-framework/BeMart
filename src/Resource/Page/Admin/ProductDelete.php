@@ -13,7 +13,6 @@ use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use BEAR\Resource\Annotation\JsonSchema;
 
-
 /**
  * EC-CUBE doDeleteProduct — POST to the delete resource of a product.
  */

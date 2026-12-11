@@ -23,7 +23,6 @@ use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
 use function preg_match;
-use function sprintf;
 use function str_replace;
 
 /**
