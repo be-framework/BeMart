@@ -105,7 +105,7 @@ final class AdminCalendarResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID);
 
-        $ro = $this->resource->delete('page://self/admin/calendar', [
+        $ro = $this->resource->post('page://self/admin/calendar-holiday-delete', [
             'calendarId' => 1,
         ]);
 

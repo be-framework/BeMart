@@ -43,13 +43,13 @@ use function assert;
  * `onGet` exposes the server-generated secret only when the password
  * step has established pending setup state.
  *
- * Hard ActionRedirect completion: `onPut` drives the Be
+ * Hard ActionRedirect completion: `onPost` drives the Be
  * `doSetTwoFactorAuth` transition ({@see SetTwoFactorAuthInput} →
  * {@see TwoFactorAuthConfigured}) — register the secret, then confirm by
  * verifying the first device code.
  *
  * Without pending setup state `onGet` keeps the empty `authKey`
- * placeholder for render-test fidelity, and `onPut` refuses to configure
+ * placeholder for render-test fidelity, and `onPost` refuses to configure
  * a device. Client-supplied legacy `loginId` / `authKey` fields are
  * ignored; the trusted identity and secret come only from the challenge.
  */
@@ -73,7 +73,7 @@ class TwoFactorAuthSet extends ResourceObject
      */
     #[Alps('doSetTwoFactorAuth')]
     #[JsonSchema(schema: 'get-admin-two-factor-auth-set.json')]
-    #[Link(rel: 'doSetTwoFactorAuth', href: 'page://self/admin/two-factor-auth-set', method: 'put')]
+    #[Link(rel: 'doSetTwoFactorAuth', href: 'page://self/admin/two-factor-auth-set', method: 'post')]
     #[Link(rel: 'goAdminLogin', href: 'page://self/admin/login')]
     #[Link(rel: 'goTwoFactorAuth', href: 'page://self/admin/two-factor-auth')]
     public function onGet(): static
@@ -133,7 +133,7 @@ class TwoFactorAuthSet extends ResourceObject
 
     /**
      * Registers the TOTP device after confirming the first code
-     * (doSetTwoFactorAuth). ALPS marks this `idempotent` → PUT.
+     * (doSetTwoFactorAuth). ALPS marks this `idempotent`.
      *
      * The pending login identity and server-generated candidate secret are
      * read from {@see HtmlAdminLoginChallengeAdapter}. Legacy client fields
@@ -149,12 +149,12 @@ class TwoFactorAuthSet extends ResourceObject
      * @psalm-taint-source input $deviceToken
      */
     #[Alps('doSetTwoFactorAuth')]
-    #[JsonSchema(schema: 'put-admin-two-factor-auth-set.json', params: 'put-admin-two-factor-auth-set.param.json')]
+    #[JsonSchema(schema: 'post-admin-two-factor-auth-set.json', params: 'post-admin-two-factor-auth-set.param.json')]
     #[CsrfToken]
     #[SameOrigin]
     #[Link(rel: 'goTwoFactorAuth', href: 'page://self/admin/two-factor-auth')]
     #[Link(rel: 'goAdminHome', href: 'page://self/admin/index')]
-    public function onPut(#[SensitiveParameter] string $deviceToken, string|null $loginId = null, #[SensitiveParameter] string|null $authKey = null): static
+    public function onPost(#[SensitiveParameter] string $deviceToken, string|null $loginId = null, #[SensitiveParameter] string|null $authKey = null): static
     {
         unset($loginId, $authKey);
 

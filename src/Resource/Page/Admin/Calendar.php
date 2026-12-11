@@ -14,10 +14,8 @@ use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
 use MyVendor\BeMart\Be\Final\AdminCalendarFetched;
 use MyVendor\BeMart\Be\Final\CalendarHolidayCreated;
-use MyVendor\BeMart\Be\Final\CalendarHolidayDeleted;
 use MyVendor\BeMart\Be\Final\CalendarHolidayUpdated;
 use MyVendor\BeMart\Be\Input\CreateCalendarHolidayInput;
-use MyVendor\BeMart\Be\Input\DeleteCalendarHolidayInput;
 use MyVendor\BeMart\Be\Input\GetAdminCalendarInput;
 use MyVendor\BeMart\Be\Input\UpdateCalendarHolidayInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -47,7 +45,7 @@ class Calendar extends ResourceObject
     #[JsonSchema(schema: 'get-admin-calendar.json')]
     #[Link(rel: 'doCreateCalendarHoliday', href: 'page://self/admin/calendar', method: 'post')]
     #[Link(rel: 'doUpdateCalendar', href: 'page://self/admin/calendar', method: 'post')]
-    #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar', method: 'delete')]
+    #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar-holiday-delete', method: 'post')]
     public function onGet(): static
     {
         if ($this->adminSession->adminId === null) {
@@ -118,39 +116,6 @@ class Calendar extends ResourceObject
             'title' => $final->title,
             'holiday' => $final->holiday,
             'message' => $isCreate ? '休日を作成しました。' : '休日を更新しました。',
-        ];
-
-        return $this;
-    }
-
-    /**
-     * EC-CUBE doDeleteCalendarHoliday.
-     *
-     * @psalm-taint-source input $calendarId
-     */
-    #[Alps('doDeleteCalendarHoliday')]
-    #[JsonSchema(schema: 'delete-admin-calendar.json', params: 'delete-admin-calendar.param.json')]
-    #[Link(rel: 'goCalendar', href: 'page://self/admin/calendar')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string|int|null $calendarId = null): static
-    {
-        if ($this->adminSession->adminId === null) {
-            $this->code = Code::FORBIDDEN;
-            $this->body = ['message' => 'この操作には管理者ログインが必要です。'];
-
-            return $this;
-        }
-
-        $final = ($this->becoming)(new DeleteCalendarHolidayInput(calendarId: (string) $calendarId));
-
-        assert($final instanceof CalendarHolidayDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/calendar');
-        $this->body = [
-            'transitionId' => 'doDeleteCalendarHoliday',
-            'calendarId' => $final->calendarId,
-            'message' => '休日を削除しました。',
         ];
 
         return $this;

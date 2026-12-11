@@ -16,7 +16,7 @@ use Ray\Di\AbstractModule;
  * HTML render checks for the admin 支払方法設定（編集／新規）page.
  *
  * L1 — required data / field output present in the rendered HTML.
- * L2 — action/method affordances correct (form action, _method, rel, href).
+ * L2 — action/method affordances correct (form action, rel, href).
  * L3 — structural landmarks present (idea-admin-shell, idea-admin-content).
  */
 final class AdminPaymentEditHtmlRenderTest extends TestCase
@@ -99,8 +99,7 @@ final class AdminPaymentEditHtmlRenderTest extends TestCase
         $html = $this->resource->get('page://self/admin/payment/payment')->toString();
 
         $this->assertStringContainsString('action="/admin/payment/payment-list"', $html);
-        $this->assertStringNotContainsString('_method" value="put"', $html);
-        $this->assertStringNotContainsString('_method" value="delete"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     // ── L1: Required data / field output (edit mode) ────────────────────────
@@ -143,31 +142,33 @@ final class AdminPaymentEditHtmlRenderTest extends TestCase
     // ── L2: Action / method affordances (edit mode) ─────────────────────────
 
     /** @test */
-    public function editModeFormExposesMethodOverridePut(): void
+    public function editModeFormPostsToUpdateEndpoint(): void
     {
         $html = $this->resource->get('page://self/admin/payment/payment', [
             'paymentId' => 'pay-credit',
         ])->toString();
 
         $this->assertStringContainsString(
-            'action="/admin/payment/payment?paymentId=pay-credit&amp;_method=put"',
+            'action="/admin/payment/payment"',
             $html,
         );
-        $this->assertStringContainsString('name="_method" value="put"', $html);
+        $this->assertStringContainsString('rel="doUpdatePayment"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /** @test */
-    public function editModeDeleteFormExposesMethodOverrideDelete(): void
+    public function editModeDeleteFormPostsToDeleteEndpoint(): void
     {
         $html = $this->resource->get('page://self/admin/payment/payment', [
             'paymentId' => 'pay-credit',
         ])->toString();
 
         $this->assertStringContainsString(
-            'action="/admin/payment/payment?paymentId=pay-credit&amp;_method=delete"',
+            'action="/admin/payment/payment-delete"',
             $html,
         );
-        $this->assertStringContainsString('name="_method" value="delete"', $html);
+        $this->assertStringContainsString('rel="doDeletePayment"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /** @test */

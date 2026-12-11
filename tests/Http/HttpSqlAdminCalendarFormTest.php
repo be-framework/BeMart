@@ -80,7 +80,8 @@ final class HttpSqlAdminCalendarFormTest extends TestCase
         $this->assertStringContainsString($updatedTitle, $updatedPage['body']);
         $this->assertStringContainsString('2027-03-16', $updatedPage['body']);
 
-        $deleted = $this->form('POST', '/admin/calendar?calendarId=' . $calendarId . '&_method=delete', [
+        $deleted = $this->form('POST', '/admin/calendar-holiday-delete', [
+            'calendarId' => $calendarId,
             'csrfToken' => $this->csrfToken($updatedPage['body']),
         ]);
 

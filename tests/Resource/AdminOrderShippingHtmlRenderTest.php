@@ -102,18 +102,16 @@ final class AdminOrderShippingHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — PUT form: action includes shipping-address path, _method=put hidden field,
-     * and orderNo hidden field are present.
-     *
-     * Derived from onPut() on ShippingAddress resource and the HTML tunnel pattern.
+     * L2 — update form: rel-bearing POST to shipping-address-update with the orderNo hidden field.
      */
-    public function testOrderShippingPutFormActionAndMethod(): void
+    public function testOrderShippingUpdateFormActionAndMethod(): void
     {
         $html = $this->resource->get('page://self/admin/order/shipping-address')->toString();
 
         $this->assertStringContainsString('id="shipping_address_form"', $html);
-        $this->assertStringContainsString('action="/admin/order/shipping-address', $html);
-        $this->assertStringContainsString('name="_method" value="put"', $html);
+        $this->assertStringContainsString('action="/admin/order/shipping-address-update"', $html);
+        $this->assertStringContainsString('rel="doUpdateOrderShippingAddress"', $html);
+        $this->assertStringNotContainsString('_method', $html);
         $this->assertStringContainsString('name="orderNo"', $html);
     }
 
@@ -121,7 +119,7 @@ final class AdminOrderShippingHtmlRenderTest extends TestCase
      * L2 — back-navigation link targets the order detail page.
      *
      * rel="goOrder" is derived from #[Link(rel:'goOrder', href:'page://self/admin/order')]
-     * on the ShippingAddress resource onPut / onPost methods.
+     * on the ShippingAddress resource onPost method.
      */
     public function testOrderShippingBackNavLinkHrefAndRel(): void
     {

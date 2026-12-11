@@ -102,12 +102,12 @@ final class AdminSecurityHtmlRenderTest extends TestCase
         }
     }
 
-    /** L2 — form action and tunnelled method are correct (PUT via ?_method). */
+    /** L2 — form posts to /admin/security. */
     public function testFormActionAndMethod(): void
     {
         $html = $this->resource->get('page://self/admin/security')->toString();
 
-        $this->assertStringContainsString('action="/admin/security?_method=put"', $html);
+        $this->assertStringContainsString('action="/admin/security"', $html);
         $this->assertStringContainsString('method="post"', $html);
     }
 

@@ -5,7 +5,7 @@
 {% set sub_title = 'システム' %}
 
 {% block main %}
-<form method="post" action="/admin/security?_method=put" rel="doUpdateSecurity" novalidate>
+<form method="post" action="/admin/security" rel="doUpdateSecurity" novalidate>
     {{ csrf_field() }}
 
     <div class="idea-admin-layout">

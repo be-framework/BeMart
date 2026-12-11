@@ -142,7 +142,7 @@ final class AdminDeliveryResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('ヤマト');
 
-        $ro = $this->resource->put('page://self/admin/delivery/delivery', [
+        $ro = $this->resource->post('page://self/admin/delivery/delivery', [
             'deliveryId' => $id,
             'deliveryName' => 'ヤマト宅急便',
             'visible' => false,
@@ -155,7 +155,7 @@ final class AdminDeliveryResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testPutUnknownIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/delivery/delivery', [
+        $ro = $this->resource->post('page://self/admin/delivery/delivery', [
             'deliveryId' => 'nonexistent-zzz',
             'deliveryName' => 'X',
         ]);
@@ -166,7 +166,7 @@ final class AdminDeliveryResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('ヤマト宅急便');
 
-        $ro = $this->resource->delete('page://self/admin/delivery/delivery', [
+        $ro = $this->resource->post('page://self/admin/delivery/delivery-delete', [
             'deliveryId' => $id,
         ]);
 

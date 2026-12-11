@@ -126,7 +126,7 @@ final class AdminPaymentResourceTest extends TestCase
     {
         $id = $this->seed('クレジットカード');
 
-        $ro = $this->resource->put('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment', [
             'paymentId' => $id,
             'paymentMethodName' => 'クレジット',
             'charge' => 200,
@@ -141,7 +141,7 @@ final class AdminPaymentResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
         $id = $this->seed('クレジットカード');
-        $ro = $this->resource->put('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment', [
                 'paymentId' => $id,
                 'paymentMethodName' => 'クレジット',
                 'charge' => 200,
@@ -155,7 +155,7 @@ final class AdminPaymentResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\PaymentMethodAdminNotFoundException::class);
 
-        $this->resource->put('page://self/admin/payment/payment', [
+        $this->resource->post('page://self/admin/payment/payment', [
             'paymentId' => 'nonexistent-zzz',
             'paymentMethodName' => 'X',
         ]);
@@ -165,7 +165,7 @@ final class AdminPaymentResourceTest extends TestCase
     {
         $id = $this->seed('代金引換');
 
-        $ro = $this->resource->delete('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment-delete', [
             'paymentId' => $id,
         ]);
 
@@ -177,7 +177,7 @@ final class AdminPaymentResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
         $id = $this->seed('代金引換');
-        $ro = $this->resource->delete('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment-delete', [
                 'paymentId' => $id,
             ]);
 

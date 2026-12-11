@@ -168,7 +168,7 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnPutUpdatesAdmin(): void
     {
-        $ro = $this->resource->put('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'shop-owner',
             'name' => '新店舗オーナー',
         ]);
@@ -184,7 +184,7 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnPutUnknownLoginIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'no-such-admin',
             'name' => 'irrelevant',
         ]);
@@ -211,11 +211,11 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteSoftDeletesAdmin(): void
     {
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertSame('shop-owner', $ro->body['loginId']);
         $this->assertFalse($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('削除', $ro->body['message']);
@@ -232,7 +232,7 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
     {
         // test-admin tries to delete themselves — the self-delete
         // guard compares the session adminId against the target's id.
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'test-admin',
         ]);
 
@@ -242,15 +242,15 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteReDeleteReturns200WithFlag(): void
     {
-        $this->resource->delete('page://self/admin/member', [
+        $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
         ]);
 
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertTrue($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('既に削除', $ro->body['message']);
     }

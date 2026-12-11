@@ -17,7 +17,7 @@ use Ray\Di\AbstractModule;
  *
  * Verification levels:
  *   L1 — required data present (status rows, CSRF token, form fields)
- *   L2 — action surface (form action, method override, PUT semantics)
+ *   L2 — action surface (form action, rel, no method override)
  *   Frame — idea-admin shell / content landmarks
  *
  * The old EC-CUBE-parity markup assertions (c-container, c-headerBar,
@@ -161,16 +161,16 @@ final class AdminOrderStatusHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/order-status')->toString();
 
-        $this->assertStringContainsString('action="/admin/order-status"', $html, 'Form must target /admin/order-status');
+        $this->assertStringContainsString('action="/admin/order-status-list-update"', $html, 'Form must target /admin/order-status-list-update');
+        $this->assertStringContainsString('rel="doUpdateOrderStatusList"', $html);
     }
 
-    public function testFormUsesMethodOverridePut(): void
+    public function testFormPostsWithoutMethodOverride(): void
     {
         $html = $this->resource->get('page://self/admin/order-status')->toString();
 
-        // PUT tunnel via _method hidden (BEAR.Sunday convention)
-        $this->assertStringContainsString('name="_method"', $html, '_method hidden required for PUT tunnel');
-        $this->assertStringContainsString('value="PUT"', $html, '_method value must be PUT');
+        $this->assertStringNotContainsString('name="_method"', $html);
+        $this->assertStringContainsString('name="csrfToken"', $html);
     }
 
     public function testFormIdPresent(): void

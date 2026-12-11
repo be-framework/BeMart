@@ -23,7 +23,7 @@
     3  キャンセル #d9534f  displayOrderCount=false
 
   ACTION:
-    PUT /admin/order-status (doUpdateOrderStatusList) — _method=PUT, csrfToken hidden
+    POST /admin/order-status-list-update (doUpdateOrderStatusList) — csrfToken hidden
 
   LINKS (POST doUpdateOrderStatus — per-order, not used on this settings page):
     goOrder              page://self/admin/order
@@ -167,12 +167,12 @@
 <form
   id="order_status_form"
   method="post"
-  action="/admin/order-status"
+  action="/admin/order-status-list-update"
+  rel="doUpdateOrderStatusList"
   role="form"
   novalidate
   aria-label="受注対応状況設定"
 >
-  <input type="hidden" name="_method" value="PUT">
   {{ csrf_field() }}
 
   {# ── Status label editor ─────────────────────────────────────── #}

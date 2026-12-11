@@ -500,7 +500,7 @@ class CustomerPurchaseWorkflowTest extends AbstractWorkflowTest
     #[Depends('testAdminOrderShippingAddressForMemberPurchase')]
     public function testAdminUpdatesShippingAddressForMemberPurchase(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateOrderShippingAddress'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateOrderShippingAddress'), [
             'orderNo' => self::$memberOrderNo,
             'name01' => '履歴',
             'name02' => '太郎',
@@ -522,13 +522,13 @@ class CustomerPurchaseWorkflowTest extends AbstractWorkflowTest
     #[Depends('testAdminUpdatesShippingAddressForMemberPurchase')]
     public function testAdminUpdatesTrackingNumberForMemberPurchase(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateTrackingNumber'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateTrackingNumber'), [
             'orderNo' => self::$memberOrderNo,
             'trackingNumber' => 'TRK-MEMBER-HISTORY',
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
-        $this->assertSame(Code::OK, $updated->code);
+        $this->assertSame(Code::SEE_OTHER, $updated->code);
         $this->assertSame('OK', $this->bodyValue($updated, 'status'));
         $this->assertSame(self::$memberOrderNo, $this->bodyValue($updated, 'orderNo'));
 

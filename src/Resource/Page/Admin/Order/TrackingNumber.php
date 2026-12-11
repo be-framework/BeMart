@@ -16,19 +16,22 @@ use MyVendor\BeMart\Be\Exception\OrderNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\TrackingNumberUpdated;
 use MyVendor\BeMart\Be\Input\UpdateTrackingNumberInput;
+use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
+use function sprintf;
+use function urlencode;
 
 /**
  * EC-CUBE doUpdateTrackingNumber — 伝票番号を更新する (Phase 3
  * ALPS-audit remediation).
  *
- *   PUT /admin/order/tracking-number
+ *   POST /admin/order/tracking-number
  *
  * Inline single-row update of an order's shipping tracking number,
  * derived from EC-CUBE's `admin_shipping_update_tracking_number` route.
- * ALPS marks it `idempotent`; PUT is the matching verb.
+ * ALPS marks it `idempotent`.
  *
  * Failure mapping:
  *   - Invalid CSRF                          → 403
@@ -40,21 +43,22 @@ class TrackingNumber extends ResourceObject
 {
     public function __construct(
         private readonly BecomingInterface $becoming,
+        private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
 
     /**
-     * ALPS `doUpdateTrackingNumber` に対応する PUT 操作。
+     * ALPS `doUpdateTrackingNumber` に対応する POST 操作。
      * @psalm-taint-source input $orderNo
      * @psalm-taint-source input $trackingNumber
      */
     #[Alps('doUpdateTrackingNumber')]
-    #[JsonSchema(schema: 'put-admin-order-tracking-number.json', params: 'put-admin-order-tracking-number.param.json')]
+    #[JsonSchema(schema: 'post-admin-order-tracking-number.json', params: 'post-admin-order-tracking-number.param.json')]
     #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $orderNo,
         string $trackingNumber,
     ): static {
@@ -65,8 +69,7 @@ class TrackingNumber extends ResourceObject
 
         assert($final instanceof TrackingNumberUpdated);
 
-        $this->code = Code::OK;
-        $this->headers['Content-Type'] = 'application/json; charset=utf-8';
+        ($this->mutationResponse)($this, Code::OK, sprintf('/admin/order?orderNo=%s', urlencode($final->orderNo)));
         $this->body = [
             'status' => 'OK',
             'orderNo' => $final->orderNo,

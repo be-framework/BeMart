@@ -9,7 +9,7 @@
     orderNo   string — target order identifier
 
   ACTIONS (derived from #[Link] annotations on ShippingAddress resource):
-    PUT  /admin/order/shipping-address  _method=put   — doUpdateShippingAddress
+    POST /admin/order/shipping-address-update        — doUpdateOrderShippingAddress
     POST /admin/order/shipping-address               — doSelectShippingAddress (address-book pick)
     GET  /admin/order                                — goOrder (back nav)
 
@@ -118,17 +118,16 @@
 </div>
 
 {# ─────────────────────────────────────────────────────────────────────── #}
-{# PUT form — direct address edit                                          #}
+{# POST form — direct address edit                                         #}
 {# ─────────────────────────────────────────────────────────────────────── #}
 <form
   id="shipping_address_form"
   role="form"
   method="post"
-  action="/admin/order/shipping-address?orderNo={{ orderNo|default('')|url_encode }}"
+  action="/admin/order/shipping-address-update"
   rel="doUpdateOrderShippingAddress"
   novalidate
 >
-  <input type="hidden" name="_method" value="put">
   {{ csrf_field() }}
   <input type="hidden" name="orderNo" value="{{ orderNo|default('') }}">
 
@@ -268,7 +267,7 @@
     </div>
   </div>
 
-</form>{# /shipping_address_form (PUT) #}
+</form>{# /shipping_address_form (POST) #}
 
 {# ─────────────────────────────────────────────────────────────────────── #}
 {# Address-book picker — POST doSelectShippingAddress                      #}

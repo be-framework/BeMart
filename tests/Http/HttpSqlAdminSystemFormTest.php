@@ -55,10 +55,10 @@ final class HttpSqlAdminSystemFormTest extends TestCase
     {
         $page = $this->request('GET', '/admin/security');
         $this->assertSame(200, $page['status'], $page['body']);
-        $this->assertStringContainsString('action="/admin/security?_method=put"', $page['body']);
+        $this->assertStringContainsString('action="/admin/security"', $page['body']);
 
         $trustedHosts = '^http-system-form\.test$';
-        $updated = $this->form('POST', '/admin/security?_method=put', [
+        $updated = $this->form('POST', '/admin/security', [
             'adminRouteDir' => 'admin',
             'adminAllowHosts' => '',
             'adminDenyHosts' => '',

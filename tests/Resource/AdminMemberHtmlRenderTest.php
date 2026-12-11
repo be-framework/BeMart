@@ -169,7 +169,7 @@ final class AdminMemberHtmlRenderTest extends TestCase
             'loginId' => self::SEED_LOGIN_ID,
         ])->toString();
 
-        $this->assertStringContainsString('action="/admin/member?_method=put"', $html);
+        $this->assertStringContainsString('action="/admin/member-update"', $html);
         $this->assertStringContainsString('method="post"', $html);
         $this->assertStringContainsString('name="mode" value="member_form"', $html);
     }
@@ -180,9 +180,10 @@ final class AdminMemberHtmlRenderTest extends TestCase
             'loginId' => self::SEED_LOGIN_ID,
         ])->toString();
 
-        // The delete affordance form targets the delete endpoint with loginId.
-        $this->assertStringContainsString('_method=delete', $html);
-        $this->assertStringContainsString('loginId=', $html);
+        $this->assertStringContainsString('action="/admin/member-delete"', $html);
+        $this->assertStringContainsString('rel="doDeleteMember"', $html);
+        $this->assertStringContainsString('name="loginId"', $html);
+        $this->assertStringNotContainsString('_method', $html);
     }
 
     public function testMemberEditBackLinkPointsToMemberList(): void
@@ -200,8 +201,7 @@ final class AdminMemberHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/member-list')->toString();
 
-        $this->assertStringContainsString('action="/admin/member?loginId=', $html);
-        $this->assertStringContainsString('_method=delete', $html);
+        $this->assertStringContainsString('action="/admin/member-delete"', $html);
         $this->assertStringContainsString('name="mode" value="member_form"', $html);
     }
 

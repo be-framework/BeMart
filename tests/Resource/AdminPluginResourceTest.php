@@ -57,7 +57,7 @@ final class AdminPluginResourceTest extends TestCase
 
     public function testOnDeleteHappyPathRemovesInstalledPlugin(): void
     {
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/DisabledPlugin',
         ]);
 
@@ -72,7 +72,7 @@ final class AdminPluginResourceTest extends TestCase
     public function testOnDeleteUnknownPluginReturnsWasInstalledFalse(): void
     {
         // Idempotent: unknown plugin → 200, wasInstalled=false.
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'NoSuch/Plugin',
         ]);
 
@@ -86,12 +86,12 @@ final class AdminPluginResourceTest extends TestCase
         $this->markTestSkipped('Stateful uninstall replay is covered by the SQL suite.');
 
         // First call: actually uninstalls.
-        $this->resource->delete('page://self/admin/plugin', [
+        $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/SamplePlugin',
         ]);
 
         // Replay: now wasInstalled=false.
-        $ro = $this->resource->delete('page://self/admin/plugin', [
+        $ro = $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/SamplePlugin',
         ]);
 
@@ -105,7 +105,7 @@ final class AdminPluginResourceTest extends TestCase
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException::class);
 
-        $this->resource->delete('page://self/admin/plugin', [
+        $this->resource->post('page://self/admin/plugin-uninstall', [
             'pluginCode' => 'Sample/DisabledPlugin',
         ]);
     }

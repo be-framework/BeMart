@@ -103,9 +103,6 @@
   rel="{{ isNew ? 'doCreateOrder' : 'doUpdateOrder' }}"
   novalidate
 >
-  {% if not isNew %}
-  <input type="hidden" name="_method" value="put">
-  {% endif %}
   {{ csrf_field() }}
   {% if not isNew %}
   <input type="hidden" name="orderNo" value="{{ orderNo }}">

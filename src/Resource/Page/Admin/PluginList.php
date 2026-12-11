@@ -56,7 +56,7 @@ class PluginList extends ResourceObject
     #[JsonSchema(schema: 'get-admin-plugin-list.json')]
     #[Link(rel: 'doEnablePlugin', href: 'page://self/admin/plugin-enable', method: 'post')]
     #[Link(rel: 'doDisablePlugin', href: 'page://self/admin/plugin-disable', method: 'post')]
-    #[Link(rel: 'doUninstallPlugin', href: 'page://self/admin/plugin', method: 'delete')]
+    #[Link(rel: 'doUninstallPlugin', href: 'page://self/admin/plugin-uninstall', method: 'post')]
     #[Link(rel: 'doInstallPlugin', href: 'page://self/admin/plugin-list', method: 'post')]
     public function onGet(): static
     {

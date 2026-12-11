@@ -1,0 +1,20 @@
+{% extends 'admin-base.html.twig' %}
+
+{% set route = 'admin-store-plugin' %}
+{% set title = 'プラグインをアンインストールする' %}
+{% set sub_title = 'プラグイン管理' %}
+
+{% block main %}
+<div class="idea-admin-content">
+    <h2 class="idea-admin-content__title">プラグインをアンインストールする</h2>
+    <div class="idea-admin-section">
+        <dl class="idea-admin-dl">
+            <dt>プラグインコード</dt>
+            <dd><code>{{ pluginCode|default('') }}</code></dd>
+            <dt>結果</dt>
+            <dd>{{ wasInstalled ? "アンインストールした" : "インストールされていない" }}</dd>
+        </dl>
+        <a href="/admin/plugin-list" rel="goPluginList">プラグイン一覧</a>
+    </div>
+</div>
+{% endblock %}

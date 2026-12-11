@@ -132,9 +132,9 @@ final class AdminMemberResourceTest extends TestCase
         ]);
     }
 
-    public function testOnPutUpdatesAdmin(): void
+    public function testMemberUpdateUpdatesAdmin(): void
     {
-        $ro = $this->resource->put('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'shop-owner',
             'name' => '新店舗オーナー',
         ]);
@@ -144,48 +144,65 @@ final class AdminMemberResourceTest extends TestCase
         $this->assertArrayNotHasKey('mailAddress', $ro->body);
     }
 
-    public function testOnPutUnknownLoginIdReturns404(): void
+    public function testRejectedMemberFormShowsTheStoredMember(): void
+    {
+        $stored = $this->resource->get('page://self/admin/member', ['loginId' => 'test-admin'])->body;
+        $ro = $this->resource->post('page://self/admin/member-update', [
+            'loginId' => 'test-admin',
+            'name' => '',
+            'mode' => 'member_form',
+        ]);
+
+        $this->assertSame(Code::BAD_REQUEST, $ro->code);
+        $this->assertSame(
+            [$stored['adminId'], $stored['authority'], $stored['work'], $stored['sortNo'], '', '入力してください。'],
+            [$ro->body['adminId'], $ro->body['authority'], $ro->body['work'], $ro->body['sortNo'], $ro->body['name'], $ro->body['errors']['name']],
+        );
+    }
+
+    public function testMemberUpdateUnknownLoginIdReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\AdminNotFoundException::class);
 
-        $this->resource->put('page://self/admin/member', [
+        $this->resource->post('page://self/admin/member-update', [
             'loginId' => 'no-such-admin',
             'name' => 'irrelevant',
         ]);
     }
 
-    public function testOnDeleteSoftDeletesAdmin(): void
+    public function testMemberDeleteSoftDeletesAdmin(): void
     {
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'shop-owner',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/member-list', $ro->headers['Location']);
         $this->assertSame('shop-owner', $ro->body['loginId']);
         $this->assertFalse($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('削除', $ro->body['message']);
     }
 
-    public function testOnDeleteSelfReturns403(): void
+    public function testMemberDeleteSelfReturns403(): void
     {
         // test-admin tries to delete themselves.
         $this->expectException(\MyVendor\BeMart\Be\Exception\InsufficientAuthorityException::class);
 
-        $this->resource->delete('page://self/admin/member', [
+        $this->resource->post('page://self/admin/member-delete', [
             'loginId' => 'test-admin',
         ]);
     }
 
-    public function testOnDeleteAlreadyDeletedReturns200WithFlag(): void
+    public function testOnPostAlreadyDeletedRedirectsWithFlag(): void
     {
         // Fake context is static-fixture based; replay-after-mutation is
         // covered by the SQL suite. This fixture directly exercises the
         // idempotent already-deleted branch.
-        $ro = $this->resource->delete('page://self/admin/member', [
+        $ro = $this->resource->post('page://self/admin/member-delete', [
             'loginId' => self::DELETED_LOGIN_ID,
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertTrue($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('既に削除', $ro->body['message']);
     }

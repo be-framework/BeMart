@@ -76,12 +76,12 @@ final class HttpSqlAdminMemberFormTest extends TestCase
         $this->assertSame(200, $detail['status'], $detail['body']);
         $this->assertStringContainsString('value="' . $loginId . '"', $detail['body']);
         $this->assertStringContainsString('value="' . $name . '"', $detail['body']);
-        $this->assertStringContainsString('_method=put', $detail['body']);
+        $this->assertStringContainsString('action="/admin/member-update"', $detail['body']);
         $this->assertStringNotContainsString('name="password"', $detail['body']);
         $this->assertStringNotContainsString('name="passwordConfirm"', $detail['body']);
 
         $updatedName = 'HTTP管理者更新';
-        $updated = $this->form('POST', '/admin/member?loginId=' . $loginId . '&_method=put', [
+        $updated = $this->form('POST', '/admin/member-update', [
             'name' => $updatedName,
             'loginId' => $loginId,
             'mode' => 'member_form',
@@ -98,9 +98,9 @@ final class HttpSqlAdminMemberFormTest extends TestCase
         $listQuery = http_build_query(['nameKeyword' => $updatedName]);
         $listBeforeDelete = $this->request('GET', '/admin/member-list?' . $listQuery);
         $this->assertSame(200, $listBeforeDelete['status'], $listBeforeDelete['body']);
-        $this->assertStringContainsString('/admin/member?loginId=' . $loginId . '&_method=delete', $listBeforeDelete['body']);
-        $deleted = $this->form('POST', '/admin/member?loginId=' . $loginId . '&_method=delete', [
-            'mode' => 'member_form',
+        $this->assertStringContainsString('action="/admin/member-delete"', $listBeforeDelete['body']);
+        $deleted = $this->form('POST', '/admin/member-delete', [
+            'loginId' => $loginId,
             'csrfToken' => $this->csrfToken($listBeforeDelete['body']),
         ]);
 

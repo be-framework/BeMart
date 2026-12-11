@@ -22,13 +22,9 @@ use MyVendor\BeMart\Be\Exception\MemberNameFormatException;
 use MyVendor\BeMart\Be\Exception\PasswordFormatException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\MemberCreated;
-use MyVendor\BeMart\Be\Final\MemberDeleted;
 use MyVendor\BeMart\Be\Final\MemberFetched;
-use MyVendor\BeMart\Be\Final\MemberUpdated;
 use MyVendor\BeMart\Be\Input\CreateMemberInput;
-use MyVendor\BeMart\Be\Input\DeleteMemberInput;
 use MyVendor\BeMart\Be\Input\GetMemberInput;
-use MyVendor\BeMart\Be\Input\UpdateMemberInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Form\AdminMemberForm;
 use Ray\WebFormModule\FormFactory;
@@ -42,17 +38,13 @@ use function trim;
 use function urlencode;
 
 /**
- * EC-CUBE goMember / doCreateMember / doUpdateMember / doDeleteMember
- * — 管理者 (Wave 8). The four verbs on the admin-member detail
- * resource share one URL (`page://self/admin/member`) and dispatch by
- * HTTP method:
+ * EC-CUBE goMember / doCreateMember — 管理者 (Wave 8).
  *
  *   - GET    → goMember            (safe read, no CSRF)
  *   - POST   → doCreateMember      (unsafe, CSRF, multi-Reason Being)
- *   - PUT    → doUpdateMember      (idempotent, CSRF, name/mail merge)
- *   - DELETE → doDeleteMember      (idempotent, CSRF, soft-delete)
  *
- * All four are admin-only. The Be Finals raise
+ * doUpdateMember and doDeleteMember live at {@see MemberUpdate} and
+ * {@see MemberDelete}. All of them are admin-only. The Be Finals raise
  * {@see UnauthorizedAdminAccessException} when no admin session is
  * present; we map that to 403 here.
  *
@@ -60,19 +52,14 @@ use function urlencode;
  * goes through its own URL because the privilege-escalation guard
  * needs to be observable in the resource layout.
  *
- * Failure mapping (common to all four):
- *   - Invalid CSRF                          → 403 (POST/PUT/DELETE)
+ * Failure mapping:
+ *   - Invalid CSRF                          → 403 (POST)
  *   - SemanticVariableException             → 400 (any field format)
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  *   - AdminNotFoundException                → 404 (no such loginId)
- *
- * POST-only:
  *   - LoginIdAlreadyTakenException          → 409 (loginId conflict)
- *
- * POST / DELETE:
  *   - InsufficientAuthorityException        → 403 (the caller may not
- *     create or delete an admin that outranks them; DELETE also refuses
- *     the caller's own account)
+ *     create an admin that outranks them)
  */
 class Member extends ResourceObject
 {
@@ -92,8 +79,8 @@ class Member extends ResourceObject
     #[Alps('goMember')]
     #[JsonSchema(schema: 'get-admin-member.json', params: 'get-admin-member.param.json')]
     #[Link(rel: 'goMemberList', href: 'page://self/admin/member-list')]
-    #[Link(rel: 'doUpdateMember', href: 'page://self/admin/member', method: 'put')]
-    #[Link(rel: 'doDeleteMember', href: 'page://self/admin/member', method: 'delete')]
+    #[Link(rel: 'doUpdateMember', href: 'page://self/admin/member-update', method: 'post')]
+    #[Link(rel: 'doDeleteMember', href: 'page://self/admin/member-delete', method: 'post')]
     public function onGet(string|null $loginId = null): static
     {
         if ($loginId === null || $loginId === '') {
@@ -241,74 +228,6 @@ class Member extends ResourceObject
     }
 
     /**
-     * Wave 8: doUpdateMember — edits `name` only. The other admin
-     * fields (authority, work, passwordHash) have their own dedicated
-     * transitions / are out of scope for Phase 1. EC-CUBE 4.3
-     * dtb_member has no email column, so no mailAddress field is
-     * accepted.
-     *
-     * @psalm-taint-source input $loginId
-     * @psalm-taint-source input $name
-     */
-    #[Alps('doUpdateMember')]
-    #[JsonSchema(schema: 'put-admin-member.json', params: 'put-admin-member.param.json')]
-    #[Link(rel: 'goMember', href: 'page://self/admin/member', method: 'get')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onPut(
-        string $loginId,
-        string|null $name = null,
-        string|null $mode = null,
-    ): static {
-        $browserForm = $mode === 'member_form';
-        if ($browserForm && trim((string) $name) === '') {
-            return $this->rejectForm(
-                [
-                    'loginId' => $loginId,
-                    'name' => (string) $name,
-                ],
-                ['name' => '入力してください。'],
-            );
-        }
-
-        try {
-            $final = ($this->becoming)(new UpdateMemberInput(
-                loginId: $loginId,
-                name: $name,
-            ));
-        } catch (SemanticVariableException $e) {
-            if (! $browserForm) {
-                throw $e;
-            }
-
-            [$field, $message] = self::semanticError($e);
-
-            return $this->rejectForm(
-                [
-                    'loginId' => $loginId,
-                    'name' => (string) $name,
-                ],
-                [$field => $message],
-            );
-        }
-
-        assert($final instanceof MemberUpdated);
-
-        $this->code = Code::SEE_OTHER;
-        $this->headers['Location'] = sprintf('/admin/member?loginId=%s', urlencode($final->loginId));
-        $this->body = [
-            'adminId' => $final->adminId,
-            'loginId' => $final->loginId,
-            'name' => $final->name,
-            'authority' => $final->authority,
-            'work' => $final->work,
-            'sortNo' => $final->sortNo,
-        ];
-
-        return $this;
-    }
-
-    /**
      * @return array<string, string>
      */
     private function createFormErrors(
@@ -391,41 +310,5 @@ class Member extends ResourceObject
         return $message !== '' && $message !== 'Validation error'
             ? $message
             : 'このログインIDは既に使用されています。';
-    }
-
-    /**
-     * Wave 8: doDeleteMember — soft-delete (work=0). Idempotent
-     * replay returns 200 with `alreadyDeleted=true`. The caller's own
-     * account, and any target that outranks the caller, raise
-     * {@see InsufficientAuthorityException} → 403.
-     *
-     * @psalm-taint-source input $loginId
-     */
-    #[Alps('doDeleteMember')]
-    #[JsonSchema(schema: 'delete-admin-member.json', params: 'delete-admin-member.param.json')]
-    #[Link(rel: 'goMemberList', href: 'page://self/admin/member-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $loginId, string|null $mode = null): static
-    {
-        $final = ($this->becoming)(new DeleteMemberInput(loginId: $loginId));
-
-        assert($final instanceof MemberDeleted);
-
-        $browserForm = $mode === 'member_form';
-        $this->code = $browserForm ? Code::SEE_OTHER : Code::OK;
-        if ($browserForm) {
-            $this->headers['Location'] = '/admin/member-list';
-        }
-        $this->body = [
-            'adminId' => $final->adminId,
-            'loginId' => $final->loginId,
-            'alreadyDeleted' => $final->alreadyDeleted,
-            'message' => $final->alreadyDeleted
-                ? '指定された管理者は既に削除されています。'
-                : '管理者を削除しました。',
-        ];
-
-        return $this;
     }
 }

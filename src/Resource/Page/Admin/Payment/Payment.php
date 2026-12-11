@@ -12,13 +12,8 @@ use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
-use Be\Framework\Exception\SemanticVariableException;
-use MyVendor\BeMart\Be\Exception\PaymentMethodAdminNotFoundException;
-use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminPaymentListFetched;
-use MyVendor\BeMart\Be\Final\PaymentMethodAdminDeleted;
 use MyVendor\BeMart\Be\Final\PaymentMethodAdminUpdated;
-use MyVendor\BeMart\Be\Input\DeletePaymentMethodAdminInput;
 use MyVendor\BeMart\Be\Input\GetAdminPaymentListInput;
 use MyVendor\BeMart\Be\Input\UpdatePaymentMethodAdminInput;
 use MyVendor\BeMart\Form\AdminPaymentForm;
@@ -30,12 +25,11 @@ use function sprintf;
 use function urlencode;
 
 /**
- * EC-CUBE doUpdatePayment + doDeletePayment — single-row endpoint
+ * EC-CUBE doUpdatePayment — single-row endpoint
  * (Wave 9θ).
  *
  *   - GET    → goPaymentEdit (safe read, admin AUTHZ, Setting/Shop Tier-2)
- *   - PUT    → doUpdatePayment (admin edits a payment master — idempotent)
- *   - DELETE → doDeletePayment (admin removes a payment master — idempotent)
+ *   - POST   → doUpdatePayment (admin edits a payment master — idempotent)
  */
 class Payment extends ResourceObject
 {
@@ -58,8 +52,8 @@ class Payment extends ResourceObject
      */
     #[Alps('doUpdatePayment')]
     #[JsonSchema(schema: 'get-admin-payment-payment.json', params: 'get-admin-payment-payment.param.json')]
-    #[Link(rel: 'doUpdatePayment', href: 'page://self/admin/payment/payment', method: 'put')]
-    #[Link(rel: 'doDeletePayment', href: 'page://self/admin/payment/payment', method: 'delete')]
+    #[Link(rel: 'doUpdatePayment', href: 'page://self/admin/payment/payment', method: 'post')]
+    #[Link(rel: 'doDeletePayment', href: 'page://self/admin/payment/payment-delete', method: 'post')]
     public function onGet(string $paymentId = ''): static
     {
         $final = ($this->becoming)(new GetAdminPaymentListInput());
@@ -105,7 +99,7 @@ class Payment extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdatePayment` に対応する PUT 操作。
+     * ALPS `doUpdatePayment` に対応する POST 操作。
      * @psalm-taint-source input $paymentId
      * @psalm-taint-source input $paymentMethodName
      * @psalm-taint-source input $charge
@@ -114,11 +108,11 @@ class Payment extends ResourceObject
      * @psalm-taint-source input $visible
      */
     #[Alps('doUpdatePayment')]
-    #[JsonSchema(schema: 'put-admin-payment-payment.json', params: 'put-admin-payment-payment.param.json')]
+    #[JsonSchema(schema: 'post-admin-payment-payment.json', params: 'post-admin-payment-payment.param.json')]
     #[Link(rel: 'goPaymentList', href: 'page://self/admin/payment/payment-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $paymentId,
         string|null $paymentMethodName = null,
         int|null $charge = null,
@@ -146,28 +140,6 @@ class Payment extends ResourceObject
             'ruleMax' => $final->ruleMax,
             'visible' => $final->visible,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeletePayment` に対応する DELETE 操作。
-     * @psalm-taint-source input $paymentId
-     */
-    #[Alps('doDeletePayment')]
-    #[JsonSchema(schema: 'delete-admin-payment-payment.json', params: 'delete-admin-payment-payment.param.json')]
-    #[Link(rel: 'goPaymentList', href: 'page://self/admin/payment/payment-list')]
-    #[Link(rel: 'goDeliveryList', href: 'page://self/admin/delivery/delivery-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $paymentId): static
-    {
-        $final = ($this->becoming)(new DeletePaymentMethodAdminInput(paymentId: $paymentId));
-
-        assert($final instanceof PaymentMethodAdminDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/payment/payment-list');
-        $this->body = ['paymentId' => $final->paymentId];
 
         return $this;
     }
