@@ -35,9 +35,9 @@ link_request get 'page://self/admin/content/css#link=self:doUpdateContentCss'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/css?css=body+%7B+color%3A+red%3B+%7D'
+├── resource_request post 'page://self/admin/content/css?css=body+%7B+color%3A+red%3B+%7D'
 │   ├── uri: page://self/admin/content/css
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.css: body { color: red; }
 │   ├── replayable: true
 │   ├── becoming UpdateContentCssInput

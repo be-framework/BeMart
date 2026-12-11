@@ -113,7 +113,7 @@ final class AdminNewsResourceTest extends TestCase
     public function testUpdateMerges(): void
     {
         $id = $this->seed('Old');
-        $ro = $this->resource->put('page://self/admin/news/news', [
+        $ro = $this->resource->post('page://self/admin/news/news', [
             'newsId' => $id,
             'newsTitle' => 'New',
         ]);
@@ -124,7 +124,7 @@ final class AdminNewsResourceTest extends TestCase
     public function testDeleteHappyPath(): void
     {
         $id = $this->seed('Tmp');
-        $ro = $this->resource->delete('page://self/admin/news/news', [
+        $ro = $this->resource->post('page://self/admin/news/news-delete', [
             'newsId' => $id,
         ]);
         $this->assertSame(Code::SEE_OTHER, $ro->code);
@@ -134,7 +134,7 @@ final class AdminNewsResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\NewsNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/news/news', [
+        $this->resource->post('page://self/admin/news/news-delete', [
             'newsId' => 'nonexistent',
         ]);
     }

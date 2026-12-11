@@ -33,7 +33,7 @@ class LayoutList extends ResourceObject
     #[Alps('goLayoutList')]
     #[JsonSchema(schema: 'get-admin-layout-layout-list.json')]
     #[Link(rel: 'goLayout', href: 'page://self/admin/layout/layout{?layoutId}')]
-    #[Link(rel: 'doUpdateLayout', href: 'page://self/admin/layout/layout', method: 'put')]
+    #[Link(rel: 'doUpdateLayout', href: 'page://self/admin/layout/layout', method: 'post')]
     public function onGet(): static
     {
         $final = ($this->becoming)(new GetAdminLayoutListInput());

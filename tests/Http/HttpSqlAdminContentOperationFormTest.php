@@ -65,9 +65,9 @@ final class HttpSqlAdminContentOperationFormTest extends TestCase
     {
         $page = $this->request('GET', '/admin/content/cache');
         $this->assertSame(200, $page['status'], $page['body']);
-        $this->assertStringContainsString('action="/admin/content/cache?_method=put"', $page['body']);
+        $this->assertStringContainsString('action="/admin/content/cache"', $page['body']);
 
-        $cleared = $this->form('POST', '/admin/content/cache?_method=put', [
+        $cleared = $this->form('POST', '/admin/content/cache', [
             'mode' => 'content_operation_form',
             'csrfToken' => $this->csrfToken($page['body']),
         ]);
@@ -84,9 +84,9 @@ final class HttpSqlAdminContentOperationFormTest extends TestCase
     {
         $page = $this->request('GET', '/admin/content/maintenance');
         $this->assertSame(200, $page['status'], $page['body']);
-        $this->assertStringContainsString('action="/admin/content/maintenance?_method=put"', $page['body']);
+        $this->assertStringContainsString('action="/admin/content/maintenance"', $page['body']);
 
-        $enabled = $this->form('POST', '/admin/content/maintenance?_method=put', [
+        $enabled = $this->form('POST', '/admin/content/maintenance', [
             'enabled' => '1',
             'mode' => 'content_operation_form',
             'csrfToken' => $this->csrfToken($page['body']),
@@ -100,7 +100,7 @@ final class HttpSqlAdminContentOperationFormTest extends TestCase
         // When maintenance is ON the form must carry enabled=0 (the disable action).
         $this->assertStringContainsString('name="enabled" value="0"', $enabledPage['body']);
 
-        $disabled = $this->form('POST', '/admin/content/maintenance?_method=put', [
+        $disabled = $this->form('POST', '/admin/content/maintenance', [
             'enabled' => '0',
             'mode' => 'content_operation_form',
             'csrfToken' => $this->csrfToken($enabledPage['body']),
@@ -119,11 +119,11 @@ final class HttpSqlAdminContentOperationFormTest extends TestCase
     {
         $page = $this->request('GET', '/admin/content/css');
         $this->assertSame(200, $page['status'], $page['body']);
-        $this->assertStringContainsString('action="/admin/content/css?_method=put"', $page['body']);
+        $this->assertStringContainsString('action="/admin/content/css"', $page['body']);
         $this->assertStringContainsString('name="css"', $page['body']);
 
         $css = "/* bemart-css-readback */\n.bemart-css-readback { color: #123456; }\n";
-        $updated = $this->form('POST', '/admin/content/css?_method=put', [
+        $updated = $this->form('POST', '/admin/content/css', [
             'css' => $css,
             'mode' => 'content_operation_form',
             'csrfToken' => $this->csrfToken($page['body']),
@@ -141,11 +141,11 @@ final class HttpSqlAdminContentOperationFormTest extends TestCase
     {
         $page = $this->request('GET', '/admin/content/js');
         $this->assertSame(200, $page['status'], $page['body']);
-        $this->assertStringContainsString('action="/admin/content/js?_method=put"', $page['body']);
+        $this->assertStringContainsString('action="/admin/content/js"', $page['body']);
         $this->assertStringContainsString('name="js"', $page['body']);
 
         $js = "window.bemartJsReadback = 'bemart-js-readback';\n";
-        $updated = $this->form('POST', '/admin/content/js?_method=put', [
+        $updated = $this->form('POST', '/admin/content/js', [
             'js' => $js,
             'mode' => 'content_operation_form',
             'csrfToken' => $this->csrfToken($page['body']),

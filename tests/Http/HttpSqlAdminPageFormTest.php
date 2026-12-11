@@ -74,7 +74,8 @@ final class HttpSqlAdminPageFormTest extends TestCase
 
         $detail = $this->request('GET', $location);
         $this->assertSame(200, $detail['status'], $detail['body']);
-        $this->assertStringContainsString('action="/admin/page/page?pageId=' . $pageId . '&amp;_method=put"', $detail['body']);
+        $this->assertStringContainsString('action="/admin/page/page"', $detail['body']);
+        $this->assertStringContainsString('<input type="hidden" name="pageId" value="' . $pageId . '">', $detail['body']);
         $this->assertStringContainsString('value="' . $pageName . '"', $detail['body']);
         $this->assertStringContainsString('value="' . $pageUrl . '"', $detail['body']);
         $this->assertStringContainsString('value="' . $pageFileName . '"', $detail['body']);
@@ -82,7 +83,8 @@ final class HttpSqlAdminPageFormTest extends TestCase
         $updatedName = 'HTTPページ更新' . $suffix;
         $updatedUrl = 'http-page-updated-' . $suffix;
         $updatedFileName = 'http_page_updated_' . $suffix;
-        $updated = $this->form('POST', '/admin/page/page?pageId=' . $pageId . '&_method=put', [
+        $updated = $this->form('POST', '/admin/page/page', [
+            'pageId' => $pageId,
             'pageName' => $updatedName,
             'pageUrl' => $updatedUrl,
             'pageFileName' => $updatedFileName,
@@ -101,9 +103,11 @@ final class HttpSqlAdminPageFormTest extends TestCase
         $listBeforeDelete = $this->request('GET', '/admin/page/page-list');
         $this->assertSame(200, $listBeforeDelete['status'], $listBeforeDelete['body']);
         $this->assertStringContainsString($updatedName, $listBeforeDelete['body']);
-        $this->assertStringContainsString('/admin/page/page?pageId=' . $pageId . '&_method=delete', $listBeforeDelete['body']);
+        $this->assertStringContainsString('action="/admin/page/page-delete"', $listBeforeDelete['body']);
+        $this->assertStringContainsString('<input type="hidden" name="pageId" value="' . $pageId . '">', $listBeforeDelete['body']);
 
-        $deleted = $this->form('POST', '/admin/page/page?pageId=' . $pageId . '&_method=delete', [
+        $deleted = $this->form('POST', '/admin/page/page-delete', [
+            'pageId' => $pageId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 

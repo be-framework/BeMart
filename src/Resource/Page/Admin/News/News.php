@@ -16,9 +16,7 @@ use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\NewsNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminNewsFetched;
-use MyVendor\BeMart\Be\Final\NewsDeleted;
 use MyVendor\BeMart\Be\Final\NewsUpdated;
-use MyVendor\BeMart\Be\Input\DeleteNewsInput;
 use MyVendor\BeMart\Be\Input\GetAdminNewsInput;
 use MyVendor\BeMart\Be\Input\UpdateNewsInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -61,8 +59,8 @@ class News extends ResourceObject
     #[Alps('goNews')]
     #[JsonSchema(schema: 'get-admin-news-news.json', params: 'get-admin-news-news.param.json')]
     #[Link(rel: 'goNewsList', href: 'page://self/admin/news/news-list')]
-    #[Link(rel: 'doUpdateNews', href: 'page://self/admin/news/news{?newsId}', method: 'put')]
-    #[Link(rel: 'doDeleteNews', href: 'page://self/admin/news/news{?newsId}', method: 'delete')]
+    #[Link(rel: 'doUpdateNews', href: 'page://self/admin/news/news{?newsId}', method: 'post')]
+    #[Link(rel: 'doDeleteNews', href: 'page://self/admin/news/news-delete{?newsId}', method: 'post')]
     #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
     public function onGet(string|null $newsId = null): static
     {
@@ -128,7 +126,7 @@ class News extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateNews` に対応する PUT 操作。
+     * ALPS `doUpdateNews` に対応する POST 操作。
      * @psalm-taint-source input $newsId
      * @psalm-taint-source input $newsTitle
      * @psalm-taint-source input $newsDescription
@@ -137,11 +135,11 @@ class News extends ResourceObject
      * @psalm-taint-source input $linkMethod
      */
     #[Alps('doUpdateNews')]
-    #[JsonSchema(schema: 'put-admin-news-news.json', params: 'put-admin-news-news.param.json')]
+    #[JsonSchema(schema: 'post-admin-news-news.json', params: 'post-admin-news-news.param.json')]
     #[Link(rel: 'goNews', href: 'page://self/admin/news/news')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $newsId,
         string|null $newsTitle = null,
         string|null $newsDescription = null,
@@ -169,28 +167,6 @@ class News extends ResourceObject
             'publishDate' => $final->publishDate,
             'linkMethod' => $final->linkMethod,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteNews` に対応する DELETE 操作。
-     * @psalm-taint-source input $newsId
-     */
-    #[Alps('doDeleteNews')]
-    #[JsonSchema(schema: 'delete-admin-news-news.json', params: 'delete-admin-news-news.param.json')]
-    #[Link(rel: 'goNewsList', href: 'page://self/admin/news/news-list')]
-    #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $newsId): static
-    {
-        $final = ($this->becoming)(new DeleteNewsInput(newsId: $newsId));
-
-        assert($final instanceof NewsDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/news/news-list');
-        $this->body = ['newsId' => $final->newsId];
 
         return $this;
     }

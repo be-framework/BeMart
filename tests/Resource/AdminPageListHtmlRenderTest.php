@@ -163,7 +163,7 @@ final class AdminPageListHtmlRenderTest extends TestCase
     }
 
     /**
-     * The delete form must submit to /admin/page/page via POST + _method=delete
+     * The delete form must submit to /admin/page/page-delete via POST
      * and carry the pageId of the target user page.
      */
     public function testL2DeleteFormMethod(): void
@@ -178,8 +178,8 @@ final class AdminPageListHtmlRenderTest extends TestCase
                 continue;
             }
 
-            $this->assertStringContainsString('action="/admin/page/page"', $html, 'delete form must target /admin/page/page');
-            $this->assertStringContainsString('name="_method" value="delete"', $html, 'delete must tunnel via _method=delete');
+            $this->assertStringContainsString('action="/admin/page/page-delete"', $html, 'delete form must target /admin/page/page-delete');
+            $this->assertStringNotContainsString('name="_method"', $html, 'delete must not tunnel a method');
             $this->assertStringContainsString('name="pageId" value="' . $pageId . '"', $html, 'pageId must be in delete form');
             // Only check the first user page to avoid repetitive assertions.
             break;

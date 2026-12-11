@@ -1,8 +1,8 @@
 {#
   BeMart admin — カスタマイズ JavaScript 編集
-  Resource: page://self/admin/content/js (GET + PUT)
+  Resource: page://self/admin/content/js (GET + POST)
   Form:     AdminJsForm  (field: js / id: form_js)
-  Action:   POST /admin/content/js?_method=put
+  Action:   POST /admin/content/js
             Fields: js, mode=content_operation_form, csrfToken
   Design:   idea-admin-* vocabulary. No EC-CUBE / Bootstrap / jQuery.
 #}
@@ -52,7 +52,7 @@
 {% block main %}
 <form id="js-edit-form"
       method="post"
-      action="/admin/content/js?_method=put"
+      action="/admin/content/js"
       rel="doUpdateContentJs">
 
     {{ csrf_field() }}

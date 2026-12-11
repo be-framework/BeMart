@@ -1,29 +1,43 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-content-cache.json",
-  "title": "PUT /admin/content/cache response",
-  "description": "PUT /admin/content/cache response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-layout-layout.json",
+  "title": "POST /admin/layout/layout response",
+  "description": "POST /admin/layout/layout response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "message": {
+    "deviceType": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "title": "デバイス種別",
+      "description": "デバイス種別マスタ（EC-CUBE 2.xからの名残）。値: 2=モバイル, 10=PC。非連番のIDは旧バージョンのデバイスサポート（ガラケー等）に由来。ページレイアウトのデバイス別表示に使用 Fake観察数値 2〜10; 観察値 '10', '2'。",
+      "example": 10,
+      "minimum": 0
+    },
+    "layoutId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "レイアウトID",
+      "description": "CMSレイアウトを識別する不透明な文字列ハンドル。seed 済みレイアウトを Fake/SQL 同型に扱う。 Fake観察文字長 13〜13; 観察値 'lo-pc-default', 'lo-sp-default'。",
+      "example": "lo-pc-default",
+      "minLength": 0,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:@/-]*$",
+      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+    },
+    "layoutName": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/content/cache のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
-    },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
+      "title": "レイアウト名",
+      "description": "レイアウトの表示名 Fake観察文字長 4〜5; 観察値 'PC標準', 'スマホ標準'。",
+      "example": "PC標準"
     }
   },
   "additionalProperties": false,
@@ -237,6 +251,8 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "transitionId"
+    "deviceType",
+    "layoutId",
+    "layoutName"
   ]
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-news-news.json",
-  "title": "PUT /admin/news/news response",
-  "description": "PUT /admin/news/news response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-news-news.json",
+  "title": "POST /admin/news/news response",
+  "description": "POST /admin/news/news response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
     "newsUrl": {

@@ -1,20 +1,18 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-content-js.param.json",
-  "title": "PUT /admin/content/js request parameters",
-  "description": "PUT /admin/content/js request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-maintenance.param.json",
+  "title": "POST /admin/content/maintenance request parameters",
+  "description": "POST /admin/content/maintenance request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "js": {
+    "enabled": {
       "type": [
-        "string",
+        "boolean",
         "null"
       ],
-      "minLength": 0,
-      "maxLength": 1000000,
-      "title": "処理一覧（入力）",
-      "description": "/admin/content/js のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。",
-      "default": "",
+      "title": "処理状態フラグ（入力）",
+      "description": "観察値 'true', 'false'。",
+      "example": "true",
       "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     },
     "mode": {
@@ -237,5 +235,8 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
+  "required": [
+    "enabled"
+  ]
 }

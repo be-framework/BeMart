@@ -1,37 +1,31 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-content-maintenance.json",
-  "title": "PUT /admin/content/maintenance response",
-  "description": "PUT /admin/content/maintenance response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-js.param.json",
+  "title": "POST /admin/content/js request parameters",
+  "description": "POST /admin/content/js request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "message": {
+    "js": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 1000000,
+      "title": "処理一覧（入力）",
+      "description": "/admin/content/js のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。",
+      "default": "",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+    },
+    "mode": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/content/maintenance のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
-    },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
-    },
-    "isMaintenance": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "title": "メンテナンス中フラグ",
-      "description": "/admin/content/maintenance の処理状態を示すメンテナンス中フラグ。画面表示や冪等処理結果の分岐に使う真偽値。"
+      "title": "フォーム送信モード",
+      "$comment": "HTML form submit marker; Resource workflow calls omit it."
     }
   },
   "additionalProperties": false,
@@ -243,9 +237,5 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
-  "required": [
-    "transitionId",
-    "isMaintenance"
-  ]
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
 }

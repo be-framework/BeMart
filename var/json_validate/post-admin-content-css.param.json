@@ -1,63 +1,31 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-admin-mail-template.json",
-  "title": "DELETE /admin/mail-template response",
-  "description": "DELETE /admin/mail-template response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-css.param.json",
+  "title": "POST /admin/content/css request parameters",
+  "description": "POST /admin/content/css request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "mailTemplateId": {
+    "css": {
       "type": [
-        "integer",
+        "string",
         "null"
       ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "title": "メールテンプレートID",
-      "description": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 '1', '2'。",
-      "example": 1,
-      "$comment": "EC-CUBE側の採番IDとして扱う。"
+      "minLength": 0,
+      "maxLength": 1000000,
+      "title": "処理一覧（入力）",
+      "description": "/admin/content/css のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。",
+      "default": "",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     },
-    "mailTemplateName": {
+    "mode": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "テンプレート名",
-      "description": "メールテンプレートの表示名 Fake観察文字長 7〜9; 観察値 '注文完了メール', '会員登録完了メール'。",
-      "example": "注文完了メール"
-    },
-    "mailTemplateFileName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 1,
-      "maxLength": 255,
-      "title": "テンプレートファイルパス",
-      "description": "メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig'。",
-      "example": "Mail/order.twig"
-    },
-    "message": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/mail-template のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
-    },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
+      "title": "フォーム送信モード",
+      "$comment": "HTML form submit marker; Resource workflow calls omit it."
     }
   },
   "additionalProperties": false,
@@ -269,11 +237,5 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
-  "required": [
-    "mailTemplateId",
-    "mailTemplateName",
-    "mailTemplateFileName",
-    "transitionId"
-  ]
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
 }

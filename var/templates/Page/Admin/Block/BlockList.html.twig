@@ -14,7 +14,7 @@
   ACTIONS (from #[Link] on BlockList.php / Block.php):
     POST   /admin/block/block-list                              doCreateBlock
     GET    /admin/block/block?blockId={id}                      goBlock (edit)
-    DELETE /admin/block/block?blockId={id}&_method=delete       doDeleteBlock
+    POST   /admin/block/block-delete                        doDeleteBlock
 
   UX decisions (not EC-CUBE mirrored):
     — KPI chip shows block count.
@@ -329,10 +329,9 @@
               キャンセル
             </button>
             <form method="post"
-                  action="/admin/block/block"
+                  action="/admin/block/block-delete"
                   rel="doDeleteBlock"
                   style="display:inline;">
-              <input type="hidden" name="_method" value="delete">
               <input type="hidden" name="blockId" value="{{ Block.blockId }}">
               {{ csrf_field() }}
               <button type="submit"

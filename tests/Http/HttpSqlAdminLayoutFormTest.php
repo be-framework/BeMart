@@ -53,17 +53,18 @@ final class HttpSqlAdminLayoutFormTest extends TestCase
 
         $edit = $this->request('GET', '/admin/layout/layout?layoutId=' . $layoutId);
         $this->assertSame(200, $edit['status'], $edit['body']);
-        // L0: form is present and targets the correct PUT endpoint
+        // L0: form is present and posts to the layout resource
         $this->assertStringContainsString('id="layout-editor-form"', $edit['body']);
-        $this->assertStringContainsString('layoutId=' . $layoutId, $edit['body']);
-        $this->assertStringContainsString('_method=put', $edit['body']);
+        $this->assertStringContainsString('<input type="hidden" name="layoutId" value="' . $layoutId . '">', $edit['body']);
+        $this->assertStringNotContainsString('name="_method"', $edit['body']);
         // L1: name field renders with the saved value
         $this->assertStringContainsString('name="name"', $edit['body']);
         $this->assertSame(1, preg_match('/name="name"[^>]*value="([^"]+)"/', $edit['body'], $nameMatch), $edit['body']);
         $this->assertNotSame('', $nameMatch[1]);
 
         $updatedName = 'HTTPレイアウト' . bin2hex(random_bytes(4));
-        $updated = $this->form('POST', '/admin/layout/layout?layoutId=' . $layoutId . '&_method=put', [
+        $updated = $this->form('POST', '/admin/layout/layout', [
+            'layoutId' => $layoutId,
             'name' => $updatedName,
             'csrfToken' => $this->csrfToken($edit['body']),
         ]);

@@ -44,9 +44,9 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doDelet
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/news/news?newsId=nw-welcome'
-│   ├── uri: page://self/admin/news/news
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/news/news-delete?newsId=nw-welcome'
+│   ├── uri: page://self/admin/news/news-delete
+│   ├── method: POST
 │   ├── params.newsId: nw-welcome
 │   ├── replayable: true
 │   ├── becoming DeleteNewsInput

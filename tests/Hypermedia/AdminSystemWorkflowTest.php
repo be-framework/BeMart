@@ -303,7 +303,7 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
     #[Depends('testContentCache')]
     public function testClearsCache(ResourceObject $response): ResourceObject
     {
-        $cleared = $this->resource->put($this->linkHref($response, 'doClearCache'), [
+        $cleared = $this->resource->post($this->linkHref($response, 'doClearCache'), [
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
@@ -324,7 +324,7 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
     #[Depends('testMaintenance')]
     public function testTogglesMaintenance(ResourceObject $response): ResourceObject
     {
-        $toggled = $this->resource->put($this->linkHref($response, 'doToggleMaintenance'), [
+        $toggled = $this->resource->post($this->linkHref($response, 'doToggleMaintenance'), [
             'enabled' => false,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

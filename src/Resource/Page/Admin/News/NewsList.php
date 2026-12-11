@@ -40,8 +40,8 @@ class NewsList extends ResourceObject
     #[JsonSchema(schema: 'get-admin-news-news-list.json')]
     #[Link(rel: 'doCreateNews', href: 'page://self/admin/news/news-list', method: 'post')]
     #[Link(rel: 'goNews', href: 'page://self/admin/news/news', method: 'get')]
-    #[Link(rel: 'doUpdateNews', href: 'page://self/admin/news/news', method: 'put')]
-    #[Link(rel: 'doDeleteNews', href: 'page://self/admin/news/news', method: 'delete')]
+    #[Link(rel: 'doUpdateNews', href: 'page://self/admin/news/news', method: 'post')]
+    #[Link(rel: 'doDeleteNews', href: 'page://self/admin/news/news-delete', method: 'post')]
     #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'post')]
     #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
     public function onGet(): static

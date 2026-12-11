@@ -266,10 +266,11 @@ final class Stories
                 'notes' => ['role' => '管理者'],
             ],
             '一覧からページを更新する' => [
-                'uri' => 'page://self/admin/page/page-list#link=self:doUpdatePage?' . http_build_query([
-                    'pageId' => 'pg-company',
-                    'pageName' => 'Story Page',
-                ]),
+                'uri' => 'page://self/admin/page/page-list#link=self:goPage?' . http_build_query(['pageId' => 'pg-company'])
+                    . ',self:doUpdatePage?' . http_build_query([
+                        'pageId' => 'pg-company',
+                        'pageName' => 'Story Page',
+                    ]),
                 'code' => 200,
                 'path' => '/admin/page/page',
                 'body' => [],
@@ -395,10 +396,11 @@ final class Stories
                 'notes' => ['role' => '管理者'],
             ],
             'ページを更新し、ブロックとレイアウトの一覧へ進む' => [
-                'uri' => 'page://self/admin/page/page-list#link=self:doUpdatePage?' . http_build_query([
-                    'pageId' => 'pg-company',
-                    'pageName' => 'Story Page',
-                ])
+                'uri' => 'page://self/admin/page/page-list#link=self:goPage?' . http_build_query(['pageId' => 'pg-company'])
+                    . ',self:doUpdatePage?' . http_build_query([
+                        'pageId' => 'pg-company',
+                        'pageName' => 'Story Page',
+                    ])
                     . ',self:goBlockList,self:goLayoutList',
                 'code' => 200,
                 'path' => '/admin/layout/layout-list',
@@ -611,7 +613,8 @@ final class Stories
                 'notes' => ['role' => '管理者'],
             ],
             '削除したメールテンプレートが画面から消える' => [
-                'uri' => 'page://self/admin/mail-template#link=self:doDeleteMailTemplate?' . http_build_query(['mailTemplateId' => '1']),
+                'uri' => 'page://self/admin/mail-template?' . http_build_query(['mailTemplateId' => '2'])
+                    . '#link=self:doDeleteMailTemplate?' . http_build_query(['mailTemplateId' => '2']),
                 'code' => 200,
                 'path' => '/admin/mail-template',
                 'body' => [],

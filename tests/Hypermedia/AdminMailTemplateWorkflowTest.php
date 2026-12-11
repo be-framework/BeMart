@@ -239,7 +239,7 @@ class AdminMailTemplateWorkflowTest extends AbstractWorkflowTest
     #[Depends('testUpdatesMailTemplate')]
     public function testDeletesMailTemplate(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteMailTemplate'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteMailTemplate'), [
             'mailTemplateId' => $this->bodyValue($response, 'mailTemplateId'),
             'csrfToken' => self::CSRF_TOKEN,
         ]);

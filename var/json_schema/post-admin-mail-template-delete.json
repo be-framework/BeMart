@@ -1,22 +1,63 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-admin-news-news.json",
-  "title": "DELETE /admin/news/news response",
-  "description": "DELETE /admin/news/news response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-mail-template-delete.json",
+  "title": "POST /admin/mail-template-delete response",
+  "description": "POST /admin/mail-template-delete response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "newsId": {
+    "mailTemplateId": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 2147483647,
+      "title": "メールテンプレートID",
+      "description": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 '1', '2'。",
+      "example": 1,
+      "$comment": "EC-CUBE側の採番IDとして扱う。"
+    },
+    "mailTemplateName": {
       "type": [
         "string",
         "null"
       ],
-      "title": "ニュースID",
-      "description": "dtb_news.id の不透明な文字列ハンドル。BeMart の NewsEntity 層は数値ではなく文字列として保持する。Fake 実装は `nw-` プレフィックス付きの英数字を生成し（シード `nw-welcome` を含む）、SQL 実装は dtb_news.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlNewsStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminNewsFetched / NewsUpdated / NewsDeleted) を踏むため、シードハンドル `nw-welcome` や `nonexistent` は Fake / SQL 双方で 404 が同形 Fake観察文字長 10〜10; 観察値 'nw-welcome'。",
-      "example": "nw-welcome",
       "minLength": 0,
-      "maxLength": 128,
-      "pattern": "^[A-Za-z0-9._:@/-]*$",
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+      "maxLength": 32,
+      "title": "テンプレート名",
+      "description": "メールテンプレートの表示名 Fake観察文字長 7〜9; 観察値 '注文完了メール', '会員登録完了メール'。",
+      "example": "注文完了メール"
+    },
+    "mailTemplateFileName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 255,
+      "title": "テンプレートファイルパス",
+      "description": "メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 'Mail/order.twig', 'Mail/entry.twig'。",
+      "example": "Mail/order.twig"
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 32,
+      "title": "処理メッセージ",
+      "description": "/admin/mail-template のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
+      "example": "配送は平日希望です。"
+    },
+    "transitionId": {
+      "title": "ALPS遷移ID",
+      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
+      "example": "doAddCartItem"
     }
   },
   "additionalProperties": false,
@@ -230,6 +271,9 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "newsId"
+    "mailTemplateId",
+    "mailTemplateName",
+    "mailTemplateFileName",
+    "transitionId"
   ]
 }

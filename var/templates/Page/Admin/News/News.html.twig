@@ -21,8 +21,8 @@
 
   ACTIONS (derived from resource #[Link] annotations):
     POST   /admin/news/news-list                             — doCreateNews (new)
-    PUT    /admin/news/news?newsId=<id>&_method=put          — doUpdateNews (edit)
-    DELETE /admin/news/news?newsId=<id>&_method=delete       — doDeleteNews (edit)
+    POST   /admin/news/news                              — doUpdateNews (edit, newsId hidden)
+    POST   /admin/news/news-delete                       — doDeleteNews (edit)
 
   Back link (#[Link] rel=goNewsList): /admin/news/news-list
 
@@ -64,10 +64,11 @@
   role="form"
   rel="{{ isEdit ? 'doUpdateNews' : 'doCreateNews' }}"
   method="post"
-  action="{{ isEdit ? '/admin/news/news?newsId=' ~ newsId|url_encode ~ '&_method=put' : '/admin/news/news-list' }}"
+  action="{{ isEdit ? '/admin/news/news' : '/admin/news/news-list' }}"
   novalidate
 >
   {{ csrf_field() }}
+  {% if isEdit %}<input type="hidden" name="newsId" value="{{ newsId }}">{% endif %}
 
   <div class="idea-admin-layout">
 
@@ -195,10 +196,11 @@
   id="news-delete-form"
   method="post"
   rel="doDeleteNews"
-  action="/admin/news/news?newsId={{ newsId|url_encode }}&_method=delete"
+  action="/admin/news/news-delete"
   aria-hidden="true"
 >
   {{ csrf_field() }}
+  <input type="hidden" name="newsId" value="{{ newsId }}">
 </form>
 {% endif %}
 

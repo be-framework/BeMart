@@ -72,7 +72,8 @@ final class HttpSqlAdminBlockFormTest extends TestCase
 
         $edit = $this->request('GET', $location);
         $this->assertSame(200, $edit['status'], $edit['body']);
-        $this->assertStringContainsString('action="/admin/block/block?blockId=' . $blockId . '&_method=put"', $edit['body']);
+        $this->assertStringContainsString('action="/admin/block/block"', $edit['body']);
+        $this->assertStringContainsString('<input type="hidden" name="blockId" value="' . $blockId . '">', $edit['body']);
         $this->assertStringContainsString('name="blockName"', $edit['body']);
         $this->assertStringContainsString('value="' . $blockName . '"', $edit['body']);
         $this->assertStringContainsString('name="blockFileName"', $edit['body']);
@@ -80,7 +81,8 @@ final class HttpSqlAdminBlockFormTest extends TestCase
 
         $updatedBlockName = $blockName . '更新';
         $updatedBlockFileName = $blockFileName . '_updated';
-        $updated = $this->form('POST', '/admin/block/block?blockId=' . $blockId . '&_method=put', [
+        $updated = $this->form('POST', '/admin/block/block', [
+            'blockId' => $blockId,
             'blockName' => $updatedBlockName,
             'blockFileName' => $updatedBlockFileName,
             'csrfToken' => $this->csrfToken($edit['body']),
@@ -93,14 +95,11 @@ final class HttpSqlAdminBlockFormTest extends TestCase
         $this->assertSame(200, $listBeforeDelete['status'], $listBeforeDelete['body']);
         $this->assertStringContainsString($updatedBlockName, $listBeforeDelete['body']);
         $this->assertStringContainsString($updatedBlockFileName . '.twig', $listBeforeDelete['body']);
-        $this->assertStringContainsString('action="/admin/block/block"', $listBeforeDelete['body']);
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $listBeforeDelete['body']);
+        $this->assertStringContainsString('action="/admin/block/block-delete"', $listBeforeDelete['body']);
+        $this->assertStringNotContainsString('name="_method"', $listBeforeDelete['body']);
         $this->assertStringContainsString('<input type="hidden" name="blockId" value="' . $blockId . '">', $listBeforeDelete['body']);
 
-        // Submit what the list page renders: the router honours `_method` only
-        // on POST, so the fields travel in the body, not the query.
-        $deleted = $this->form('POST', '/admin/block/block', [
-            '_method' => 'delete',
+        $deleted = $this->form('POST', '/admin/block/block-delete', [
             'blockId' => $blockId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

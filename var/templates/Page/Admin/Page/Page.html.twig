@@ -19,9 +19,9 @@
                       main_edit_keyword, main_edit_meta_robots, main_edit_meta_tags
 
   ACTIONS (src/Resource/Page/Admin/Page/Page.php #[Link]):
-    PUT    /admin/page/page?pageId=…&_method=put   — update existing page
+    POST   /admin/page/page (pageId hidden)         — update existing page
     POST   /admin/page/page-list                   — create new page
-    DELETE /admin/page/page?pageId=…&_method=delete — remove user page (editType < 2 only)
+    POST   /admin/page/page-delete                  — remove user page (editType < 2 only)
     GET    /admin/page/page-list                   — back navigation (rel=goPageList)
 
   UX decisions (clean-room, not mirroring EC-CUBE):
@@ -115,10 +115,12 @@
 <form
   id="idea-page-form"
   method="post"
-  action="{{ isEdit ? '/admin/page/page?pageId=' ~ pageId|url_encode ~ '&_method=put' : '/admin/page/page-list' }}"
+  action="{{ isEdit ? '/admin/page/page' : '/admin/page/page-list' }}"
+  {% if isEdit %}rel="doUpdatePage"{% endif %}
   novalidate
 >
   {{ csrf_field() }}
+  {% if isEdit %}<input type="hidden" name="pageId" value="{{ pageId }}">{% endif %}
 
   <div class="idea-admin-layout">
 
@@ -364,10 +366,11 @@
       </button>
       <form
         method="post"
-        action="/admin/page/page?pageId={{ pageId|url_encode }}&_method=delete"
+        action="/admin/page/page-delete"
         rel="doDeletePage"
         style="display:contents;"
       >
+        <input type="hidden" name="pageId" value="{{ pageId }}">
         {{ csrf_field() }}
         <button type="submit" class="idea-admin-action idea-admin-action--destructive">
           <i class="fa fa-trash" aria-hidden="true"></i>

@@ -9,7 +9,7 @@
     GET  body: count (int), pages[] { pageId, pageName, pageUrl, pageFileName, pageEditType }
     POST /admin/page/page-list  fields: pageName, pageUrl, pageFileName  + csrfToken
     LINK goPage   → GET  /admin/page/page?pageId=…
-    LINK doDeletePage → DELETE /admin/page/page?pageId=…  (pageEditType 0 only)
+    LINK doDeletePage → POST /admin/page/page-delete  (pageEditType 0 only)
   pageEditType: 0=user (edit+delete), 1=preview, 2=system-locked, 3=system-content-editable
 #}
 
@@ -282,11 +282,9 @@
                 キャンセル
             </button>
             <form method="post"
-                  action="/admin/page/page"
+                  action="/admin/page/page-delete"
                   rel="doDeletePage"
-                  data-delete-url="/admin/page/page?pageId={{ page.pageId }}&_method=delete"
                   style="display:inline;">
-                <input type="hidden" name="_method" value="delete">
                 <input type="hidden" name="pageId" value="{{ page.pageId }}">
                 {{ csrf_field() }}
                 <button type="submit"

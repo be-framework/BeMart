@@ -78,7 +78,7 @@ final class HttpSqlAdminTemplateFormTest extends TestCase
         );
         $templateId = $match[1];
 
-        $selected = $this->formPost('/admin/template/template-list?_method=put', ['templateId' => $templateId]);
+        $selected = $this->formPost('/admin/template/template-select', ['templateId' => $templateId]);
         $this->assertSame(303, $selected['status'], $selected['body']);
         $this->assertSame('/admin/template/template-list', $selected['headers']['Location'] ?? null);
 
@@ -90,7 +90,7 @@ final class HttpSqlAdminTemplateFormTest extends TestCase
             $afterSelect['body'],
         );
 
-        $deleted = $this->formPost('/admin/template/template-list?_method=delete', ['templateId' => $templateId]);
+        $deleted = $this->formPost('/admin/template/template-delete', ['templateId' => $templateId]);
         $this->assertSame(303, $deleted['status'], $deleted['body']);
         $this->assertSame('/admin/template/template-list', $deleted['headers']['Location'] ?? null);
 

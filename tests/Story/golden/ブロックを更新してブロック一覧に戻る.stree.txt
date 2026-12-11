@@ -22,9 +22,9 @@ link_request get 'page://self/admin/block/block#link=self:doUpdateBlock'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/block/block?blockId=bk-user&blockName=Story+Block&blockFileName=story_block'
+├── resource_request post 'page://self/admin/block/block?blockId=bk-user&blockName=Story+Block&blockFileName=story_block'
 │   ├── uri: page://self/admin/block/block
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.blockId: bk-user
 │   ├── params.blockName: Story Block
 │   ├── params.blockFileName: story_block
