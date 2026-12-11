@@ -41,7 +41,7 @@ class Create extends ResourceObject
     #[JsonSchema(schema: 'post-admin-mail-template-create.json', params: 'post-admin-mail-template-create.param.json')]
     #[Link(rel: 'goMailTemplateList', href: 'page://self/admin/mail-template', method: 'get')]
     #[Link(rel: 'doUpdateMailTemplate', href: 'page://self/admin/mail-template', method: 'post')]
-    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template', method: 'delete')]
+    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template-delete', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(

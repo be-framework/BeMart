@@ -105,16 +105,15 @@ final class AdminTemplateListHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — Form action / method contract (doSelectTemplate PUT,
-     * doDownloadTemplate POST, doDeleteTemplate DELETE).
+     * L2 — Form action / method contract (doSelectTemplate, doDownloadTemplate
+     * and doDeleteTemplate are all POST).
      */
     public function testTemplateListFormActionContracts(): void
     {
         $html = $this->resource->get('page://self/admin/template/template-list')->toString();
 
-        // doSelectTemplate: POST tunnel for PUT
         $this->assertStringContainsString(
-            'action="/admin/template/template-list?_method=put"',
+            'action="/admin/template/template-select"',
             $html,
             'doSelectTemplate form action missing',
         );
@@ -129,12 +128,12 @@ final class AdminTemplateListHtmlRenderTest extends TestCase
             'csrfToken hidden field missing',
         );
 
-        // doDeleteTemplate: POST tunnel for DELETE
         $this->assertStringContainsString(
-            '_method=delete',
+            'action="/admin/template/template-delete"',
             $html,
-            'doDeleteTemplate _method=delete missing',
+            'doDeleteTemplate form action missing',
         );
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /**

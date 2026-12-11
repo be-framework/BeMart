@@ -35,9 +35,9 @@ link_request get 'page://self/admin/content/js#link=self:doUpdateContentJs'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/content/js?js=console.log%281%29%3B'
+├── resource_request post 'page://self/admin/content/js?js=console.log%281%29%3B'
 │   ├── uri: page://self/admin/content/js
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.js: console.log(1);
 │   ├── replayable: true
 │   ├── becoming UpdateContentJsInput

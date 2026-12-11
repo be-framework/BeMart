@@ -2,9 +2,10 @@ link_request get 'page://self/admin/mail-template#link=self:doDeleteMailTemplate
 ├── uri: page://self/admin/mail-template
 ├── method: GET
 ├── links[0]: self:doDeleteMailTemplate
-├── resource_request get 'page://self/admin/mail-template'
+├── resource_request get 'page://self/admin/mail-template?mailTemplateId=2'
 │   ├── uri: page://self/admin/mail-template
 │   ├── method: GET
+│   ├── params.mailTemplateId: 2
 │   ├── replayable: true
 │   ├── becoming GetMailTemplateListInput
 │   │   ├── being_final MailTemplateListFetched inject=[adminSession, mailTemplateStorage]
@@ -20,17 +21,17 @@ link_request get 'page://self/admin/mail-template#link=self:doDeleteMailTemplate
 │   │   │       ├── mailTemplates[1].mailTemplateName: 会員登録完了メール
 │   │   │       ├── mailTemplates[1].mailTemplateFileName: Mail/entry.twig
 │   │   │       ├── mailTemplates[1].mailSubject: ご登録ありがとうございます
-│   │   │       ├── mailTemplates[1].isDeletable: false
+│   │   │       ├── mailTemplates[1].isDeletable: true
 │   │   │       └── count: 2
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/mail-template?mailTemplateId=1'
-│   ├── uri: page://self/admin/mail-template
-│   ├── method: DELETE
-│   ├── params.mailTemplateId: 1
+├── resource_request post 'page://self/admin/mail-template-delete?mailTemplateId=2'
+│   ├── uri: page://self/admin/mail-template-delete
+│   ├── method: POST
+│   ├── params.mailTemplateId: 2
 │   ├── replayable: true
 │   └── close resource_response
 │       ├── code: 303
@@ -53,7 +54,7 @@ link_request get 'page://self/admin/mail-template#link=self:doDeleteMailTemplate
 │   │   │       ├── mailTemplates[1].mailTemplateName: 会員登録完了メール
 │   │   │       ├── mailTemplates[1].mailTemplateFileName: Mail/entry.twig
 │   │   │       ├── mailTemplates[1].mailSubject: ご登録ありがとうございます
-│   │   │       ├── mailTemplates[1].isDeletable: false
+│   │   │       ├── mailTemplates[1].isDeletable: true
 │   │   │       └── count: 2
 │   │   └── close becoming_close
 │   │       └── exit: success

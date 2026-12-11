@@ -42,7 +42,7 @@ class Maintenance extends ResourceObject
     /** ALPS `goMaintenance` に対応する GET 操作。 */
     #[Alps('goMaintenance')]
     #[JsonSchema(schema: 'get-admin-content-maintenance.json')]
-    #[Link(rel: 'doToggleMaintenance', href: 'page://self/admin/content/maintenance', method: 'put')]
+    #[Link(rel: 'doToggleMaintenance', href: 'page://self/admin/content/maintenance', method: 'post')]
     #[Link(rel: 'goSystemInfo', href: 'page://self/admin/system')]
     public function onGet(): static
     {
@@ -63,16 +63,16 @@ class Maintenance extends ResourceObject
 
     /**
      * Toggles maintenance mode to an explicit state (doToggleMaintenance).
-     * ALPS marks it `idempotent` → PUT.
+     * The ALPS transition is `idempotent`.
      *
      * @psalm-taint-source input $enabled
      */
     #[Alps('doToggleMaintenance')]
-    #[JsonSchema(schema: 'put-admin-content-maintenance.json', params: 'put-admin-content-maintenance.param.json')]
+    #[JsonSchema(schema: 'post-admin-content-maintenance.json', params: 'post-admin-content-maintenance.param.json')]
     #[Link(rel: 'goSystemInfo', href: 'page://self/admin/system')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(bool $enabled): static
+    public function onPost(bool $enabled): static
     {
         $final = ($this->becoming)(new ToggleMaintenanceInput(enabled: $enabled));
 

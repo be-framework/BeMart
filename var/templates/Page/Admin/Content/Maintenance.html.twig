@@ -7,7 +7,7 @@
     isMaintenance  bool|null  — current maintenance-mode state (schema: get-admin-content-maintenance.json)
 
   ACTION (doToggleMaintenance — ALPS idempotent):
-    PUT  /admin/content/maintenance?_method=put
+    POST /admin/content/maintenance
     body: enabled (0|1), csrfToken, mode=content_operation_form
 
   LINK (after action):
@@ -147,7 +147,7 @@
     {# Action — single-purpose form; enabled is the explicit target state #}
     <form
       method="post"
-      action="/admin/content/maintenance?_method=put"
+      action="/admin/content/maintenance"
       aria-label="メンテナンスモード切替"
       rel="doToggleMaintenance"
     >
@@ -210,7 +210,7 @@
       </div>
       <div class="idea-admin-spec-row">
         <dt>冪等性</dt>
-        <dd>同じ状態を繰り返し送信しても副作用は発生しません（PUT）。</dd>
+        <dd>同じ状態を繰り返し送信しても副作用は発生しません。</dd>
       </div>
     </dl>
   </div>

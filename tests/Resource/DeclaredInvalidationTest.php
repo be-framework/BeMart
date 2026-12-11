@@ -77,7 +77,7 @@ final class DeclaredInvalidationTest extends TestCase
         $reads = [self::INDEX, self::TRADE_LAW, self::ROWS, self::PRODUCT, self::OTHER_PRODUCT];
         $this->warm($reads);
 
-        $this->resource->put('page://self/admin/content/cache');
+        $this->resource->post('page://self/admin/content/cache');
 
         foreach ($reads as $read) {
             self::assertFalse($this->isServedFromStore($read), "{$read} survived the cache clear");
@@ -89,7 +89,7 @@ final class DeclaredInvalidationTest extends TestCase
         $reads = [self::INDEX, self::TRADE_LAW, self::ROWS];
         $this->warm($reads);
 
-        $this->resource->put('page://self/admin/content/css', ['css' => 'body { color: red; }']);
+        $this->resource->post('page://self/admin/content/css', ['css' => 'body { color: red; }']);
 
         foreach ($reads as $read) {
             self::assertTrue($this->isServedFromStore($read), "{$read} does not show the design and was dropped");
@@ -128,7 +128,7 @@ final class DeclaredInvalidationTest extends TestCase
             'bulk status change' => ['post', 'page://self/admin/product-bulk-status', ['productCodes' => ['admin-active-001'], 'productStatus' => 1], [self::PRODUCT, self::ROWS]],
             'product csv import' => ['post', 'page://self/admin/product-csv', ['csv' => "productCode,productName,price02\ncsv-new-001,CSV商品,100\n"], [self::ROWS]],
             'product copy' => ['post', 'page://self/admin/product-copy', ['productCode' => 'admin-active-001', 'newProductCode' => 'admin-active-001.copy'], [self::ROWS]],
-            'site design' => ['put', 'page://self/admin/content/css', ['css' => 'body { color: red; }'], []],
+            'site design' => ['post', 'page://self/admin/content/css', ['css' => 'body { color: red; }'], []],
         ];
     }
 

@@ -117,7 +117,7 @@ final class AdminBlockHtmlRenderTest extends TestCase
         $this->assertStringContainsString('name="csrfToken"', $html);
     }
 
-    public function testEditBlockFormPostsToPutEndpoint(): void
+    public function testEditBlockFormPostsToBlockResource(): void
     {
         // Provide a fake BlockStorageInterface that seeds a block with id 'bk-test'
         $fakeBlock = new BlockEntity('bk-test', 'テストブロック', 'test_block', true);
@@ -164,9 +164,10 @@ final class AdminBlockHtmlRenderTest extends TestCase
 
         $html = $resource->get('page://self/admin/block/block', ['blockId' => 'bk-test'])->toString();
 
-        // Edit-block form: PUT tunnel via _method=put
         $this->assertStringContainsString('bk-test', $html);
-        $this->assertStringContainsString('_method=put', $html);
+        $this->assertMatchesRegularExpression('#action="/admin/block/block"\s+rel="doUpdateBlock"#', $html);
+        $this->assertStringContainsString('<input type="hidden" name="blockId" value="bk-test">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     // ── L2: navigation link ────────────────────────────────────────────────
@@ -179,19 +180,19 @@ final class AdminBlockHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — the delete affordance is a POST form, since the router honours
-     * `_method` only on POST. It renders only for a deletable block.
+     * L2 — the delete affordance is a POST form to the delete resource.
+     * It renders only for a deletable block.
      */
     public function testDeleteAffordanceIsAPostFormForADeletableBlock(): void
     {
         $html = $this->resource->get('page://self/admin/block/block', ['blockId' => 'bk-user'])->toString();
 
         $this->assertMatchesRegularExpression(
-            '#<form method="post"\s+action="/admin/block/block"\s+rel="doDeleteBlock"#',
+            '#<form method="post"\s+action="/admin/block/block-delete"\s+rel="doDeleteBlock"#',
             $html,
             'delete form missing or malformed',
         );
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('<input type="hidden" name="blockId" value="bk-user">', $html);
     }
 

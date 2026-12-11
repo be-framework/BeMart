@@ -92,7 +92,7 @@ class AdminTemplateWorkflowTest extends AbstractWorkflowTest
         $templateId = self::$templateId;
         $this->assertIsString($templateId);
 
-        $selected = $this->resource->put($this->linkHref($response, 'doSelectTemplate'), [
+        $selected = $this->resource->post($this->linkHref($response, 'doSelectTemplate'), [
             'templateId' => $templateId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -131,7 +131,7 @@ class AdminTemplateWorkflowTest extends AbstractWorkflowTest
         $templateId = self::$templateId;
         $this->assertIsString($templateId);
 
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteTemplate'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteTemplate'), [
             'templateId' => $templateId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

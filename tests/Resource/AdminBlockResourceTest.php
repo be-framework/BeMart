@@ -95,7 +95,7 @@ final class AdminBlockResourceTest extends TestCase
     public function testUpdateMerges(): void
     {
         $id = self::USER_BLOCK_ID;
-        $ro = $this->resource->put('page://self/admin/block/block', [
+        $ro = $this->resource->post('page://self/admin/block/block', [
             'blockId' => $id,
             'blockName' => 'New',
         ]);
@@ -106,7 +106,7 @@ final class AdminBlockResourceTest extends TestCase
     public function testDeleteUserBlockHappyPath(): void
     {
         $id = self::USER_BLOCK_ID;
-        $ro = $this->resource->delete('page://self/admin/block/block', [
+        $ro = $this->resource->post('page://self/admin/block/block-delete', [
             'blockId' => $id,
         ]);
         $this->assertSame(Code::SEE_OTHER, $ro->code);
@@ -116,7 +116,7 @@ final class AdminBlockResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\BlockNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/block/block', [
+        $this->resource->post('page://self/admin/block/block-delete', [
             'blockId' => 'bk-header',
         ]);
     }

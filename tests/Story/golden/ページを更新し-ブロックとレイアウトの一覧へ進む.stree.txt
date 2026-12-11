@@ -1,9 +1,10 @@
-link_request get 'page://self/admin/page/page-list#link=self:doUpdatePage,self:goBlockList,self:goLayoutList'
+link_request get 'page://self/admin/page/page-list#link=self:goPage,self:doUpdatePage,self:goBlockList,self:goLayoutList'
 ├── uri: page://self/admin/page/page-list
 ├── method: GET
-├── links[0]: self:doUpdatePage
-├── links[1]: self:goBlockList
-├── links[2]: self:goLayoutList
+├── links[0]: self:goPage
+├── links[1]: self:doUpdatePage
+├── links[2]: self:goBlockList
+├── links[3]: self:goLayoutList
 ├── resource_request get 'page://self/admin/page/page-list'
 │   ├── uri: page://self/admin/page/page-list
 │   ├── method: GET
@@ -34,9 +35,30 @@ link_request get 'page://self/admin/page/page-list#link=self:doUpdatePage,self:g
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/page/page?pageId=pg-company&pageName=Story+Page'
+├── resource_request get 'page://self/admin/page/page?pageId=pg-company'
 │   ├── uri: page://self/admin/page/page
-│   ├── method: PUT
+│   ├── method: GET
+│   ├── params.pageId: pg-company
+│   ├── replayable: true
+│   ├── becoming GetAdminPageInput
+│   │   ├── pageId: pg-company
+│   │   ├── being_final AdminPageFetched input=[pageId] inject=[adminSession, pages]
+│   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
+│   │   │   ├── inject.pages: MyVendor\BeMart\Be\Reason\Query\PageStorageInterface<Null>
+│   │   │   └── close being_final_close
+│   │   │       ├── pageId: pg-company
+│   │   │       ├── pageName: 会社案内
+│   │   │       ├── pageUrl: company
+│   │   │       ├── pageFileName: company
+│   │   │       └── pageEditType: 0
+│   │   └── close becoming_close
+│   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'page://self/admin/page/page?pageId=pg-company&pageName=Story+Page'
+│   ├── uri: page://self/admin/page/page
+│   ├── method: POST
 │   ├── params.pageId: pg-company
 │   ├── params.pageName: Story Page
 │   ├── replayable: true

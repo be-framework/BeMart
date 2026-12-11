@@ -1,53 +1,37 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-block-block.json",
-  "title": "PUT /admin/block/block response",
-  "description": "PUT /admin/block/block response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-maintenance.json",
+  "title": "POST /admin/content/maintenance response",
+  "description": "POST /admin/content/maintenance response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "blockDeletable": {
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 32,
+      "title": "処理メッセージ",
+      "description": "/admin/content/maintenance のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
+      "example": "配送は平日希望です。"
+    },
+    "transitionId": {
+      "title": "ALPS遷移ID",
+      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
+      "example": "doAddCartItem"
+    },
+    "isMaintenance": {
       "type": [
         "boolean",
         "null"
       ],
-      "title": "ブロック削除可能フラグ",
-      "description": "このブロックを管理画面から削除できるか。システム標準ブロックは削除不可 観察値 'false', 'true'。",
-      "example": "false"
-    },
-    "blockName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "ブロック名",
-      "description": "ブロックの表示名 Fake観察文字長 4〜8; 観察値 'ヘッダー', 'ユーザーブロック'。",
-      "example": "ヘッダー"
-    },
-    "blockId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "title": "ブロックID",
-      "description": "dtb_block.id の不透明な文字列ハンドル。BeMart の BlockEntity 層は数値ではなく文字列として保持する。Fake 実装は `bk-` プレフィックス付きの英数字を生成し（シード `bk-header` を含む）、SQL 実装は dtb_block.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlBlockStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (BlockUpdated / BlockDeleted) を踏むため、シードハンドル `bk-header` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形 Fake観察文字長 7〜9; 観察値 'bk-header', 'bk-user'。",
-      "example": "bk-header",
-      "minLength": 0,
-      "maxLength": 128,
-      "pattern": "^[A-Za-z0-9._:@/-]*$",
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
-    },
-    "blockFileName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "ブロックファイル名",
-      "description": "ブロックのテンプレートファイル名 Fake観察文字長 6〜10; 観察値 'header', 'user_block'。",
-      "example": "header"
+      "title": "メンテナンス中フラグ",
+      "description": "/admin/content/maintenance の処理状態を示すメンテナンス中フラグ。画面表示や冪等処理結果の分岐に使う真偽値。"
     }
   },
   "additionalProperties": false,
@@ -261,9 +245,7 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "blockDeletable",
-    "blockName",
-    "blockId",
-    "blockFileName"
+    "transitionId",
+    "isMaintenance"
   ]
 }

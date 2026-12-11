@@ -1,42 +1,45 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-template-template-list.json",
-  "title": "PUT /admin/template/template-list response",
-  "description": "PUT /admin/template/template-list response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-block-block.param.json",
+  "title": "POST /admin/block/block request parameters",
+  "description": "POST /admin/block/block request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "message": {
+    "blockId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "ブロックID（入力）",
+      "description": "dtb_block.id の不透明な文字列ハンドル。BeMart の BlockEntity 層は数値ではなく文字列として保持する。Fake 実装は `bk-` プレフィックス付きの英数字を生成し（シード `bk-header` を含む）、SQL 実装は dtb_block.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlBlockStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (BlockUpdated / BlockDeleted) を踏むため、シードハンドル `bk-header` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形 Fake観察文字長 7〜9; 観察値 'bk-header', 'bk-user'。",
+      "example": "bk-header",
+      "minLength": 0,
+      "maxLength": 128,
+      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+    },
+    "blockName": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/template/template-list のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
+      "title": "ブロック名（入力）",
+      "description": "ブロックの表示名 Fake観察文字長 4〜8; 観察値 'ヘッダー', 'ユーザーブロック'。",
+      "example": "ヘッダー",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
-    },
-    "templateId": {
+    "blockFileName": {
       "type": [
         "string",
         "null"
       ],
-      "title": "テンプレートID",
-      "description": "dtb_template.id の不透明な文字列ハンドル。BeMart の TemplateEntity 層は数値ではなく文字列として保持する。Fake 実装は `tp-` プレフィックス付きのシードハンドル（tp-default-pc / tp-default-sp）を持ち、SQL 実装は dtb_template.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。Template には list アフォーダンスのみ（goTemplateList）で作成・更新・削除が無いため ID ジェネレータは存在せず、テンプレートはインストーラ/fixture が seed した行から読み出すのみ。layoutId / blockId / categoryId と同じ Fake↔SQL 二重性。templateCode（一意の install-time コード）とは別物 — TemplateEntity の投影は id ハンドルを用い templateCode は投影外 Fake観察文字長 13〜13; 観察値 'tp-default-pc', 'tp-default-sp'。",
-      "example": "tp-default-pc",
       "minLength": 0,
-      "maxLength": 128,
-      "pattern": "^[A-Za-z0-9._:@/-]*$",
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+      "maxLength": 32,
+      "title": "ブロックファイル名（入力）",
+      "description": "ブロックのテンプレートファイル名 Fake観察文字長 6〜10; 観察値 'header', 'user_block'。",
+      "example": "header",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     }
   },
   "additionalProperties": false,
@@ -248,9 +251,10 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
   "required": [
-    "transitionId",
-    "templateId"
+    "blockId",
+    "blockName",
+    "blockFileName"
   ]
 }

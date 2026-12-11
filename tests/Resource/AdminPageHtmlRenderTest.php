@@ -108,16 +108,15 @@ final class AdminPageHtmlRenderTest extends TestCase
 
     // ── L2: form action / method / navigation links ───────────────────────
 
-    public function testEditFormPostsToPageResourceWithPutOverride(): void
+    public function testEditFormPostsToPageResource(): void
     {
         $html = $this->resource->get('page://self/admin/page/page', [
             'pageId' => 'pg-homepage',
         ])->toString();
 
-        $this->assertStringContainsString(
-            'action="/admin/page/page?pageId=pg-homepage&amp;_method=put"',
-            $html,
-        );
+        $this->assertStringContainsString('action="/admin/page/page"', $html);
+        $this->assertStringContainsString('<input type="hidden" name="pageId" value="pg-homepage">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('method="post"', $html);
     }
 

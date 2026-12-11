@@ -121,7 +121,7 @@ final class AdminMailTemplateResourceTest extends TestCase
 
     public function testOnDeleteSurfaceReturnsTemplateIdentity(): void
     {
-        $ro = $this->resource->delete('page://self/admin/mail-template', [
+        $ro = $this->resource->post('page://self/admin/mail-template-delete', [
             'mailTemplateId' => 1,
         ]);
 
@@ -133,7 +133,7 @@ final class AdminMailTemplateResourceTest extends TestCase
 
     public function testOnDeleteUnknownTemplateReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/mail-template', [
+        $ro = $this->resource->post('page://self/admin/mail-template-delete', [
             'mailTemplateId' => 999,
         ]);
 
