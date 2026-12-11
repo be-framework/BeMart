@@ -101,7 +101,6 @@ final class HttpSqlAdminMemberFormTest extends TestCase
         $this->assertStringContainsString('action="/admin/member-delete"', $listBeforeDelete['body']);
         $deleted = $this->form('POST', '/admin/member-delete', [
             'loginId' => $loginId,
-            'mode' => 'member_form',
             'csrfToken' => $this->csrfToken($listBeforeDelete['body']),
         ]);
 

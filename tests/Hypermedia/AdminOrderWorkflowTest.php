@@ -393,7 +393,7 @@ class AdminOrderWorkflowTest extends AbstractWorkflowTest
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
-        $this->assertSame(Code::OK, $updated->code);
+        $this->assertSame(Code::SEE_OTHER, $updated->code);
         $this->assertSame('OK', $this->bodyValue($updated, 'status'));
         $this->assertSame(self::$orderNo, $this->bodyValue($updated, 'orderNo'));
 

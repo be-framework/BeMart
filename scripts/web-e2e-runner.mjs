@@ -276,7 +276,7 @@ function deriveTargetUrl(row, baselineRow, setup = null) {
     return `/admin/order?orderNo=${encodeURIComponent(business.memberOrderNo)}`;
   }
 
-  if (business.memberOrderNo && /\bPUT\s+\/admin\/order\/tracking-number\b/.test(row.resource)) {
+  if (business.memberOrderNo && /\bPOST\s+\/admin\/order\/tracking-number\b/.test(row.resource)) {
     return '/admin/order-list';
   }
 
@@ -3142,7 +3142,6 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     csrfToken = await readCsrf(page) || csrfToken;
     const deleted = await httpForm(context, baseUrl, 'POST', deleteAction, {
       loginId: adminMemberDeleteLoginId,
-      mode: 'member_form',
       csrfToken,
     });
     recordOperation(operationEvidence, 'POST', '/admin/member-delete', deleted, {

@@ -113,7 +113,7 @@ Story (173) · Flow (28)
 | **flow-admin-fulfill-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注を一覧から選んで編集し、ステータスを変える](受注を一覧から選んで編集し-ステータスを変える.md) | /admin/order\-list<br>/admin/order (1)<br>/admin/order\-status `200` |
 | [受注を一覧から編集画面で開いて更新する](受注を一覧から編集画面で開いて更新する.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order `200` |
-| [受注の送り状番号を更新する](受注の送り状番号を更新する.md) | /admin/order<br>/admin/order/tracking\-number `200` |
+| [受注の送り状番号を更新する](受注の送り状番号を更新する.md) | /admin/order<br>/admin/order/tracking\-number (1)<br>/admin/order `200` |
 | [受注ページから出荷通知を送る](受注ページから出荷通知を送る.md) | /admin/order<br>/admin/order/shipping\-notify\-mail `200` |
 | [受注のお届け先を更新する](受注のお届け先を更新する.md) | /admin/order<br>/admin/order/shipping\-address (1)<br>/admin/order/shipping\-address\-update `200` |
 | **flow-admin-create-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "ALPS Diagram") | |

@@ -45,11 +45,10 @@ link_request get 'page://self/admin/member-list#link=self:doDeleteMember'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request post 'page://self/admin/member-delete?loginId=shop-owner&mode=member_form'
+├── resource_request post 'page://self/admin/member-delete?loginId=shop-owner'
 │   ├── uri: page://self/admin/member-delete
 │   ├── method: POST
 │   ├── params.loginId: shop-owner
-│   ├── params.mode: member_form
 │   ├── replayable: true
 │   ├── becoming DeleteMemberInput
 │   │   ├── loginId: shop-owner

@@ -471,4 +471,19 @@
 
 </form>
 
+{# ── Tracking number — separate POST form ── #}
+<form
+  id="order_tracking_number_form"
+  method="post"
+  action="/admin/order/tracking-number"
+  rel="doUpdateTrackingNumber"
+  novalidate
+>
+  {{ csrf_field() }}
+  <input type="hidden" name="orderNo" value="{{ orderNo }}">
+  <label for="order_tracking_number">お問い合わせ番号</label>
+  <input id="order_tracking_number" type="text" name="trackingNumber" class="update_tracking_number">
+  <button class="idea-admin-action" type="submit">伝票番号を更新</button>
+</form>
+
 {% endblock %}

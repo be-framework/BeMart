@@ -99,7 +99,8 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
             'trackingNumber' => 'TRK-12345',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/order?orderNo=' . self::ORDER_NO, $ro->headers['Location']);
         $this->assertSame(self::ORDER_NO, $ro->body['orderNo']);
         $this->assertSame('TRK-12345', $ro->body['trackingNumber']);
     }

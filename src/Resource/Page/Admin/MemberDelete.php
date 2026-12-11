@@ -15,6 +15,7 @@ use Be\Framework\BecomingInterface;
 use MyVendor\BeMart\Be\Exception\InsufficientAuthorityException;
 use MyVendor\BeMart\Be\Final\MemberDeleted;
 use MyVendor\BeMart\Be\Input\DeleteMemberInput;
+use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 
 use function assert;
 
@@ -29,6 +30,7 @@ class MemberDelete extends ResourceObject
 {
     public function __construct(
         private readonly BecomingInterface $becoming,
+        private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
 
@@ -40,17 +42,13 @@ class MemberDelete extends ResourceObject
     #[Link(rel: 'goMemberList', href: 'page://self/admin/member-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPost(string $loginId, string|null $mode = null): static
+    public function onPost(string $loginId): static
     {
         $final = ($this->becoming)(new DeleteMemberInput(loginId: $loginId));
 
         assert($final instanceof MemberDeleted);
 
-        $browserForm = $mode === 'member_form';
-        $this->code = $browserForm ? Code::SEE_OTHER : Code::OK;
-        if ($browserForm) {
-            $this->headers['Location'] = '/admin/member-list';
-        }
+        ($this->mutationResponse)($this, Code::OK, '/admin/member-list');
         $this->body = [
             'adminId' => $final->adminId,
             'loginId' => $final->loginId,

@@ -16,9 +16,12 @@ use MyVendor\BeMart\Be\Exception\OrderNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\TrackingNumberUpdated;
 use MyVendor\BeMart\Be\Input\UpdateTrackingNumberInput;
+use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
+use function sprintf;
+use function urlencode;
 
 /**
  * EC-CUBE doUpdateTrackingNumber — 伝票番号を更新する (Phase 3
@@ -40,6 +43,7 @@ class TrackingNumber extends ResourceObject
 {
     public function __construct(
         private readonly BecomingInterface $becoming,
+        private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
 
@@ -65,7 +69,7 @@ class TrackingNumber extends ResourceObject
 
         assert($final instanceof TrackingNumberUpdated);
 
-        $this->code = Code::OK;
+        ($this->mutationResponse)($this, Code::OK, sprintf('/admin/order?orderNo=%s', urlencode($final->orderNo)));
         $this->headers['Content-Type'] = 'application/json; charset=utf-8';
         $this->body = [
             'status' => 'OK',

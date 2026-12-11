@@ -129,7 +129,7 @@ final class AdminCalendarHtmlRenderTest extends TestCase
 
     /**
      * The create form posts to the doCreateCalendarHoliday endpoint
-     * derived from #[Link(rel: 'doCreateCalendarHoliday', href: 'page://self/admin/calendar-holiday-delete', method: 'post')].
+     * derived from #[Link(rel: 'doCreateCalendarHoliday', href: 'page://self/admin/calendar', method: 'post')].
      */
     public function testCreateFormActionAndMethod(): void
     {

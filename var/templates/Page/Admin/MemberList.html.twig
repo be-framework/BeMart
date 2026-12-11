@@ -101,6 +101,20 @@
             <a href="/admin/member?loginId={{ member.loginId|url_encode }}">
               {{ member.name }}
             </a>
+            <form
+              method="post"
+              action="/admin/member-update"
+              rel="doUpdateMember"
+              style="display:flex;gap:.4rem;margin-top:.3rem;"
+            >
+              {{ csrf_field() }}
+              <input type="hidden" name="loginId" value="{{ member.loginId }}">
+              <input type="hidden" name="mode" value="member_form">
+              <input type="text" name="name" value="{{ member.name }}" aria-label="{{ member.name }}の名前">
+              <button class="idea-admin-icon-btn" type="submit" aria-label="{{ member.name }}の名前を更新">
+                <i class="fa fa-check" aria-hidden="true"></i>
+              </button>
+            </form>
           </td>
 
           <td>{{ member.loginId }}</td>
@@ -179,7 +193,6 @@
       >
         {{ csrf_field() }}
         <input type="hidden" name="loginId" value="{{ member.loginId }}">
-        <input type="hidden" name="mode" value="member_form">
         <button class="idea-admin-action idea-admin-action--destructive" type="submit">
           削除
         </button>

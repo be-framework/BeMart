@@ -160,7 +160,8 @@ final class AdminMemberResourceTest extends TestCase
             'loginId' => 'shop-owner',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/member-list', $ro->headers['Location']);
         $this->assertSame('shop-owner', $ro->body['loginId']);
         $this->assertFalse($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('削除', $ro->body['message']);
@@ -185,7 +186,7 @@ final class AdminMemberResourceTest extends TestCase
             'loginId' => self::DELETED_LOGIN_ID,
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
         $this->assertTrue($ro->body['alreadyDeleted']);
         $this->assertStringContainsString('既に削除', $ro->body['message']);
     }

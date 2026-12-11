@@ -159,11 +159,6 @@
     "note": "一覧からは GET で権限ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
-  "GET page://self/admin/member-list doUpdateMember": {
-    "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の 更新 form は無い",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/news/news-list doCreateNews": {
     "classification": "resourceOnly",
     "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
@@ -193,11 +188,6 @@
     "classification": "resourceOnly",
     "note": "受注詳細に /admin/order-status への form が無い（リンクのみ）",
     "reason": "method-mismatch"
-  },
-  "GET page://self/admin/order doUpdateTrackingNumber": {
-    "classification": "resourceOnly",
-    "note": "追跡番号の更新 form を受注ページに描画しない",
-    "reason": "target-missing"
   },
   "GET page://self/admin/order goOrderMail": {
     "classification": "resourceOnly",
