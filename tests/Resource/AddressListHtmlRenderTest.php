@@ -21,7 +21,8 @@ use function is_string;
  *
  * L1 assertions: required data fields are rendered in the document.
  * L2 assertions: edit/delete links carry the correct href/rel contracts;
- *                delete path uses a POST form with _method=delete.
+ *                delete is a POST form to /mypage/address-delete
+ *                with rel doDeleteCustomerAddress.
  *
  * The EC-CUBE markup-parity test
  * {@see testAddressListHtmlMatchesEcCubeRenderingWithinResidualAllowlist}

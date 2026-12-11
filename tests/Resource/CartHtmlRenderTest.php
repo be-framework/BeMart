@@ -167,7 +167,8 @@ final class CartHtmlRenderTest extends TestCase
         $update = $this->formByRel($html, 'doUpdateCartItemQuantity');
         $this->assertStringContainsString('action="/cart/item-update"', $update);
         $this->assertStringContainsString('name="productCode" value="sample-001"', $update);
-        $this->assertStringContainsString('name="quantity" value="', $update);
+        // The fake cart holds qty=3, so "−" sends 2.
+        $this->assertStringContainsString('name="quantity" value="2"', $update);
         $this->assertStringNotContainsString('name="operation"', $update);
 
         $remove = $this->formByRel($html, 'doRemoveCartItem');
