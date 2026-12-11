@@ -126,8 +126,8 @@ final class AdminMailTemplateHtmlRenderTest extends TestCase
         // Conditional: only assert when the delete dialog is rendered (isDeletable=true).
         if (str_contains($html, 'id="delete-confirm-dialog"')) {
             $this->assertStringContainsString('rel="doDeleteMailTemplate"', $html);
-            $this->assertStringContainsString('_method=delete', $html);
-            $this->assertStringContainsString('mailTemplateId=', $html);
+            $this->assertStringContainsString('action="/admin/mail-template-delete"', $html);
+            $this->assertStringContainsString('name="mailTemplateId"', $html);
         } else {
             // Template is protected — delete affordance must not appear.
             $this->assertStringNotContainsString('doDeleteMailTemplate', $html);
@@ -153,8 +153,7 @@ final class AdminMailTemplateHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — the delete affordance is a POST form, since the router honours
-     * `_method` only on POST. The fake fixture seeds no deletable template,
+     * L2 — the delete affordance is a POST form to the delete resource. The fake fixture seeds no deletable template,
      * so the storage is stubbed to reach the state that renders it.
      */
     public function testDeleteAffordanceIsAPostFormWhenDeletable(): void
@@ -199,11 +198,11 @@ final class AdminMailTemplateHtmlRenderTest extends TestCase
             ->toString();
 
         $this->assertMatchesRegularExpression(
-            '#<form method="post"\s+action="/admin/mail-template"\s+rel="doDeleteMailTemplate"#',
+            '#<form method="post"\s+action="/admin/mail-template-delete"\s+rel="doDeleteMailTemplate"#',
             $html,
             'delete form missing or malformed',
         );
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('<input type="hidden" name="mailTemplateId" value="9">', $html);
     }
 

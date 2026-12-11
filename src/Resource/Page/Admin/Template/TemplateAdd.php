@@ -87,7 +87,7 @@ class TemplateAdd extends ResourceObject
     #[CsrfToken]
     #[SameOrigin]
     #[Link(rel: 'goTemplateList', href: 'page://self/admin/template/template-list')]
-    #[Link(rel: 'doSelectTemplate', href: 'page://self/admin/template/template-list', method: 'put')]
+    #[Link(rel: 'doSelectTemplate', href: 'page://self/admin/template/template-select', method: 'post')]
     public function onPost(
         string $templateCode,
         string $templateName,

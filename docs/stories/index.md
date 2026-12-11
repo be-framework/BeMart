@@ -69,7 +69,7 @@ Story (173) · Flow (28)
 | [新着情報、ページ、ブロック、レイアウトの一覧を順にたどる](新着情報-ページ-ブロック-レイアウトの一覧を順にたどる.md) | /admin/news/news\-list<br>/admin/page/page\-list (2)<br>/admin/layout/layout\-list `200` |
 | **flow-admin-publish-news** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-news&tagOnly=1&label=title "ALPS Diagram") | |
 | [新着情報を一覧から開いて更新する](新着情報を一覧から開いて更新する.md) | /admin/news/news\-list<br>/admin/news/news `200` |
-| [一覧から開いた新着情報を削除する](一覧から開いた新着情報を削除する.md) | /admin/news/news\-list<br>/admin/news/news (1)<br>/admin/news/news\-list `200` |
+| [一覧から開いた新着情報を削除する](一覧から開いた新着情報を削除する.md) | /admin/news/news\-list<br>/admin/news/news (2)<br>/admin/news/news\-list `200` |
 | [新着情報を一覧から開き、また一覧を表示する](新着情報を一覧から開き-また一覧を表示する.md) | /admin/news/news\-list<br>/admin/news/news (1)<br>/admin/news/news\-list `200` |
 | **flow-admin-open-shop** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-open-shop&tagOnly=1&label=title "ALPS Diagram") | |
 | [基本情報を更新し、もう一度表示する](基本情報を更新し-もう一度表示する.md) | /admin/base\-info<br>/admin/base\-info `200` |
@@ -104,7 +104,7 @@ Story (173) · Flow (28)
 | [キャッシュを消してメンテナンス画面へ進む](キャッシュを消してメンテナンス画面へ進む.md) | /admin/content/cache<br>/admin/content/maintenance `200` |
 | [キャッシュ管理からメンテナンスとシステム情報へ進む](キャッシュ管理からメンテナンスとシステム情報へ進む.md) | /admin/content/cache<br>/admin/content/maintenance (1)<br>/admin/system `200` |
 | **flow-admin-change-design** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-change-design&tagOnly=1&label=title "ALPS Diagram") | |
-| [テンプレートを選び、テンプレート追加画面を開く](テンプレートを選び-テンプレート追加画面を開く.md) | /admin/template/template\-list<br>/admin/template/template\-add `200` |
+| [テンプレートを選び、テンプレート追加画面を開く](テンプレートを選び-テンプレート追加画面を開く.md) | /admin/template/template\-list<br>/admin/template/template\-select (2)<br>/admin/template/template\-add `200` |
 | **flow-admin-import-products** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-products&tagOnly=1&label=title "ALPS Diagram") | |
 | [商品一覧から商品 CSV へ進む](商品一覧から商品-csv-へ進む.md) | /admin/product\-list<br>/admin/product\-csv `200` |
 | [商品一覧から商品 CSV へ進み、商品をインポートする](商品一覧から商品-csv-へ進み-商品をインポートする.md) | /admin/product\-list<br>/admin/product\-csv (1)<br>/admin/product\-list `200` |
@@ -149,9 +149,9 @@ Story (173) · Flow (28)
 | [削除した配送方法が一覧から消える](削除した配送方法が一覧から消える.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery (1)<br>/admin/delivery/delivery\-list `200` |
 | [存在しない支払方法で遷移が止まる](存在しない支払方法で遷移が止まる.md) | /admin/payment/payment\-list<br>/admin/payment/payment `404` |
 | [ページを一覧から開き、また一覧を表示する](ページを一覧から開き-また一覧を表示する.md) | /admin/page/page\-list<br>/admin/page/page (1)<br>/admin/page/page\-list `200` |
-| [削除したページが一覧から消える](削除したページが一覧から消える.md) | /admin/page/page\-list<br>/admin/page/page (1)<br>/admin/page/page\-list `200` |
+| [削除したページが一覧から消える](削除したページが一覧から消える.md) | /admin/page/page\-list<br>/admin/page/page\-delete (1)<br>/admin/page/page\-list `200` |
 | [ブロックを更新してブロック一覧に戻る](ブロックを更新してブロック一覧に戻る.md) | /admin/block/block<br>/admin/block/block\-list `200` |
-| [削除したブロックが一覧から消える](削除したブロックが一覧から消える.md) | /admin/block/block<br>/admin/block/block\-list `200` |
+| [削除したブロックが一覧から消える](削除したブロックが一覧から消える.md) | /admin/block/block<br>/admin/block/block\-delete (1)<br>/admin/block/block\-list `200` |
 | [特定商取引法を更新する](特定商取引法を更新する.md) | /admin/trade\-law<br>/admin/trade\-law `200` |
 | [一覧から開いた配送方法を更新する](一覧から開いた配送方法を更新する.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery `200` |
 | [削除した税率が一覧から消える](削除した税率が一覧から消える.md) | /admin/tax\-rule/tax\-rule\-list<br>/admin/tax\-rule/tax\-rule (1)<br>/admin/tax\-rule/tax\-rule\-list `200` |
@@ -169,7 +169,7 @@ Story (173) · Flow (28)
 | [カテゴリをエクスポートする](カテゴリをエクスポートする.md) | /admin/category/category\-list<br>/admin/category/csv `200` |
 | [削除したタグが一覧から消える](削除したタグが一覧から消える.md) | /admin/tag/tag\-list<br>/admin/tag/tag (1)<br>/admin/tag/tag\-list `200` |
 | [メールテンプレートの件名を更新する](メールテンプレートの件名を更新する.md) | /admin/mail\-template<br>/admin/mail\-template `200` |
-| [削除したメールテンプレートが画面から消える](削除したメールテンプレートが画面から消える.md) | /admin/mail\-template<br>/admin/mail\-template `200` |
+| [削除したメールテンプレートが画面から消える](削除したメールテンプレートが画面から消える.md) | /admin/mail\-template<br>/admin/mail\-template\-delete (1)<br>/admin/mail\-template `200` |
 | [削除した会員が一覧から消える](削除した会員が一覧から消える.md) | /admin/customer\-list<br>/admin/delete\-customer (1)<br>/admin/customer\-list `200` |
 | [お届け先の編集から会員一覧に戻る](お届け先の編集から会員一覧に戻る.md) | /admin/customer\-delivery\-edit<br>/admin/customer\-list `200` |
 | [帳票 PDF から受注一覧に戻る](帳票-pdf-から受注一覧に戻る.md) | /admin/order/order\-pdf<br>/admin/order\-list `200` |
@@ -182,7 +182,7 @@ Story (173) · Flow (28)
 | [管理画面トップからキャッシュ管理へ進む](管理画面トップからキャッシュ管理へ進む.md) | /admin/<br>/admin/content/cache `200` |
 | [CSS を更新する](css-を更新する.md) | /admin/content/css<br>/admin/content/css `200` |
 | [JS を更新する](js-を更新する.md) | /admin/content/js<br>/admin/content/js `200` |
-| [一覧からテンプレートを削除する](一覧からテンプレートを削除する.md) | /admin/template/template\-list<br>/admin/template/template\-list `200` |
+| [一覧からテンプレートを削除する](一覧からテンプレートを削除する.md) | /admin/template/template\-list<br>/admin/template/template\-delete (1)<br>/admin/template/template\-list `200` |
 | [テンプレート追加からテンプレート一覧に戻る](テンプレート追加からテンプレート一覧に戻る.md) | /admin/template/template\-add<br>/admin/template/template\-list `200` |
 | [マスタデータを選んで更新する](マスタデータを選んで更新する.md) | /admin/master\-data<br>/admin/master\-data\-edit (1)<br>/admin/master\-data `200` |
 | [エクスポートした CSV から規格をインポートする](エクスポートした-csv-から規格をインポートする.md) | /admin/class\-name/class\-name\-export<br>/admin/product/csv\-class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |

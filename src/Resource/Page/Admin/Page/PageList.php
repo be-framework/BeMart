@@ -43,8 +43,8 @@ class PageList extends ResourceObject
     #[JsonSchema(schema: 'get-admin-page-page-list.json')]
     #[Link(rel: 'doCreatePage', href: 'page://self/admin/page/page-list', method: 'post')]
     #[Link(rel: 'goPage', href: 'page://self/admin/page/page', method: 'get')]
-    #[Link(rel: 'doUpdatePage', href: 'page://self/admin/page/page', method: 'put')]
-    #[Link(rel: 'doDeletePage', href: 'page://self/admin/page/page', method: 'delete')]
+    #[Link(rel: 'doUpdatePage', href: 'page://self/admin/page/page', method: 'post')]
+    #[Link(rel: 'doDeletePage', href: 'page://self/admin/page/page-delete', method: 'post')]
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
     public function onGet(): static
     {

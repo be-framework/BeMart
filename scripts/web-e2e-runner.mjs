@@ -809,6 +809,18 @@ async function rowAttrByText(page, text, selector, attrName) {
 }, { text, selector, attr: attrName }).catch(() => '');
 }
 
+async function relFormAction(page, rel, field = '', value = '') {
+  return await page.evaluate(({ rel: formRel, field: fieldName, value: fieldValue }) => {
+    for (const form of document.querySelectorAll(`form[rel="${formRel}"]`)) {
+      if (fieldName === '' || form.querySelector(`input[name="${fieldName}"]`)?.value === fieldValue) {
+        return form.getAttribute('action') ?? '';
+      }
+    }
+
+    return '';
+  }, { rel, field, value }).catch(() => '');
+}
+
 async function optionValueByText(page, selectSelector, text) {
   return await page.evaluate(({ selector, text: optionText }) => {
     const select = document.querySelector(selector);
@@ -2160,7 +2172,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       mode: 'content_operation_form',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/admin/content/cache', response, { action });
+    recordOperation(operationEvidence, 'POST', '/admin/content/cache', response, { action });
     if (response.status() >= 400) {
       throw new Error(`cache clear failed status=${response.status()} body=${truncate(await response.text().catch(() => ''), 300)}`);
     }
@@ -2169,7 +2181,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, location), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const snap = await snapshotPage(page);
-    const evidence = operationEvidence[operationKey('PUT', '/admin/content/cache')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/content/cache')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-cache-clear');
       evidence.finalUrl = page.url();
@@ -2198,7 +2210,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       mode: 'content_operation_form',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/admin/content/maintenance', enabled, { action, enabled: true });
+    recordOperation(operationEvidence, 'POST', '/admin/content/maintenance', enabled, { action, enabled: true });
     if (enabled.status() >= 400) {
       throw new Error(`maintenance enable failed status=${enabled.status()} body=${truncate(await enabled.text().catch(() => ''), 300)}`);
     }
@@ -2210,7 +2222,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('maintenance enable was not visible on readback');
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/content/maintenance')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/content/maintenance')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-maintenance-enable');
       evidence.finalUrl = page.url();
@@ -2255,7 +2267,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       mode: 'content_operation_form',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/admin/content/css', response, { action });
+    recordOperation(operationEvidence, 'POST', '/admin/content/css', response, { action });
     if (response.status() >= 400) {
       throw new Error(`css update failed status=${response.status()} body=${truncate(await response.text().catch(() => ''), 300)}`);
     }
@@ -2268,7 +2280,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     }
 
     const snap = await snapshotPage(page);
-    const evidence = operationEvidence[operationKey('PUT', '/admin/content/css')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/content/css')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-content-css-update');
       evidence.finalUrl = page.url();
@@ -2299,7 +2311,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       mode: 'content_operation_form',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/admin/content/js', response, { action });
+    recordOperation(operationEvidence, 'POST', '/admin/content/js', response, { action });
     if (response.status() >= 400) {
       throw new Error(`js update failed status=${response.status()} body=${truncate(await response.text().catch(() => ''), 300)}`);
     }
@@ -2312,7 +2324,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     }
 
     const snap = await snapshotPage(page);
-    const evidence = operationEvidence[operationKey('PUT', '/admin/content/js')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/content/js')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-content-js-update');
       evidence.finalUrl = page.url();
@@ -2541,13 +2553,14 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, `/admin/news/news?newsId=${encodeURIComponent(newsId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const action = (await formAction(page, '#form1')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/news/news') || !action.includes('_method=put')) {
+    const action = (await relFormAction(page, 'doUpdateNews')).replaceAll('&amp;', '&');
+    if (!action.includes('/admin/news/news') || action.includes('_method')) {
       throw new Error(`news update form action was not exposed: ${action || '(empty)'}`);
     }
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', action, {
+      newsId,
       newsTitle: updatedNewsTitle,
       publishDate: '2027-03-02 00:00:00',
       newsDescription: 'Updated by Web+DB runner through the admin news form.',
@@ -2556,7 +2569,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'PUT', '/admin/news/news', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/news/news', response, {
       newsId,
       newsTitle: updatedNewsTitle,
       action,
@@ -2574,7 +2587,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`updated news was not visible on detail readback: title=${renderedTitle || '(empty)'}`);
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/news/news')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/news/news')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-news-update');
       evidence.finalUrl = page.url();
@@ -2599,18 +2612,18 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, '/admin/news/news-list'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const deleteUrl = (await rowAttrByText(page, updatedNewsTitle, 'a[href*="/admin/news/news"][href*="_method=delete"]', 'href')).replaceAll('&amp;', '&');
-    if (!deleteUrl.includes('/admin/news/news') || !deleteUrl.includes('_method=delete')) {
+    const deleteUrl = (await relFormAction(page, 'doDeleteNews', 'newsId', newsId)).replaceAll('&amp;', '&');
+    if (!deleteUrl.includes('/admin/news/news-delete')) {
       throw new Error(`news delete URL was not exposed for ${newsId}`);
     }
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', deleteUrl, {
-      _method: 'delete',
+      newsId,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'DELETE', '/admin/news/news', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/news/news-delete', response, {
       newsId,
       newsTitle: updatedNewsTitle,
       action: deleteUrl,
@@ -2626,7 +2639,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('deleted news was still visible on news list readback');
     }
 
-    const evidence = operationEvidence[operationKey('DELETE', '/admin/news/news')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/news/news-delete')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-news-delete');
       evidence.finalUrl = page.url();
@@ -2704,20 +2717,21 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, `/admin/page/page?pageId=${encodeURIComponent(pageId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const action = (await formAction(page, '#content_page_form')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/page/page') || !action.includes('_method=put')) {
+    const action = (await relFormAction(page, 'doUpdatePage')).replaceAll('&amp;', '&');
+    if (!action.includes('/admin/page/page') || action.includes('_method')) {
       throw new Error(`page update form action was not exposed: ${action || '(empty)'}`);
     }
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', action, {
+      pageId,
       pageName: updatedPageName,
       pageUrl: updatedPageUrl,
       pageFileName: updatedPageFileName,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'PUT', '/admin/page/page', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/page/page', response, {
       pageId,
       pageName: updatedPageName,
       action,
@@ -2736,7 +2750,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`updated page was not visible on detail readback: name=${renderedName || '(empty)'} url=${renderedUrl || '(empty)'} file=${renderedFileName || '(empty)'}`);
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/page/page')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/page/page')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-page-update');
       evidence.finalUrl = page.url();
@@ -2761,18 +2775,18 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, '/admin/page/page-list'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const deleteUrl = (await rowAttrByText(page, updatedPageName, 'a[href*="/admin/page/page"][href*="_method=delete"]', 'href')).replaceAll('&amp;', '&');
-    if (!deleteUrl.includes('/admin/page/page') || !deleteUrl.includes('_method=delete')) {
+    const deleteUrl = (await relFormAction(page, 'doDeletePage', 'pageId', pageId)).replaceAll('&amp;', '&');
+    if (!deleteUrl.includes('/admin/page/page-delete')) {
       throw new Error(`page delete URL was not exposed for ${pageId}`);
     }
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', deleteUrl, {
-      _method: 'delete',
+      pageId,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'DELETE', '/admin/page/page', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/page/page-delete', response, {
       pageId,
       pageName: updatedPageName,
       action: deleteUrl,
@@ -2788,7 +2802,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('deleted page was still visible on page list readback');
     }
 
-    const evidence = operationEvidence[operationKey('DELETE', '/admin/page/page')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/page/page-delete')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-page-delete');
       evidence.finalUrl = page.url();
@@ -2862,8 +2876,8 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, `/admin/block/block?blockId=${encodeURIComponent(blockId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const action = (await formAction(page, '#content_block_form')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/block/block') || !action.includes('_method=put')) {
+    const action = (await relFormAction(page, 'doUpdateBlock')).replaceAll('&amp;', '&');
+    if (!action.includes('/admin/block/block') || action.includes('_method')) {
       throw new Error(`block update form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -2875,12 +2889,13 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', action, {
+      blockId,
       blockName: updatedBlockName,
       blockFileName: updatedBlockFileName,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'PUT', '/admin/block/block', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/block/block', response, {
       blockId,
       blockName: updatedBlockName,
       action,
@@ -2896,7 +2911,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`updated block was not visible on list readback: block=${updatedBlockName}`);
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/block/block')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/block/block')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-block-update');
       evidence.finalUrl = page.url();
@@ -2921,18 +2936,18 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, '/admin/block/block-list'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const deleteUrl = (await rowAttrByText(page, updatedBlockName, 'a[href*="/admin/block/block"][href*="_method=delete"]', 'href')).replaceAll('&amp;', '&');
-    if (!deleteUrl.includes('/admin/block/block') || !deleteUrl.includes('_method=delete')) {
+    const deleteUrl = (await relFormAction(page, 'doDeleteBlock', 'blockId', blockId)).replaceAll('&amp;', '&');
+    if (!deleteUrl.includes('/admin/block/block-delete')) {
       throw new Error(`block delete URL was not exposed for ${blockId}`);
     }
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', deleteUrl, {
-      _method: 'delete',
+      blockId,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'DELETE', '/admin/block/block', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/block/block-delete', response, {
       blockId,
       blockName: updatedBlockName,
       action: deleteUrl,
@@ -2948,7 +2963,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('deleted block was still visible on block list readback');
     }
 
-    const evidence = operationEvidence[operationKey('DELETE', '/admin/block/block')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/block/block-delete')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-block-delete');
       evidence.finalUrl = page.url();
@@ -2976,8 +2991,8 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, editUrl), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const action = (await formAction(page, '#form1')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/layout/layout') || !action.includes('_method=put')) {
+    const action = (await relFormAction(page, 'doUpdateLayout')).replaceAll('&amp;', '&');
+    if (!action.includes('/admin/layout/layout') || action.includes('_method')) {
       throw new Error(`layout update form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -2988,11 +3003,12 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     csrfToken = await readCsrf(page) || csrfToken;
     const response = await httpForm(context, baseUrl, 'POST', action, {
+      layoutId,
       name: updatedLayoutName,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'PUT', '/admin/layout/layout', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/layout/layout', response, {
       layoutId,
       layoutName: updatedLayoutName,
       action,
@@ -3008,7 +3024,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`updated layout was not visible on list readback: layout=${updatedLayoutName}`);
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/layout/layout')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/layout/layout')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-layout-update');
       evidence.finalUrl = page.url();
@@ -5034,8 +5050,8 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
 
     await page.goto(makeUrl(baseUrl, '/admin/template/template-list'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const action = await formAction(page, '#form1');
-    if (!action.includes('/admin/template/template-list') || !action.includes('_method=put')) {
+    const action = await relFormAction(page, 'doSelectTemplate');
+    if (!action.includes('/admin/template/template-select')) {
       throw new Error(`template select form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -5045,7 +5061,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       templateId,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'PUT', '/admin/template/template-list', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/template/template-select', response, {
       templateId,
       templateName,
       action,
@@ -5062,7 +5078,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('selected template was not rendered as checked on template list readback');
     }
 
-    const evidence = operationEvidence[operationKey('PUT', '/admin/template/template-list')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/template/template-select')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-template-select');
       evidence.finalUrl = page.url();
@@ -5088,16 +5104,17 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, '/admin/template/template-list'), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     csrfToken = await readCsrf(page) || csrfToken;
-    const deleteAction = await rowAttrByText(page, templateName, 'a.btn-ec-delete[href*="_method=delete"]', 'href');
-    if (!deleteAction.includes('/admin/template/template-list') || !deleteAction.includes('_method=delete')) {
+    const deleteAction = await relFormAction(page, 'doDeleteTemplate', 'templateId', templateId);
+    if (!deleteAction.includes('/admin/template/template-delete')) {
       throw new Error(`template delete affordance was not exposed for ${templateId}`);
     }
 
     const response = await httpForm(context, baseUrl, 'POST', deleteAction, {
+      templateId,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'DELETE', '/admin/template/template-list', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/template/template-delete', response, {
       templateId,
       templateName,
       action: deleteAction,
@@ -5113,7 +5130,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('deleted template was still visible on template list');
     }
 
-    const evidence = operationEvidence[operationKey('DELETE', '/admin/template/template-list')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/template/template-delete')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-template-delete');
       evidence.finalUrl = page.url();
@@ -5249,18 +5266,17 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, `/admin/mail-template?mailTemplateId=${encodeURIComponent(mailTemplateId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     csrfToken = await readCsrf(page) || csrfToken;
-    const deleteAction = await page.locator('a.btn-ec-delete[href*="/admin/mail-template"][href*="_method=delete"]').first()
-      .evaluate((element) => element.getAttribute('href') ?? '')
-      .catch(() => '');
-    if (!deleteAction.includes('/admin/mail-template') || !deleteAction.includes('_method=delete')) {
+    const deleteAction = await relFormAction(page, 'doDeleteMailTemplate', 'mailTemplateId', String(mailTemplateId));
+    if (!deleteAction.includes('/admin/mail-template-delete')) {
       throw new Error(`mail-template delete affordance was not exposed for ${mailTemplateId}`);
     }
 
     const response = await httpForm(context, baseUrl, 'POST', deleteAction, {
+      mailTemplateId,
       csrfToken,
     });
     const location = parseLocation(response);
-    recordOperation(operationEvidence, 'DELETE', '/admin/mail-template', response, {
+    recordOperation(operationEvidence, 'POST', '/admin/mail-template-delete', response, {
       mailTemplateId,
       mailTemplateName,
       action: deleteAction,
@@ -5277,7 +5293,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error('deleted mail template was still visible on mail-template list');
     }
 
-    const evidence = operationEvidence[operationKey('DELETE', '/admin/mail-template')];
+    const evidence = operationEvidence[operationKey('POST', '/admin/mail-template-delete')];
     if (evidence) {
       evidence.screenshot = await pageScreenshotStep(page, screenshotDir, 'admin-mail-template-delete');
       evidence.finalUrl = page.url();

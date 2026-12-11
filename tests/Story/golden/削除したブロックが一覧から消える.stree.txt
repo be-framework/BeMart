@@ -22,9 +22,9 @@ link_request get 'page://self/admin/block/block#link=self:doDeleteBlock'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/block/block?blockId=bk-user'
-│   ├── uri: page://self/admin/block/block
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/block/block-delete?blockId=bk-user'
+│   ├── uri: page://self/admin/block/block-delete
+│   ├── method: POST
 │   ├── params.blockId: bk-user
 │   ├── replayable: true
 │   ├── becoming DeleteBlockInput

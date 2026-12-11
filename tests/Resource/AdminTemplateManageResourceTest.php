@@ -56,7 +56,7 @@ final class AdminTemplateManageResourceTest extends TestCase
     public function testSelect(): void
     {
         $templateId = 'tp-default-pc';
-        $ro = $this->resource->put('page://self/admin/template/template-list', [
+        $ro = $this->resource->post('page://self/admin/template/template-select', [
             'templateId' => $templateId,
         ]);
 
@@ -80,14 +80,14 @@ final class AdminTemplateManageResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\TemplateNotFoundException::class);
 
-        $this->resource->put('page://self/admin/template/template-list', [
+        $this->resource->post('page://self/admin/template/template-select', [
             'templateId' => 'no-such',
         ]);
     }
 
     public function testDelete(): void
     {
-        $ro = $this->resource->delete('page://self/admin/template/template-list', [
+        $ro = $this->resource->post('page://self/admin/template/template-delete', [
             'templateId' => 'default',
         ]);
 

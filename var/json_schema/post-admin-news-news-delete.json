@@ -1,29 +1,18 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-admin-block-block.json",
-  "title": "DELETE /admin/block/block response",
-  "description": "DELETE /admin/block/block response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-news-news-delete.json",
+  "title": "POST /admin/news/news-delete response",
+  "description": "POST /admin/news/news-delete response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "message": {
+    "newsId": {
       "type": [
         "string",
         "null"
       ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/block/block のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
-    },
-    "blockId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "title": "ブロックID",
-      "description": "dtb_block.id の不透明な文字列ハンドル。BeMart の BlockEntity 層は数値ではなく文字列として保持する。Fake 実装は `bk-` プレフィックス付きの英数字を生成し（シード `bk-header` を含む）、SQL 実装は dtb_block.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlBlockStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (BlockUpdated / BlockDeleted) を踏むため、シードハンドル `bk-header` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形 Fake観察文字長 7〜9; 観察値 'bk-header', 'bk-user'。",
-      "example": "bk-header",
+      "title": "ニュースID",
+      "description": "dtb_news.id の不透明な文字列ハンドル。BeMart の NewsEntity 層は数値ではなく文字列として保持する。Fake 実装は `nw-` プレフィックス付きの英数字を生成し（シード `nw-welcome` を含む）、SQL 実装は dtb_news.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlNewsStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminNewsFetched / NewsUpdated / NewsDeleted) を踏むため、シードハンドル `nw-welcome` や `nonexistent` は Fake / SQL 双方で 404 が同形 Fake観察文字長 10〜10; 観察値 'nw-welcome'。",
+      "example": "nw-welcome",
       "minLength": 0,
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9._:@/-]*$",
@@ -241,6 +230,6 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "blockId"
+    "newsId"
   ]
 }

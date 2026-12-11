@@ -160,7 +160,7 @@ final class AdminNewsResourceSqlTest extends AbstractResourceSqlTestCase
     public function testUpdateMerges(): void
     {
         $id = $this->seed('Old');
-        $ro = $this->resource->put('page://self/admin/news/news', [
+        $ro = $this->resource->post('page://self/admin/news/news', [
             'newsId' => $id,
             'newsTitle' => 'New',
         ]);
@@ -171,7 +171,7 @@ final class AdminNewsResourceSqlTest extends AbstractResourceSqlTestCase
     public function testDeleteHappyPath(): void
     {
         $id = $this->seed('Tmp');
-        $ro = $this->resource->delete('page://self/admin/news/news', [
+        $ro = $this->resource->post('page://self/admin/news/news-delete', [
             'newsId' => $id,
         ]);
         $this->assertSame(Code::OK, $ro->code);
@@ -179,7 +179,7 @@ final class AdminNewsResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testDeleteUnknownReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/news/news', [
+        $ro = $this->resource->post('page://self/admin/news/news-delete', [
             'newsId' => 'nonexistent',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

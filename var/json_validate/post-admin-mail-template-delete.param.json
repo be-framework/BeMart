@@ -1,29 +1,22 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-content-maintenance.param.json",
-  "title": "PUT /admin/content/maintenance request parameters",
-  "description": "PUT /admin/content/maintenance request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-mail-template-delete.param.json",
+  "title": "POST /admin/mail-template-delete request parameters",
+  "description": "POST /admin/mail-template-delete request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "enabled": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "title": "処理状態フラグ（入力）",
-      "description": "観察値 'true', 'false'。",
-      "example": "true",
-      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
-    },
-    "mode": {
+    "mailTemplateId": {
       "type": [
         "string",
+        "integer",
         "null"
       ],
+      "title": "メールテンプレートID（入力）",
+      "description": "dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 '1', '2'。",
+      "example": 1,
+      "$comment": "メールテンプレートID（入力）は業務上IDだが、HTTPフォームでは文字列として届く。Resource/Semantic層の検証を通すためtransport schemaではstring|integerを許容する。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
       "minLength": 0,
-      "maxLength": 32,
-      "title": "フォーム送信モード",
-      "$comment": "HTML form submit marker; Resource workflow calls omit it."
+      "maxLength": 128
     }
   },
   "additionalProperties": false,
@@ -237,6 +230,6 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
   "required": [
-    "enabled"
+    "mailTemplateId"
   ]
 }

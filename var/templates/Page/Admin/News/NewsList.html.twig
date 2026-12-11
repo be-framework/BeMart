@@ -17,8 +17,8 @@
   ACTIONS (from resource #[Link] annotations):
     doCreateNews  POST   /admin/news/news-list
     goNews        GET    /admin/news/news?newsId=<id>     (edit)
-    doUpdateNews  PUT    /admin/news/news?newsId=<id>&_method=put
-    doDeleteNews  DELETE /admin/news/news?newsId=<id>&_method=delete
+    doUpdateNews  POST   /admin/news/news
+    doDeleteNews  POST   /admin/news/news-delete
 
   idea-admin vocabulary used:
     idea-admin-kpi           summary count card
@@ -159,13 +159,12 @@
           </a>
           {# Delete affordance — rel=doDeleteNews is the contract #}
           <form method="post"
-                action="/admin/news/news?newsId={{ item.newsId|url_encode }}"
+                action="/admin/news/news-delete"
                 rel="doDeleteNews"
                 style="display:inline;"
                 data-news-id="{{ item.newsId }}"
                 data-news-title="{{ item.newsTitle|e('html_attr') }}"
                 onsubmit="event.preventDefault(); newsListOpenDelete(this);">
-            <input type="hidden" name="_method" value="delete">
             <input type="hidden" name="newsId" value="{{ item.newsId }}">
             {{ csrf_field() }}
             <button type="submit" class="idea-admin-icon-btn" title="削除"
@@ -219,8 +218,8 @@
     </div>
     <div class="idea-admin-dialog__foot">
       <button class="idea-admin-action" type="button" onclick="newsListCloseDelete()">キャンセル</button>
-      <form id="news-delete-form" method="post" action="" style="display:inline;">
-        <input type="hidden" name="_method" value="delete">
+      <form id="news-delete-form" method="post" action="/admin/news/news-delete" style="display:inline;">
+        <input type="hidden" name="newsId" value="">
         {{ csrf_field() }}
         <button class="idea-admin-action idea-admin-action--destructive" type="submit">
           <i class="fa fa-trash" aria-hidden="true"></i>
@@ -243,7 +242,7 @@
   window.newsListOpenDelete = function (btn) {
     var id    = btn.getAttribute('data-news-id');
     var title = btn.getAttribute('data-news-title');
-    form.action = '/admin/news/news?newsId=' + encodeURIComponent(id) + '&_method=delete';
+    form.elements.newsId.value = id;
     if (msg) {
       msg.textContent = '「' + title + '」を削除します。この操作は取り消せません。';
     }

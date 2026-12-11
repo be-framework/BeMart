@@ -49,7 +49,7 @@ class Js extends ResourceObject
     /** ALPS `goContentJs` に対応する GET 操作。 */
     #[Alps('goContentJs')]
     #[JsonSchema(schema: 'get-admin-content-js.json')]
-    #[Link(rel: 'doUpdateContentJs', href: 'page://self/admin/content/js', method: 'put')]
+    #[Link(rel: 'doUpdateContentJs', href: 'page://self/admin/content/js', method: 'post')]
     public function onGet(): static
     {
         if ($this->adminSession->adminId === null) {
@@ -72,15 +72,15 @@ class Js extends ResourceObject
     }
 
     /**
-     * Saves the customize JS (doUpdateContentJs). ALPS idempotent → PUT.
+     * Saves the customize JS (doUpdateContentJs). ALPS idempotent → POST.
      *
      * @psalm-taint-source input $js
      */
     #[Alps('doUpdateContentJs')]
-    #[JsonSchema(schema: 'put-admin-content-js.json', params: 'put-admin-content-js.param.json')]
+    #[JsonSchema(schema: 'post-admin-content-js.json', params: 'post-admin-content-js.param.json')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $js = ''): static
+    public function onPost(string $js = ''): static
     {
         $final = ($this->becoming)(new UpdateContentJsInput(js: $js));
 

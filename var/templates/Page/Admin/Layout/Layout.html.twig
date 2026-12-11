@@ -1,16 +1,16 @@
 {% extends 'admin-base.html.twig' %}
 
 {#
-  DATA CONTRACT  src/Resource/Page/Admin/Layout/Layout.php  onGet / onPut
+  DATA CONTRACT  src/Resource/Page/Admin/Layout/Layout.php  onGet / onPost
   ──────────────────────────────────────────────────────────────────────────
   layoutId    string|null   既存レイアウトID (新規作成時は null)
   layoutName  string        編集可能な表示名
   deviceType  int|null      10 = PC, 2 = モバイル (null = 新規)
   form        AdminLayoutForm (form.input('name') / form.error('name'))
 
-  ACTION  src/Resource/Page/Admin/Layout/Layout.php  onPut
+  ACTION  src/Resource/Page/Admin/Layout/Layout.php  onPost
   ──────────────────────────────────────────────────────────────────────────
-  PUT /admin/layout/layout
+  POST /admin/layout/layout
     layoutId    — hidden
     name        — テキスト入力 (admin_layout_name)
 
@@ -170,7 +170,7 @@
 <form
   id="layout-editor-form"
   method="post"
-  action="/admin/layout/layout{% if layoutId is defined and layoutId %}?layoutId={{ layoutId }}&_method=put{% endif %}"
+  action="/admin/layout/layout"
   rel="doUpdateLayout"
   novalidate
 >

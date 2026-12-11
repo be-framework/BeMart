@@ -23,11 +23,11 @@ use function assert;
 /**
  * EC-CUBE キャッシュ管理 — admin CMS page.
  *
- * Hard ActionRedirect completion: `onPut` drives the Be `doClearCache`
+ * Hard ActionRedirect completion: `onPost` drives the Be `doClearCache`
  * transition ({@see ClearCacheInput} → {@see CacheCleared}); the actual
  * cache-directory purge is isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\CacheClearerInterface}. ALPS
- * marks the transition `idempotent` → PUT. `onGet` renders the screen.
+ * marks the transition `idempotent` → POST. `onGet` renders the screen.
  */
 class Cache extends ResourceObject
 {
@@ -40,7 +40,7 @@ class Cache extends ResourceObject
     /** ALPS `doClearCache` に対応する GET 操作。 */
     #[Alps('doClearCache')]
     #[JsonSchema(schema: 'get-admin-content-cache.json')]
-    #[Link(rel: 'doClearCache', href: 'page://self/admin/content/cache', method: 'put')]
+    #[Link(rel: 'doClearCache', href: 'page://self/admin/content/cache', method: 'post')]
     #[Link(rel: 'goMaintenance', href: 'page://self/admin/content/maintenance')]
     public function onGet(): static
     {
@@ -59,12 +59,12 @@ class Cache extends ResourceObject
 
     /** Clears the application cache (doClearCache). */
     #[Alps('doClearCache')]
-    #[JsonSchema(schema: 'put-admin-content-cache.json', params: 'put-admin-content-cache.param.json')]
+    #[JsonSchema(schema: 'post-admin-content-cache.json', params: 'post-admin-content-cache.param.json')]
     #[Link(rel: 'goMaintenance', href: 'page://self/admin/content/maintenance')]
     #[CsrfToken]
     #[SameOrigin]
     #[PurgeAll]
-    public function onPut(): static
+    public function onPost(): static
     {
         $final = ($this->becoming)(new ClearCacheInput());
 

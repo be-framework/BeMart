@@ -44,9 +44,9 @@ link_request get 'page://self/admin/news/news-list#link=self:goNews,self:doUpdat
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/news/news?newsId=nw-welcome&newsTitle=Story+News&publishDate=2027-03-02+00%3A00%3A00&newsDescription=Updated+by+a+story.&linkMethod=0'
+├── resource_request post 'page://self/admin/news/news?newsId=nw-welcome&newsTitle=Story+News&publishDate=2027-03-02+00%3A00%3A00&newsDescription=Updated+by+a+story.&linkMethod=0'
 │   ├── uri: page://self/admin/news/news
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.newsId: nw-welcome
 │   ├── params.newsTitle: Story News
 │   ├── params.publishDate: 2027-03-02 00:00:00

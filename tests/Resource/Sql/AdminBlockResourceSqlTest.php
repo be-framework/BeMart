@@ -150,7 +150,7 @@ final class AdminBlockResourceSqlTest extends AbstractResourceSqlTestCase
     public function testUpdateMerges(): void
     {
         $id = $this->seed('Old', 'old');
-        $ro = $this->resource->put('page://self/admin/block/block', [
+        $ro = $this->resource->post('page://self/admin/block/block', [
             'blockId' => $id,
             'blockName' => 'New',
         ]);
@@ -161,7 +161,7 @@ final class AdminBlockResourceSqlTest extends AbstractResourceSqlTestCase
     public function testDeleteUserBlockHappyPath(): void
     {
         $id = $this->seed('Tmp', 'tmp');
-        $ro = $this->resource->delete('page://self/admin/block/block', [
+        $ro = $this->resource->post('page://self/admin/block/block-delete', [
             'blockId' => $id,
         ]);
         $this->assertSame(Code::OK, $ro->code);
@@ -182,7 +182,7 @@ final class AdminBlockResourceSqlTest extends AbstractResourceSqlTestCase
             'deletable' => 0,
         ]);
 
-        $ro = $this->resource->delete('page://self/admin/block/block', [
+        $ro = $this->resource->post('page://self/admin/block/block-delete', [
             'blockId' => $systemId,
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-admin-page-page.json",
-  "title": "DELETE /admin/page/page response",
-  "description": "DELETE /admin/page/page response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-cache.json",
+  "title": "POST /admin/content/cache response",
+  "description": "POST /admin/content/cache response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
     "message": {
@@ -13,21 +13,17 @@
       "minLength": 0,
       "maxLength": 32,
       "title": "処理メッセージ",
-      "description": "/admin/page/page のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
+      "description": "/admin/content/cache のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
       "example": "配送は平日希望です。"
     },
-    "pageId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "title": "ページID",
-      "description": "dtb_page.id の不透明な文字列ハンドル。BeMart の PageEntity 層は数値ではなく文字列として保持する。Fake 実装は `pg-` プレフィックス付きの英数字を生成し（シード `pg-homepage` を含む）、SQL 実装は dtb_page.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlPageStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminPageFetched / PageUpdated / PageDeleted) を踏むため、シードハンドル `pg-homepage` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形 Fake観察文字長 6〜11; 観察値 'pg-homepage', 'pg-company', 'pg-foo'。",
-      "example": "pg-homepage",
-      "minLength": 0,
-      "maxLength": 128,
-      "pattern": "^[A-Za-z0-9._:@/-]*$",
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+    "transitionId": {
+      "title": "ALPS遷移ID",
+      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
+      "example": "doAddCartItem"
     }
   },
   "additionalProperties": false,
@@ -241,6 +237,6 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "pageId"
+    "transitionId"
   ]
 }

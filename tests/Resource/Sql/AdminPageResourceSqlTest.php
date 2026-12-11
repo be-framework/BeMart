@@ -170,7 +170,7 @@ final class AdminPageResourceSqlTest extends AbstractResourceSqlTestCase
     public function testUpdateMerges(): void
     {
         $id = $this->seed('Foo', 'foo', 'foo');
-        $ro = $this->resource->put('page://self/admin/page/page', [
+        $ro = $this->resource->post('page://self/admin/page/page', [
             'pageId' => $id,
             'pageName' => 'Foo!',
         ]);
@@ -182,7 +182,7 @@ final class AdminPageResourceSqlTest extends AbstractResourceSqlTestCase
     public function testDeleteUserPageHappyPath(): void
     {
         $id = $this->seed('Foo', 'foo', 'foo');
-        $ro = $this->resource->delete('page://self/admin/page/page', [
+        $ro = $this->resource->post('page://self/admin/page/page-delete', [
             'pageId' => $id,
         ]);
         $this->assertSame(Code::OK, $ro->code);
@@ -204,7 +204,7 @@ final class AdminPageResourceSqlTest extends AbstractResourceSqlTestCase
             'edit_type' => 2, // EDIT_TYPE_DEFAULT (system page)
         ]);
 
-        $ro = $this->resource->delete('page://self/admin/page/page', [
+        $ro = $this->resource->post('page://self/admin/page/page-delete', [
             'pageId' => $systemId,
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

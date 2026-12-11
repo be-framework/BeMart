@@ -12,9 +12,9 @@
   ACTIONS (derived from #[Link] annotations on TemplateList):
     GET  /admin/template/template-list                                  — goTemplateList (this page)
     GET  /admin/template/template-add                                   — goTemplateInstall
-    PUT  /admin/template/template-list?_method=put                     — doSelectTemplate (activate)
+    POST /admin/template/template-select                           — doSelectTemplate (activate)
     POST /admin/template/template-list?templateId=…                    — doDownloadTemplate
-    DELETE /admin/template/template-list?templateId=…&_method=delete   — doDeleteTemplate
+    POST /admin/template/template-delete                           — doDeleteTemplate
 
   deviceType values: 2=スマホ, 10=PC
 
@@ -70,7 +70,7 @@
 {% if count %}
 
 {#
-  doSelectTemplate: PUT /admin/template/template-list
+  doSelectTemplate: POST /admin/template/template-select
   The radio <input>s select the target; the hidden field carries the chosen
   templateId on submit. csrfToken conveyed as a hidden field per the
   resource contract.
@@ -78,7 +78,7 @@
 <form
   id="template-select-form"
   method="post"
-  action="/admin/template/template-list?_method=put"
+  action="/admin/template/template-select"
   rel="doSelectTemplate"
 >
   {{ csrf_field() }}
@@ -218,10 +218,10 @@
         class="idea-admin-action"
         onclick="document.getElementById('delete-dialog-{{ loop.index }}').hidden=true"
       >キャンセル</button>
-      {# doDeleteTemplate: DELETE /admin/template/template-list #}
+      {# doDeleteTemplate: POST /admin/template/template-delete #}
       <form
         method="post"
-        action="/admin/template/template-list?templateId={{ template.templateId }}&_method=delete"
+        action="/admin/template/template-delete"
         rel="doDeleteTemplate"
         style="display:contents;"
       >

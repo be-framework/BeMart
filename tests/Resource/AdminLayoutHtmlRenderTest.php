@@ -102,21 +102,15 @@ final class AdminLayoutHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2: form action targets the PUT endpoint.
-     * The action must contain _method=put and layoutId.
+     * L2: the update form posts to the layout resource with the layoutId hidden field.
      */
-    public function testLayoutEditorFormActionTargetsPutEndpoint(): void
+    public function testLayoutEditorFormPostsToLayoutResource(): void
     {
         $html = $this->resource->get('page://self/admin/layout/layout', ['layoutId' => self::TEST_LAYOUT_ID])->toString();
 
-        $this->assertTrue(
-            str_contains($html, '_method=put'),
-            'Expected form action to contain _method=put',
-        );
-        $this->assertTrue(
-            str_contains($html, 'layoutId=' . self::TEST_LAYOUT_ID),
-            'Expected form action to contain layoutId query param',
-        );
+        $this->assertStringContainsString('action="/admin/layout/layout', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
+        $this->assertStringContainsString('<input type="hidden" name="layoutId" value="' . self::TEST_LAYOUT_ID . '">', $html);
     }
 
     /** L2: form carries CSRF token hidden input. */

@@ -27,9 +27,9 @@ link_request get 'page://self/admin/template/template-list#link=self:doSelectTem
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/template/template-list?templateId=tp-default-sp'
-│   ├── uri: page://self/admin/template/template-list
-│   ├── method: PUT
+├── resource_request post 'page://self/admin/template/template-select?templateId=tp-default-sp'
+│   ├── uri: page://self/admin/template/template-select
+│   ├── method: POST
 │   ├── params.templateId: tp-default-sp
 │   ├── replayable: true
 │   ├── becoming SelectTemplateInput

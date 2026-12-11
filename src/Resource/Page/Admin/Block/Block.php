@@ -14,9 +14,7 @@ use MyVendor\BeMart\Support\Resource\MutationResponseInterface;
 use Be\Framework\BecomingInterface;
 use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Final\AdminBlockFetched;
-use MyVendor\BeMart\Be\Final\BlockDeleted;
 use MyVendor\BeMart\Be\Final\BlockUpdated;
-use MyVendor\BeMart\Be\Input\DeleteBlockInput;
 use MyVendor\BeMart\Be\Input\GetAdminBlockInput;
 use MyVendor\BeMart\Be\Input\UpdateBlockInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -30,8 +28,8 @@ use function assert;
  * EC-CUBE doUpdateBlock + doDeleteBlock — single-row endpoint (Wave 9).
  *
  * `onGet` maps to ALPS `goBlock`, an `alps-route-gate` placeholder descriptor
- * (route existence only, not a fully modelled transition). Only PUT and
- * DELETE are exposed to the domain here; `BlockList::onGet()` links to
+ * (route existence only, not a fully modelled transition). Only POST
+ * updates and deletes are exposed to the domain here; `BlockList::onGet()` links to
  * `doCreateBlock` only, not `goBlock` — there is no list-to-detail
  * hypermedia link for this state today.
  *
@@ -63,8 +61,8 @@ class Block extends ResourceObject
     #[Alps('goBlock')]
     #[JsonSchema(schema: 'get-admin-block-block.json', params: 'get-admin-block-block.param.json')]
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
-    #[Link(rel: 'doUpdateBlock', href: 'page://self/admin/block/block', method: 'put')]
-    #[Link(rel: 'doDeleteBlock', href: 'page://self/admin/block/block', method: 'delete')]
+    #[Link(rel: 'doUpdateBlock', href: 'page://self/admin/block/block', method: 'post')]
+    #[Link(rel: 'doDeleteBlock', href: 'page://self/admin/block/block-delete', method: 'post')]
     #[Link(rel: 'goLayoutList', href: 'page://self/admin/layout/layout-list')]
     public function onGet(string|null $blockId = null): static
     {
@@ -119,17 +117,17 @@ class Block extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateBlock` に対応する PUT 操作。
+     * ALPS `doUpdateBlock` に対応する POST 操作。
      * @psalm-taint-source input $blockId
      * @psalm-taint-source input $blockName
      * @psalm-taint-source input $blockFileName
      */
     #[Alps('doUpdateBlock')]
-    #[JsonSchema(schema: 'put-admin-block-block.json', params: 'put-admin-block-block.param.json')]
+    #[JsonSchema(schema: 'post-admin-block-block.json', params: 'post-admin-block-block.param.json')]
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $blockId,
         string|null $blockName = null,
         string|null $blockFileName = null,
@@ -149,28 +147,6 @@ class Block extends ResourceObject
             'blockFileName' => $final->blockFileName,
             'blockDeletable' => $final->blockDeletable,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteBlock` に対応する DELETE 操作。
-     * @psalm-taint-source input $blockId
-     */
-    #[Alps('doDeleteBlock')]
-    #[JsonSchema(schema: 'delete-admin-block-block.json', params: 'delete-admin-block-block.param.json')]
-    #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
-    #[Link(rel: 'goLayoutList', href: 'page://self/admin/layout/layout-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $blockId): static
-    {
-        $final = ($this->becoming)(new DeleteBlockInput(blockId: $blockId));
-
-        assert($final instanceof BlockDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/block/block-list');
-        $this->body = ['blockId' => $final->blockId];
 
         return $this;
     }

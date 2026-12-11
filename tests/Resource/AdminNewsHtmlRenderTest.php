@@ -97,8 +97,9 @@ final class AdminNewsHtmlRenderTest extends TestCase
             'newsId' => 'nw-welcome',
         ])->toString();
 
-        // Form routing — & is HTML-escaped to &amp; by Twig
-        $this->assertStringContainsString('action="/admin/news/news?newsId=nw-welcome&amp;_method=put"', $html);
+        $this->assertStringContainsString('action="/admin/news/news"', $html);
+        $this->assertStringContainsString('<input type="hidden" name="newsId" value="nw-welcome">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
 
         // publishDate field
         $this->assertStringContainsString('id="admin_news_publish_date"', $html);
@@ -153,7 +154,7 @@ final class AdminNewsHtmlRenderTest extends TestCase
     }
 
     /**
-     * Edit page includes a separate delete form routed via _method=delete.
+     * Edit page includes a separate delete form that posts to the delete resource.
      */
     public function testDeleteFormPresentInEditMode(): void
     {
@@ -162,7 +163,7 @@ final class AdminNewsHtmlRenderTest extends TestCase
         ])->toString();
 
         $this->assertStringContainsString('id="news-delete-form"', $html);
-        $this->assertStringContainsString('_method=delete', $html);
+        $this->assertStringContainsString('action="/admin/news/news-delete"', $html);
     }
 
     /**
