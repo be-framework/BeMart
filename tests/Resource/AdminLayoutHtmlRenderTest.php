@@ -109,8 +109,18 @@ final class AdminLayoutHtmlRenderTest extends TestCase
         $html = $this->resource->get('page://self/admin/layout/layout', ['layoutId' => self::TEST_LAYOUT_ID])->toString();
 
         $this->assertStringContainsString('action="/admin/layout/layout', $html);
+        $this->assertStringContainsString('rel="doUpdateLayout"', $html);
         $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString('<input type="hidden" name="layoutId" value="' . self::TEST_LAYOUT_ID . '">', $html);
+    }
+
+    /** L2: a new layout has no layoutId to update, so its form carries no doUpdateLayout rel. */
+    public function testNewLayoutFormHasNoUpdateRel(): void
+    {
+        $html = $this->resource->get('page://self/admin/layout/layout')->toString();
+
+        $this->assertStringContainsString('action="/admin/layout/layout', $html);
+        $this->assertStringNotContainsString('rel="doUpdateLayout"', $html);
     }
 
     /** L2: form carries CSRF token hidden input. */
