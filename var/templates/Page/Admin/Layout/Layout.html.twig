@@ -171,7 +171,7 @@
   id="layout-editor-form"
   method="post"
   action="/admin/layout/layout"
-  rel="doUpdateLayout"
+  {% if layoutId is defined and layoutId %}rel="doUpdateLayout"{% endif %}
   novalidate
 >
   {{ csrf_field() }}

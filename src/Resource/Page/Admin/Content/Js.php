@@ -72,7 +72,7 @@ class Js extends ResourceObject
     }
 
     /**
-     * Saves the customize JS (doUpdateContentJs). ALPS idempotent → POST.
+     * Saves the customize JS (doUpdateContentJs). The ALPS transition is `idempotent`.
      *
      * @psalm-taint-source input $js
      */

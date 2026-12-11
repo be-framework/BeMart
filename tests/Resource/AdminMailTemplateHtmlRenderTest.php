@@ -153,8 +153,8 @@ final class AdminMailTemplateHtmlRenderTest extends TestCase
     }
 
     /**
-     * L2 — the delete affordance is a POST form to the delete resource. The fake fixture seeds no deletable template,
-     * so the storage is stubbed to reach the state that renders it.
+     * L2 — the delete affordance is a POST form to the delete resource. The storage is stubbed with one
+     * deletable template so the state does not depend on the fake fixture.
      */
     public function testDeleteAffordanceIsAPostFormWhenDeletable(): void
     {

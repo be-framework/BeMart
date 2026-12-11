@@ -27,7 +27,7 @@ use function assert;
  * transition ({@see ClearCacheInput} → {@see CacheCleared}); the actual
  * cache-directory purge is isolated behind
  * {@see \MyVendor\BeMart\Be\Reason\Service\CacheClearerInterface}. ALPS
- * marks the transition `idempotent` → POST. `onGet` renders the screen.
+ * marks the transition `idempotent`. `onGet` renders the screen.
  */
 class Cache extends ResourceObject
 {

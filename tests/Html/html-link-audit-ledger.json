@@ -119,6 +119,11 @@
     "note": "この画面の HTML に 特定商取引法 への導線を描画しない",
     "reason": "target-missing"
   },
+  "GET page://self/admin/layout/layout doUpdateLayout": {
+    "classification": "resourceOnly",
+    "note": "layoutId 無しの新規モードでは更新先の layoutId が無いため、form に rel=\"doUpdateLayout\" を付けない。layoutId 付きの編集モードでは付与する",
+    "reason": "semantic-token-missing"
+  },
   "GET page://self/admin/layout/layout goTradeLawList": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に 特定商取引法 への導線を描画しない",

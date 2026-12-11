@@ -63,7 +63,7 @@ class Maintenance extends ResourceObject
 
     /**
      * Toggles maintenance mode to an explicit state (doToggleMaintenance).
-     * ALPS marks it `idempotent` → POST.
+     * The ALPS transition is `idempotent`.
      *
      * @psalm-taint-source input $enabled
      */

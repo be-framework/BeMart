@@ -72,7 +72,7 @@ class Css extends ResourceObject
     }
 
     /**
-     * Saves the customize CSS (doUpdateContentCss). ALPS idempotent → POST.
+     * Saves the customize CSS (doUpdateContentCss). The ALPS transition is `idempotent`.
      *
      * @psalm-taint-source input $css
      */
