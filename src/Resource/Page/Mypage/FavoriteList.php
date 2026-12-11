@@ -43,6 +43,9 @@ class FavoriteList extends ResourceObject
     #[Link(rel: 'doAddFavorite', href: 'page://self/mypage/favorite', method: 'post')]
     #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     #[Link(rel: 'goMypage', href: 'page://self/mypage')]
+    #[Link(rel: 'goMypageChange', href: 'page://self/mypage/change')]
+    #[Link(rel: 'goCustomerAddressList', href: 'page://self/mypage/address-list')]
+    #[Link(rel: 'goFavoriteList', href: 'page://self/mypage/favorite-list')]
     #[Link(rel: 'goMypageWithdraw', href: 'page://self/mypage/withdraw')]
     public function onGet(): static
     {
