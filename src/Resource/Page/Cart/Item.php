@@ -18,11 +18,7 @@ use MyVendor\BeMart\Be\Exception\CartItemNotInCartException;
 use MyVendor\BeMart\Be\Exception\OutOfStockException;
 use MyVendor\BeMart\Be\Exception\ProductClassNotFoundException;
 use MyVendor\BeMart\Be\Final\CartItemAdded;
-use MyVendor\BeMart\Be\Final\CartItemQuantityUpdated;
-use MyVendor\BeMart\Be\Final\CartItemRemoved;
 use MyVendor\BeMart\Be\Input\AddCartItemInput;
-use MyVendor\BeMart\Be\Input\RemoveCartItemInput;
-use MyVendor\BeMart\Be\Input\UpdateCartItemQuantityInput;
 use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
@@ -60,7 +56,7 @@ class Item extends ResourceObject
     #[Alps('doAddCartItem')]
     #[JsonSchema(schema: 'post-cart-item.json', params: 'post-cart-item.param.json')]
     #[Link(rel: 'goCart', href: 'page://self/cart')]
-    #[Link(rel: 'doRemoveCartItem', href: 'page://self/cart/item', method: 'delete')]
+    #[Link(rel: 'doRemoveCartItem', href: 'page://self/cart/item-remove', method: 'post')]
     #[Link(rel: 'goCheckoutEntry', href: 'page://self/shopping')]
     #[CsrfToken]
     #[SameOrigin]
@@ -71,22 +67,6 @@ class Item extends ResourceObject
         string|null $operation = null,
     ): static
     {
-        if ($operation === 'remove') {
-            $this->onDelete($productCode, $sessionPrefix);
-
-            return $this->redirectToCartOnSuccess();
-        }
-
-        if ($operation === 'up' || $operation === 'down' || $operation === 'update') {
-            if ($quantity === null) {
-                return $this->missingQuantity($productCode);
-            }
-
-            $this->onPut($productCode, $quantity, $sessionPrefix);
-
-            return $this->redirectToCartOnSuccess();
-        }
-
         if ($operation !== null && $operation !== 'add') {
             $this->code = Code::BAD_REQUEST;
             $this->body = ['message' => 'Invalid cart operation.', 'productCode' => $productCode];
@@ -122,82 +102,6 @@ class Item extends ResourceObject
         if ($operation === 'add') {
             return $this->redirectToCartOnSuccess();
         }
-
-        return $this->redirectToCartOnHtmlSuccess();
-    }
-
-    /**
-     * EC-CUBE doUpdateCartItemQuantity — replace an item's quantity
-     * (Pilot 10). Idempotent (PUT semantics), CSRF-guarded.
-     *
-     * @psalm-taint-source input $productCode
-     * @psalm-taint-source input $quantity
-     * @psalm-taint-source input $sessionPrefix
-     */
-    #[Alps('doUpdateCartItemQuantity')]
-    #[JsonSchema(schema: 'put-cart-item.json', params: 'put-cart-item.param.json')]
-    #[Link(rel: 'goCart', href: 'page://self/cart')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onPut(
-        string $productCode,
-        int $quantity,
-        string $sessionPrefix = self::DEFAULT_SESSION_PREFIX,
-    ): static {
-        $final = ($this->becoming)(new UpdateCartItemQuantityInput(
-            productCode: $productCode,
-            quantity: $quantity,
-            sessionPrefix: $this->cartSessionPrefix->prefix() ?? $sessionPrefix,
-        ));
-
-        assert($final instanceof CartItemQuantityUpdated);
-
-        $this->code = Code::OK;
-        $this->body = [
-            'cartKey' => $final->cartKey,
-            'productCode' => $final->productCode,
-            'requestedQuantity' => $final->requestedQuantity,
-            'adjustedQuantity' => $final->adjustedQuantity,
-            'unitPrice' => $final->unitPrice,
-            'totalPrice' => $final->totalPrice,
-            'deliveryFeeTotal' => $final->deliveryFeeTotal,
-            'saleTypeName' => $final->saleTypeName,
-        ];
-
-        return $this->redirectToCartOnHtmlSuccess();
-    }
-
-    /**
-     * EC-CUBE doRemoveCartItem — remove an item from the cart (Pilot 11).
-     * Idempotent (DELETE), CSRF-guarded.
-     *
-     * @psalm-taint-source input $productCode
-     * @psalm-taint-source input $sessionPrefix
-     */
-    #[Alps('doRemoveCartItem')]
-    #[JsonSchema(schema: 'delete-cart-item.json', params: 'delete-cart-item.param.json')]
-    #[Link(rel: 'goCart', href: 'page://self/cart')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(
-        string $productCode,
-        string $sessionPrefix = self::DEFAULT_SESSION_PREFIX,
-    ): static
-    {
-        $final = ($this->becoming)(new RemoveCartItemInput(
-            productCode: $productCode,
-            sessionPrefix: $this->cartSessionPrefix->prefix() ?? $sessionPrefix,
-        ));
-
-        assert($final instanceof CartItemRemoved);
-
-        $this->code = Code::OK;
-        $this->body = [
-            'cartKey' => $final->cartKey,
-            'productCode' => $final->productCode,
-            'totalPrice' => $final->totalPrice,
-            'deliveryFeeTotal' => $final->deliveryFeeTotal,
-        ];
 
         return $this->redirectToCartOnHtmlSuccess();
     }

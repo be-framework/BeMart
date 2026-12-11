@@ -1373,7 +1373,7 @@ function negativeCaseDefinitions(runId) {
       id: 'ng-mypage-address-nonexistent-id',
       name: 'お届け先編集 存在しないID/未ログイン',
       mode: 'http',
-      method: 'PUT',
+      method: 'POST',
       path: '/mypage/address',
       setupPath: '/mypage/address',
       data: { addressId: '99999999', name01: '山田', name02: '太郎' },
@@ -6272,21 +6272,21 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`cart setup add failed status=${add.status()} body=${truncate(await add.text().catch(() => ''), 300)}`);
     }
 
-    const update = await httpForm(context, baseUrl, 'POST', '/cart/item?_method=put', {
+    const update = await httpForm(context, baseUrl, 'POST', '/cart/item-update', {
       productCode,
       quantity: '2',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/cart/item', update, { productCode, quantity: '2' });
+    recordOperation(operationEvidence, 'POST', '/cart/item-update', update, { productCode, quantity: '2' });
     if (update.status() >= 400) {
       throw new Error(`cart quantity update failed status=${update.status()} body=${truncate(await update.text().catch(() => ''), 300)}`);
     }
 
-    const remove = await httpForm(context, baseUrl, 'POST', '/cart/item?_method=delete', {
+    const remove = await httpForm(context, baseUrl, 'POST', '/cart/item-remove', {
       productCode,
       csrfToken,
     });
-    recordOperation(operationEvidence, 'DELETE', '/cart/item', remove, { productCode });
+    recordOperation(operationEvidence, 'POST', '/cart/item-remove', remove, { productCode });
     if (remove.status() >= 400) {
       throw new Error(`cart delete failed status=${remove.status()} body=${truncate(await remove.text().catch(() => ''), 300)}`);
     }
@@ -6335,11 +6335,11 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`favorite add failed status=${favoriteAdd.status()} body=${truncate(await favoriteAdd.text().catch(() => ''), 300)}`);
     }
 
-    const favoriteRemove = await httpForm(context, baseUrl, 'POST', '/mypage/favorite?_method=delete', {
+    const favoriteRemove = await httpForm(context, baseUrl, 'POST', '/mypage/favorite-remove', {
       productCode,
       csrfToken,
     });
-    recordOperation(operationEvidence, 'DELETE', '/mypage/favorite', favoriteRemove, { productCode });
+    recordOperation(operationEvidence, 'POST', '/mypage/favorite-remove', favoriteRemove, { productCode });
     if (favoriteRemove.status() >= 400) {
       throw new Error(`favorite remove failed status=${favoriteRemove.status()} body=${truncate(await favoriteRemove.text().catch(() => ''), 300)}`);
     }
@@ -6375,7 +6375,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       throw new Error(`address create failed status=${addressCreate.status()} body=${truncate(await addressCreate.text().catch(() => ''), 300)}`);
     }
 
-    const addressUpdate = await httpForm(context, baseUrl, 'POST', '/mypage/address?_method=put', {
+    const addressUpdate = await httpForm(context, baseUrl, 'POST', '/mypage/address', {
       addressId,
       name01: '佐藤',
       name02: '更新',
@@ -6388,16 +6388,16 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
       addr02: '4-4',
       csrfToken,
     });
-    recordOperation(operationEvidence, 'PUT', '/mypage/address', addressUpdate, { addressId });
+    recordOperation(operationEvidence, 'POST', '/mypage/address', addressUpdate, { addressId });
     if (addressUpdate.status() >= 400) {
       throw new Error(`address update failed status=${addressUpdate.status()} body=${truncate(await addressUpdate.text().catch(() => ''), 300)}`);
     }
 
-    const addressDelete = await httpForm(context, baseUrl, 'POST', '/mypage/address?_method=delete', {
+    const addressDelete = await httpForm(context, baseUrl, 'POST', '/mypage/address-delete', {
       addressId,
       csrfToken,
     });
-    recordOperation(operationEvidence, 'DELETE', '/mypage/address', addressDelete, { addressId });
+    recordOperation(operationEvidence, 'POST', '/mypage/address-delete', addressDelete, { addressId });
     if (addressDelete.status() >= 400) {
       throw new Error(`address delete failed status=${addressDelete.status()} body=${truncate(await addressDelete.text().catch(() => ''), 300)}`);
     }

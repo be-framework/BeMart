@@ -302,7 +302,7 @@ class CustomerAccountWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($addressId);
 
         $addressList = $this->follow($response, 'goCustomerAddressList');
-        $updated = $this->resource->put($this->linkHref($addressList, 'doUpdateCustomerAddress'), [
+        $updated = $this->resource->post($this->linkHref($addressList, 'doUpdateCustomerAddress'), [
             'addressId' => $addressId,
             'name01' => '配送',
             'name02' => '次郎',
@@ -330,7 +330,7 @@ class CustomerAccountWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($addressId);
 
         $addressList = $this->follow($response, 'goCustomerAddressList');
-        $deleted = $this->resource->delete($this->linkHref($addressList, 'doDeleteCustomerAddress'), [
+        $deleted = $this->resource->post($this->linkHref($addressList, 'doDeleteCustomerAddress'), [
             'addressId' => $addressId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -367,7 +367,7 @@ class CustomerAccountWorkflowTest extends AbstractWorkflowTest
     #[Depends('testAddsFavorite')]
     public function testRemovesFavorite(ResourceObject $response): ResourceObject
     {
-        $removed = $this->resource->delete($this->linkHref($response, 'doRemoveFavorite'), [
+        $removed = $this->resource->post($this->linkHref($response, 'doRemoveFavorite'), [
             'productCode' => self::$productCode,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

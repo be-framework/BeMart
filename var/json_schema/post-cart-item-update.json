@@ -1,30 +1,37 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-mypage-favorite.json",
-  "title": "DELETE /mypage/favorite response",
-  "description": "DELETE /mypage/favorite response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-cart-item-update.json",
+  "title": "POST /cart/item-update response",
+  "description": "POST /cart/item-update response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "alreadyAbsent": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "title": "既不存在フラグ",
-      "description": "/mypage/favorite の処理状態を示す既不存在フラグ。画面表示や冪等処理結果の分岐に使う真偽値。"
+    "cartKey": {
+      "title": "カートキー",
+      "description": "カート分離キー。形式: {セッションプレフィックス}_{販売種別ID}。EC-CUBEは販売種別ごとにカートを分離するため、異なる販売種別の商品は別カートになる 販売種別ごとにカートを分離するキー。ALPSのcartKeyはセッション接頭辞と販売種別IDから構成される。 Fake観察文字長 18〜23; 観察値 'session-prefix-1_1', 'session-prefix-1_2', 'session-checkout-pilot5'。",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^.+_[0-9]+$",
+      "example": "session-prefix-1_1"
     },
-    "customerId": {
+    "requestedQuantity": {
+      "title": "要求数量",
+      "description": "/cart/item の処理文脈から派生した要求数量。ALPS基礎語だけでは単位や用途が不足するため、このResource上の意味を明示する。",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "example": 1
+    },
+    "saleTypeName": {
       "type": [
         "string",
         "null"
       ],
-      "title": "会員ID",
-      "description": "dtb_customer.id の不透明な文字列ハンドル。BeMart の Entity 層は数値ではなく文字列として保持する（マスアサインメント防止のため、Session/AuthZ 経由で読み出し、リクエスト本文からは受け取らない）。Favorite / Cart / Order の所有者キーとして横断使用 Fake観察文字長 12〜32; 観察値 'customer-001', '0123456789abcdef0123456789abcdef', 'customer-002', 'favorite-list-customer', 'favorite-html-customer', 'fedcba9876543210fedcba9876543210', 'aaaaaaaa00000000bbbbbbbb11111111', '10000000aaaa1111bbbb2222cccc3333'。",
-      "example": "customer-001",
       "minLength": 0,
-      "maxLength": 128,
-      "pattern": "^[A-Za-z0-9._:@/-]*$",
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+      "maxLength": 32,
+      "title": "販売種別",
+      "description": "販売種別の名称。カート分離の基準となる。異なる販売種別の商品は別カート(cartKey)に分離される Fake観察文字長 4〜8; 観察値 '通常販売', '予約販売', 'ダウンロード販売'。",
+      "example": "通常販売"
     },
     "productCode": {
       "title": "商品コード",
@@ -33,6 +40,41 @@
       "minLength": 0,
       "maxLength": 64,
       "example": "sample-001"
+    },
+    "totalPrice": {
+      "title": "カート合計金額",
+      "description": "カート内の税込合計金額。PurchaseFlow.calculateTotal()で毎回再計算されるキャッシュ値。受注のtotalとは別プロパティ Fake観察数値 0〜3600; 観察値 '0', '1500', '3600'。",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999999,
+      "example": 0
+    },
+    "unitPrice": {
+      "title": "単価（表示/計算用）",
+      "description": "明細1件あたりの単価。受注/カート明細・お気に入りスナップショットでは追加時点の price02 をスナップショットして保持する（後の値引きやマスタ改定に影響されない）。BeMart 側では `int` 円整数 Fake観察数値 1200〜9800; 観察値 '1200', '9800'。",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999999,
+      "example": 1200
+    },
+    "adjustedQuantity": {
+      "title": "調整後数量",
+      "description": "/cart/item の処理文脈から派生した調整後数量。ALPS基礎語だけでは単位や用途が不足するため、このResource上の意味を明示する。",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "example": 1
+    },
+    "deliveryFeeTotal": {
+      "title": "送料合計",
+      "description": "全配送先の送料合計（スナップショット）。deliveryFeeAmount（地域別送料）+ deliveryFee（商品別送料）×数量 の合計。DeliveryFeePreprocessorで計算。カートと受注の両方で使用 Fake観察数値 0〜800; 観察値 '600', '0', '500', '800', '700'。",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 999999999,
+      "example": 600
     }
   },
   "additionalProperties": false,
@@ -246,8 +288,13 @@
   },
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "alreadyAbsent",
-    "customerId",
-    "productCode"
+    "cartKey",
+    "requestedQuantity",
+    "saleTypeName",
+    "productCode",
+    "totalPrice",
+    "unitPrice",
+    "adjustedQuantity",
+    "deliveryFeeTotal"
   ]
 }

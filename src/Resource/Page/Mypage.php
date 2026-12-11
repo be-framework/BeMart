@@ -54,7 +54,7 @@ class Mypage extends ResourceObject
     #[Link(rel: 'goCart', href: 'page://self/cart')]
     #[Link(rel: 'goProductList', href: 'page://self/products')]
     #[Link(rel: 'doAddFavorite', href: 'page://self/mypage/favorite', method: 'post')]
-    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite', method: 'delete')]
+    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     public function onGet(int $orderLimit = 5): static
     {
         $final = ($this->becoming)(new GetMypageInput(orderLimit: $orderLimit));

@@ -16,9 +16,7 @@ use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\AddressNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthenticatedException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAddressAccessException;
-use MyVendor\BeMart\Be\Final\CustomerAddressDeleted;
 use MyVendor\BeMart\Be\Final\CustomerAddressUpdated;
-use MyVendor\BeMart\Be\Input\DeleteCustomerAddressInput;
 use MyVendor\BeMart\Be\Input\UpdateCustomerAddressInput;
 use MyVendor\BeMart\Be\Reason\Query\AddressStorageInterface;
 use MyVendor\BeMart\Be\Reason\Service\CustomerSession;
@@ -32,8 +30,7 @@ use function assert;
 /**
  * EC-CUBE 配送先住所 — single-resource endpoint (Pilot 16).
  *
- *   - PUT    → doUpdateCustomerAddress  (edit existing row)
- *   - DELETE → doDeleteCustomerAddress  (remove existing row)
+ *   - POST → doUpdateCustomerAddress  (edit existing row)
  *
  * addressId is passed in the request payload (BEAR.Sunday's resource
  * client merges body and query into a single argument map; either
@@ -50,7 +47,7 @@ use function assert;
  *   - UnauthenticatedException              → 401 (no session)
  *   - UnauthorizedAddressAccessException    → 403 (wrong owner)
  *   - AddressNotFoundException              → 404 (unknown id)
- *   - CSRF mismatch (PUT / DELETE)          → 403
+ *   - CSRF mismatch (POST)                  → 403
  */
 class Address extends ResourceObject
 {
@@ -88,9 +85,9 @@ class Address extends ResourceObject
     #[Alps('goCustomerAddress')]
     #[JsonSchema(schema: 'get-mypage-address.json', params: 'get-mypage-address.param.json')]
     #[Link(rel: 'doCreateCustomerAddress', href: 'page://self/mypage/address-list', method: 'post')]
-    #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'put')]
+    #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'post')]
     #[Link(rel: 'goCustomerAddressList', href: 'page://self/mypage/address-list')]
-    #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address', method: 'delete')]
+    #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address-delete', method: 'post')]
     public function onGet(string|null $addressId = null): static
     {
         $customerId = $this->session->customerId;
@@ -145,7 +142,7 @@ class Address extends ResourceObject
             'addressId' => $addressId,
             'submitTo' => $addressId === null
                 ? ['method' => 'POST', 'href' => 'page://self/mypage/address-list']
-                : ['method' => 'PUT', 'href' => 'page://self/mypage/address'],
+                : ['method' => 'POST', 'href' => 'page://self/mypage/address'],
             'form' => $form,
         ];
 
@@ -153,7 +150,7 @@ class Address extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateCustomerAddress` に対応する PUT 操作。
+     * ALPS `doUpdateCustomerAddress` に対応する POST 操作。
      * @psalm-taint-source input $addressId
      * @psalm-taint-source input $name01
      * @psalm-taint-source input $name02
@@ -167,11 +164,11 @@ class Address extends ResourceObject
      * @psalm-taint-source input $phoneNumber
      */
     #[Alps('doUpdateCustomerAddress')]
-    #[JsonSchema(schema: 'put-mypage-address.json', params: 'put-mypage-address.param.json')]
+    #[JsonSchema(schema: 'post-mypage-address.json', params: 'post-mypage-address.param.json')]
     #[Link(rel: 'goCustomerAddressList', href: 'page://self/mypage/address-list')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $addressId,
         string|null $name01 = null,
         string|null $name02 = null,
@@ -214,31 +211,6 @@ class Address extends ResourceObject
             'pref' => $final->pref,
             'addr01' => $final->addr01,
             'addr02' => $final->addr02,
-        ];
-
-        return $this->redirectToAddressListOnHtmlSuccess();
-    }
-
-    /**
-     * ALPS `doUpdateCustomerAddress` に対応する DELETE 操作。
-     * @psalm-taint-source input $addressId
-     */
-    #[Alps('doUpdateCustomerAddress')]
-    #[JsonSchema(schema: 'delete-mypage-address.json', params: 'delete-mypage-address.param.json')]
-    #[Link(rel: 'goFavoriteList', href: 'page://self/mypage/favorite-list')]
-    #[Link(rel: 'goCustomerAddressList', href: 'page://self/mypage/address-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $addressId): static
-    {
-        $final = ($this->becoming)(new DeleteCustomerAddressInput(addressId: $addressId));
-
-        assert($final instanceof CustomerAddressDeleted);
-
-        $this->code = Code::OK;
-        $this->body = [
-            'addressId' => $final->addressId,
-            'customerId' => $final->customerId,
         ];
 
         return $this->redirectToAddressListOnHtmlSuccess();

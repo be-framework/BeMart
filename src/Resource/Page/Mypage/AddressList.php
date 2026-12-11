@@ -30,8 +30,8 @@ use function assert;
  *   - GET  → goCustomerAddressList       (list the book — safe read)
  *   - POST → doCreateCustomerAddress     (add a new row)
  *
- * Single-resource operations (PUT / DELETE) live at
- * `page://self/mypage/address` (see Address resource).
+ * Single-resource operations live at `page://self/mypage/address` (update)
+ * and `page://self/mypage/address-delete` (see Address and AddressDelete).
  *
  * Failure mapping:
  *   - SemanticVariableException → 400 (parameter format invalid)
@@ -53,8 +53,9 @@ class AddressList extends ResourceObject
     #[Alps('goCustomerAddressList')]
     #[JsonSchema(schema: 'get-mypage-address-list.json')]
     #[Link(rel: 'doCreateCustomerAddress', href: 'page://self/mypage/address-list', method: 'post')]
-    #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'put')]
-    #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address', method: 'delete')]
+    #[Link(rel: 'goCustomerAddress', href: 'page://self/mypage/address{?addressId}')]
+    #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'post')]
+    #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address-delete', method: 'post')]
     #[Link(rel: 'goMypage', href: 'page://self/mypage')]
     #[Link(rel: 'goFavoriteList', href: 'page://self/mypage/favorite-list')]
     public function onGet(): static

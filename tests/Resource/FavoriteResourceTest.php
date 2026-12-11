@@ -94,13 +94,13 @@ final class FavoriteResourceTest extends TestCase
         ]);
     }
 
-    public function testOnDeleteExistingFavoriteReturns200(): void
+    public function testRemoveExistingFavoriteReturns200(): void
     {
         // Fake context is static-fixture based; add-then-delete is covered
         // by the SQL suite. This customer already has the favorite.
         $this->rebindSession('favorite-html-customer');
 
-        $ro = $this->resource->delete('page://self/mypage/favorite', [
+        $ro = $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
 
@@ -110,10 +110,10 @@ final class FavoriteResourceTest extends TestCase
         $this->assertFalse($ro->body['alreadyAbsent']);
     }
 
-    public function testOnDeleteAbsentIsIdempotent(): void
+    public function testRemoveAbsentIsIdempotent(): void
     {
         // Delete without prior add — still 200, alreadyAbsent=true.
-        $ro = $this->resource->delete('page://self/mypage/favorite', [
+        $ro = $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
 
@@ -123,13 +123,13 @@ final class FavoriteResourceTest extends TestCase
         $this->assertTrue($ro->body['alreadyAbsent']);
     }
 
-    public function testOnDeleteUnauthenticatedReturns401(): void
+    public function testRemoveUnauthenticatedReturns401(): void
     {
         $this->rebindSession(null);
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthenticatedException::class);
 
-        $this->resource->delete('page://self/mypage/favorite', [
+        $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
     }

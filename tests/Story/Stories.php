@@ -1483,7 +1483,8 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'お届け先一覧でお届け先を更新して削除する' => [
-                'uri' => 'page://self/mypage/address-list#link=self:doUpdateCustomerAddress?' . http_build_query([
+                'uri' => 'page://self/mypage/address-list#link=self:goCustomerAddress?' . http_build_query(['addressId' => self::MEMBER_ADDRESS_ID])
+                    . ',self:doUpdateCustomerAddress?' . http_build_query([
                     'addressId' => self::MEMBER_ADDRESS_ID,
                     'addr01' => '港区',
                 ])

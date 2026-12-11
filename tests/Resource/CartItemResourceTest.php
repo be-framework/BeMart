@@ -66,7 +66,7 @@ final class CartItemResourceTest extends TestCase
         ]);
     }
 
-    public function testOnPutUpdatesQuantityAndReturns200(): void
+    public function testUpdateUpdatesQuantityAndReturns200(): void
     {
         // First add 2, then update to 5.
         $this->resource->post('page://self/cart/item', [
@@ -74,7 +74,7 @@ final class CartItemResourceTest extends TestCase
             'quantity' => 2,
         ]);
 
-        $ro = $this->resource->put('page://self/cart/item', [
+        $ro = $this->resource->post('page://self/cart/item-update', [
             'productCode' => 'sample-001',
             'quantity' => 5,
         ]);
@@ -86,16 +86,15 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame(6000, $ro->body['totalPrice']);
     }
 
-    public function testOnPostOperationUpUsesBrowserFormAndRedirectsToCart(): void
+    public function testItemUpdateRedirectsToCart(): void
     {
         $this->resource->post('page://self/cart/item', [
             'productCode' => 'sample-001',
             'quantity' => 2,
         ]);
 
-        $ro = $this->resource->post('page://self/cart/item', [
+        $ro = $this->resource->post('page://self/cart/item-update', [
             'productCode' => 'sample-001',
-            'operation' => 'up',
             'quantity' => 4,
         ]);
 
@@ -105,16 +104,15 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame(4, $ro->body['adjustedQuantity']);
     }
 
-    public function testOnPostOperationDownUsesBrowserFormAndRedirectsToCart(): void
+    public function testItemUpdateDownRedirectsToCart(): void
     {
         $this->resource->post('page://self/cart/item', [
             'productCode' => 'sample-001',
             'quantity' => 3,
         ]);
 
-        $ro = $this->resource->post('page://self/cart/item', [
+        $ro = $this->resource->post('page://self/cart/item-update', [
             'productCode' => 'sample-001',
-            'operation' => 'down',
             'quantity' => 2,
         ]);
 
@@ -124,16 +122,15 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame(2, $ro->body['adjustedQuantity']);
     }
 
-    public function testOnPostOperationRemoveUsesBrowserFormAndRedirectsToCart(): void
+    public function testItemRemoveRedirectsToCart(): void
     {
         $this->resource->post('page://self/cart/item', [
             'productCode' => 'sample-001',
             'quantity' => 1,
         ]);
 
-        $ro = $this->resource->post('page://self/cart/item', [
+        $ro = $this->resource->post('page://self/cart/item-remove', [
             'productCode' => 'sample-001',
-            'operation' => 'remove',
         ]);
 
         $this->assertSame(Code::SEE_OTHER, $ro->code);
@@ -141,24 +138,24 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame('sample-001', $ro->body['productCode']);
     }
 
-    public function testOnPutMissingItemReturns404(): void
+    public function testUpdateMissingItemReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\CartItemNotInCartException::class);
 
-        $this->resource->put('page://self/cart/item', [
+        $this->resource->post('page://self/cart/item-update', [
             'productCode' => 'sample-002',
             'quantity' => 3,
         ]);
     }
 
-    public function testOnDeleteRemovesItemAndReturns200(): void
+    public function testRemoveRemovesItemAndReturns200(): void
     {
         // Add 2 items, then delete one.
         $this->resource->post('page://self/cart/item', [
             'productCode' => 'sample-001',
             'quantity' => 2,
         ]);
-        $ro = $this->resource->delete('page://self/cart/item', [
+        $ro = $this->resource->post('page://self/cart/item-remove', [
             'productCode' => 'sample-001',
         ]);
 
@@ -167,11 +164,11 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame(0, $ro->body['totalPrice']);
     }
 
-    public function testOnDeleteMissingItemReturns404(): void
+    public function testRemoveMissingItemReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\CartItemNotInCartException::class);
 
-        $this->resource->delete('page://self/cart/item', [
+        $this->resource->post('page://self/cart/item-remove', [
             'productCode' => 'sample-002',
         ]);
     }

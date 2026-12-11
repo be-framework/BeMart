@@ -16,9 +16,7 @@ use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthenticatedException;
 use MyVendor\BeMart\Be\Final\FavoriteAdded;
-use MyVendor\BeMart\Be\Final\FavoriteRemoved;
 use MyVendor\BeMart\Be\Input\AddFavoriteInput;
-use MyVendor\BeMart\Be\Input\RemoveFavoriteInput;
 use BEAR\Resource\Annotation\JsonSchema;
 
 use function assert;
@@ -44,7 +42,7 @@ class Favorite extends ResourceObject
      */
     #[Alps('doAddFavorite')]
     #[JsonSchema(schema: 'post-mypage-favorite.json', params: 'post-mypage-favorite.param.json')]
-    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite', method: 'delete')]
+    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     #[Link(rel: 'goProduct', href: 'page://self/product{?productCode}')]
     #[CsrfToken]
     #[SameOrigin]
@@ -61,41 +59,6 @@ class Favorite extends ResourceObject
             'productName' => $final->productName,
             'unitPrice' => $final->unitPrice,
             'alreadyExisted' => $final->alreadyExisted,
-        ];
-
-        return $this->redirectToFavoriteListOnHtmlSuccess();
-    }
-
-    /**
-     * EC-CUBE doRemoveFavorite — お気に入りから削除 (idempotent inverse
-     * of Pilot 13). DELETE is idempotent (ALPS type=idempotent):
-     * re-removing an already-absent item returns 200 with
-     * alreadyAbsent=true rather than 404. The flag lets the UI
-     * distinguish first-remove from re-remove without leaking the
-     * underlying state.
-     *
-     * Unlike onPost, we do NOT validate that productCode resolves to
-     * a real product — DELETE removes a stored row, not a product.
-     *
-     * @psalm-taint-source input $productCode
-     */
-    #[Alps('doRemoveFavorite')]
-    #[JsonSchema(schema: 'delete-mypage-favorite.json', params: 'delete-mypage-favorite.param.json')]
-    #[Link(rel: 'goMypageWithdraw', href: 'page://self/mypage/withdraw')]
-    #[Link(rel: 'goMypage', href: 'page://self/mypage')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $productCode): static
-    {
-        $final = ($this->becoming)(new RemoveFavoriteInput(productCode: $productCode));
-
-        assert($final instanceof FavoriteRemoved);
-
-        $this->code = Code::OK;
-        $this->body = [
-            'customerId' => $final->customerId,
-            'productCode' => $final->productCode,
-            'alreadyAbsent' => $final->alreadyAbsent,
         ];
 
         return $this->redirectToFavoriteListOnHtmlSuccess();

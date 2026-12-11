@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-cart-item.json",
-  "title": "PUT /cart/item response",
-  "description": "PUT /cart/item response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-cart-item-remove.json",
+  "title": "POST /cart/item-remove response",
+  "description": "POST /cart/item-remove response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
     "cartKey": {
@@ -13,25 +13,6 @@
       "maxLength": 128,
       "pattern": "^.+_[0-9]+$",
       "example": "session-prefix-1_1"
-    },
-    "requestedQuantity": {
-      "title": "要求数量",
-      "description": "/cart/item の処理文脈から派生した要求数量。ALPS基礎語だけでは単位や用途が不足するため、このResource上の意味を明示する。",
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 2147483647,
-      "example": 1
-    },
-    "saleTypeName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "販売種別",
-      "description": "販売種別の名称。カート分離の基準となる。異なる販売種別の商品は別カート(cartKey)に分離される Fake観察文字長 4〜8; 観察値 '通常販売', '予約販売', 'ダウンロード販売'。",
-      "example": "通常販売"
     },
     "productCode": {
       "title": "商品コード",
@@ -48,22 +29,6 @@
       "minimum": 0,
       "maximum": 999999999,
       "example": 0
-    },
-    "unitPrice": {
-      "title": "単価（表示/計算用）",
-      "description": "明細1件あたりの単価。受注/カート明細・お気に入りスナップショットでは追加時点の price02 をスナップショットして保持する（後の値引きやマスタ改定に影響されない）。BeMart 側では `int` 円整数 Fake観察数値 1200〜9800; 観察値 '1200', '9800'。",
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 999999999,
-      "example": 1200
-    },
-    "adjustedQuantity": {
-      "title": "調整後数量",
-      "description": "/cart/item の処理文脈から派生した調整後数量。ALPS基礎語だけでは単位や用途が不足するため、このResource上の意味を明示する。",
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 2147483647,
-      "example": 1
     },
     "deliveryFeeTotal": {
       "title": "送料合計",
@@ -289,12 +254,8 @@
   "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
     "cartKey",
-    "requestedQuantity",
-    "saleTypeName",
     "productCode",
     "totalPrice",
-    "unitPrice",
-    "adjustedQuantity",
     "deliveryFeeTotal"
   ]
 }

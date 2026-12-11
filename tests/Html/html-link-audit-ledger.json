@@ -284,16 +284,6 @@
     "note": "この画面の HTML に 二要素認証 への導線を描画しない",
     "reason": "target-missing"
   },
-  "GET page://self/cart doRemoveCartItem": {
-    "classification": "resourceOnly",
-    "note": "削除は operation=remove 付きの POST /cart/item の form で送り、DELETE の form は描画しない",
-    "reason": "method-mismatch"
-  },
-  "GET page://self/cart doUpdateCartItemQuantity": {
-    "classification": "resourceOnly",
-    "note": "数量の増減は operation 付きの POST /cart/item の form で送り、PUT の form は描画しない",
-    "reason": "method-mismatch"
-  },
   "GET page://self/entry goCustomerRegistrationConfirm": {
     "classification": "targetOut",
     "note": "確認画面は入力 form の POST 結果として遷移する。GET affordance は描画しない",
@@ -341,7 +331,7 @@
   },
   "GET page://self/mypage/address doUpdateCustomerAddress": {
     "classification": "resourceOnly",
-    "note": "addressId 無しの新規モードでは PUT form を描画しない",
+    "note": "addressId 無しの新規モードでは更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/mypage/address-list doCreateCustomerAddress": {
@@ -352,11 +342,11 @@
   "GET page://self/mypage/address-list doDeleteCustomerAddress": {
     "classification": "resourceOnly",
     "note": "fixture の既定顧客に住所が無く削除 form が描画されない",
-    "reason": "method-mismatch"
+    "reason": "target-missing"
   },
   "GET page://self/mypage/address-list doUpdateCustomerAddress": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で住所編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で住所編集ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/mypage/change goMypageChangeComplete": {

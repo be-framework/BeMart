@@ -46,16 +46,16 @@ final class ResourceSmokeTest extends TestCase
 
     /** @var array<string, string> */
     private const SESSION_CUSTOMER_IDS = [
-        'DELETE page://self/mypage/address' => self::ALICE_CUSTOMER_ID,
         'GET page://self/mypage' => self::ALICE_CUSTOMER_ID,
         'GET page://self/mypage/change' => self::ALICE_CUSTOMER_ID,
         'GET page://self/mypage/withdraw' => self::ALICE_CUSTOMER_ID,
         'GET page://self/shopping' => self::ALICE_CUSTOMER_ID,
         'GET page://self/shopping/confirm' => self::ALICE_CUSTOMER_ID,
+        'POST page://self/mypage/address' => self::ALICE_CUSTOMER_ID,
+        'POST page://self/mypage/address-delete' => self::ALICE_CUSTOMER_ID,
         'POST page://self/mypage/change' => self::ALICE_CUSTOMER_ID,
         'POST page://self/mypage/withdraw' => self::ALICE_CUSTOMER_ID,
         'POST page://self/shopping/confirm' => self::ALICE_CUSTOMER_ID,
-        'PUT page://self/mypage/address' => self::ALICE_CUSTOMER_ID,
     ];
 
     /** @var list<string> */
@@ -114,9 +114,6 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/admin/product-delete?productCode=admin-active-001' => Code::SEE_OTHER,
             'POST page://self/admin/tag/tag-delete?tagId=tg-new' => Code::SEE_OTHER,
             'POST page://self/admin/tax-rule/tax-rule-delete?taxRuleId=tax-10' => Code::SEE_OTHER,
-            'DELETE page://self/cart/item?productCode=sample-001' => Code::SEE_OTHER,
-            'DELETE page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
-            'DELETE page://self/mypage/favorite?productCode=sample-001' => Code::SEE_OTHER,
             'GET app://self/agent/catalog?nameKeyword=%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB&limit=5' => Code::OK,
             'GET app://self/agent/product?productCode=sample-001' => Code::OK,
             'GET app://self/customer/profile?customerId=0123456789abcdef0123456789abcdef' => Code::OK,
@@ -330,6 +327,8 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/admin/two-factor-auth-set?loginId=fresh-admin&authKey=JBSWY3DPEHPK3PXP&deviceToken=123456' => Code::FORBIDDEN,
             'POST page://self/admin/two-factor-auth?loginId=test-admin&deviceToken=123456' => Code::SEE_OTHER,
             'POST page://self/admin/unsupported-route' => Code::SEE_OTHER,
+            'POST page://self/cart/item-remove?productCode=sample-001' => Code::SEE_OTHER,
+            'POST page://self/cart/item-update?productCode=sample-001&quantity=1' => Code::SEE_OTHER,
             'POST page://self/cart/item?productCode=sample-001&quantity=1' => Code::CREATED,
             'POST page://self/contact?contactName01=%E5%B1%B1%E7%94%B0&contactName02=%E5%A4%AA%E9%83%8E&contactEmail=contact-smoke%40example.com&contactContents=Smoke%20inquiry%20body' => Code::SEE_OTHER,
             'POST page://self/entry?email=smoke-173279df%40example.com&password=smoke-passphrase-2026&name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E' => Code::CREATED,
@@ -337,8 +336,11 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/forgot-password?email=alice%40example.com' => Code::OK,
             'POST page://self/login?email=login-test%40example.com&password=local-dev-member-password' => Code::SEE_OTHER,
             'POST page://self/logout' => Code::SEE_OTHER,
+            'POST page://self/mypage/address-delete?addressId=address-001' => Code::SEE_OTHER,
             'POST page://self/mypage/address-list?name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%AE%AE%E5%89%8D1-1-1&phoneNumber=0312345678' => Code::CREATED,
+            'POST page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
             'POST page://self/mypage/change?email=smoke-215cc16e%40example.com' => Code::OK,
+            'POST page://self/mypage/favorite-remove?productCode=sample-001' => Code::SEE_OTHER,
             'POST page://self/mypage/favorite?productCode=sample-001' => Code::CREATED,
             'POST page://self/mypage/reorder?orderNo=order-001' => Code::CREATED,
             'POST page://self/mypage/withdraw' => Code::SEE_OTHER,
@@ -360,8 +362,6 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/admin/product-update?productCode=admin-active-001' => Code::SEE_OTHER,
             'POST page://self/admin/sort-no-move?masterType=tag&rowId=tg-new&sortNo=9' => Code::OK,
             'POST page://self/admin/toggle-visible?masterType=delivery&rowId=del-yamato&visible=0' => Code::OK,
-            'PUT page://self/cart/item?productCode=sample-001&quantity=1' => Code::SEE_OTHER,
-            'PUT page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
         ]);
     }
 

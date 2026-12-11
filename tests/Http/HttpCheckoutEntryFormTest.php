@@ -62,9 +62,8 @@ final class HttpCheckoutEntryFormTest extends TestCase
         $this->assertStringNotContainsString('"code":404', $cart['body']);
         $this->assertStringNotContainsString('"code":401', $cart['body']);
 
-        $increased = $this->form('POST', '/cart/item', [
+        $increased = $this->form('POST', '/cart/item-update', [
             'productCode' => 'sample-001',
-            'operation' => 'up',
             'quantity' => '4',
             'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
         ]);
@@ -72,18 +71,16 @@ final class HttpCheckoutEntryFormTest extends TestCase
         $this->assertSame('/cart', $increased['headers']['Location'] ?? null);
         $this->assertStringNotContainsString('"code":404', $increased['body']);
 
-        $decreased = $this->form('POST', '/cart/item', [
+        $decreased = $this->form('POST', '/cart/item-update', [
             'productCode' => 'sample-001',
-            'operation' => 'down',
             'quantity' => '3',
             'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
         ]);
         $this->assertSame(303, $decreased['status']);
         $this->assertSame('/cart', $decreased['headers']['Location'] ?? null);
 
-        $removed = $this->form('POST', '/cart/item', [
+        $removed = $this->form('POST', '/cart/item-remove', [
             'productCode' => 'sample-001',
-            'operation' => 'remove',
             'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
         ]);
         $this->assertSame(303, $removed['status']);

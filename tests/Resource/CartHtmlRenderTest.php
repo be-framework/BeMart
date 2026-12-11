@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 use function dirname;
 use function is_dir;
+use function preg_match;
 
 /**
  * Cart page — HTML render verification.
@@ -19,8 +20,8 @@ use function is_dir;
  *   L1 — required data fields appear in the rendered output
  *         (productName, productCode, unit price, quantity, subtotal,
  *          cart total, delivery fee, section heading).
- *   L2 — form affordances: action="/cart/item", method="post",
- *         CSRF field name "csrfToken", operation values (remove/up/down),
+ *   L2 — form affordances: action="/cart/item-update" and "/cart/item-remove",
+ *         method="post", CSRF field name "csrfToken", rel on each form,
  *         and checkout link rel="goCheckoutEntry" href="/shopping".
  *
  * The former EC-CUBE structural parity test (ec-* class assertions and
@@ -130,20 +131,58 @@ final class CartHtmlRenderTest extends TestCase
         ])->toString();
 
         // L2 — mutation endpoint
-        $this->assertStringContainsString('action="/cart/item"', $html, 'form action must be /cart/item');
+        $this->assertStringContainsString('action="/cart/item-update"', $html, 'quantity form action');
+        $this->assertStringContainsString('action="/cart/item-remove"', $html, 'remove form action');
+        $this->assertStringContainsString('rel="doUpdateCartItemQuantity"', $html);
+        $this->assertStringContainsString('rel="doRemoveCartItem"', $html);
         $this->assertStringContainsString('method="post"', $html, 'form method must be post');
 
         // L2 — CSRF field uses the resource-layer field name
         $this->assertStringContainsString('name="csrfToken"', $html, 'CSRF field must be named csrfToken');
 
-        // L2 — operation hidden fields
-        $this->assertStringContainsString('name="operation"', $html, 'operation field must be present');
-        $this->assertStringContainsString('value="remove"', $html, 'remove operation must be present');
-        $this->assertStringContainsString('value="up"', $html, 'up operation must be present');
-        $this->assertStringContainsString('value="down"', $html, 'down operation must be present');
+        $this->assertStringContainsString('rel="doAddCartItem"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
 
         // L2 — productCode field on mutation forms
         $this->assertStringContainsString('name="productCode"', $html, 'productCode field must be present');
+    }
+
+    public function testCartItemRowFormsCarryTheirFields(): void
+    {
+        $this->resource->post('page://self/cart/item', [
+            'productCode' => 'sample-001',
+            'quantity' => 2,
+        ]);
+
+        $html = $this->resource->get('page://self/cart', [
+            'sessionPrefix' => 'session-prefix-1',
+        ])->toString();
+
+        $add = $this->formByRel($html, 'doAddCartItem');
+        $this->assertStringContainsString('action="/cart/item"', $add);
+        $this->assertStringContainsString('name="operation" value="add"', $add);
+        $this->assertStringContainsString('name="quantity" value="1"', $add);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $add);
+
+        $update = $this->formByRel($html, 'doUpdateCartItemQuantity');
+        $this->assertStringContainsString('action="/cart/item-update"', $update);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $update);
+        // The fake cart holds qty=3, so "−" sends 2.
+        $this->assertStringContainsString('name="quantity" value="2"', $update);
+        $this->assertStringNotContainsString('name="operation"', $update);
+
+        $remove = $this->formByRel($html, 'doRemoveCartItem');
+        $this->assertStringContainsString('action="/cart/item-remove"', $remove);
+        $this->assertStringContainsString('name="productCode" value="sample-001"', $remove);
+        $this->assertStringNotContainsString('name="operation"', $remove);
+        $this->assertStringNotContainsString('name="quantity"', $remove);
+    }
+
+    private function formByRel(string $html, string $rel): string
+    {
+        $this->assertSame(1, preg_match('#<form[^>]*rel="' . $rel . '".*?</form>#s', $html, $m), $rel . ' form');
+
+        return $m[0];
     }
 
     public function testCheckoutLinkAffordance(): void

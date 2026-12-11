@@ -208,13 +208,13 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::BAD_REQUEST, $ro->code);
     }
 
-    // ---- doUpdateCustomerAddress (PUT) ----
+    // ---- doUpdateCustomerAddress (POST) ----
 
-    public function testOnPutMergesPartialUpdate(): void
+    public function testUpdateMergesPartialUpdate(): void
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $addressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -228,9 +228,9 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(13, $ro->body['pref']);
     }
 
-    public function testOnPutUnknownIdReturns404(): void
+    public function testUpdateUnknownIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => '99999999', // numeric but unused PK
             'phoneNumber' => '0399998888',
         ]);
@@ -238,12 +238,12 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::NOT_FOUND, $ro->code);
     }
 
-    public function testOnPutOtherCustomersAddressReturns403(): void
+    public function testUpdateOtherCustomersAddressReturns403(): void
     {
         $aliceAddressId = $this->seedAddress();
 
         $this->loginAs($this->bobId);
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $aliceAddressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -251,13 +251,13 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(Code::FORBIDDEN, $ro->code);
     }
 
-    // ---- doDeleteCustomerAddress (DELETE) ----
+    // ---- doDeleteCustomerAddress (POST) ----
 
-    public function testOnDeleteRemovesAndReturns200(): void
+    public function testRemoveRemovesAndReturns200(): void
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $addressId,
         ]);
 
@@ -269,21 +269,21 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(0, $list->body['count']);
     }
 
-    public function testOnDeleteUnknownIdReturns404(): void
+    public function testRemoveUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => '99999999',
         ]);
 
         $this->assertSame(Code::NOT_FOUND, $ro->code);
     }
 
-    public function testOnDeleteOtherCustomersAddressReturns403(): void
+    public function testRemoveOtherCustomersAddressReturns403(): void
     {
         $aliceAddressId = $this->seedAddress();
 
         $this->loginAs($this->bobId);
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $aliceAddressId,
         ]);
 
@@ -294,11 +294,11 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $this->assertSame(1, $list->body['count']);
     }
 
-    public function testOnDeleteUnauthenticatedReturns401(): void
+    public function testRemoveUnauthenticatedReturns401(): void
     {
         $this->loginAs(null);
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => '99999999',
         ]);
 

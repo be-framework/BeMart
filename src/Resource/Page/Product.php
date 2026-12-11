@@ -66,7 +66,7 @@ class Product extends ResourceObject
     #[Link(rel: 'goProductList', href: 'page://self/products')]
     #[Link(rel: 'doAddCartItem', href: 'page://self/cart/item', method: 'post')]
     #[Link(rel: 'doAddFavorite', href: 'page://self/mypage/favorite', method: 'post')]
-    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite', method: 'delete')]
+    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     public function onGet(string $productCode): static
     {
         $final = ($this->becoming)(new GetProductInput($productCode));

@@ -89,10 +89,9 @@
 
                 <div class="idea-cart-item__controls" aria-label="{{ item.productName|default(item.productCode) }} の数量操作">
                   <div class="idea-quantity-actions">
-                    <form method="post" action="/cart/item">
+                    <form method="post" action="/cart/item-update" rel="doUpdateCartItemQuantity">
                       {{ csrf_field() }}
                       <input type="hidden" name="productCode" value="{{ item.productCode }}">
-                      <input type="hidden" name="operation" value="down">
                       <input type="hidden" name="quantity" value="{{ qty - 1 }}">
                       <button type="submit" aria-label="数量を減らす"{% if qty <= 1 %} disabled{% endif %}>−</button>
                     </form>
@@ -100,16 +99,15 @@
                     <form method="post" action="/cart/item" rel="doAddCartItem">
                       {{ csrf_field() }}
                       <input type="hidden" name="productCode" value="{{ item.productCode }}">
-                      <input type="hidden" name="operation" value="up">
-                      <input type="hidden" name="quantity" value="{{ qty + 1 }}">
+                      <input type="hidden" name="operation" value="add">
+                      <input type="hidden" name="quantity" value="1">
                       <button type="submit" aria-label="数量を増やす">＋</button>
                     </form>
                   </div>
                   <strong>¥{{ (unitPrice * qty)|number_format }}</strong>
-                  <form method="post" action="/cart/item">
+                  <form method="post" action="/cart/item-remove" rel="doRemoveCartItem">
                     {{ csrf_field() }}
                     <input type="hidden" name="productCode" value="{{ item.productCode }}">
-                    <input type="hidden" name="operation" value="remove">
                     <button class="idea-text-button" type="submit">削除</button>
                   </form>
                 </div>

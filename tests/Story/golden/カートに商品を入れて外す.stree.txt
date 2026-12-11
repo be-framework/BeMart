@@ -135,9 +135,9 @@ link_request get 'page://self/cart#link=self:doAddCartItem,self:doRemoveCartItem
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/cart/item?productCode=sample-001'
-│   ├── uri: page://self/cart/item
-│   ├── method: DELETE
+├── resource_request post 'page://self/cart/item-remove?productCode=sample-001'
+│   ├── uri: page://self/cart/item-remove
+│   ├── method: POST
 │   ├── params.productCode: sample-001
 │   ├── replayable: true
 │   ├── becoming RemoveCartItemInput

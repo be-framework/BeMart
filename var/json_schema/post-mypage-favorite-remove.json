@@ -1,18 +1,38 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-mypage-favorite.param.json",
-  "title": "DELETE /mypage/favorite request parameters",
-  "description": "DELETE /mypage/favorite request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-mypage-favorite-remove.json",
+  "title": "POST /mypage/favorite-remove response",
+  "description": "POST /mypage/favorite-remove response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
+    "alreadyAbsent": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "title": "既不存在フラグ",
+      "description": "/mypage/favorite の処理状態を示す既不存在フラグ。画面表示や冪等処理結果の分岐に使う真偽値。"
+    },
+    "customerId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "会員ID",
+      "description": "dtb_customer.id の不透明な文字列ハンドル。BeMart の Entity 層は数値ではなく文字列として保持する（マスアサインメント防止のため、Session/AuthZ 経由で読み出し、リクエスト本文からは受け取らない）。Favorite / Cart / Order の所有者キーとして横断使用 Fake観察文字長 12〜32; 観察値 'customer-001', '0123456789abcdef0123456789abcdef', 'customer-002', 'favorite-list-customer', 'favorite-html-customer', 'fedcba9876543210fedcba9876543210', 'aaaaaaaa00000000bbbbbbbb11111111', '10000000aaaa1111bbbb2222cccc3333'。",
+      "example": "customer-001",
+      "minLength": 0,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:@/-]*$",
+      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
+    },
     "productCode": {
-      "title": "商品コード（入力）",
+      "title": "商品コード",
       "description": "SKU/品番。在庫管理や受注明細での識別に使用 商品を識別するSKU。Fake corpusではASCII英数・ハイフン中心で、受注明細/カート明細の結合キーになる。 Fake観察文字長 10〜26。",
       "type": "string",
       "minLength": 0,
       "maxLength": 64,
-      "example": "sample-001",
-      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+      "example": "sample-001"
     }
   },
   "additionalProperties": false,
@@ -224,8 +244,10 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
+    "alreadyAbsent",
+    "customerId",
     "productCode"
   ]
 }

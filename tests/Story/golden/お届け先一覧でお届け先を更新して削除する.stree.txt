@@ -1,8 +1,9 @@
-link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddress,self:doDeleteCustomerAddress'
+link_request get 'page://self/mypage/address-list#link=self:goCustomerAddress,self:doUpdateCustomerAddress,self:doDeleteCustomerAddress'
 ├── uri: page://self/mypage/address-list
 ├── method: GET
-├── links[0]: self:doUpdateCustomerAddress
-├── links[1]: self:doDeleteCustomerAddress
+├── links[0]: self:goCustomerAddress
+├── links[1]: self:doUpdateCustomerAddress
+├── links[2]: self:doDeleteCustomerAddress
 ├── resource_request get 'page://self/mypage/address-list'
 │   ├── uri: page://self/mypage/address-list
 │   ├── method: GET
@@ -30,9 +31,17 @@ link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddr
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/mypage/address?addressId=address-001&addr01=%E6%B8%AF%E5%8C%BA'
+├── resource_request get 'page://self/mypage/address?addressId=address-001'
 │   ├── uri: page://self/mypage/address
-│   ├── method: PUT
+│   ├── method: GET
+│   ├── params.addressId: address-001
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'page://self/mypage/address?addressId=address-001&addr01=%E6%B8%AF%E5%8C%BA'
+│   ├── uri: page://self/mypage/address
+│   ├── method: POST
 │   ├── params.addressId: address-001
 │   ├── params.addr01: 港区
 │   ├── replayable: true
@@ -86,9 +95,9 @@ link_request get 'page://self/mypage/address-list#link=self:doUpdateCustomerAddr
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/mypage/address?addressId=address-001'
-│   ├── uri: page://self/mypage/address
-│   ├── method: DELETE
+├── resource_request post 'page://self/mypage/address-delete?addressId=address-001'
+│   ├── uri: page://self/mypage/address-delete
+│   ├── method: POST
 │   ├── params.addressId: address-001
 │   ├── replayable: true
 │   ├── becoming DeleteCustomerAddressInput
