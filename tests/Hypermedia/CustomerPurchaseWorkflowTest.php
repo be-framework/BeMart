@@ -114,7 +114,7 @@ class CustomerPurchaseWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReadsCreatedProductInAdmin')]
     public function testPublishesProductToStorefront(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateProduct'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateProduct'), [
             'productCode' => self::$productCode,
             'productName' => self::$updatedProductName,
             'price02' => 2468,

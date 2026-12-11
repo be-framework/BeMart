@@ -39,15 +39,15 @@ final class AdminProductCollectionPurgeTest extends TestCase
     public static function writes(): array
     {
         return [
-            'post' => ['post', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1]],
-            'put' => ['put', ['productCode' => 'admin-active-001', 'productName' => '更新後']],
-            'delete' => ['delete', ['productCode' => 'admin-active-001']],
+            'create' => ['page://self/admin/product', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1]],
+            'update' => ['page://self/admin/product-update', ['productCode' => 'admin-active-001', 'productName' => '更新後']],
+            'delete' => ['page://self/admin/product-delete', ['productCode' => 'admin-active-001']],
         ];
     }
 
     /** @param array<string, mixed> $query */
     #[DataProvider('writes')]
-    public function testAWriteDropsEveryCachedVariantOfTheList(string $method, array $query): void
+    public function testAWriteDropsEveryCachedVariantOfTheList(string $writeUri, array $query): void
     {
         [$resource, $logger] = $this->wire();
         foreach (self::ROWS as $uri) {
@@ -60,7 +60,7 @@ final class AdminProductCollectionPurgeTest extends TestCase
             self::assertContains('cache_hit', self::types($logger->flush()), $name . ' was not cached before the write');
         }
 
-        $resource->{$method}('page://self/admin/product', $query);
+        $resource->post($writeUri, $query);
         $write = self::nodes($logger->flush());
         self::assertContains('invalidate', array_column($write, 'type'), 'the write purged nothing');
 

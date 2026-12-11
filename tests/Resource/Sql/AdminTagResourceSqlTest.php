@@ -144,7 +144,7 @@ final class AdminTagResourceSqlTest extends AbstractResourceSqlTestCase
     public function testDeleteHappyPath(): void
     {
         $id = $this->seed('Tmp');
-        $ro = $this->resource->delete('page://self/admin/tag/tag', [
+        $ro = $this->resource->post('page://self/admin/tag/tag-delete', [
             'tagId' => $id,
         ]);
         $this->assertSame(Code::OK, $ro->code);
@@ -152,7 +152,7 @@ final class AdminTagResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testDeleteUnknownReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/tag/tag', [
+        $ro = $this->resource->post('page://self/admin/tag/tag-delete', [
             'tagId' => 'nonexistent',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

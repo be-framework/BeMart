@@ -48,8 +48,8 @@ class DeliveryList extends ResourceObject
     #[Link(rel: 'goDelivery', href: 'page://self/admin/delivery/delivery', method: 'get')]
     #[Link(rel: 'doUpdateDelivery', href: 'page://self/admin/delivery/delivery', method: 'post')]
     #[Link(rel: 'doDeleteDelivery', href: 'page://self/admin/delivery/delivery-delete', method: 'post')]
-    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'put')]
-    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'put')]
+    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'post')]
+    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'post')]
     #[Link(rel: 'goTaxRuleList', href: 'page://self/admin/tax-rule/tax-rule-list')]
     public function onGet(): static
     {

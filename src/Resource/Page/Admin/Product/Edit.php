@@ -59,8 +59,8 @@ class Edit extends ResourceObject
     #[Alps('goProduct')]
     #[JsonSchema(schema: 'get-admin-product-edit.json', params: 'get-admin-product-edit.param.json')]
     #[Link(rel: 'doCreateProduct', href: 'page://self/admin/product', method: 'post')]
-    #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product', method: 'put')]
-    #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product', method: 'delete')]
+    #[Link(rel: 'doUpdateProduct', href: 'page://self/admin/product-update', method: 'post')]
+    #[Link(rel: 'doDeleteProduct', href: 'page://self/admin/product-delete', method: 'post')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     #[Link(rel: 'goProductClass', href: 'page://self/admin/product/product-class{?productCode}')]
     public function onGet(string $productCode = ''): static

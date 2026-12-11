@@ -29,12 +29,12 @@ use function sprintf;
 use function urlencode;
 
 /**
- * EC-CUBE goCategory + doUpdateCategory + doDeleteCategory —
- * single-row endpoint (Wave 7).
+ * EC-CUBE goCategory + doUpdateCategory — single-row endpoint.
  *
- *   - GET    → goCategory       (admin views one)
- *   - PUT    → doUpdateCategory (admin edits in place — idempotent)
- *   - DELETE → doDeleteCategory (admin removes — idempotent)
+ *   - GET  → goCategory       (admin views one)
+ *   - POST → doUpdateCategory (admin edits in place — idempotent)
+ *
+ * Removal is {@see CategoryDelete}.
  *
  * `categoryId` is the lookup key. The Be Finals enforce the admin
  * AUTHZ ladder; this resource maps exceptions to HTTP codes.
@@ -54,8 +54,8 @@ class Category extends ResourceObject
     #[Alps('goCategory')]
     #[JsonSchema(schema: 'get-admin-category-category.json', params: 'get-admin-category-category.param.json')]
     #[Link(rel: 'goCategoryList', href: 'page://self/admin/category/category-list')]
-    #[Link(rel: 'doUpdateCategory', href: 'page://self/admin/category/category', method: 'put')]
-    #[Link(rel: 'doDeleteCategory', href: 'page://self/admin/category/category', method: 'delete')]
+    #[Link(rel: 'doUpdateCategory', href: 'page://self/admin/category/category', method: 'post')]
+    #[Link(rel: 'doDeleteCategory', href: 'page://self/admin/category/category-delete', method: 'post')]
     public function onGet(string $categoryId): static
     {
         $final = ($this->becoming)(new GetAdminCategoryInput(categoryId: $categoryId));
@@ -74,19 +74,19 @@ class Category extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateCategory` に対応する PUT 操作。
+     * ALPS `doUpdateCategory` に対応する POST 操作。
      * @psalm-taint-source input $categoryId
      * @psalm-taint-source input $categoryName
      * @psalm-taint-source input $sortNo
      * @psalm-taint-source input $parentId
      */
     #[Alps('doUpdateCategory')]
-    #[JsonSchema(schema: 'put-admin-category-category.json', params: 'put-admin-category-category.param.json')]
+    #[JsonSchema(schema: 'post-admin-category-category.json', params: 'post-admin-category-category.param.json')]
     #[Link(rel: 'goCategory', href: 'page://self/admin/category/category{?categoryId}')]
     #[CsrfToken]
     #[SameOrigin]
     #[Purge(uri: 'app://self/product-master')]
-    public function onPut(
+    public function onPost(
         string $categoryId,
         string|null $categoryName = null,
         int|null $sortNo = null,
@@ -107,30 +107,6 @@ class Category extends ResourceObject
             'categoryName' => $final->categoryName,
             'parentId' => $final->parentId,
             'sortNo' => $final->sortNo,
-        ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteCategory` に対応する DELETE 操作。
-     * @psalm-taint-source input $categoryId
-     */
-    #[Alps('doDeleteCategory')]
-    #[JsonSchema(schema: 'delete-admin-category-category.json', params: 'delete-admin-category-category.param.json')]
-    #[Link(rel: 'goCategoryList', href: 'page://self/admin/category/category-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    #[Purge(uri: 'app://self/product-master')]
-    public function onDelete(string $categoryId): static
-    {
-        $final = ($this->becoming)(new DeleteCategoryInput(categoryId: $categoryId));
-
-        assert($final instanceof CategoryDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/category/category-list');
-        $this->body = [
-            'categoryId' => $final->categoryId,
         ];
 
         return $this;

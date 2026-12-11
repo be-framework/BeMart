@@ -197,7 +197,7 @@ final class AdminClassCategoryResourceSqlTest extends AbstractResourceSqlTestCas
         $classNameId = $this->seedClassName('Color');
         $id = $this->seedClassCategory($classNameId, 'Red');
 
-        $ro = $this->resource->put('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category', [
             'classCategoryId' => $id,
             'classCategoryName' => 'Crimson',
         ]);
@@ -211,7 +211,7 @@ final class AdminClassCategoryResourceSqlTest extends AbstractResourceSqlTestCas
         // `nonexistent-zzz` is non-numeric — SqlClassCategoryStorage::getById
         // surfaces it as a miss, so the ClassCategory Update Final raises
         // its normal 404, identical to the Fake-backed sibling.
-        $ro = $this->resource->put('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category', [
             'classCategoryId' => 'nonexistent-zzz',
             'classCategoryName' => 'X',
         ]);
@@ -223,7 +223,7 @@ final class AdminClassCategoryResourceSqlTest extends AbstractResourceSqlTestCas
         $classNameId = $this->seedClassName('Color');
         $id = $this->seedClassCategory($classNameId, 'Red');
 
-        $ro = $this->resource->delete('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category-delete', [
             'classCategoryId' => $id,
         ]);
 
@@ -233,7 +233,7 @@ final class AdminClassCategoryResourceSqlTest extends AbstractResourceSqlTestCas
 
     public function testDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/class-category/class-category', [
+        $ro = $this->resource->post('page://self/admin/class-category/class-category-delete', [
             'classCategoryId' => 'nonexistent-zzz',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

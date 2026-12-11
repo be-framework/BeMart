@@ -114,7 +114,7 @@ final class AdminTagResourceTest extends TestCase
     public function testDeleteHappyPath(): void
     {
         $id = $this->seed('Tmp');
-        $ro = $this->resource->delete('page://self/admin/tag/tag', [
+        $ro = $this->resource->post('page://self/admin/tag/tag-delete', [
             'tagId' => $id,
         ]);
         $this->assertSame(Code::SEE_OTHER, $ro->code);
@@ -124,7 +124,7 @@ final class AdminTagResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
         $id = $this->seed('Tmp');
-        $ro = $this->resource->delete('page://self/admin/tag/tag', [
+        $ro = $this->resource->post('page://self/admin/tag/tag-delete', [
                 'tagId' => $id,
             ]);
 
@@ -136,7 +136,7 @@ final class AdminTagResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\TagNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/tag/tag', [
+        $this->resource->post('page://self/admin/tag/tag-delete', [
             'tagId' => 'nonexistent',
         ]);
     }

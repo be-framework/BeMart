@@ -23,9 +23,9 @@ link_request get 'page://self/admin/delivery/delivery-list#link=self:doToggleVis
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/toggle-visible?masterType=delivery&rowId=del-yamato&visible=0'
+├── resource_request post 'page://self/admin/toggle-visible?masterType=delivery&rowId=del-yamato&visible=0'
 │   ├── uri: page://self/admin/toggle-visible
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.masterType: delivery
 │   ├── params.rowId: del-yamato
 │   ├── params.visible: 0

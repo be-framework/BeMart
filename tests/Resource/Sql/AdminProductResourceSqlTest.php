@@ -155,7 +155,7 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnPutPartialUpdateReturns200(): void
     {
-        $ro = $this->resource->put('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'admin-active-001',
             'productName' => '更新後',
         ]);
@@ -168,7 +168,7 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnPutUnknownProductReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'does-not-exist',
             'productName' => 'whatever',
         ]);
@@ -180,7 +180,7 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $this->rebindAdminSession(null);
 
-        $ro = $this->resource->put('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-update', [
             'productCode' => 'admin-active-001',
             'productName' => 'no admin',
         ]);
@@ -192,7 +192,7 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteHappyPathReturns200(): void
     {
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'admin-active-001',
         ]);
 
@@ -203,11 +203,11 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteIdempotentReplayReturnsAlreadyDeleted(): void
     {
-        $this->resource->delete('page://self/admin/product', [
+        $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'admin-active-001',
         ]);
 
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'admin-active-001',
         ]);
 
@@ -217,7 +217,7 @@ final class AdminProductResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteUnknownReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/product', [
+        $ro = $this->resource->post('page://self/admin/product-delete', [
             'productCode' => 'does-not-exist',
         ]);
 

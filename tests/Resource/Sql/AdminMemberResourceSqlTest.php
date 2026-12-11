@@ -194,7 +194,7 @@ final class AdminMemberResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testSortNoMoveUpdatesMemberSortNo(): void
     {
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'member',
             'rowId' => $this->shopOwnerId,
             'sortNo' => 12,

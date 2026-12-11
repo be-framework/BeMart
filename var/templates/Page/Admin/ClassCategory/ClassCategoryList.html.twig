@@ -209,13 +209,20 @@
                             aria-label="名前を編集">
                         <i class="fa fa-pencil" aria-hidden="true"></i>
                     </button>
-                    <button class="idea-admin-icon-btn js-delete-open"
-                            type="button"
-                            data-cat-id="{{ cat.classCategoryId }}"
-                            data-cat-name="{{ cat.name }}"
-                            aria-label="削除">
-                        <i class="fa fa-trash" aria-hidden="true"></i>
-                    </button>
+                    <form class="js-delete-open"
+                          method="post"
+                          action="/admin/class-category/class-category-delete"
+                          rel="doDeleteClassCategory"
+                          style="display:inline;"
+                          data-cat-name="{{ cat.name }}">
+                        <input type="hidden" name="classCategoryId" value="{{ cat.classCategoryId }}">
+                        {{ csrf_field() }}
+                        <button class="idea-admin-icon-btn"
+                                type="submit"
+                                aria-label="削除">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                        </button>
+                    </form>
                 </div>
 
                 {# -- edit mode (toggled by JS) -- #}
@@ -226,10 +233,11 @@
                 <div class="idea-admin-cat-edit" style="grid-column: 2 / -1;">
                     <form class="idea-admin-inline-edit-form"
                           method="post"
-                          action="/admin/class-category/class-category?classCategoryId={{ cat.classCategoryId|url_encode }}&amp;_method=put"
+                          action="/admin/class-category/class-category"
                           rel="doUpdateClassCategory"
                           style="display:flex;gap:.5rem;align-items:center;">
                         {{ csrf_field() }}
+                        <input type="hidden" name="classCategoryId" value="{{ cat.classCategoryId }}">
                         <input class="idea-admin-inline-input"
                                type="text"
                                name="classCategoryName"
@@ -267,7 +275,8 @@
         </div>
         <div style="display:flex;justify-content:flex-end;gap:.65rem;padding:.75rem 1rem;border-top:1px solid rgba(205,191,170,.4);">
             <button class="idea-admin-action" id="idea-delete-cancel" type="button">キャンセル</button>
-            <form id="idea-delete-form" method="post" action="" style="margin:0;">
+            <form id="idea-delete-form" method="post" action="/admin/class-category/class-category-delete" style="margin:0;">
+                <input type="hidden" name="classCategoryId" value="">
                 {{ csrf_field() }}
                 <button class="idea-admin-action idea-admin-action--destructive" type="submit">削除する</button>
             </form>
@@ -323,14 +332,12 @@
     var deleteMsg    = document.getElementById('idea-delete-message');
     var deleteCancel = document.getElementById('idea-delete-cancel');
 
-    document.querySelectorAll('.js-delete-open').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var catId   = btn.dataset.catId;
-            var catName = btn.dataset.catName;
-            deleteMsg.textContent = '「' + catName + '」を削除します。この操作は取り消せません。';
-            deleteForm.action = '/admin/class-category/class-category'
-                + '?classCategoryId=' + encodeURIComponent(catId)
-                + '&_method=delete';
+    document.querySelectorAll('form.js-delete-open').forEach(function (rowForm) {
+        rowForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            deleteMsg.textContent = '「' + rowForm.dataset.catName + '」を削除します。この操作は取り消せません。';
+            deleteForm.querySelector('input[name="classCategoryId"]').value =
+                rowForm.querySelector('input[name="classCategoryId"]').value;
             dialog.showModal();
         });
     });
