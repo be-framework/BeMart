@@ -14,8 +14,8 @@
     GET  /admin/member-list                           — goMemberList (this page, search)
     GET  /admin/member                                — goMember (detail / create form)
     POST /admin/member                                — doCreateMember
-    PUT  /admin/member?_method=put                    — doUpdateMember
-    DELETE /admin/member?loginId=…&_method=delete     — doDeleteMember
+    POST /admin/member-update                         — doUpdateMember
+    POST /admin/member-delete                         — doDeleteMember
 
   authority: 0=システム管理者 / 1=店舗オーナー
   work:      0=非稼働 / 1=稼働
@@ -101,6 +101,20 @@
             <a href="/admin/member?loginId={{ member.loginId|url_encode }}">
               {{ member.name }}
             </a>
+            <form
+              method="post"
+              action="/admin/member-update"
+              rel="doUpdateMember"
+              style="display:flex;gap:.4rem;margin-top:.3rem;"
+            >
+              {{ csrf_field() }}
+              <input type="hidden" name="loginId" value="{{ member.loginId }}">
+              <input type="hidden" name="mode" value="member_form">
+              <input type="text" name="name" value="{{ member.name }}" aria-label="{{ member.name }}の名前">
+              <button class="idea-admin-icon-btn" type="submit" aria-label="{{ member.name }}の名前を更新">
+                <i class="fa fa-check" aria-hidden="true"></i>
+              </button>
+            </form>
           </td>
 
           <td>{{ member.loginId }}</td>
@@ -173,12 +187,12 @@
       >キャンセル</button>
       <form
         method="post"
-        action="/admin/member?loginId={{ member.loginId|url_encode }}&_method=delete"
+        action="/admin/member-delete"
         rel="doDeleteMember"
         style="display:contents;"
       >
         {{ csrf_field() }}
-        <input type="hidden" name="mode" value="member_form">
+        <input type="hidden" name="loginId" value="{{ member.loginId }}">
         <button class="idea-admin-action idea-admin-action--destructive" type="submit">
           削除
         </button>

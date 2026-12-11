@@ -22,7 +22,7 @@ use function trim;
 /**
  * SQL-backed browser-form regression for admin order-status settings.
  *
- * The feature matrix row is the settings-side `PUT /admin/order-status`
+ * The feature matrix row is the settings-side `POST /admin/order-status-list-update`
  * operation, not the per-order status-change `POST /admin/order-status`.
  * This pins the actual HTML form affordance.
  */
@@ -45,14 +45,14 @@ final class HttpSqlAdminOrderStatusFormTest extends TestCase
         $this->cookieJar = (string) tempnam(sys_get_temp_dir(), 'bemart-sql-admin-order-status-cookie-');
     }
 
-    public function testOrderStatusSettingsHtmlFormReachesPutResource(): void
+    public function testOrderStatusSettingsHtmlFormReachesListUpdateResource(): void
     {
         $page = $this->request('GET', '/admin/order-status');
         $this->assertSame(200, $page['status'], $page['body']);
         $this->assertStringContainsString('name="csrfToken"', $page['body']);
         $this->assertStringContainsString('value="' . self::CSRF_TOKEN . '"', $page['body']);
 
-        $response = $this->form('POST', '/admin/order-status?_method=put', [
+        $response = $this->form('POST', '/admin/order-status-list-update', [
             'order_status_1_customer_order_status_name' => '注文受付',
             'order_status_1_name' => '新規受付',
             'order_status_1_color' => '#437ec4',

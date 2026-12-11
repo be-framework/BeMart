@@ -26,7 +26,7 @@ use function substr_count;
  *       name, loginId present per member row; count chip; new-registration link.
  *   L2  Form action/method and link href/rel semantics
  *       Search form: GET /admin/member-list.
- *       Delete form:  POST /admin/member?loginId=…&_method=delete + csrfToken.
+ *       Delete form:  POST /admin/member-delete + csrfToken.
  *       Edit link:    GET  /admin/member?loginId=….
  *       Register link: GET /admin/member.
  *   L3  Injection boundary: the per-row delete `onclick` JS string literal.
@@ -155,12 +155,13 @@ final class AdminMemberListHtmlRenderTest extends TestCase
         $this->assertStringContainsString('href="/admin/member?loginId=', $html);
     }
 
-    public function testDeleteFormUsesPostWithMethodOverride(): void
+    public function testDeleteFormIsRelBearingPost(): void
     {
         $html = $this->resource->get('page://self/admin/member-list')->toString();
 
-        // Delete forms POST with _method=delete tunnel and csrfToken hidden field.
-        $this->assertStringContainsString('_method=delete', $html);
+        $this->assertMatchesRegularExpression('#<form[^>]+action="/admin/member-delete"[^>]+rel="doDeleteMember"#', $html);
+        $this->assertStringNotContainsString('_method', $html);
+        $this->assertStringContainsString('name="loginId"', $html);
         $this->assertStringContainsString('name="csrfToken"', $html);
         $this->assertStringContainsString('name="mode" value="member_form"', $html);
     }

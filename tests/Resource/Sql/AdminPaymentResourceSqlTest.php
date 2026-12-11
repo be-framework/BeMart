@@ -153,7 +153,7 @@ final class AdminPaymentResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('クレジットカード');
 
-        $ro = $this->resource->put('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment', [
             'paymentId' => $id,
             'paymentMethodName' => 'クレジット',
             'charge' => 200,
@@ -166,7 +166,7 @@ final class AdminPaymentResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testPutUnknownIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment', [
             'paymentId' => 'nonexistent-zzz',
             'paymentMethodName' => 'X',
         ]);
@@ -177,7 +177,7 @@ final class AdminPaymentResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('代金引換');
 
-        $ro = $this->resource->delete('page://self/admin/payment/payment', [
+        $ro = $this->resource->post('page://self/admin/payment/payment-delete', [
             'paymentId' => $id,
         ]);
 

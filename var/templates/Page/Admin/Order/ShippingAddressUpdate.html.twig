@@ -1,0 +1,26 @@
+{% extends 'admin-base.html.twig' %}
+
+{% set route = 'admin-order-edit' %}
+{% set title = 'お届け先を更新する' %}
+{% set sub_title = '受注管理' %}
+
+{% block main %}
+<div class="idea-admin-content">
+    <h2 class="idea-admin-content__title">お届け先を更新しました</h2>
+    <div class="idea-admin-section">
+        <dl class="idea-admin-dl">
+            <dt>受注番号</dt>
+            <dd>{{ orderNo }}</dd>
+            <dt>氏名</dt>
+            <dd>{{ name01 }} {{ name02 }}</dd>
+            <dt>郵便番号</dt>
+            <dd>{{ postalCode }}</dd>
+            <dt>住所</dt>
+            <dd>{{ addr01 }} {{ addr02 }}</dd>
+            <dt>電話番号</dt>
+            <dd>{{ phoneNumber }}</dd>
+        </dl>
+        <a href="/admin/order?orderNo={{ orderNo|url_encode }}" rel="goOrder">受注詳細</a>
+    </div>
+</div>
+{% endblock %}

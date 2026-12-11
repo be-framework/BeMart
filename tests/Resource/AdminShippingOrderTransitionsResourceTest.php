@@ -94,12 +94,13 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
 
     public function testUpdateTrackingNumberHappyPath(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/tracking-number', [
+        $ro = $this->resource->post('page://self/admin/order/tracking-number', [
             'orderNo' => self::ORDER_NO,
             'trackingNumber' => 'TRK-12345',
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/order?orderNo=' . self::ORDER_NO, $ro->headers['Location']);
         $this->assertSame(self::ORDER_NO, $ro->body['orderNo']);
         $this->assertSame('TRK-12345', $ro->body['trackingNumber']);
     }
@@ -109,7 +110,7 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
         $this->rebindAdminSession(null);
         $this->seedOrder();
 
-        $ro = $this->resource->put('page://self/admin/order/tracking-number', [
+        $ro = $this->resource->post('page://self/admin/order/tracking-number', [
             'orderNo' => self::ORDER_NO,
             'trackingNumber' => 'TRK-1',
         ]);
@@ -119,7 +120,7 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
 
     public function testUpdateTrackingNumberUnknownOrderReturns404(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/tracking-number', [
+        $ro = $this->resource->post('page://self/admin/order/tracking-number', [
             'orderNo' => 'nonexistentordernononononononono',
             'trackingNumber' => 'TRK-1',
         ]);
@@ -129,7 +130,7 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
 
     public function testUpdateTrackingNumberEmptyValueReturns400(): void
     {
-        $ro = $this->resource->put('page://self/admin/order/tracking-number', [
+        $ro = $this->resource->post('page://self/admin/order/tracking-number', [
             'orderNo' => self::ORDER_NO,
             'trackingNumber' => '',
         ]);
@@ -153,7 +154,7 @@ final class AdminShippingOrderTransitionsResourceTest extends TestCase
 
     public function testSendShippingNotifyMailIncludesTrackingNumber(): void
     {
-        $this->resource->put('page://self/admin/order/tracking-number', [
+        $this->resource->post('page://self/admin/order/tracking-number', [
             'orderNo' => self::ORDER_NO,
             'trackingNumber' => 'TRK-SHIPPED',
         ]);

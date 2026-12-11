@@ -72,9 +72,9 @@ link_request get 'page://self/admin/order-list#link=self:goOrder,self:doUpdateOr
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/order?orderNo=order-001&discount=100'
+├── resource_request post 'page://self/admin/order?orderNo=order-001&discount=100'
 │   ├── uri: page://self/admin/order
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.orderNo: order-001
 │   ├── params.discount: 100
 │   ├── replayable: true

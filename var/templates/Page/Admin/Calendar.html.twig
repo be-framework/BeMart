@@ -22,7 +22,7 @@
   ACTIONS (derived from #[Link] on Calendar resource):
     POST   /admin/calendar?operation=create              — doCreateCalendarHoliday
     POST   /admin/calendar?operation=update&calendarId=… — doUpdateCalendar
-    DELETE /admin/calendar?calendarId=…&_method=delete  — doDeleteCalendarHoliday
+    POST   /admin/calendar-holiday-delete               — doDeleteCalendarHoliday
 
   idea-admin vocabulary used:
     idea-admin-panel        section card
@@ -246,11 +246,12 @@
                 <form
                   id="delete-form-{{ item.id }}"
                   method="post"
-                  action="/admin/calendar?calendarId={{ item.id }}&_method=delete"
+                  action="/admin/calendar-holiday-delete"
                   rel="doDeleteCalendarHoliday"
                   style="display:inline;"
                 >
                   {{ csrf_field() }}
+                  <input type="hidden" name="calendarId" value="{{ item.id }}">
                   <button class="idea-admin-action idea-admin-action--destructive" type="submit">
                     <i class="fa fa-trash" aria-hidden="true"></i>
                     削除

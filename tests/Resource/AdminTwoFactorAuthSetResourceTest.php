@@ -76,7 +76,7 @@ final class AdminTwoFactorAuthSetResourceTest extends TestCase
 
     public function testOnPutFailsWithoutPendingSetupChallenge(): void
     {
-        $ro = $this->resource->put('page://self/admin/two-factor-auth-set', [
+        $ro = $this->resource->post('page://self/admin/two-factor-auth-set', [
             'deviceToken' => FakeTwoFactorAuth::VALID_TOKEN,
         ]);
 
@@ -87,7 +87,7 @@ final class AdminTwoFactorAuthSetResourceTest extends TestCase
     {
         $this->challenge->startSetup(self::ADMIN_ID, self::LOGIN_ID, self::SERVER_SECRET);
 
-        $ro = $this->resource->put('page://self/admin/two-factor-auth-set', [
+        $ro = $this->resource->post('page://self/admin/two-factor-auth-set', [
             'deviceToken' => FakeTwoFactorAuth::VALID_TOKEN,
         ]);
 
@@ -103,7 +103,7 @@ final class AdminTwoFactorAuthSetResourceTest extends TestCase
     {
         $this->challenge->startSetup(self::ADMIN_ID, self::LOGIN_ID, self::SERVER_SECRET);
 
-        $ro = $this->resource->put('page://self/admin/two-factor-auth-set', [
+        $ro = $this->resource->post('page://self/admin/two-factor-auth-set', [
             'loginId' => 'test-admin',
             'authKey' => 'ATTACKER-CONTROLLED-SECRET',
             'deviceToken' => FakeTwoFactorAuth::VALID_TOKEN,
@@ -120,7 +120,7 @@ final class AdminTwoFactorAuthSetResourceTest extends TestCase
         $this->expectException(\MyVendor\BeMart\Be\Exception\TwoFactorAuthFailedException::class);
         $this->challenge->startSetup(self::ADMIN_ID, self::LOGIN_ID, self::SERVER_SECRET);
 
-        $this->resource->put('page://self/admin/two-factor-auth-set', [
+        $this->resource->post('page://self/admin/two-factor-auth-set', [
             'deviceToken' => '000000',
         ]);
     }

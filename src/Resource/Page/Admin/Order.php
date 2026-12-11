@@ -27,20 +27,20 @@ use function assert;
  * EC-CUBE goOrder / doUpdateOrder — 受注詳細 (Wave 7).
  *
  *   - GET → goOrder        (read header + items + customer summary)
- *   - PUT → doUpdateOrder  (partial-update: discount / charge / usePoint)
+ *   - POST → doUpdateOrder (partial-update: discount / charge / usePoint)
  *
  * The status-flip flow (doUpdateOrderStatus) lives at a sibling resource
  * `/admin/order-status` ({@see OrderStatus}) — it is a sub-resource of
  * the order with workflow-significant semantics, so we keep its URL
- * distinct rather than overloading PUT here. Choice (B) from the Wave 7
+ * distinct rather than overloading POST here. Choice (B) from the Wave 7
  * design note.
  *
  * Admin-only — both methods raise {@see UnauthorizedAdminAccessException}
  * via the Be Final when the admin firewall is unset. CSRF is enforced
- * on PUT only (read-only GET does not need a token).
+ * on POST only (read-only GET does not need a token).
  *
  * Failure mapping (cross-firewall AUTHZ → existence ladder):
- *   - Invalid CSRF (PUT)                    → 403
+ *   - Invalid CSRF (POST)                   → 403
  *   - SemanticVariableException             → 400 (input format)
  *   - UnauthorizedAdminAccessException      → 403 (no admin session)
  *   - OrderNotFoundException                → 404 (unknown orderNo)
@@ -48,7 +48,7 @@ use function assert;
  * The 403-before-404 ordering matches the Be Final's check sequence —
  * an admin-anonymous client learns NOTHING about which orderNos resolve.
  *
- * Mass-assignment safety (PUT): see {@see AdminUpdateOrderInput} — only
+ * Mass-assignment safety (POST): see {@see AdminUpdateOrderInput} — only
  * discount / charge / usePoint are editable. `orderNo` IS in the body
  * because it is the target selector (admin needs to pick which order),
  * but `customerId` / `total` / `orderStatus` are NOT writable from
@@ -71,13 +71,13 @@ class Order extends ResourceObject
     #[Alps('goOrder')]
     #[JsonSchema(schema: 'get-admin-order.json', params: 'get-admin-order.param.json')]
     #[Link(rel: 'goOrderList', href: 'page://self/admin/order-list')]
-    #[Link(rel: 'doUpdateOrder', href: 'page://self/admin/order', method: 'put')]
+    #[Link(rel: 'doUpdateOrder', href: 'page://self/admin/order', method: 'post')]
     #[Link(rel: 'doUpdateOrderStatus', href: 'page://self/admin/order-status', method: 'post')]
     #[Link(rel: 'goOrderShippingAddress', href: 'page://self/admin/order/shipping-address', method: 'get')]
     #[Link(rel: 'doSendOrderMail', href: 'page://self/admin/order/send-mail', method: 'post')]
     #[Link(rel: 'goExportOrderPdf', href: 'page://self/admin/order/export-order-pdf{?orderNo}', method: 'get')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
-    #[Link(rel: 'doUpdateTrackingNumber', href: 'page://self/admin/order/tracking-number', method: 'put')]
+    #[Link(rel: 'doUpdateTrackingNumber', href: 'page://self/admin/order/tracking-number', method: 'post')]
     #[Link(rel: 'doSendShippingNotifyMail', href: 'page://self/admin/order/shipping-notify-mail', method: 'post')]
     public function onGet(string $orderNo): static
     {
@@ -130,12 +130,12 @@ class Order extends ResourceObject
      * @psalm-taint-source input $usePoint
      */
     #[Alps('doUpdateOrder')]
-    #[JsonSchema(schema: 'put-admin-order.json', params: 'put-admin-order.param.json')]
+    #[JsonSchema(schema: 'post-admin-order.json', params: 'post-admin-order.param.json')]
     #[Link(rel: 'goOrder', href: 'page://self/admin/order{?orderNo}', method: 'get')]
     #[Link(rel: 'doUpdateOrderStatus', href: 'page://self/admin/order-status', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $orderNo,
         int|null $discount = null,
         int|null $charge = null,

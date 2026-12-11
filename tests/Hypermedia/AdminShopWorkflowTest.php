@@ -127,7 +127,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         // ALPS assigns doUpdatePayment - follow it there directly.
         $payment = $this->followLocation($response);
 
-        $updated = $this->resource->put($this->linkHref($payment, 'doUpdatePayment'), [
+        $updated = $this->resource->post($this->linkHref($payment, 'doUpdatePayment'), [
             'paymentId' => $paymentId,
             'paymentMethodName' => self::$paymentName . ' Updated',
             'charge' => 330,
@@ -170,7 +170,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         // ALPS assigns doDeletePayment - follow it there directly.
         $payment = $this->followLocation($response);
 
-        $deleted = $this->resource->delete($this->linkHref($payment, 'doDeletePayment'), [
+        $deleted = $this->resource->post($this->linkHref($payment, 'doDeletePayment'), [
             'paymentId' => $paymentId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -227,7 +227,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($deliveryId);
         $deliveryList = $this->follow($response, 'goDeliveryList');
 
-        $updated = $this->resource->put($this->linkHref($deliveryList, 'doUpdateDelivery'), [
+        $updated = $this->resource->post($this->linkHref($deliveryList, 'doUpdateDelivery'), [
             'deliveryId' => $deliveryId,
             'deliveryName' => self::$deliveryName . ' Updated',
             'visible' => true,
@@ -249,7 +249,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($deliveryId);
         $deliveryList = $this->follow($response, 'goDeliveryList');
 
-        $deleted = $this->resource->delete($this->linkHref($deliveryList, 'doDeleteDelivery'), [
+        $deleted = $this->resource->post($this->linkHref($deliveryList, 'doDeleteDelivery'), [
             'deliveryId' => $deliveryId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -403,7 +403,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         $calendarId = $this->bodyValue($response, 'calendarId');
         $this->assertIsString($calendarId);
         $calendar = $this->follow($response, 'goCalendar');
-        $deleted = $this->resource->delete($this->linkHref($calendar, 'doDeleteCalendarHoliday'), [
+        $deleted = $this->resource->post($this->linkHref($calendar, 'doDeleteCalendarHoliday'), [
             'calendarId' => $calendarId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

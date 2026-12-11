@@ -14,7 +14,7 @@
     POST   /admin/plugin-list             — doInstallPlugin (install: pluginCode, pluginName, pluginVersion)
     POST   /admin/plugin-enable           — doEnablePlugin  (pluginCode)
     POST   /admin/plugin-disable          — doDisablePlugin (pluginCode)
-    DELETE /admin/plugin                  — doUninstallPlugin (pluginCode) via _method=delete
+    POST   /admin/plugin-uninstall        — doUninstallPlugin (pluginCode)
 
   Design vocabulary: idea-admin-* (public/assets/idea-store/css/idea-admin.css)
     idea-admin-panel         card/section wrapper
@@ -255,10 +255,9 @@
         type="button"
         onclick="this.closest('dialog').close()"
       >キャンセル</button>
-      {# DELETE /admin/plugin (doUninstallPlugin) via hidden _method #}
-      <form method="post" action="/admin/plugin" rel="doUninstallPlugin" style="display:contents;">
+      {# POST /admin/plugin-uninstall (doUninstallPlugin) #}
+      <form method="post" action="/admin/plugin-uninstall" rel="doUninstallPlugin" style="display:contents;">
         {{ csrf_field() }}
-        <input type="hidden" name="_method" value="delete">
         <input type="hidden" name="pluginCode" value="{{ plugin.pluginCode }}">
         <button class="idea-admin-action idea-admin-action--destructive" type="submit">
           削除

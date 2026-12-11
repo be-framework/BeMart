@@ -19,8 +19,8 @@ use Ray\Di\AbstractModule;
  *     admin-frame HTML document and contains the required form fields
  *     and list columns for the holiday calendar feature.
  *
- * L2: hypermedia contracts — form action/method and delete href are
- *     derived from the #[Link] annotations on Calendar resource.
+ * L2: hypermedia contracts — the create and delete forms post to the paths
+ *     declared by the #[Link] annotations of the Calendar resource.
  *
  * EC-CUBE 4.3 pixel-diff rendering (previously testCalendarPreservesEcCubeAdminMarkupStructure)
  * is archived below as it compares against EC-CUBE admin markup that has been
@@ -145,20 +145,20 @@ final class AdminCalendarHtmlRenderTest extends TestCase
 
     /**
      * The delete affordance href encodes the doDeleteCalendarHoliday endpoint.
-     * #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar', method: 'delete')]
+     * #[Link(rel: 'doDeleteCalendarHoliday', href: 'page://self/admin/calendar-holiday-delete', method: 'post')]
      */
     public function testDeleteAffordanceHref(): void
     {
         $html = $this->resource->get('page://self/admin/calendar')->toString();
 
-        // The delete form uses _method=delete tunneling (BEAR.Sunday convention).
         // Only assert the pattern when the list is populated.
         if (! str_contains($html, 'idea-admin-table')) {
             $this->markTestSkipped('No holiday rows present in fake data; delete affordance not rendered.');
         }
 
-        $this->assertStringContainsString('_method=delete', $html);
-        $this->assertStringContainsString('/admin/calendar?calendarId=', $html);
+        $this->assertStringNotContainsString('_method', $html);
+        $this->assertStringContainsString('action="/admin/calendar-holiday-delete"', $html);
+        $this->assertStringContainsString('name="calendarId"', $html);
     }
 
     /**

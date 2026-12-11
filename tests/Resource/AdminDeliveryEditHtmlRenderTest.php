@@ -162,17 +162,9 @@ final class AdminDeliveryEditHtmlRenderTest extends TestCase
         $html = $this->resource->get('page://self/admin/delivery/delivery', ['deliveryId' => $firstId])
             ->toString();
 
-        // PUT action
-        $this->assertStringContainsString(
-            '/admin/delivery/delivery?deliveryId=',
-            $html,
-            'edit-mode form action must include deliveryId query param',
-        );
-        $this->assertStringContainsString(
-            '_method=put',
-            $html,
-            'edit-mode form must carry _method=put tunnel field',
-        );
+        $this->assertStringContainsString('action="/admin/delivery/delivery"', $html);
+        $this->assertStringContainsString('rel="doUpdateDelivery"', $html);
+        $this->assertStringNotContainsString('_method', $html);
 
         // Delete form
         $this->assertStringContainsString(
@@ -180,11 +172,7 @@ final class AdminDeliveryEditHtmlRenderTest extends TestCase
             $html,
             'delete form rel="doDeleteDelivery" required',
         );
-        $this->assertStringContainsString(
-            '_method=delete',
-            $html,
-            'delete form must carry _method=delete tunnel field',
-        );
+        $this->assertStringContainsString('action="/admin/delivery/delivery-delete"', $html);
     }
 
     /**

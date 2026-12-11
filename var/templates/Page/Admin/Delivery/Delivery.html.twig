@@ -13,8 +13,8 @@
     visible       checkbox  optional, value "1"    id="delivery_visible"
 
   ACTIONS (from #[Link] on Delivery resource):
-    PUT    /admin/delivery/delivery?deliveryId=…&_method=put   — doUpdateDelivery (edit)
-    DELETE /admin/delivery/delivery?deliveryId=…&_method=delete — doDeleteDelivery (edit)
+    POST   /admin/delivery/delivery                             — doUpdateDelivery (edit)
+    POST   /admin/delivery/delivery-delete                      — doDeleteDelivery (edit)
     POST   /admin/delivery/delivery-list                        — doCreateDelivery (new)
 
   CSRF: hidden input name="csrfToken" rendered by csrf_field().
@@ -52,15 +52,13 @@
   id="delivery-edit-form"
   role="form"
   method="post"
-  action="{{ isEdit
-    ? '/admin/delivery/delivery?deliveryId=' ~ deliveryId|url_encode ~ '&amp;_method=put'
-    : '/admin/delivery/delivery-list' }}"
+  action="{{ isEdit ? '/admin/delivery/delivery' : '/admin/delivery/delivery-list' }}"
+  {% if isEdit %}rel="doUpdateDelivery"{% endif %}
   novalidate
 >
   {{ csrf_field() }}
   {% if isEdit %}
   <input type="hidden" name="deliveryId" value="{{ deliveryId }}">
-  <input type="hidden" name="_method" value="put">
   {% endif %}
 
   {% if message is defined and message %}
@@ -218,12 +216,11 @@
       <form
         id="delivery-delete-form"
         method="post"
-        action="/admin/delivery/delivery?deliveryId={{ deliveryId|url_encode }}&amp;_method=delete"
+        action="/admin/delivery/delivery-delete"
         rel="doDeleteDelivery"
         style="display:inline;"
       >
         {{ csrf_field() }}
-        <input type="hidden" name="_method" value="delete">
         <input type="hidden" name="deliveryId" value="{{ deliveryId }}">
         <button type="submit" class="idea-admin-action idea-admin-action--destructive">
           <i class="fa fa-trash" aria-hidden="true"></i>

@@ -19,9 +19,9 @@ link_request get 'page://self/admin/calendar#link=self:doDeleteCalendarHoliday'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/calendar?calendarId=1'
-│   ├── uri: page://self/admin/calendar
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/calendar-holiday-delete?calendarId=1'
+│   ├── uri: page://self/admin/calendar-holiday-delete
+│   ├── method: POST
 │   ├── params.calendarId: 1
 │   ├── replayable: true
 │   ├── becoming DeleteCalendarHolidayInput

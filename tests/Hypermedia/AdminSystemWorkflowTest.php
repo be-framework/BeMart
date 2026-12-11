@@ -143,7 +143,7 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
     #[Depends('testMember')]
     public function testUpdatesMember(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateMember'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateMember'), [
             'loginId' => self::$memberLoginId,
             'name' => 'Workflow Member Updated',
             'csrfToken' => self::CSRF_TOKEN,
@@ -178,12 +178,12 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
     public function testDeletesMember(ResourceObject $response): ResourceObject
     {
         $member = $this->follow($response, 'goMember', ['loginId' => self::$memberLoginId]);
-        $deleted = $this->resource->delete($this->linkHref($member, 'doDeleteMember'), [
+        $deleted = $this->resource->post($this->linkHref($member, 'doDeleteMember'), [
             'loginId' => self::$memberLoginId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
-        $this->assertSame(Code::OK, $deleted->code);
+        $this->assertSame(Code::SEE_OTHER, $deleted->code);
         $this->assertSame(self::$memberLoginId, $this->bodyValue($deleted, 'loginId'));
         $this->assertFalse((bool) $this->bodyValue($deleted, 'alreadyDeleted'));
 
@@ -220,7 +220,7 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
     #[Depends('testSecurity')]
     public function testUpdatesSecurity(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateSecurity'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateSecurity'), [
             'adminAllowHosts' => '',
             'adminDenyHosts' => '',
             'frontAllowHosts' => '',
@@ -251,7 +251,7 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
         assert($twoFactorAuth instanceof TwoFactorAuthInterface);
         self::$twoFactorAuthSecret = (string) $this->bodyValue($response, 'authKey');
         $this->assertNotSame('', self::$twoFactorAuthSecret);
-        $configured = $this->resource->put($this->linkHref($response, 'doSetTwoFactorAuth'), [
+        $configured = $this->resource->post($this->linkHref($response, 'doSetTwoFactorAuth'), [
             'loginId' => self::$adminLoginId,
             'authKey' => self::$twoFactorAuthSecret,
             'deviceToken' => $twoFactorAuth->generateDeviceToken(self::$twoFactorAuthSecret),

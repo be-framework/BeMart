@@ -26,9 +26,9 @@ link_request get 'page://self/admin/payment/payment#link=self:doUpdatePayment'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/payment/payment?paymentId=pay-cod&paymentMethodName=Story+Pay&charge=100'
+├── resource_request post 'page://self/admin/payment/payment?paymentId=pay-cod&paymentMethodName=Story+Pay&charge=100'
 │   ├── uri: page://self/admin/payment/payment
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.paymentId: pay-cod
 │   ├── params.paymentMethodName: Story Pay
 │   ├── params.charge: 100

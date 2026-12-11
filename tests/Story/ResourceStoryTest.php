@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Tests\Story;
 use BEAR\AppMeta\Meta;
 use BEAR\Dev\Story\AbstractStoryTest;
 use BEAR\Dev\Story\StoryResource;
+use BEAR\Package\Module\ResourceObjectModule;
 use BEAR\Resource\ResourceInterface;
 use Koriym\FileUpload\FileUpload;
 use MyVendor\BeMart\Module\ObserveModule;
@@ -33,10 +34,11 @@ class ResourceStoryTest extends AbstractStoryTest
     #[Override]
     protected function newResource(): ResourceInterface
     {
-        return new StoryResource(
-            new StoryModule(new TestModule(new Meta('MyVendor\\BeMart', 'test')), $this->customerId),
-            ObserveModule::EXTRA_CREDENTIALS,
-        );
+        $meta = new Meta('MyVendor\\BeMart', 'test');
+        $module = new StoryModule(new TestModule($meta), $this->customerId);
+        $module->install(new ResourceObjectModule($meta->getResourceListGenerator()));
+
+        return new StoryResource($module, ObserveModule::EXTRA_CREDENTIALS);
     }
 
     #[Override]

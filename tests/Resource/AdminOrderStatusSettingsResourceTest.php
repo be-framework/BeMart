@@ -20,8 +20,8 @@ use function dirname;
  * Settings-side coverage for EC-CUBE doUpdateOrderStatusList.
  *
  * The order-status Resource also has the older per-order status POST,
- * but the settings list update is routed as PUT from the legacy POST
- * alias so it can be tested independently.
+ * but the settings list update has its own resource,
+ * `page://self/admin/order-status-list-update`.
  */
 final class AdminOrderStatusSettingsResourceTest extends TestCase
 {
@@ -55,9 +55,9 @@ final class AdminOrderStatusSettingsResourceTest extends TestCase
         $this->resource = $injector->getInstance(ResourceInterface::class);
     }
 
-    public function testOnPutOrderStatusListSurface(): void
+    public function testOnPostOrderStatusListSurface(): void
     {
-        $ro = $this->resource->put('page://self/admin/order-status', [
+        $ro = $this->resource->post('page://self/admin/order-status-list-update', [
             'orderStatuses' => [
                 ['id' => 1, 'name' => '新規受付'],
                 ['id' => 3, 'name' => '注文取消し'],
@@ -71,11 +71,11 @@ final class AdminOrderStatusSettingsResourceTest extends TestCase
         $this->assertSame('1:新規受付,3:注文取消し', $ro->body['orderStatusRows']);
     }
 
-    public function testOnPutAnonymousAdminReturns403(): void
+    public function testOnPostAnonymousAdminReturns403(): void
     {
         $this->rebindAdminSession(null);
 
-        $ro = $this->resource->put('page://self/admin/order-status', [
+        $ro = $this->resource->post('page://self/admin/order-status-list-update', [
             'orderStatuses' => [['id' => 1, 'name' => '新規受付']],
         ]);
 

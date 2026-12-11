@@ -97,7 +97,7 @@ Story (173) · Flow (28)
 | [権限からログイン履歴へ進む](権限からログイン履歴へ進む.md) | /admin/authority\-role<br>/admin/login\-history `200` |
 | **flow-admin-manage-staff** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-staff&tagOnly=1&label=title "ALPS Diagram") | |
 | [メンバー一覧から権限を変える](メンバー一覧から権限を変える.md) | /admin/member\-list<br>/admin/authority\-role `200` |
-| [一覧からメンバーを更新する](一覧からメンバーを更新する.md) | /admin/member\-list<br>/admin/member `200` |
+| [一覧からメンバーを更新する](一覧からメンバーを更新する.md) | /admin/member\-list<br>/admin/member\-update (1)<br>/admin/member `200` |
 | **flow-admin-maintain-site** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-maintain-site&tagOnly=1&label=title "ALPS Diagram") | |
 | [メンテナンスモードを有効にする](メンテナンスモードを有効にする.md) | /admin/content/maintenance<br>/admin/content/maintenance `200` |
 | [キャッシュを消す](キャッシュを消す.md) | /admin/content/cache<br>/admin/content/cache `200` |
@@ -113,9 +113,9 @@ Story (173) · Flow (28)
 | **flow-admin-fulfill-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注を一覧から選んで編集し、ステータスを変える](受注を一覧から選んで編集し-ステータスを変える.md) | /admin/order\-list<br>/admin/order (1)<br>/admin/order\-status `200` |
 | [受注を一覧から編集画面で開いて更新する](受注を一覧から編集画面で開いて更新する.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order `200` |
-| [受注の送り状番号を更新する](受注の送り状番号を更新する.md) | /admin/order<br>/admin/order/tracking\-number `200` |
+| [受注の送り状番号を更新する](受注の送り状番号を更新する.md) | /admin/order<br>/admin/order/tracking\-number (1)<br>/admin/order `200` |
 | [受注ページから出荷通知を送る](受注ページから出荷通知を送る.md) | /admin/order<br>/admin/order/shipping\-notify\-mail `200` |
-| [受注のお届け先を更新する](受注のお届け先を更新する.md) | /admin/order<br>/admin/order/shipping\-address `200` |
+| [受注のお届け先を更新する](受注のお届け先を更新する.md) | /admin/order<br>/admin/order/shipping\-address (1)<br>/admin/order/shipping\-address\-update `200` |
 | **flow-admin-create-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注を一覧から編集画面で開いて更新する](受注を一覧から編集画面で開いて更新する.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order `200` |
 | [空の編集画面からの受注作成は、明細が不完全なので断られる](空の編集画面からの受注作成は-明細が不完全なので断られる.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order/create `400` |
@@ -144,9 +144,9 @@ Story (173) · Flow (28)
 | [購入完了からトップに戻り、カートへ進む](購入完了からトップに戻り-カートへ進む.md) | /shopping/complete<br>/ (1)<br>/cart `200` |
 | [購入完了からカートに戻る](購入完了からカートに戻る.md) | /shopping/complete<br>/cart `200` |
 | [削除した商品が一覧から消える](削除した商品が一覧から消える.md) | /admin/product<br>/admin/product\-delete (1)<br>/admin/product\-list `200` |
-| [支払方法を削除して一覧に戻る](支払方法を削除して一覧に戻る.md) | /admin/payment/payment<br>/admin/payment/payment\-list `200` |
+| [支払方法を削除して一覧に戻る](支払方法を削除して一覧に戻る.md) | /admin/payment/payment<br>/admin/payment/payment\-delete (1)<br>/admin/payment/payment\-list `200` |
 | [更新した支払方法がもう一度表示される](更新した支払方法がもう一度表示される.md) | /admin/payment/payment<br>/admin/payment/payment `200` |
-| [削除した配送方法が一覧から消える](削除した配送方法が一覧から消える.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery (1)<br>/admin/delivery/delivery\-list `200` |
+| [削除した配送方法が一覧から消える](削除した配送方法が一覧から消える.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery\-delete (1)<br>/admin/delivery/delivery\-list `200` |
 | [存在しない支払方法で遷移が止まる](存在しない支払方法で遷移が止まる.md) | /admin/payment/payment\-list<br>/admin/payment/payment `404` |
 | [ページを一覧から開き、また一覧を表示する](ページを一覧から開き-また一覧を表示する.md) | /admin/page/page\-list<br>/admin/page/page (1)<br>/admin/page/page\-list `200` |
 | [削除したページが一覧から消える](削除したページが一覧から消える.md) | /admin/page/page\-list<br>/admin/page/page\-delete (1)<br>/admin/page/page\-list `200` |
@@ -157,7 +157,7 @@ Story (173) · Flow (28)
 | [削除した税率が一覧から消える](削除した税率が一覧から消える.md) | /admin/tax\-rule/tax\-rule\-list<br>/admin/tax\-rule/tax\-rule\-delete (1)<br>/admin/tax\-rule/tax\-rule\-list `200` |
 | [営業日カレンダーに休日を追加する](営業日カレンダーに休日を追加する.md) | /admin/calendar<br>/admin/calendar `200` |
 | [営業日カレンダーの休日を更新する](営業日カレンダーの休日を更新する.md) | /admin/calendar<br>/admin/calendar `200` |
-| [営業日カレンダーから休日を削除する](営業日カレンダーから休日を削除する.md) | /admin/calendar<br>/admin/calendar `200` |
+| [営業日カレンダーから休日を削除する](営業日カレンダーから休日を削除する.md) | /admin/calendar<br>/admin/calendar\-holiday\-delete (1)<br>/admin/calendar `200` |
 | [一覧から規格を更新する](一覧から規格を更新する.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-name/class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |
 | [削除した規格が一覧から消える](削除した規格が一覧から消える.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-name/class\-name\-delete (1)<br>/admin/class\-name/class\-name\-list `200` |
 | [一覧から規格分類を更新する](一覧から規格分類を更新する.md) | /admin/class\-category/class\-category\-list<br>/admin/class\-category/class\-category (1)<br>/admin/class\-category/class\-category\-list `200` |
@@ -178,7 +178,7 @@ Story (173) · Flow (28)
 | [2 段階認証の設定からログインに戻る](2-段階認証の設定からログインに戻る.md) | /admin/two\-factor\-auth\-set<br>/admin/login `200` |
 | [管理画面トップからメンバー一覧とメンバーへ進む](管理画面トップからメンバー一覧とメンバーへ進む.md) | /admin/<br>/admin/member\-list (1)<br>/admin/member `200` |
 | [メンバーを一覧から開き、また一覧を表示する](メンバーを一覧から開き-また一覧を表示する.md) | /admin/member\-list<br>/admin/member (1)<br>/admin/member\-list `200` |
-| [一覧からメンバーを削除する](一覧からメンバーを削除する.md) | /admin/member\-list<br>/admin/member `200` |
+| [一覧からメンバーを削除する](一覧からメンバーを削除する.md) | /admin/member\-list<br>/admin/member\-delete (1)<br>/admin/member\-list `200` |
 | [管理画面トップからキャッシュ管理へ進む](管理画面トップからキャッシュ管理へ進む.md) | /admin/<br>/admin/content/cache `200` |
 | [CSS を更新する](css-を更新する.md) | /admin/content/css<br>/admin/content/css `200` |
 | [JS を更新する](js-を更新する.md) | /admin/content/js<br>/admin/content/js `200` |
@@ -210,7 +210,7 @@ Story (173) · Flow (28)
 | [配送方法を一覧で非表示にする](配送方法を一覧で非表示にする.md) | /admin/delivery/delivery\-list<br>/admin/toggle\-visible `200` |
 | [CSV からカテゴリをインポートする](csv-からカテゴリをインポートする.md) | /admin/category/category\-list<br>/admin/category/csv (1)<br>/admin/category/category\-list `200` |
 | [プラグインを無効にする](プラグインを無効にする.md) | /admin/plugin\-list<br>/admin/plugin\-disable `200` |
-| [プラグインをアンインストールする](プラグインをアンインストールする.md) | /admin/plugin\-list<br>/admin/plugin `200` |
+| [プラグインをアンインストールする](プラグインをアンインストールする.md) | /admin/plugin\-list<br>/admin/plugin\-uninstall `200` |
 | [受注ページから帳票 PDF を要求すると、未実装（501）が返る](受注ページから帳票-pdf-を要求すると-未実装-501-が返る.md) | /admin/order<br>/admin/order/export\-order\-pdf `501` |
 | [マイページから注文履歴へ進む](マイページから注文履歴へ進む.md) | /mypage<br>/mypage/order\-history `200` |
 | [会員情報変更画面からマイページに戻る](会員情報変更画面からマイページに戻る.md) | /mypage/change<br>/mypage `200` |

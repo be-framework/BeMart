@@ -11,8 +11,8 @@
     GET    /admin/delivery/delivery-list  — goDeliveryList (this page)
     POST   /admin/delivery/delivery-list  — doCreateDelivery (name + visible)
     GET    /admin/delivery/delivery       — goDelivery (single-row edit)
-    PUT    /admin/delivery/delivery       — doUpdateDelivery
-    DELETE /admin/delivery/delivery       — doDeleteDelivery
+    POST   /admin/delivery/delivery       — doUpdateDelivery
+    POST   /admin/delivery/delivery-delete — doDeleteDelivery
 
   FORM CONTRACT (src/Form/AdminDeliveryForm.php):
     deliveryName  text      required (isNotBlank)
@@ -172,14 +172,12 @@
                   </form>
                   <form
                     method="post"
-                    action="/admin/delivery/delivery?deliveryId={{ delivery.deliveryId }}"
+                    action="/admin/delivery/delivery-delete"
                     rel="doDeleteDelivery"
                     data-delivery-id="{{ delivery.deliveryId }}"
                     data-delivery-name="{{ delivery.deliveryName }}"
-                    data-delete-url="/admin/delivery/delivery?deliveryId={{ delivery.deliveryId }}&amp;_method=delete"
                     style="display:inline;"
                   >
-                    <input type="hidden" name="_method" value="delete">
                     <input type="hidden" name="deliveryId" value="{{ delivery.deliveryId }}">
                     {{ csrf_field() }}
                     <button
@@ -213,10 +211,11 @@
   <form
     id="idea-delivery-delete-form"
     method="post"
-    action=""
+    action="/admin/delivery/delivery-delete"
     rel="doDeleteDelivery"
   >
     {{ csrf_field() }}
+    <input type="hidden" name="deliveryId" value="">
     <h4 id="delete-dialog-title" style="margin: 0 0 .75rem; font-size: 1rem;">配送方法を削除しますか？</h4>
     <p id="delete-dialog-desc" style="margin: 0 0 1.25rem; font-size: .88rem; color: var(--idea-muted);">
       この操作は取り消せません。
@@ -244,7 +243,7 @@
 
     rowForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.action = rowForm.getAttribute('data-delete-url');
+      form.elements['deliveryId'].value = rowForm.getAttribute('data-delivery-id');
       if (dialog.showModal) {
         dialog.showModal();
       }

@@ -11,10 +11,8 @@ use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
 use Be\Framework\BecomingInterface;
 use MyVendor\BeMart\Be\Final\AdminCustomerDeliveryAddressCreated;
-use MyVendor\BeMart\Be\Final\AdminCustomerDeliveryAddressDeleted;
 use MyVendor\BeMart\Be\Final\AdminCustomerDeliveryAddressUpdated;
 use MyVendor\BeMart\Be\Input\AdminCreateCustomerDeliveryAddressInput;
-use MyVendor\BeMart\Be\Input\AdminDeleteCustomerDeliveryAddressInput;
 use MyVendor\BeMart\Be\Input\AdminUpdateCustomerDeliveryAddressInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Form\AdminCustomerDeliveryForm;
@@ -36,7 +34,6 @@ use function urlencode;
  *   - GET    → goCustomerDeliveryEdit          (render the edit form)
  *   - POST   → doCreateCustomerDeliveryAddress  (addressId empty → create)
  *            / doUpdateCustomerDeliveryAddress  (addressId present → update)
- *   - DELETE → doDeleteCustomerDeliveryAddress  (drop one address row)
  *
  * Unlike the storefront Mypage flow, the admin acts on a customer keyed by
  * the route-param `customerId` (the admin firewall has no CustomerSession),
@@ -52,8 +49,8 @@ use function urlencode;
  *
  * KNOWN UI LIMITATION (#143): the rendered form has no `addressId` hidden
  * field and no existing-address list, so `onPost` can only ever take the
- * addressId-empty (create) branch and `onDelete` cannot be reached at all
- * from this page today — both are exercised directly in
+ * addressId-empty (create) branch and {@see CustomerDeliveryDelete} cannot be
+ * reached from this page today — both are exercised directly in
  * {@see \MyVendor\BeMart\Tests\Resource\AdminCustomerDeliveryEditResourceTest}
  * but have no click path. Wiring an edit/delete affordance per existing
  * address (e.g. from `/admin/customer`'s address list) is a separate,
@@ -81,7 +78,7 @@ class CustomerDeliveryEdit extends ResourceObject
     #[Link(rel: 'goCustomerList', href: 'page://self/admin/customer-list')]
     #[Link(rel: 'doCreateCustomerDeliveryAddress', href: 'page://self/admin/customer-delivery-edit', method: 'post')]
     #[Link(rel: 'doUpdateCustomerDeliveryAddress', href: 'page://self/admin/customer-delivery-edit', method: 'post')]
-    #[Link(rel: 'doDeleteCustomerDeliveryAddress', href: 'page://self/admin/customer-delivery-edit', method: 'delete')]
+    #[Link(rel: 'doDeleteCustomerDeliveryAddress', href: 'page://self/admin/customer-delivery-delete', method: 'post')]
     public function onGet(string $customerId = '', string $id = ''): static
     {
         if ($this->adminSession->adminId === null) {
@@ -198,38 +195,6 @@ class CustomerDeliveryEdit extends ResourceObject
             'pref' => $final->pref,
             'addr01' => $final->addr01,
             'addr02' => $final->addr02,
-        ];
-
-        return $this;
-    }
-
-    /**
-     * Remove one customer delivery address. The Be Final guards the
-     * AdminSession (403 first) then verifies the address is owned by the
-     * route-param customer before deleting.
-     *
-     * @psalm-taint-source input $customerId
-     * @psalm-taint-source input $addressId
-     */
-    #[Alps('doDeleteCustomerDeliveryAddress')]
-    #[JsonSchema(schema: 'delete-admin-customer-delivery-edit.json', params: 'delete-admin-customer-delivery-edit.param.json')]
-    #[Link(rel: 'goCustomer', href: 'page://self/admin/customer')]
-    #[Link(rel: 'goCustomerList', href: 'page://self/admin/customer-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $customerId, string $addressId): static
-    {
-        $final = ($this->becoming)(new AdminDeleteCustomerDeliveryAddressInput(
-            customerId: $customerId,
-            addressId: $addressId,
-        ));
-
-        assert($final instanceof AdminCustomerDeliveryAddressDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, sprintf('/admin/customer?customerId=%s', urlencode($customerId)));
-        $this->body = [
-            'addressId' => $final->addressId,
-            'customerId' => $final->customerId,
         ];
 
         return $this;

@@ -185,7 +185,7 @@ final class AdminCustomerDeliveryEditResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID);
 
-        $ro = $this->resource->delete('page://self/admin/customer-delivery-edit', [
+        $ro = $this->resource->post('page://self/admin/customer-delivery-delete', [
             'customerId' => self::SEEDED_CUSTOMER_ID,
             'addressId' => self::SEEDED_ADDRESS_ID,
         ]);
@@ -201,7 +201,7 @@ final class AdminCustomerDeliveryEditResourceTest extends TestCase
 
         $this->expectException(UnauthorizedAdminAccessException::class);
 
-        $this->resource->delete('page://self/admin/customer-delivery-edit', [
+        $this->resource->post('page://self/admin/customer-delivery-delete', [
             'customerId' => self::SEEDED_CUSTOMER_ID,
             'addressId' => self::SEEDED_ADDRESS_ID,
         ]);
