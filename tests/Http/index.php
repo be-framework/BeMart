@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use MyVendor\BeMart\Bootstrap;
+use MyVendor\BeMart\Tests\Support\HttpStoryModule;
 
 $sessionPath = __DIR__ . '/../../var/tmp/html/session';
 if (! is_dir($sessionPath)) {
@@ -25,4 +26,8 @@ $_SESSION['cart_session_prefix'] ??= 'session-prefix-1';
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-exit((new Bootstrap())('html-test-hal-app', $GLOBALS, $_SERVER));
+// HtmlStoryTest names the customer of a signed-in role in this header
+$customerId = $_SERVER['HTTP_X_BEMART_TEST_CUSTOMER_ID'] ?? null;
+$override = is_string($customerId) && $customerId !== '' ? new HttpStoryModule($customerId) : null;
+
+exit((new Bootstrap())('html-test-hal-app', $GLOBALS, $_SERVER, $override));
