@@ -750,7 +750,7 @@ final class Stories
                 ]),
                 'code' => 200,
                 'path' => '/admin/authority-role',
-                'body' => ['loginId' => 'shop-owner'],
+                'body' => [],
                 'flow' => 'flow-admin-manage-staff',
                 'notes' => ['role' => '管理者'],
             ],

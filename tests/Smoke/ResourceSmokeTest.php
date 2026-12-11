@@ -260,7 +260,7 @@ final class ResourceSmokeTest extends TestCase
             'POST app://self/products?productCode=smoke-app-product-001&productName=Smoke%20Product&price02=1200' => Code::CREATED,
             'POST page://self/action-redirect' => Code::SEE_OTHER,
             'POST page://self/admin/action-redirect' => Code::SEE_OTHER,
-            'POST page://self/admin/authority-role?loginId=shop-owner&authority=1' => Code::OK,
+            'POST page://self/admin/authority-role?loginId=shop-owner&authority=1' => Code::SEE_OTHER,
             'POST page://self/admin/base-info?shopName=smoke' => Code::OK,
             'POST page://self/admin/block/block-list?blockName=Smoke%20Block&blockFileName=smoke_block' => Code::CREATED,
             'POST page://self/admin/calendar' => Code::SEE_OTHER,

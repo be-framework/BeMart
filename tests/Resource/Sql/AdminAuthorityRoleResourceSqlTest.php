@@ -107,7 +107,8 @@ final class AdminAuthorityRoleResourceSqlTest extends AbstractResourceSqlTestCas
             'authority' => 0,
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/authority-role', $ro->headers['Location']);
         $this->assertTrue($ro->body['changed']);
         $this->assertSame(1, $ro->body['previousAuthority']);
         $this->assertSame(0, $ro->body['authority']);
@@ -127,7 +128,8 @@ final class AdminAuthorityRoleResourceSqlTest extends AbstractResourceSqlTestCas
             'authority' => 1, // already this value
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/authority-role', $ro->headers['Location']);
         $this->assertFalse($ro->body['changed']);
     }
 
