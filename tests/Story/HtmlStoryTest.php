@@ -22,6 +22,8 @@ final class HtmlStoryTest extends AbstractStoryTest
     /** @var non-empty-string|null */
     private string|null $customerId = null;
 
+    private bool $admin = false;
+
     #[Override]
     protected function setUp(): void
     {
@@ -34,6 +36,7 @@ final class HtmlStoryTest extends AbstractStoryTest
             self::fail(sprintf('Unknown role %s; use a role of StoryModule::CUSTOMER_OF_ROLE', var_export($role, true)));
         }
 
+        $this->admin = $role === '管理者';
         $this->customerId = StoryModule::CUSTOMER_OF_ROLE[$role];
     }
 
@@ -49,6 +52,10 @@ final class HtmlStoryTest extends AbstractStoryTest
             $headers['X-BeMart-Test-Guest'] = '1';
         }
 
+        if ($this->admin) {
+            $headers['X-BeMart-Test-Admin'] = '1';
+        }
+
         return HttpResource::create($http . '/index.php', $this->storyLog($http . '/log/html'), $headers);
     }
 
@@ -56,6 +63,8 @@ final class HtmlStoryTest extends AbstractStoryTest
     #[DataProviderExternal(Stories::class, 'forGuests')]
     #[DataProviderExternal(Stories::class, 'forMembers')]
     #[DataProviderExternal(Stories::class, 'forBuyers')]
+    #[DataProviderExternal(Stories::class, 'forAdmins')]
+    #[DataProviderExternal(Stories::class, 'forAdminOrders')]
     public function testFollows(
         string $uri,
         int $code,

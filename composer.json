@@ -97,7 +97,7 @@
         "cs:alps": "PATH=${PATH#$PWD/vendor/bin:} asd --validate alps.json",
         "cs:php": "./vendor/bin/phpcs",
         "story:accept": "story-accept",
-        "story:docs": "rm -f docs/stories/*.md && story-docs --http-log=/nonexistent --html-log=/nonexistent --screen-log=/nonexistent --method=forGuests,forAdmins,forAdminOrders,forMembers,forBuyers --alps-url='https://be-framework.github.io/BeMart/alps.json.html?tag={flow}&tagOnly=1&label=title' --alps-embed --source-url='https://github.com/be-framework/BeMart/blob/1.x/{path}#L{line}'",
+        "story:docs": "rm -f docs/stories/*.md && story-docs --http-log=/nonexistent --html-log=/nonexistent --screen-log=/nonexistent --method=forGuests,forAdmins,forAdminOrders,downloads,forMembers,forBuyers --alps-url='https://be-framework.github.io/BeMart/alps.json.html?tag={flow}&tagOnly=1&label=title' --alps-embed --source-url='https://github.com/be-framework/BeMart/blob/1.x/{path}#L{line}'",
         "psalm": "./vendor/bin/psalm --no-cache --no-progress",
         "psalm-taint": "./vendor/bin/psalm --taint-analysis --ignore-baseline --no-cache --no-progress",
         "sql:quality": "vendor/bin/sql-quality analyze --sql-dir=var/sql --params=var/sql-quality/sql_params.php --dsn=\"mysql:host=127.0.0.1;port=3306;dbname=eccubedb_test;charset=utf8mb4\" --user=root --password= --format=markdown --output=build/sql-quality --lang=ja",
