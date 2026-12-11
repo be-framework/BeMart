@@ -4,7 +4,7 @@
   DATA CONTRACT (src/Resource/Page/Admin/Content/Cache.php onGet):
 
   ACTIONS (src/Resource/Page/Admin/Content/Cache.php):
-    doClearCache   PUT  /admin/content/cache
+    doClearCache   POST /admin/content/cache
                    body: csrfToken (hidden) + mode=content_operation_form
                    → 303 redirect to /admin/content/cache on success
 
@@ -168,10 +168,10 @@
     </div>
 </div>
 
-{# ── PUT form (submitted programmatically from dialog confirm) ───────────────── #}
+{# ── POST form (submitted programmatically from dialog confirm) ───────────────── #}
 <form id="js-cache-form"
       method="post"
-      action="/admin/content/cache?_method=put"
+      action="/admin/content/cache"
       rel="doClearCache">
     {{ csrf_field() }}
     <input type="hidden" name="mode" value="content_operation_form">

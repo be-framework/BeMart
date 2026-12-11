@@ -26,9 +26,9 @@ link_request get 'page://self/admin/template/template-list#link=self:doDeleteTem
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/template/template-list?templateId=tp-default-sp'
-│   ├── uri: page://self/admin/template/template-list
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/template/template-delete?templateId=tp-default-sp'
+│   ├── uri: page://self/admin/template/template-delete
+│   ├── method: POST
 │   ├── params.templateId: tp-default-sp
 │   ├── replayable: true
 │   ├── becoming DeleteTemplateInput

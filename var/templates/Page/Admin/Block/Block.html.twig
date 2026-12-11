@@ -15,9 +15,9 @@
     block_html    textarea  id=block_block_html  disabled (not persisted yet)
 
   ACTIONS (derived from #[Link] on Block.php):
-    PUT    /admin/block/block?blockId={id}&_method=put  — doUpdateBlock (edit)
+    POST   /admin/block/block                         — doUpdateBlock (edit, blockId hidden)
     POST   /admin/block/block-list                      — doCreateBlock (new)
-    DELETE /admin/block/block?blockId={id}&_method=delete — doDeleteBlock
+    POST   /admin/block/block-delete                  — doDeleteBlock
 
   idea-admin vocabulary used:
     idea-admin-panel / idea-admin-panel__head / idea-admin-panel__body
@@ -111,10 +111,12 @@
     id="js-block-form"
     role="form"
     method="post"
-    action="{% if blockId is defined and blockId %}/admin/block/block?blockId={{ blockId }}&_method=put{% else %}/admin/block/block-list{% endif %}"
+    action="{% if blockId is defined and blockId %}/admin/block/block{% else %}/admin/block/block-list{% endif %}"
+    {% if blockId is defined and blockId %}rel="doUpdateBlock"{% endif %}
     aria-label="ブロック設定フォーム"
 >
     {{ csrf_field() }}
+    {% if blockId is defined and blockId %}<input type="hidden" name="blockId" value="{{ blockId }}">{% endif %}
 
     <section class="idea-admin-panel" aria-labelledby="section-block-settings">
         <div class="idea-admin-panel__head">
@@ -236,10 +238,9 @@
         ">
             <button class="idea-admin-action js-dialog-cancel" type="button">キャンセル</button>
             <form method="post"
-                  action="/admin/block/block"
+                  action="/admin/block/block-delete"
                   rel="doDeleteBlock"
                   style="display:inline;">
-                <input type="hidden" name="_method" value="delete">
                 <input type="hidden" name="blockId" value="{{ blockId }}">
                 {{ csrf_field() }}
                 <button class="idea-admin-action idea-admin-action--destructive js-dialog-confirm"

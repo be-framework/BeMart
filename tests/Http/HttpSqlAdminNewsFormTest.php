@@ -78,12 +78,14 @@ final class HttpSqlAdminNewsFormTest extends TestCase
 
         $detail = $this->request('GET', $location);
         $this->assertSame(200, $detail['status'], $detail['body']);
-        $this->assertStringContainsString('action="/admin/news/news?newsId=' . $newsId . '&amp;_method=put"', $detail['body']);
+        $this->assertStringContainsString('action="/admin/news/news"', $detail['body']);
+        $this->assertStringContainsString('<input type="hidden" name="newsId" value="' . $newsId . '">', $detail['body']);
         $this->assertStringContainsString('value="' . $title . '"', $detail['body']);
         $this->assertStringContainsString('Created through HTTP HTML form.', $detail['body']);
 
         $updatedTitle = 'HTTP News Updated ' . $suffix;
-        $updated = $this->form('POST', '/admin/news/news?newsId=' . $newsId . '&_method=put', [
+        $updated = $this->form('POST', '/admin/news/news', [
+            'newsId' => $newsId,
             'newsTitle' => $updatedTitle,
             'publishDate' => '2027-03-02 00:00:00',
             'newsDescription' => 'Updated through HTTP HTML form.',
@@ -103,9 +105,11 @@ final class HttpSqlAdminNewsFormTest extends TestCase
         $listBeforeDelete = $this->request('GET', '/admin/news/news-list');
         $this->assertSame(200, $listBeforeDelete['status'], $listBeforeDelete['body']);
         $this->assertStringContainsString($updatedTitle, $listBeforeDelete['body']);
-        $this->assertStringContainsString('action="/admin/news/news?newsId=' . $newsId . '"', $listBeforeDelete['body']);
+        $this->assertStringContainsString('action="/admin/news/news-delete"', $listBeforeDelete['body']);
+        $this->assertStringContainsString('<input type="hidden" name="newsId" value="' . $newsId . '">', $listBeforeDelete['body']);
 
-        $deleted = $this->form('POST', '/admin/news/news?newsId=' . $newsId . '&_method=delete', [
+        $deleted = $this->form('POST', '/admin/news/news-delete', [
+            'newsId' => $newsId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 

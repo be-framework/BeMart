@@ -16,9 +16,7 @@ use Be\Framework\Exception\SemanticVariableException;
 use MyVendor\BeMart\Be\Exception\PageNotFoundException;
 use MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException;
 use MyVendor\BeMart\Be\Final\AdminPageFetched;
-use MyVendor\BeMart\Be\Final\PageDeleted;
 use MyVendor\BeMart\Be\Final\PageUpdated;
-use MyVendor\BeMart\Be\Input\DeletePageInput;
 use MyVendor\BeMart\Be\Input\GetAdminPageInput;
 use MyVendor\BeMart\Be\Input\UpdatePageInput;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
@@ -57,7 +55,8 @@ class Page extends ResourceObject
     #[Alps('goPage')]
     #[JsonSchema(schema: 'get-admin-page-page.json', params: 'get-admin-page-page.param.json')]
     #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
-    #[Link(rel: 'doDeletePage', href: 'page://self/admin/page/page', method: 'delete')]
+    #[Link(rel: 'doUpdatePage', href: 'page://self/admin/page/page', method: 'post')]
+    #[Link(rel: 'doDeletePage', href: 'page://self/admin/page/page-delete', method: 'post')]
     #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
     public function onGet(string|null $pageId = null): static
     {
@@ -108,18 +107,18 @@ class Page extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdatePage` に対応する PUT 操作。
+     * ALPS `doUpdatePage` に対応する POST 操作。
      * @psalm-taint-source input $pageId
      * @psalm-taint-source input $pageName
      * @psalm-taint-source input $pageUrl
      * @psalm-taint-source input $pageFileName
      */
     #[Alps('doUpdatePage')]
-    #[JsonSchema(schema: 'put-admin-page-page.json', params: 'put-admin-page-page.param.json')]
+    #[JsonSchema(schema: 'post-admin-page-page.json', params: 'post-admin-page-page.param.json')]
     #[Link(rel: 'goPage', href: 'page://self/admin/page/page')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $pageId,
         string|null $pageName = null,
         string|null $pageUrl = null,
@@ -142,28 +141,6 @@ class Page extends ResourceObject
             'pageFileName' => $final->pageFileName,
             'pageEditType' => $final->pageEditType,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeletePage` に対応する DELETE 操作。
-     * @psalm-taint-source input $pageId
-     */
-    #[Alps('doDeletePage')]
-    #[JsonSchema(schema: 'delete-admin-page-page.json', params: 'delete-admin-page-page.param.json')]
-    #[Link(rel: 'goPageList', href: 'page://self/admin/page/page-list')]
-    #[Link(rel: 'goBlockList', href: 'page://self/admin/block/block-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(string $pageId): static
-    {
-        $final = ($this->becoming)(new DeletePageInput(pageId: $pageId));
-
-        assert($final instanceof PageDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/page/page-list');
-        $this->body = ['pageId' => $final->pageId];
 
         return $this;
     }

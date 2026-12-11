@@ -90,7 +90,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($newsId);
         $newsList = $this->follow($response, 'goNewsList');
 
-        $updated = $this->resource->put($this->linkHref($newsList, 'doUpdateNews'), [
+        $updated = $this->resource->post($this->linkHref($newsList, 'doUpdateNews'), [
             'newsId' => $newsId,
             'newsTitle' => 'Workflow News Updated ' . self::$suffix,
             'publishDate' => '2027-03-02 00:00:00',
@@ -120,7 +120,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $news = $this->follow($response, 'goNews', ['newsId' => $newsId]);
         $newsList = $this->follow($news, 'goNewsList');
 
-        $deleted = $this->resource->delete($this->linkHref($newsList, 'doDeleteNews'), [
+        $deleted = $this->resource->post($this->linkHref($newsList, 'doDeleteNews'), [
             'newsId' => $newsId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -169,7 +169,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($pageId);
         $pageList = $this->follow($response, 'goPageList');
 
-        $updated = $this->resource->put($this->linkHref($pageList, 'doUpdatePage'), [
+        $updated = $this->resource->post($this->linkHref($pageList, 'doUpdatePage'), [
             'pageId' => $pageId,
             'pageName' => 'Workflow Page Updated ' . self::$suffix,
             'pageUrl' => 'workflow-page-updated-' . self::$suffix,
@@ -197,7 +197,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $page = $this->follow($response, 'goPage', ['pageId' => $pageId]);
         $pageList = $this->follow($page, 'goPageList');
 
-        $deleted = $this->resource->delete($this->linkHref($pageList, 'doDeletePage'), [
+        $deleted = $this->resource->post($this->linkHref($pageList, 'doDeletePage'), [
             'pageId' => $pageId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -255,7 +255,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $blockId = $this->bodyValue($response, 'blockId');
         $this->assertIsString($blockId);
 
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateBlock'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateBlock'), [
             'blockId' => $blockId,
             'blockName' => 'Workflow Block Updated ' . self::$suffix,
             'blockFileName' => 'workflow_block_updated_' . self::$suffix,
@@ -275,12 +275,12 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
     {
         $blockId = $this->bodyValue($response, 'blockId');
         $this->assertIsString($blockId);
-        // doUpdateBlock's PUT does not redirect (Code::OK, no Location); the ALPS-correct
+        // doUpdateBlock's POST does not redirect (Code::OK, no Location); the ALPS-correct
         // doDeleteBlock link lives on the single-row Block GET, so re-fetch it directly - a
         // real client returning to a bookmarked item page would do the same.
         $block = $this->resource->get('page://self/admin/block/block', ['blockId' => $blockId]);
 
-        $deleted = $this->resource->delete($this->linkHref($block, 'doDeleteBlock'), [
+        $deleted = $this->resource->post($this->linkHref($block, 'doDeleteBlock'), [
             'blockId' => $blockId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -323,7 +323,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
         $layoutId = $this->bodyValue($response, 'layoutId');
         $this->assertIsString($layoutId);
 
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateLayout'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateLayout'), [
             'layoutId' => $layoutId,
             'layoutName' => 'Workflow Layout ' . self::$suffix,
             'csrfToken' => self::CSRF_TOKEN,
@@ -369,7 +369,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
     #[Depends('testContentCss')]
     public function testUpdatesContentCss(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateContentCss'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateContentCss'), [
             'css' => '.workflow-content-' . self::$suffix . ' { color: #123456; }',
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -391,7 +391,7 @@ class AdminContentWorkflowTest extends AbstractWorkflowTest
     #[Depends('testContentJs')]
     public function testUpdatesContentJs(ResourceObject $response): void
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateContentJs'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateContentJs'), [
             'js' => 'window.workflowContent' . self::$suffix . ' = true;',
             'csrfToken' => self::CSRF_TOKEN,
         ]);

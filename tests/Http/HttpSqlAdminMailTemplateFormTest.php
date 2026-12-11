@@ -79,7 +79,8 @@ final class HttpSqlAdminMailTemplateFormTest extends TestCase
         $this->assertStringContainsString('name="mail_subject"', $edit['body']);
         $this->assertStringContainsString('value="Initial HTTP subject"', $edit['body']);
         $this->assertStringContainsString('action="/admin/mail-template"', $edit['body']);
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $edit['body']);
+        $this->assertStringContainsString('action="/admin/mail-template-delete"', $edit['body']);
+        $this->assertStringNotContainsString('name="_method"', $edit['body']);
 
         $updatedSubject = 'Updated HTTP subject';
         $updated = $this->form('POST', '/admin/mail-template', [
@@ -94,10 +95,7 @@ final class HttpSqlAdminMailTemplateFormTest extends TestCase
         $this->assertSame(200, $afterUpdate['status'], $afterUpdate['body']);
         $this->assertStringContainsString('value="' . $updatedSubject . '"', $afterUpdate['body']);
 
-        // Submit what the page renders: the router honours `_method` only on
-        // POST, so the fields travel in the body, not the query.
-        $deleted = $this->form('POST', '/admin/mail-template', [
-            '_method' => 'delete',
+        $deleted = $this->form('POST', '/admin/mail-template-delete', [
             'mailTemplateId' => (string) $mailTemplateId,
             'csrfToken' => $this->csrfToken($afterUpdate['body']),
         ]);

@@ -122,7 +122,7 @@ final class AdminPageResourceTest extends TestCase
     public function testUpdateMerges(): void
     {
         $id = $this->seed('Foo', 'foo', 'foo');
-        $ro = $this->resource->put('page://self/admin/page/page', [
+        $ro = $this->resource->post('page://self/admin/page/page', [
             'pageId' => $id,
             'pageName' => 'Foo!',
         ]);
@@ -134,7 +134,7 @@ final class AdminPageResourceTest extends TestCase
     public function testDeleteUserPageHappyPath(): void
     {
         $id = $this->seed('Foo', 'foo', 'foo');
-        $ro = $this->resource->delete('page://self/admin/page/page', [
+        $ro = $this->resource->post('page://self/admin/page/page-delete', [
             'pageId' => $id,
         ]);
         $this->assertSame(Code::SEE_OTHER, $ro->code);
@@ -145,7 +145,7 @@ final class AdminPageResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\PageNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/page/page', [
+        $this->resource->post('page://self/admin/page/page-delete', [
             'pageId' => 'pg-homepage',
         ]);
     }

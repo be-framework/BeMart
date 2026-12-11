@@ -19,7 +19,7 @@
   TRANSITIONS (src/Resource/Page/Admin/MailTemplate.php #[Link]):
     POST   /admin/mail-template                                  doUpdateMailTemplate
     POST   /admin/mail-template/create                           doCreateMailTemplate
-    DELETE /admin/mail-template?mailTemplateId=…&_method=delete  doDeleteMailTemplate (isDeletable only)
+    POST   /admin/mail-template-delete                           doDeleteMailTemplate (isDeletable only)
     GET    /admin/order/send-mail                                goOrderMail
     GET    /admin/payment/payment-list                           goPaymentList
 
@@ -496,10 +496,9 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="idea-admin-dialog__foot">
     <button id="delete-cancel" class="idea-admin-action" type="button">キャンセル</button>
     <form method="post"
-          action="/admin/mail-template"
+          action="/admin/mail-template-delete"
           rel="doDeleteMailTemplate"
           style="display:inline;">
-      <input type="hidden" name="_method" value="delete">
       <input type="hidden" name="mailTemplateId" value="{{ Mail.id }}">
       {{ csrf_field() }}
       <button class="idea-admin-action idea-admin-action--destructive" type="submit">

@@ -32,9 +32,9 @@ link_request get 'page://self/admin/page/page-list#link=self:doDeletePage'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/page/page?pageId=pg-foo'
-│   ├── uri: page://self/admin/page/page
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/page/page-delete?pageId=pg-foo'
+│   ├── uri: page://self/admin/page/page-delete
+│   ├── method: POST
 │   ├── params.pageId: pg-foo
 │   ├── replayable: true
 │   ├── becoming DeletePageInput

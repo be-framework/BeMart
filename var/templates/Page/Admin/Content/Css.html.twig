@@ -5,12 +5,12 @@
   DATA CONTRACT (src/Resource/Page/Admin/Content/Css.php onGet):
     form         AdminCssForm  — pre-filled renderer; field: css (textarea, id=form_css)
 
-  ACTION CONTRACT (onPut → doUpdateContentCss):
-    method: POST  action: /admin/content/css?_method=put
+  ACTION CONTRACT (onPost → doUpdateContentCss):
+    method: POST  action: /admin/content/css
     fields: css (textarea content), csrfToken, mode=content_operation_form
     on success: 303 redirect to /admin/content/css
 
-  LINK: rel=doUpdateContentCss  href=page://self/admin/content/css  method=put
+  LINK: rel=doUpdateContentCss  href=page://self/admin/content/css  method=post
 
   idea-admin vocabulary:
     idea-admin-shell / idea-admin-content (shell landmark, injected by base)
@@ -85,7 +85,7 @@
 <form
   id="content_css_form"
   method="post"
-  action="/admin/content/css?_method=put"
+  action="/admin/content/css"
   rel="doUpdateContentCss"
   novalidate
 >

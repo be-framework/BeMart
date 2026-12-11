@@ -27,7 +27,7 @@ use BEAR\Resource\Annotation\JsonSchema;
 use function assert;
 
 /**
- * EC-CUBE doUpdateLayout — single-row endpoint (Wave 9 CMS). Only PUT
+ * EC-CUBE doUpdateLayout — single-row endpoint (Wave 9 CMS). Only POST
  * is exposed to the domain; layouts can be neither created nor deleted
  * via the admin UI (system-managed).
  *
@@ -58,7 +58,7 @@ class Layout extends ResourceObject
     #[Alps('goLayout')]
     #[JsonSchema(schema: 'get-admin-layout-layout.json', params: 'get-admin-layout-layout.param.json')]
     #[Link(rel: 'goLayoutList', href: 'page://self/admin/layout/layout-list')]
-    #[Link(rel: 'doUpdateLayout', href: 'page://self/admin/layout/layout', method: 'put')]
+    #[Link(rel: 'doUpdateLayout', href: 'page://self/admin/layout/layout', method: 'post')]
     #[Link(rel: 'goTradeLawList', href: 'page://self/admin/trade-law')]
     public function onGet(string|null $layoutId = null): static
     {
@@ -93,17 +93,17 @@ class Layout extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateLayout` に対応する PUT 操作。
+     * ALPS `doUpdateLayout` に対応する POST 操作。
      * @psalm-taint-source input $layoutId
      * @psalm-taint-source input $layoutName
      */
     #[Alps('doUpdateLayout')]
-    #[JsonSchema(schema: 'put-admin-layout-layout.json', params: 'put-admin-layout-layout.param.json')]
+    #[JsonSchema(schema: 'post-admin-layout-layout.json', params: 'post-admin-layout-layout.param.json')]
     #[Link(rel: 'goLayoutList', href: 'page://self/admin/layout/layout-list')]
     #[Link(rel: 'goTradeLawList', href: 'page://self/admin/trade-law')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $layoutId,
         string|null $layoutName = null,
         string|null $name = null,

@@ -19,7 +19,6 @@ use MyVendor\BeMart\Be\Final\MailTemplateListFetched;
 use MyVendor\BeMart\Be\Final\MailTemplateUpdated;
 use MyVendor\BeMart\Be\Input\GetMailTemplateListInput;
 use MyVendor\BeMart\Be\Input\UpdateMailTemplateInput;
-use MyVendor\BeMart\Be\Reason\Query\MailTemplateStorageInterface;
 use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Form\AdminMailTemplateForm;
 use Ray\WebFormModule\FormFactory;
@@ -50,7 +49,6 @@ class MailTemplate extends ResourceObject
         private readonly BecomingInterface $becoming,
         private readonly AdminSession $adminSession,
         private readonly FormFactory $formFactory,
-        private readonly MailTemplateStorageInterface $mailTemplates,
         private readonly MutationResponseInterface $mutationResponse,
     ) {
     }
@@ -62,7 +60,7 @@ class MailTemplate extends ResourceObject
     #[JsonSchema(schema: 'get-admin-mail-template.json')]
     #[Link(rel: 'doCreateMailTemplate', href: 'page://self/admin/mail-template/create', method: 'post')]
     #[Link(rel: 'doUpdateMailTemplate', href: 'page://self/admin/mail-template', method: 'post')]
-    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template', method: 'delete')]
+    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template-delete', method: 'post')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
     #[Link(rel: 'goPaymentList', href: 'page://self/admin/payment/payment-list')]
     #[Link(rel: 'goOrderList', href: 'page://self/admin/order-list')]
@@ -118,7 +116,7 @@ class MailTemplate extends ResourceObject
     #[JsonSchema(schema: 'post-admin-mail-template.json', params: 'post-admin-mail-template.param.json')]
     #[Link(rel: 'goTop', href: 'page://self/admin/index')]
     #[Link(rel: 'goOrderMail', href: 'page://self/admin/order/send-mail', method: 'get')]
-    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template', method: 'delete')]
+    #[Link(rel: 'doDeleteMailTemplate', href: 'page://self/admin/mail-template-delete', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
     public function onPost(
@@ -142,53 +140,6 @@ class MailTemplate extends ResourceObject
             'changed' => $final->changed,
         ];
         ($this->mutationResponse)($this, Code::OK, '/admin/mail-template?mailTemplateId=' . $final->mailTemplateId);
-
-        return $this;
-    }
-
-    /**
-     * EC-CUBE doDeleteMailTemplate.
-     *
-     * The mail-template master still needs a full file-backed delete in
-     * a later adapter pass; this surface is intentionally narrow and
-     * concrete so the legacy route reaches a Resource with CSRF/AUTHZ
-     * semantics instead of generic ActionRedirect.
-     *
-     * @psalm-taint-source input $mailTemplateId
-     */
-    #[Alps('doDeleteMailTemplate')]
-    #[JsonSchema(schema: 'delete-admin-mail-template.json', params: 'delete-admin-mail-template.param.json')]
-    #[Link(rel: 'goMailTemplateList', href: 'page://self/admin/mail-template', method: 'get')]
-    #[CsrfToken]
-    #[SameOrigin]
-    public function onDelete(int $mailTemplateId): static
-    {
-        if ($this->adminSession->adminId === null) {
-            $this->code = Code::FORBIDDEN;
-            $this->body = ['message' => 'この操作には管理者ログインが必要です。'];
-
-            return $this;
-        }
-
-        $template = $this->mailTemplates->item($mailTemplateId);
-        if ($template === null) {
-            $this->code = Code::NOT_FOUND;
-            $this->body = ['message' => 'メールテンプレートが見つかりませんでした。'];
-
-            return $this;
-        }
-
-        $this->mailTemplates->delete($mailTemplateId);
-
-        $this->code = Code::OK;
-        $this->body = [
-            'transitionId' => 'doDeleteMailTemplate',
-            'mailTemplateId' => $template->mailTemplateId,
-            'mailTemplateName' => $template->mailTemplateName,
-            'mailTemplateFileName' => $template->mailTemplateFileName,
-            'message' => 'メールテンプレート削除Resourceへ到達しました。',
-        ];
-        ($this->mutationResponse)($this, Code::OK, '/admin/mail-template');
 
         return $this;
     }

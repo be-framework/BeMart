@@ -48,7 +48,7 @@ class Css extends ResourceObject
     /** ALPS `goContentCss` に対応する GET 操作。 */
     #[Alps('goContentCss')]
     #[JsonSchema(schema: 'get-admin-content-css.json')]
-    #[Link(rel: 'doUpdateContentCss', href: 'page://self/admin/content/css', method: 'put')]
+    #[Link(rel: 'doUpdateContentCss', href: 'page://self/admin/content/css', method: 'post')]
     #[Link(rel: 'goContentJs', href: 'page://self/admin/content/js')]
     public function onGet(): static
     {
@@ -72,16 +72,16 @@ class Css extends ResourceObject
     }
 
     /**
-     * Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.
+     * Saves the customize CSS (doUpdateContentCss). The ALPS transition is `idempotent`.
      *
      * @psalm-taint-source input $css
      */
     #[Alps('doUpdateContentCss')]
-    #[JsonSchema(schema: 'put-admin-content-css.json', params: 'put-admin-content-css.param.json')]
+    #[JsonSchema(schema: 'post-admin-content-css.json', params: 'post-admin-content-css.param.json')]
     #[Link(rel: 'goContentJs', href: 'page://self/admin/content/js')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $css = ''): static
+    public function onPost(string $css = ''): static
     {
         $final = ($this->becoming)(new UpdateContentCssInput(css: $css));
 

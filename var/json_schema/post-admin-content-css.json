@@ -1,57 +1,39 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-page-page.param.json",
-  "title": "PUT /admin/page/page request parameters",
-  "description": "PUT /admin/page/page request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-content-css.json",
+  "title": "POST /admin/content/css response",
+  "description": "POST /admin/content/css response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "pageId": {
+    "length": {
       "type": [
-        "string",
+        "integer",
         "null"
       ],
-      "title": "ページID（入力）",
-      "description": "dtb_page.id の不透明な文字列ハンドル。BeMart の PageEntity 層は数値ではなく文字列として保持する。Fake 実装は `pg-` プレフィックス付きの英数字を生成し（シード `pg-homepage` を含む）、SQL 実装は dtb_page.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlPageStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminPageFetched / PageUpdated / PageDeleted) を踏むため、シードハンドル `pg-homepage` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形 Fake観察文字長 6〜11; 観察値 'pg-homepage', 'pg-company', 'pg-foo'。",
-      "example": "pg-homepage",
-      "minLength": 0,
-      "maxLength": 128,
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+      "minimum": 0,
+      "maximum": 2147483647,
+      "title": "本文長",
+      "description": "/admin/content/css のレスポンスで返す本文長。一覧、集計、CSV処理結果の規模を表す非負の数値。"
     },
-    "pageName": {
+    "message": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "ページ名（入力）",
-      "description": "管理画面でのページ表示名 Fake観察文字長 3〜6; 観察値 'ホームページ', '会社案内', 'Foo'。",
-      "example": "ホームページ",
-      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+      "title": "処理メッセージ",
+      "description": "/admin/content/css のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
+      "example": "配送は平日希望です。"
     },
-    "pageUrl": {
-      "title": "ページURL（入力）",
-      "description": "ページのURLパス（Symfonyルート名。例: homepage, product_list） Fake観察文字長 3〜8; 観察値 'homepage', 'company', 'foo'。",
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 2048,
-      "example": "homepage",
-      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
-    },
-    "pageFileName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "minLength": 0,
-      "maxLength": 32,
-      "title": "テンプレートファイル名（入力）",
-      "description": "ページのテンプレートファイル名 Fake観察文字長 3〜7; 観察値 'index', 'company', 'foo'。",
-      "example": "index",
-      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+    "transitionId": {
+      "title": "ALPS遷移ID",
+      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
+      "example": "doAddCartItem"
     }
   },
   "additionalProperties": false,
@@ -263,11 +245,9 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
-    "pageId",
-    "pageName",
-    "pageUrl",
-    "pageFileName"
+    "length",
+    "transitionId"
   ]
 }

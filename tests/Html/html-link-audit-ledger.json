@@ -106,8 +106,8 @@
   },
   "GET page://self/admin/layout/layout doUpdateLayout": {
     "classification": "resourceOnly",
-    "note": "layoutId 無しの新規モードでは _method=put のクエリ override 自体が付かない（form action は素の /admin/layout/layout になり method-mismatch）。layoutId 付きの編集モードでは override は機能しており、rel=\"doUpdateLayout\" も付与済み — semantic-token-missing ではなく method-mismatch だったのはこの新規モード限定の話",
-    "reason": "method-mismatch"
+    "note": "layoutId 無しの新規モードでは更新先の layoutId が無いため、form に rel=\"doUpdateLayout\" を付けない。layoutId 付きの編集モードでは付与する",
+    "reason": "semantic-token-missing"
   },
   "GET page://self/admin/layout/layout goTradeLawList": {
     "classification": "resourceOnly",
@@ -116,13 +116,13 @@
   },
   "GET page://self/admin/layout/layout-list doUpdateLayout": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で編集ページへ遷移する。直接の更新 form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/mail-template doDeleteMailTemplate": {
     "classification": "resourceOnly",
-    "note": "削除フォームは isDeletable なテンプレートを選択したときだけ描画される。監査は未選択状態を描画するため、同じパスに残る更新フォーム（POST）だけが拾われる",
-    "reason": "method-mismatch"
+    "note": "削除フォームは isDeletable なテンプレートを選択したときだけ描画される。監査は未選択状態を描画するため affordance が無い",
+    "reason": "target-missing"
   },
   "GET page://self/admin/member doDeleteMember": {
     "classification": "resourceOnly",
@@ -156,7 +156,7 @@
   },
   "GET page://self/admin/news/news-list doUpdateNews": {
     "classification": "resourceOnly",
-    "note": "一覧の編集アイコンリンク（rel=\"goNews\", GET, パス /admin/news/news が一致）が auditor に doUpdateNews（PUT）の候補として拾われ method-mismatch になる。一覧に PUT の affordance は元々無く、更新は編集ページ（News.html.twig）の役割 — #130 で Block/Payment の doUpdateBlock/doUpdatePayment に適用したのと同じ再分類",
+    "note": "一覧の編集アイコンリンク（rel=\"goNews\", GET, パス /admin/news/news が一致）が auditor に doUpdateNews の候補として拾われ method-mismatch になる。一覧に更新の affordance は無く、更新は編集ページ（News.html.twig）の役割 — #130 で Block/Payment の doUpdateBlock/doUpdatePayment に適用したのと同じ再分類",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/order doSendOrderMail": {
@@ -196,7 +196,7 @@
   },
   "GET page://self/admin/page/page-list doUpdatePage": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で編集ページへ遷移する。直接の更新 form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/payment/payment doDeletePayment": {

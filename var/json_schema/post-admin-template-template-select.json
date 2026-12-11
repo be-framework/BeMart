@@ -1,21 +1,42 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "delete-admin-template-template-list.param.json",
-  "title": "DELETE /admin/template/template-list request parameters",
-  "description": "DELETE /admin/template/template-list request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-template-template-select.json",
+  "title": "POST /admin/template/template-select response",
+  "description": "POST /admin/template/template-select response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 32,
+      "title": "処理メッセージ",
+      "description": "/admin/template/template-list のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
+      "example": "配送は平日希望です。"
+    },
+    "transitionId": {
+      "title": "ALPS遷移ID",
+      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
+      "example": "doAddCartItem"
+    },
     "templateId": {
       "type": [
         "string",
         "null"
       ],
-      "title": "テンプレートID（入力）",
+      "title": "テンプレートID",
       "description": "dtb_template.id の不透明な文字列ハンドル。BeMart の TemplateEntity 層は数値ではなく文字列として保持する。Fake 実装は `tp-` プレフィックス付きのシードハンドル（tp-default-pc / tp-default-sp）を持ち、SQL 実装は dtb_template.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。Template には list アフォーダンスのみ（goTemplateList）で作成・更新・削除が無いため ID ジェネレータは存在せず、テンプレートはインストーラ/fixture が seed した行から読み出すのみ。layoutId / blockId / categoryId と同じ Fake↔SQL 二重性。templateCode（一意の install-time コード）とは別物 — TemplateEntity の投影は id ハンドルを用い templateCode は投影外 Fake観察文字長 13〜13; 観察値 'tp-default-pc', 'tp-default-sp'。",
       "example": "tp-default-pc",
       "minLength": 0,
       "maxLength": 128,
-      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
+      "pattern": "^[A-Za-z0-9._:@/-]*$",
+      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。"
     }
   },
   "additionalProperties": false,
@@ -227,8 +248,9 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
   "required": [
+    "transitionId",
     "templateId"
   ]
 }

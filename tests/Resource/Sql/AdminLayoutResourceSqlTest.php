@@ -124,7 +124,7 @@ final class AdminLayoutResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $pcId = $this->seedStockLayouts();
 
-        $ro = $this->resource->put('page://self/admin/layout/layout', [
+        $ro = $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => (string) $pcId,
             'layoutName' => 'PC Refreshed',
         ]);
@@ -139,7 +139,7 @@ final class AdminLayoutResourceSqlTest extends AbstractResourceSqlTestCase
         // `nonexistent` is non-numeric — SqlLayoutStorage::getById
         // surfaces it as a miss, so the LayoutUpdated Final raises its
         // normal 404, identical to the Fake-backed sibling.
-        $ro = $this->resource->put('page://self/admin/layout/layout', [
+        $ro = $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => 'nonexistent',
             'layoutName' => 'X',
         ]);
@@ -151,7 +151,7 @@ final class AdminLayoutResourceSqlTest extends AbstractResourceSqlTestCase
         $pcId = $this->seedStockLayouts();
         $this->rebindAdminSession(null);
 
-        $ro = $this->resource->put('page://self/admin/layout/layout', [
+        $ro = $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => (string) $pcId,
             'layoutName' => 'X',
         ]);

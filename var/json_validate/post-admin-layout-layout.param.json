@@ -1,39 +1,45 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-admin-content-js.json",
-  "title": "PUT /admin/content/js response",
-  "description": "PUT /admin/content/js response の response body schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-admin-layout-layout.param.json",
+  "title": "POST /admin/layout/layout request parameters",
+  "description": "POST /admin/layout/layout request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
-    "length": {
+    "layoutId": {
       "type": [
-        "integer",
+        "string",
         "null"
       ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "title": "本文長",
-      "description": "/admin/content/js のレスポンスで返す本文長。一覧、集計、CSV処理結果の規模を表す非負の数値。"
+      "title": "レイアウトID（入力）",
+      "description": "CMSレイアウトを識別する不透明な文字列ハンドル。seed 済みレイアウトを Fake/SQL 同型に扱う。 Fake観察文字長 13〜13; 観察値 'lo-pc-default', 'lo-sp-default'。",
+      "example": "lo-pc-default",
+      "minLength": 0,
+      "maxLength": 128,
+      "$comment": "BeMart/Fake境界で観察される不透明な文字列ID。DB採番値としての数値演算には使わない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     },
-    "message": {
+    "layoutName": {
       "type": [
         "string",
         "null"
       ],
       "minLength": 0,
       "maxLength": 32,
-      "title": "処理メッセージ",
-      "description": "/admin/content/js のレスポンスに含まれる処理結果メッセージ。注文時お問い合わせ欄ではなく、画面遷移や完了表示のための通知文。",
-      "example": "配送は平日希望です。"
+      "title": "レイアウト名（入力）",
+      "description": "レイアウトの表示名 Fake観察文字長 4〜5; 観察値 'PC標準', 'スマホ標準'。",
+      "example": "PC標準",
+      "$comment": "Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."
     },
-    "transitionId": {
-      "title": "ALPS遷移ID",
-      "description": "このレスポンス/操作が対応するALPS遷移ID。クライアントの状態遷移追跡に使う。",
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 96,
-      "pattern": "^(go|do)[A-Z][A-Za-z0-9]*$",
-      "example": "doAddCartItem"
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 255,
+      "title": "レイアウト名（HTMLフォーム入力）",
+      "description": "EC-CUBE由来の HTML form field name。Resource では layoutName と同じ意味として扱う。",
+      "example": "PC標準",
+      "$comment": "HTML form compatibility field. API clients should prefer layoutName."
     }
   },
   "additionalProperties": false,
@@ -245,9 +251,9 @@
       }
     }
   },
-  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape.",
+  "$comment": "Derived from ALPS meaning, be/var/fake observation, and Resource schema shape. Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.",
   "required": [
-    "length",
-    "transitionId"
+    "layoutId",
+    "layoutName"
   ]
 }

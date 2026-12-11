@@ -137,8 +137,8 @@ final class AdminNewsListHtmlRenderTest extends TestCase
         // Delete dialog backdrop
         $this->assertStringContainsString('id="news-delete-dialog"', $html);
 
-        // Delete form routing uses _method=delete
-        $this->assertStringContainsString('_method=delete', $html);
+        $this->assertStringContainsString('action="/admin/news/news-delete"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /**

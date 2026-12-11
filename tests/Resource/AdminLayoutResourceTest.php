@@ -71,7 +71,7 @@ final class AdminLayoutResourceTest extends TestCase
 
     public function testUpdateMerges(): void
     {
-        $ro = $this->resource->put('page://self/admin/layout/layout', [
+        $ro = $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => 'lo-pc-default',
             'layoutName' => 'PC Refreshed',
         ]);
@@ -83,7 +83,7 @@ final class AdminLayoutResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\LayoutNotFoundException::class);
 
-        $this->resource->put('page://self/admin/layout/layout', [
+        $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => 'nonexistent',
             'layoutName' => 'X',
         ]);
@@ -94,7 +94,7 @@ final class AdminLayoutResourceTest extends TestCase
         $this->rebindAdminSession(null);
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException::class);
 
-        $this->resource->put('page://self/admin/layout/layout', [
+        $this->resource->post('page://self/admin/layout/layout', [
             'layoutId' => 'lo-pc-default',
             'layoutName' => 'X',
         ]);
