@@ -100,15 +100,14 @@ final class AdminMasterDataHtmlRenderTest extends TestCase
     }
 
     /**
-     * The phase-1 select form targets /admin/master-data with a PUT tunnel.
+     * The phase-1 select form targets /admin/master-data as a plain POST.
      */
     public function testSelectFormActionAndMethod(): void
     {
         $html = $this->resource->get('page://self/admin/master-data')->toString();
 
         $this->assertStringContainsString('action="/admin/master-data"', $html, 'select action missing');
-        $this->assertStringContainsString('name="_method"', $html, '_method hidden field missing');
-        $this->assertStringContainsString('value="PUT"', $html, '_method=PUT missing');
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /**
@@ -121,15 +120,15 @@ final class AdminMasterDataHtmlRenderTest extends TestCase
         $this->assertStringContainsString('name="csrfToken"', $html);
     }
 
-    // ── L2: phase-2 edit form (PUT doUpdateMasterData) ───────────────────
+    // ── L2: phase-2 edit form (POST doUpdateMasterData) ───────────────────
 
     /**
-     * After a PUT (doSelectMasterData) the edit form is rendered with the
+     * After a POST (doSelectMasterData) the edit form is rendered with the
      * correct action and masterType hidden field.
      */
-    public function testEditFormPresentAfterSelectPut(): void
+    public function testEditFormPresentAfterSelectPost(): void
     {
-        $ro = $this->resource->put(
+        $ro = $this->resource->post(
             'page://self/admin/master-data',
             ['masterType' => 'tag'],
         );

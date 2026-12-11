@@ -93,7 +93,7 @@ class AdminTagWorkflowTest extends AbstractWorkflowTest
     #[Depends('testFindsCreatedTag')]
     public function testDeletesTag(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteTag'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteTag'), [
             'tagId' => self::$tagId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

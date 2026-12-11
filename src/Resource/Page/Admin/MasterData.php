@@ -48,7 +48,7 @@ class MasterData extends ResourceObject
      */
     #[Alps('goMasterData')]
     #[JsonSchema(schema: 'get-admin-master-data.json', params: 'get-admin-master-data.param.json')]
-    #[Link(rel: 'doSelectMasterData', href: 'page://self/admin/master-data', method: 'put')]
+    #[Link(rel: 'doSelectMasterData', href: 'page://self/admin/master-data', method: 'post')]
     public function onGet(string $masterType = 'tag'): static
     {
         if ($this->adminSession->adminId === null) {
@@ -73,7 +73,7 @@ class MasterData extends ResourceObject
             'rows' => $rows,
             'submitTo' => [
                 'rel' => 'doSelectMasterData',
-                'method' => 'PUT',
+                'method' => 'POST',
                 'href' => 'page://self/admin/master-data',
             ],
         ];
@@ -83,16 +83,16 @@ class MasterData extends ResourceObject
 
     /**
      * Selects which master to view (doSelectMasterData). ALPS marks it
-     * `idempotent` → PUT; returns the chosen master's rows.
+     * `idempotent`; returns the chosen master's rows.
      *
      * @psalm-taint-source input $masterType
      */
     #[Alps('doSelectMasterData')]
-    #[JsonSchema(schema: 'put-admin-master-data.json', params: 'put-admin-master-data.param.json')]
-    #[Link(rel: 'doUpdateMasterData', href: 'page://self/admin/master-data-edit', method: 'put')]
+    #[JsonSchema(schema: 'post-admin-master-data.json', params: 'post-admin-master-data.param.json')]
+    #[Link(rel: 'doUpdateMasterData', href: 'page://self/admin/master-data-edit', method: 'post')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $masterType = 'tag'): static
+    public function onPost(string $masterType = 'tag'): static
     {
         $final = ($this->becoming)(new SelectMasterDataInput(masterType: $masterType));
 
@@ -112,7 +112,7 @@ class MasterData extends ResourceObject
             'rows' => $final->rows,
             'submitTo' => [
                 'rel' => 'doUpdateMasterData',
-                'method' => 'PUT',
+                'method' => 'POST',
                 'href' => 'page://self/admin/master-data-edit',
             ],
         ];

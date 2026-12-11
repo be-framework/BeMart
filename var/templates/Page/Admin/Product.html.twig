@@ -21,8 +21,8 @@
             description (textarea), searchWord, note (textarea)
 
   ACTIONS derived from resource #[Link] declarations:
-    PUT    /admin/product?productCode=<code>  — doUpdateProduct
-    DELETE /admin/product?productCode=<code>  — doDeleteProduct
+    POST   /admin/product-update             — doUpdateProduct
+    POST   /admin/product-delete             — doDeleteProduct
     POST   /admin/product-copy               — doCopyProduct
     GET    /admin/product-list               — goProductList (back link)
 
@@ -99,15 +99,14 @@
   </div>
 </div>
 
-{# ── Edit form — PUT /admin/product ─────────────────────────────────── #}
+{# ── Edit form — POST /admin/product-update ─────────────────────────────────── #}
 <form
   id="idea-product-form"
   method="post"
-  action="/admin/product?productCode={{ productCode }}"
+  action="/admin/product-update"
   rel="doUpdateProduct"
   novalidate
 >
-  <input type="hidden" name="_method"   value="put">
   {{ csrf_field() }}
   <input type="hidden" name="productCode" value="{{ productCode }}">
 
@@ -445,8 +444,8 @@
         class="idea-admin-action"
         onclick="document.getElementById('delete-modal').hidden=true"
       >キャンセル</button>
-      <form method="post" action="/admin/product?productCode={{ productCode }}" rel="doDeleteProduct" style="display:inline;">
-        <input type="hidden" name="_method"   value="delete">
+      <form method="post" action="/admin/product-delete" rel="doDeleteProduct" style="display:inline;">
+        <input type="hidden" name="productCode" value="{{ productCode }}">
         {{ csrf_field() }}
         <button type="submit" class="idea-admin-action idea-admin-action--destructive" rel="doDeleteProduct">
           <i class="fa fa-trash" aria-hidden="true"></i>

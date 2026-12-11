@@ -156,9 +156,9 @@ final class AdminTagListHtmlRenderTest extends TestCase
     }
 
     /**
-     * Each tag row must carry a delete link whose href targets
-     * /admin/tag/tag?tagId={id} (doDeleteTag as declared by
-     * #[Link(rel:'doDeleteTag', href:'page://self/admin/tag/tag', method:'delete')]).
+     * Each tag row must carry a doDeleteTag form that posts its tagId to
+     * /admin/tag/tag-delete, as declared by
+     * #[Link(rel:'doDeleteTag', href:'page://self/admin/tag/tag-delete', method:'post')].
      */
     public function testTagListDeleteLinkHrefsTargetTagEndpoint(): void
     {
@@ -170,9 +170,9 @@ final class AdminTagListHtmlRenderTest extends TestCase
         $this->assertNotEmpty($tags, 'no tags in Fake seed — cannot verify delete links');
 
         foreach ($tags as $tag) {
-            $expected = '/admin/tag/tag?tagId=' . $tag['tagId'];
+            $expected = '<input type="hidden" name="tagId" value="' . $tag['tagId'] . '">';
             $this->assertTrue(
-                str_contains($html, $expected),
+                str_contains($html, '/admin/tag/tag-delete') && str_contains($html, $expected),
                 "delete link href for tagId={$tag['tagId']} not found; expected: {$expected}",
             );
         }

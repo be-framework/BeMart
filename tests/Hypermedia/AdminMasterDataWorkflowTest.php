@@ -66,10 +66,10 @@ class AdminMasterDataWorkflowTest extends AbstractWorkflowTest
         $submitTo = $this->bodyValue($response, 'submitTo');
         $this->assertIsArray($submitTo);
         $this->assertSame('doSelectMasterData', $submitTo['rel'] ?? null);
-        $this->assertSame('PUT', $submitTo['method'] ?? null);
+        $this->assertSame('POST', $submitTo['method'] ?? null);
         $this->assertIsString($submitTo['href'] ?? null);
 
-        $selected = $this->resource->put((string) $submitTo['href'], [
+        $selected = $this->resource->post((string) $submitTo['href'], [
             'masterType' => self::MASTER_TYPE,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -88,7 +88,7 @@ class AdminMasterDataWorkflowTest extends AbstractWorkflowTest
         $submitTo = $this->bodyValue($response, 'submitTo');
         $this->assertIsArray($submitTo);
         $this->assertSame('doUpdateMasterData', $submitTo['rel'] ?? null);
-        $this->assertSame('PUT', $submitTo['method'] ?? null);
+        $this->assertSame('POST', $submitTo['method'] ?? null);
         $this->assertIsString($submitTo['href'] ?? null);
 
         $rows = $this->bodyValue($response, 'rows');
@@ -98,7 +98,7 @@ class AdminMasterDataWorkflowTest extends AbstractWorkflowTest
         $this->assertIsArray($first);
         $this->assertIsString($first['id'] ?? null);
 
-        $updated = $this->resource->put((string) $submitTo['href'], [
+        $updated = $this->resource->post((string) $submitTo['href'], [
             'masterType' => self::MASTER_TYPE,
             'rows' => [
                 ['id' => $first['id'], 'name' => self::$updatedName],

@@ -26,8 +26,8 @@ use function rawurlencode;
  * EC-CUBE マスタデータ編集 — Setting/System (doUpdateMasterData).
  *
  * Separate resource from {@see MasterData} (which owns GET + the
- * `doSelectMasterData` PUT on the same `/admin/master-data`
- * URL) so the edit verb does not collide. `onPut` drives the Be
+ * `doSelectMasterData` POST on `/admin/master-data`)
+ * so the two POSTs do not collide. `onPost` drives the Be
  * `doUpdateMasterData` transition; the destructive bulk write is isolated
  * behind {@see \MyVendor\BeMart\Be\Reason\Service\MasterDataWriterInterface}.
  */
@@ -40,19 +40,19 @@ class MasterDataEdit extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateMasterData` に対応する PUT 操作。
+     * ALPS `doUpdateMasterData` に対応する POST 操作。
      * @param list<array{id: string, name: string, sortNo?: int}> $rows
      *
      * @psalm-taint-source input $masterType
      * @psalm-taint-source input $rows
      */
     #[Alps('doUpdateMasterData')]
-    #[JsonSchema(schema: 'put-admin-master-data-edit.json', params: 'put-admin-master-data-edit.param.json')]
+    #[JsonSchema(schema: 'post-admin-master-data-edit.json', params: 'post-admin-master-data-edit.param.json')]
     #[Link(rel: 'goMasterData', href: 'page://self/admin/master-data')]
     #[Purge(uri: 'app://self/product-master')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(string $masterType, array $rows = []): static
+    public function onPost(string $masterType, array $rows = []): static
     {
         $final = ($this->becoming)(new UpdateMasterDataInput(masterType: $masterType, rows: $rows));
 

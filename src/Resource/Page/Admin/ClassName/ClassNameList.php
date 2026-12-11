@@ -48,10 +48,10 @@ class ClassNameList extends ResourceObject
     #[Alps('goClassNameList')]
     #[JsonSchema(schema: 'get-admin-class-name-class-name-list.json')]
     #[Link(rel: 'doCreateClassName', href: 'page://self/admin/class-name/class-name-list', method: 'post')]
-    #[Link(rel: 'doUpdateClassName', href: 'page://self/admin/class-name/class-name', method: 'put')]
-    #[Link(rel: 'doDeleteClassName', href: 'page://self/admin/class-name/class-name', method: 'delete')]
+    #[Link(rel: 'doUpdateClassName', href: 'page://self/admin/class-name/class-name', method: 'post')]
+    #[Link(rel: 'doDeleteClassName', href: 'page://self/admin/class-name/class-name-delete', method: 'post')]
     #[Link(rel: 'goClassCategoryList', href: 'page://self/admin/class-category/class-category-list{?classNameId}')]
-    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'put')]
+    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'post')]
     #[Link(rel: 'goExportClassCategory', href: 'page://self/admin/class-category/class-category-export')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     public function onGet(): static

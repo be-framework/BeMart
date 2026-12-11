@@ -21,9 +21,9 @@ link_request get 'page://self/admin/tag/tag-list#link=self:doSortNoMove'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/admin/sort-no-move?masterType=tag&rowId=tg-new&sortNo=2'
+├── resource_request post 'page://self/admin/sort-no-move?masterType=tag&rowId=tg-new&sortNo=2'
 │   ├── uri: page://self/admin/sort-no-move
-│   ├── method: PUT
+│   ├── method: POST
 │   ├── params.masterType: tag
 │   ├── params.rowId: tg-new
 │   ├── params.sortNo: 2

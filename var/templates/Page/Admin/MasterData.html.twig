@@ -8,25 +8,25 @@
       masterTypes    list<{value,label,table}>
       selectedMaster string
       rows           list<{id,name}>
-      submitTo       {rel,method,href}     rel=doSelectMasterData, method=PUT
+      submitTo       {rel,method,href}     rel=doSelectMasterData, method=POST
 
-    PUT /admin/master-data (doSelectMasterData)
+    POST /admin/master-data (doSelectMasterData)
       same shape as GET, but submitTo changes to:
         rel=doUpdateMasterData, href=page://self/admin/master-data-edit
       rows are the selected master's current rows.
 
-    PUT /admin/master-data-edit (doUpdateMasterData — MasterDataEdit resource)
+    POST /admin/master-data-edit (doUpdateMasterData — MasterDataEdit resource)
       body: masterType (string), rows (list<{id,name,sortNo?}>)
       → redirects to GET /admin/master-data?masterType=...
 
   FORM FIELDS:
-    Phase 1 — doSelectMasterData: masterType (select), _method=PUT, csrfToken
+    Phase 1 — doSelectMasterData: masterType (select), csrfToken
     Phase 2 — doUpdateMasterData: masterType (hidden), rows[N][id] (hidden),
-               rows[N][name] (text), _method=PUT, csrfToken
+               rows[N][name] (text), csrfToken
 
   ACTIONS:
-    PUT /admin/master-data         — doSelectMasterData
-    PUT /admin/master-data-edit    — doUpdateMasterData
+    POST /admin/master-data        — doSelectMasterData
+    POST /admin/master-data-edit   — doUpdateMasterData
 
   idea-admin vocabulary used:
     idea-admin-shell            app shell landmark (in base)
@@ -170,7 +170,6 @@
   novalidate
   aria-label="マスタ種別選択"
 >
-  <input type="hidden" name="_method" value="PUT">
   {{ csrf_field() }}
 
   <div class="idea-admin-layout">
@@ -292,7 +291,7 @@
 {% if phase2 %}
 {# ════════════════════════════════════════════════════════════════════
    Phase 2 — doUpdateMasterData
-   Rendered only after a master type has been loaded (PUT responded
+   Rendered only after a master type has been loaded (POST responded
    with submitTo.rel == doUpdateMasterData).
 ════════════════════════════════════════════════════════════════════ #}
 <form
@@ -300,10 +299,10 @@
   method="post"
   action="/admin/master-data-edit"
   role="form"
+  rel="doUpdateMasterData"
   novalidate
   aria-label="マスタデータ編集"
 >
-  <input type="hidden" name="_method" value="PUT">
   {{ csrf_field() }}
   <input type="hidden" name="masterType" value="{{ selectedMaster|default('') }}">
 

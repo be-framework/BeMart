@@ -15,8 +15,8 @@
     sort_no       text            maps to sortNo
 
   ACTIONS (src/Resource/Page/Admin/Category/Category.php):
-    PUT    /admin/category/category?categoryId={categoryId}   — update
-    DELETE /admin/category/category?categoryId={categoryId}   — delete
+    POST   /admin/category/category                          — update
+    POST   /admin/category/category-delete                   — delete
 
   LINKS:
     goCategoryList  → /admin/category/category-list           — back to list
@@ -28,7 +28,7 @@
   few fields. Instead we use a single focused column: a read-only identity
   strip at the top (category ID as KPI chip) followed by the editable
   fields in one panel, with the danger zone (delete) anchored at the
-  bottom outside the PUT form so it cannot be submitted accidentally.
+  bottom outside the update form so it cannot be submitted accidentally.
   The action toolbar is fixed so admins can save without scrolling.
 #}
 
@@ -68,15 +68,15 @@
   </div>
 </div>
 
-{# ── Edit form (PUT) ─────────────────────────────────────────────────────── #}
+{# ── Edit form ─────────────────────────────────────────────────────── #}
 <form
   id="category_edit_form"
   method="post"
-  action="/admin/category/category?categoryId={{ categoryId }}"
+  action="/admin/category/category"
   rel="doUpdateCategory"
   novalidate
 >
-  <input type="hidden" name="_method" value="put">
+  <input type="hidden" name="categoryId" value="{{ categoryId }}">
   {{ csrf_field() }}
 
   <div class="idea-admin-panel" style="max-width: 640px;">
@@ -143,7 +143,7 @@
 
 </form>
 
-{# ── Danger zone: delete (separate form, prevents accidental PUT+DELETE) ─── #}
+{# ── Danger zone: delete (separate form, prevents accidental update+delete) ─── #}
 <div class="idea-admin-panel idea-admin-category-danger" style="max-width: 640px; margin-top: 2.5rem;">
   <div class="idea-admin-panel__head">
     <h3 style="color: #a9472e;">削除</h3>
@@ -192,16 +192,15 @@
     <div class="idea-admin-dialog__foot" style="display:flex; justify-content:flex-end; gap:.65rem; padding:.85rem 1.1rem; border-top: 1px solid rgba(205,191,170,.4);">
       <button type="button" class="idea-admin-action" id="delete_dialog_cancel">キャンセル</button>
 
-      {# DELETE is submitted via a dedicated mini-form — keeps CSRF token out
-         of the PUT form above and makes the HTTP semantics explicit. #}
+      {# Delete is a dedicated mini-form, apart from the update form above. #}
       <form
         id="delete_form"
         method="post"
-        action="/admin/category/category?categoryId={{ categoryId }}"
+        action="/admin/category/category-delete"
         rel="doDeleteCategory"
         style="display:inline;"
       >
-        <input type="hidden" name="_method" value="delete">
+        <input type="hidden" name="categoryId" value="{{ categoryId }}">
         {{ csrf_field() }}
         <button type="submit" class="idea-admin-action idea-admin-action--destructive" id="delete_confirm_btn">
           <i class="fa fa-trash" aria-hidden="true"></i>

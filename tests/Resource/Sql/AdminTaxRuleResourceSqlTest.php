@@ -137,7 +137,7 @@ final class AdminTaxRuleResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed(10.0);
 
-        $ro = $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $ro = $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => $id,
         ]);
 
@@ -147,7 +147,7 @@ final class AdminTaxRuleResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $ro = $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => 'nonexistent-zzz',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

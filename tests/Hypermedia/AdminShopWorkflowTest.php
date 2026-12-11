@@ -307,7 +307,7 @@ class AdminShopWorkflowTest extends AbstractWorkflowTest
         $this->assertIsString($taxRuleId);
         $taxRuleList = $this->follow($response, 'goTaxRuleList');
 
-        $deleted = $this->resource->delete($this->linkHref($taxRuleList, 'doDeleteTaxRule'), [
+        $deleted = $this->resource->post($this->linkHref($taxRuleList, 'doDeleteTaxRule'), [
             'taxRuleId' => $taxRuleId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

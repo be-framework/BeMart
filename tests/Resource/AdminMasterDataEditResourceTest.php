@@ -53,7 +53,7 @@ final class AdminMasterDataEditResourceTest extends TestCase
 
     public function testSelectReturnsRows(): void
     {
-        $ro = $this->resource->put('page://self/admin/master-data', [
+        $ro = $this->resource->post('page://self/admin/master-data', [
             'masterType' => 'tag',
         ]);
 
@@ -66,14 +66,14 @@ final class AdminMasterDataEditResourceTest extends TestCase
     {
         $this->expectException(\Be\Framework\Exception\SemanticVariableException::class);
 
-        $this->resource->put('page://self/admin/master-data', [
+        $this->resource->post('page://self/admin/master-data', [
             'masterType' => 'no-such-master',
         ]);
     }
 
     public function testUpdateWritesRows(): void
     {
-        $ro = $this->resource->put('page://self/admin/master-data-edit', [
+        $ro = $this->resource->post('page://self/admin/master-data-edit', [
             'masterType' => 'tag',
             'rows' => [['id' => 't1', 'name' => '新タグ', 'sortNo' => 1]],
         ]);
@@ -89,7 +89,7 @@ final class AdminMasterDataEditResourceTest extends TestCase
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthorizedAdminAccessException::class);
 
-        $this->resource->put('page://self/admin/master-data-edit', [
+        $this->resource->post('page://self/admin/master-data-edit', [
             'masterType' => 'tag',
             'rows' => [],
         ]);

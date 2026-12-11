@@ -58,9 +58,9 @@ class Edit extends ResourceObject
     #[Alps('goCategory')]
     #[JsonSchema(schema: 'get-admin-category-edit.json', params: 'get-admin-category-edit.param.json')]
     #[Link(rel: 'doCreateCategory', href: 'page://self/admin/category/category-list', method: 'post')]
-    #[Link(rel: 'doUpdateCategory', href: 'page://self/admin/category/category', method: 'put')]
+    #[Link(rel: 'doUpdateCategory', href: 'page://self/admin/category/category', method: 'post')]
     #[Link(rel: 'goCategoryList', href: 'page://self/admin/category/category-list')]
-    #[Link(rel: 'doDeleteCategory', href: 'page://self/admin/category/category', method: 'delete')]
+    #[Link(rel: 'doDeleteCategory', href: 'page://self/admin/category/category-delete', method: 'post')]
     #[Link(rel: 'goProductList', href: 'page://self/admin/product-list')]
     public function onGet(string $categoryId = ''): static
     {

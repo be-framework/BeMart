@@ -12,7 +12,7 @@
 
   ACTIONS (derived from #[Link] annotations on the resource):
     POST   /admin/tag/tag-list              — doCreateTag
-    DELETE /admin/tag/tag?tagId={id}       — doDeleteTag (via JS-driven confirm dialog)
+    POST   /admin/tag/tag-delete         — doDeleteTag (tagId)
 
   CSRF: csrfToken hidden input; no doUpdateTag declared in ALPS.
 
@@ -55,14 +55,17 @@
             payload[row.dataset.tagId] = oldSortNos[i];
             i++;
         });
-        payload.csrfToken = '{{ csrf_token()|e('js') }}';
-        fetch('/admin/sort-no-move?masterType=tag&_method=put', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(payload).toString()
-        }).finally(function () {
-            redrawArrows();
+        var sortForm = document.getElementById('js-sort-form');
+        Object.keys(payload).forEach(function (rowId) {
+            var fd = new URLSearchParams({
+                masterType: sortForm.elements.masterType.value,
+                rowId: rowId,
+                csrfToken: sortForm.elements.csrfToken.value
+            });
+            fd.set('sortNo', payload[rowId]);
+            fetch(sortForm.action, { method: 'POST', body: fd });
         });
+        redrawArrows();
     }
 
     function redrawArrows() {
@@ -134,6 +137,12 @@
 {% endblock %}
 
 {% block main %}
+<form id="js-sort-form" method="post" action="/admin/sort-no-move" rel="doSortNoMove" hidden>
+    <input type="hidden" name="masterType" value="tag">
+    <input type="hidden" name="rowId" value="">
+    <input type="hidden" name="sortNo" value="">
+    {{ csrf_field() }}
+</form>
 
 {# ── Count toolbar ──────────────────────────────────────────────────────── #}
 <div class="idea-admin-list-toolbar">
@@ -218,12 +227,11 @@
                         ><i class="fa fa-arrow-down" aria-hidden="true"></i></button>
                         <form
                             method="post"
-                            action="/admin/tag/tag?tagId={{ Tag.tagId }}"
+                            action="/admin/tag/tag-delete"
                             rel="doDeleteTag"
                             style="display:inline;"
                             data-delete-message="{{ Tag.tagName }} を削除してよろしいですか？"
                         >
-                            <input type="hidden" name="_method" value="delete">
                             <input type="hidden" name="tagId" value="{{ Tag.tagId }}">
                             {{ csrf_field() }}
                             <button
@@ -277,7 +285,6 @@
                 type="button"
             >キャンセル</button>
             <form id="js-dialog-confirm-form" method="post" action="" style="display:inline;">
-                <input type="hidden" name="_method" value="delete">
                 <input type="hidden" name="tagId" value="">
                 {{ csrf_field() }}
                 <button type="submit" class="idea-admin-action idea-admin-action--destructive">

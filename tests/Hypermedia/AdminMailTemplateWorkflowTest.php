@@ -133,7 +133,7 @@ class AdminMailTemplateWorkflowTest extends AbstractWorkflowTest
         $this->assertSame(Code::CREATED, $createdProduct->code);
 
         $adminProduct = $this->followLocation($createdProduct);
-        $publishedProduct = $this->resource->put($this->linkHref($adminProduct, 'doUpdateProduct'), [
+        $publishedProduct = $this->resource->post($this->linkHref($adminProduct, 'doUpdateProduct'), [
             'productCode' => self::$productCode,
             'productName' => self::$updatedProductName,
             'price02' => 1200,

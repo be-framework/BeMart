@@ -123,18 +123,17 @@ final class AdminTaxRuleListHtmlRenderTest extends TestCase
         $html = $this->resource->get('page://self/admin/tax-rule/tax-rule-list')->toString();
 
         // The Fake storage seeds at least one tax-rule row; when present the
-        // delete affordance must be a POST form, since the router honours
-        // `_method` only on POST.
+        // delete affordance must be a POST form.
         if (! str_contains($html, 'rel="doDeleteTaxRule"')) {
             $this->markTestSkipped('No tax-rule rows rendered; delete form not present.');
         }
 
         $this->assertMatchesRegularExpression(
-            '#<form method="post"\s+action="/admin/tax-rule/tax-rule"\s+rel="doDeleteTaxRule"#',
+            '#<form method="post"\s+action="/admin/tax-rule/tax-rule-delete"\s+rel="doDeleteTaxRule"#',
             $html,
             'doDeleteTaxRule form pattern mismatch',
         );
-        $this->assertStringContainsString('<input type="hidden" name="_method" value="delete">', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertMatchesRegularExpression(
             '#<input type="hidden" name="taxRuleId" value="[^"]+">#',
             $html,

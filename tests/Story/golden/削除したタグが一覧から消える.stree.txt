@@ -21,9 +21,9 @@ link_request get 'page://self/admin/tag/tag-list#link=self:doDeleteTag'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/tag/tag?tagId=tg-new'
-│   ├── uri: page://self/admin/tag/tag
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/tag/tag-delete?tagId=tg-new'
+│   ├── uri: page://self/admin/tag/tag-delete
+│   ├── method: POST
 │   ├── params.tagId: tg-new
 │   ├── replayable: true
 │   ├── becoming DeleteTagInput
