@@ -9,7 +9,7 @@ use MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface;
 use MyVendor\BeMart\Be\Reason\Query\Result\FavoritePresence;
 use Override;
 
-/** Stateless favorites for stories over HTTP: every customer has sample-001, so the list renders a remove form. */
+/** Stateless favorites for stories over HTTP: every customer has sample-001 and no other product, so the list renders a remove form. */
 final class HttpStoryFavoriteStorage implements FavoriteStorageInterface
 {
     #[Override]
@@ -20,7 +20,7 @@ final class HttpStoryFavoriteStorage implements FavoriteStorageInterface
     #[Override]
     public function exists(string $customerId, string $productCode): FavoritePresence
     {
-        return new FavoritePresence(false);
+        return new FavoritePresence($productCode === 'sample-001');
     }
 
     /** @return list<FavoriteEntity> */

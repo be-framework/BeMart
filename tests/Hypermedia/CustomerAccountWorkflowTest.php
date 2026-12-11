@@ -251,7 +251,7 @@ class CustomerAccountWorkflowTest extends AbstractWorkflowTest
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
-        $this->assertSame(Code::OK, $updated->code);
+        $this->assertSame(Code::SEE_OTHER, $updated->code);
         $this->assertSame(self::$email, $this->bodyValue($updated, 'email'));
 
         return $updated;
@@ -261,7 +261,7 @@ class CustomerAccountWorkflowTest extends AbstractWorkflowTest
     #[Depends('testUpdatesCustomer')]
     public function testChangeComplete(ResourceObject $response): ResourceObject
     {
-        return $this->follow($response, 'goMypageChangeComplete');
+        return $this->followLocation($response);
     }
 
     #[Alps('goCustomerAddressList')]

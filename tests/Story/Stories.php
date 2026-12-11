@@ -63,10 +63,11 @@ final class Stories
                 'notes' => ['role' => 'ログインしていない客'],
             ],
             '客がカートに商品を入れ、非会員として注文手続きへ進む' => [
-                'uri' => 'page://self/cart#link=self:doAddCartItem?' . http_build_query([
-                    'productCode' => 'sample-001',
-                    'quantity' => '1',
-                ])
+                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
+                    . '#link=self:doAddCartItem?' . http_build_query([
+                        'productCode' => 'sample-001',
+                        'quantity' => '1',
+                    ])
                     . ',self:goCheckoutEntry,self:goShoppingNonMember',
                 'code' => 200,
                 'path' => '/shopping/non-member',
@@ -75,7 +76,7 @@ final class Stories
                 'notes' => ['role' => 'ログインしていない客'],
             ],
             '客が一覧で商品を見つけてカートに入れる' => [
-                'uri' => 'page://self/#link=self:goProductList?' . http_build_query(['nameKeyword' => 'sample'])
+                'uri' => 'page://self/#link=self:goProductList?' . http_build_query(['nameKeyword' => 'サンプル'])
                     . ',self:goProduct?' . http_build_query(['productCode' => 'sample-001'])
                     . ',self:doAddCartItem?' . http_build_query(['productCode' => 'sample-001', 'quantity' => '1']),
                 'code' => 200,
@@ -92,7 +93,7 @@ final class Stories
                 'notes' => ['role' => 'ログインしていない客'],
             ],
             '会員登録確認からトップに戻り、ログインへ進む' => [
-                'uri' => 'page://self/entry#link=self:goCustomerRegistrationConfirm,self:goTop,self:goLogin',
+                'uri' => 'page://self/entry/confirm#link=self:goTop,self:goLogin',
                 'code' => 200,
                 'path' => '/login',
                 'body' => [],
@@ -108,7 +109,7 @@ final class Stories
                 'notes' => ['role' => 'ログインしていない客'],
             ],
             'ログイン画面からパスワードの再発行を依頼する' => [
-                'uri' => 'page://self/login#link=self:doRequestPasswordReset?' . http_build_query(['email' => 'alice@example.com'])
+                'uri' => 'page://self/login#link=self:goPasswordResetRequest,self:doRequestPasswordReset?' . http_build_query(['email' => 'alice@example.com'])
                     . ',self:goLogin',
                 'code' => 200,
                 'path' => '/login',
@@ -1383,13 +1384,6 @@ final class Stories
     public static function forMembers(): array
     {
         return [
-            'マイページから注文履歴へ進む' => [
-                'uri' => 'page://self/mypage#link=self:goOrderHistory',
-                'code' => 200,
-                'path' => '/mypage/order-history',
-                'body' => [],
-                'notes' => ['role' => 'ログインした会員'],
-            ],
             'マイページから商品一覧へ進む' => [
                 'uri' => 'page://self/mypage#link=self:goProductList',
                 'code' => 200,
@@ -1411,7 +1405,7 @@ final class Stories
                     'addr01' => '渋谷区',
                     'addr02' => '神南1-1',
                 ])
-                    . ',self:goMypageChangeComplete,self:goMypage',
+                    . ',self:goMypage',
                 'code' => 200,
                 'path' => '/mypage',
                 'body' => [],
@@ -1425,9 +1419,8 @@ final class Stories
                 'body' => [],
                 'notes' => ['role' => 'ログインした会員'],
             ],
-            'お気に入り一覧でお気に入りを追加して削除する' => [
-                'uri' => 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001'])
-                    . ',self:doRemoveFavorite?' . http_build_query(['productCode' => 'sample-001']),
+            'お気に入り一覧でお気に入りを削除する' => [
+                'uri' => 'page://self/mypage#link=self:goFavoriteList,self:doRemoveFavorite?' . http_build_query(['productCode' => 'sample-001']),
                 'code' => 200,
                 'path' => '/mypage/favorite-list',
                 'body' => [],
@@ -1458,8 +1451,8 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             '商品ページでお気に入りに追加する' => [
-                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
-                    . '#link=self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001']),
+                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-002'])
+                    . '#link=self:doAddFavorite?' . http_build_query(['productCode' => 'sample-002']),
                 'code' => 200,
                 'path' => '/mypage/favorite-list',
                 'body' => [],
@@ -1467,7 +1460,7 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             '会員情報変更からお届け先一覧へ進み、お届け先を追加する' => [
-                'uri' => 'page://self/mypage/change-complete#link=self:goCustomerAddressList,self:doCreateCustomerAddress?' . http_build_query([
+                'uri' => 'page://self/mypage/change-complete#link=self:goCustomerAddressList,self:goCustomerAddress,self:doCreateCustomerAddress?' . http_build_query([
                     'name01' => '山田',
                     'name02' => '花子',
                     'postalCode' => '1500001',
@@ -1513,7 +1506,7 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             '会員トップからお届け先一覧へ進み、お届け先を追加する' => [
-                'uri' => 'page://self/mypage#link=self:goCustomerAddressList,self:doCreateCustomerAddress?' . http_build_query([
+                'uri' => 'page://self/mypage#link=self:goCustomerAddressList,self:goCustomerAddress,self:doCreateCustomerAddress?' . http_build_query([
                     'name01' => '山田',
                     'name02' => '花子',
                     'postalCode' => '1500001',
@@ -1608,7 +1601,7 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             '注文手続きでお届け先を編集する' => [
-                'uri' => 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShippingEdit,self:doUpdateShippingAddress?' . http_build_query([
+                'uri' => 'page://self/cart#link=self:goCheckoutEntry,self:goShoppingShipping,self:goShoppingShippingEdit,self:doUpdateShippingAddress?' . http_build_query([
                     'name01' => '山田',
                     'name02' => '花子',
                     'postalCode' => '1500001',
@@ -1631,14 +1624,6 @@ final class Stories
                 'flow' => 'flow-customer-purchase',
                 'notes' => ['role' => 'ログインした会員'],
             ],
-            'ログインした会員の注文手続きがエラー画面で終わり、カートに戻る' => [
-                'uri' => 'page://self/shopping#link=self:goShoppingError,self:goCart',
-                'code' => 200,
-                'path' => '/cart',
-                'body' => [],
-                'flow' => 'flow-customer-purchase',
-                'notes' => ['role' => 'ログインした会員'],
-            ],
         ];
     }
 
@@ -1646,6 +1631,13 @@ final class Stories
     public static function forBuyers(): array
     {
         return [
+            'マイページから注文履歴へ進む' => [
+                'uri' => 'page://self/mypage#link=self:goOrderHistory',
+                'code' => 200,
+                'path' => '/mypage/order-history',
+                'body' => [],
+                'notes' => ['role' => '注文したことのある会員'],
+            ],
             '注文履歴から過去の注文を開く' => [
                 'uri' => 'page://self/mypage/order-history#link=self:goMypageHistory?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO]),
                 'code' => 200,

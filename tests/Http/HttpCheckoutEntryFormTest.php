@@ -86,7 +86,7 @@ final class HttpCheckoutEntryFormTest extends TestCase
         $this->assertSame(303, $removed['status']);
         $this->assertSame('/cart', $removed['headers']['Location'] ?? null);
 
-        $entry = $this->form('GET', '/shopping');
+        $entry = $this->form('GET', '/shopping', guest: true);
         $this->assertSame(303, $entry['status']);
         $this->assertSame('/shopping/login', $entry['headers']['Location'] ?? null);
         $this->assertStringNotContainsString('"code":401', $entry['body']);
@@ -359,10 +359,14 @@ final class HttpCheckoutEntryFormTest extends TestCase
      * @param array<string, string> $fields
      * @return array{status: int, headers: array<string, string>, body: string}
      */
-    private function form(string $method, string $path, array $fields = []): array
+    private function form(string $method, string $path, array $fields = [], bool $guest = false): array
     {
         $jar = escapeshellarg($this->cookieJar);
         $curl = sprintf('curl -s -i -b %s -c %s', $jar, $jar);
+        if ($guest) {
+            $curl .= ' -H ' . escapeshellarg('X-BeMart-Test-Guest: 1');
+        }
+
         if ($method !== 'GET') {
             $curl .= ' -X ' . escapeshellarg($method);
             $curl .= ' -d ' . escapeshellarg(http_build_query($fields));

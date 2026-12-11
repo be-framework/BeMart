@@ -39,7 +39,11 @@ link_request get 'page://self/admin/order#link=self:doSendShippingNotifyMail'
 │   │   │       ├── items[1].productName: Sample Product B
 │   │   │       ├── items[1].quantity: 1
 │   │   │       ├── items[1].unitPrice: 9800
-│   │   │       └── itemCount: 2
+│   │   │       ├── itemCount: 2
+│   │   │       ├── customer.customerId: customer-001
+│   │   │       ├── customer.email: buyer@example.com
+│   │   │       ├── customer.name01: 山田
+│   │   │       └── customer.name02: 太郎
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response

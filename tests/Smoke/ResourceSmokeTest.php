@@ -339,7 +339,7 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/mypage/address-delete?addressId=address-001' => Code::SEE_OTHER,
             'POST page://self/mypage/address-list?name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%AE%AE%E5%89%8D1-1-1&phoneNumber=0312345678' => Code::CREATED,
             'POST page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
-            'POST page://self/mypage/change?email=smoke-215cc16e%40example.com' => Code::OK,
+            'POST page://self/mypage/change?email=smoke-215cc16e%40example.com' => Code::SEE_OTHER,
             'POST page://self/mypage/favorite-remove?productCode=sample-001' => Code::SEE_OTHER,
             'POST page://self/mypage/favorite?productCode=sample-001' => Code::CREATED,
             'POST page://self/mypage/reorder?orderNo=order-001' => Code::CREATED,

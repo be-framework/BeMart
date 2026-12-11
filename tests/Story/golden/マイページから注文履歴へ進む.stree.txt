@@ -13,14 +13,26 @@ link_request get 'page://self/mypage#link=self:goOrderHistory'
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
-│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
-│   │   │       ├── email: alice@example.com
+│   │   │       ├── customerId: customer-001
+│   │   │       ├── email: buyer@example.com
 │   │   │       ├── name01: 山田
-│   │   │       ├── name02: アリス
-│   │   │       ├── recentOrderCount: 0
-│   │   │       └── favoriteCount: 0
+│   │   │       ├── name02: 太郎
+│   │   │       ├── recentOrders[0].orderNo: order-001
+│   │   │       ├── recentOrders[0].total: 12700
+│   │   │       ├── recentOrders[0].orderDate: 2026-04-01 10:00:00
+│   │   │       ├── recentOrders[0].orderStatus: 1
+│   │   │       ├── recentOrders[0].items[0].productCode: sample-001
+│   │   │       ├── recentOrders[0].items[0].productName: サンプル商品 A
+│   │   │       ├── recentOrders[0].items[0].quantity: 1
+│   │   │       ├── recentOrders[0].items[0].unitPrice: 1200
+│   │   │       ├── recentOrders[0].items[1].productCode: sample-002
+│   │   │       ├── recentOrders[0].items[1].productName: Sample Product B
+│   │   │       ├── recentOrders[0].items[1].quantity: 1
+│   │   │       ├── recentOrders[0].items[1].unitPrice: 9800
+│   │   │       ├── recentOrderCount: 1
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -37,8 +49,14 @@ link_request get 'page://self/mypage#link=self:goOrderHistory'
 │   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
-│   │   │       ├── orderCount: 0
+│   │   │       ├── customerId: customer-001
+│   │   │       ├── orders[0].orderNo: order-001
+│   │   │       ├── orders[0].total: 12700
+│   │   │       ├── orders[0].paymentTotal: 12700
+│   │   │       ├── orders[0].orderDate: 2026-04-01 10:00:00
+│   │   │       ├── orders[0].paymentDate: 2026-04-01 10:00:00
+│   │   │       ├── orders[0].orderStatus: 1
+│   │   │       ├── orderCount: 1
 │   │   │       ├── limit: 50
 │   │   │       └── offset: 0
 │   │   └── close becoming_close

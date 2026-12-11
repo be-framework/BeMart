@@ -15,7 +15,9 @@ use MyVendor\BeMart\Be\Reason\Service\AdminSession;
 use MyVendor\BeMart\Be\Reason\Service\ClockInterface;
 use MyVendor\BeMart\Be\Reason\Service\CustomerSession;
 use MyVendor\BeMart\Be\Reason\Service\InquiryTicketIssuerInterface;
+use MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface;
 use MyVendor\BeMart\Be\Reason\Service\OrderNoIssuerInterface;
+use MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage;
 use Override;
 use Ray\Di\AbstractModule;
 
@@ -47,6 +49,8 @@ final class StoryModule extends AbstractModule
         // TestModule's DevBecoming flushes the logger after each becoming, which would split a story's tree.
         $this->bind(BecomingInterface::class)->to(Becoming::class);
         $this->bind(CustomerSession::class)->toInstance(new FakeSession($this->customerId));
+        // Every customer has sample-001 as a favorite, as in the HTTP runners
+        $this->bind(FavoriteStorageInterface::class)->to(HttpStoryFavoriteStorage::class);
         $this->bind(AdminSession::class)->toInstance(new FakeAdminSession(self::ADMIN_ID));
         // Fixed time and numbering, so a run reproduces its golden
         $this->bind(ClockInterface::class)->to(FakeClock::class);

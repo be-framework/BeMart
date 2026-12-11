@@ -41,14 +41,14 @@ link_request get 'page://self/mypage/address-list#link=self:goMypage,self:goFavo
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── email: alice@example.com
 │   │   │       ├── name01: 山田
 │   │   │       ├── name02: アリス
 │   │   │       ├── recentOrderCount: 0
-│   │   │       └── favoriteCount: 0
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -61,10 +61,14 @@ link_request get 'page://self/mypage/address-list#link=self:goMypage,self:goFavo
 │   ├── becoming GetFavoriteListInput
 │   │   ├── being_final FavoriteListFetched inject=[session, favorites]
 │   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
-│   │   │       └── favoriteCount: 0
+│   │   │       ├── favorites[0].productCode: sample-001
+│   │   │       ├── favorites[0].productName: サンプル商品 A
+│   │   │       ├── favorites[0].unitPrice: 1200
+│   │   │       ├── favorites[0].fileName: sample-a.jpg
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response

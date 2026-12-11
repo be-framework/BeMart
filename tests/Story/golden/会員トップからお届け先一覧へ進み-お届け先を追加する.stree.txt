@@ -1,8 +1,9 @@
-link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:doCreateCustomerAddress'
+link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:goCustomerAddress,self:doCreateCustomerAddress'
 ├── uri: page://self/mypage
 ├── method: GET
 ├── links[0]: self:goCustomerAddressList
-├── links[1]: self:doCreateCustomerAddress
+├── links[1]: self:goCustomerAddress
+├── links[2]: self:doCreateCustomerAddress
 ├── resource_request get 'page://self/mypage'
 │   ├── uri: page://self/mypage
 │   ├── method: GET
@@ -14,14 +15,14 @@ link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:doCrea
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
 │   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── email: alice@example.com
 │   │   │       ├── name01: 山田
 │   │   │       ├── name02: アリス
 │   │   │       ├── recentOrderCount: 0
-│   │   │       └── favoriteCount: 0
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -51,6 +52,13 @@ link_request get 'page://self/mypage#link=self:goCustomerAddressList,self:doCrea
 │   │   │       └── addresses[0].addr02: 神宮前1-1-1
 │   │   └── close becoming_close
 │   │       └── exit: success
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'page://self/mypage/address'
+│   ├── uri: page://self/mypage/address
+│   ├── method: GET
+│   ├── replayable: true
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]

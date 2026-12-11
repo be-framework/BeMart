@@ -14,7 +14,7 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── email: alice@example.com
@@ -34,7 +34,10 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   │   │       ├── initialPoint: 0
 │   │   │       ├── orderCount: 0
 │   │   │       ├── totalSpent: 0
-│   │   │       └── favoriteCount: 0
+│   │   │       ├── favorites[0].productCode: sample-001
+│   │   │       ├── favorites[0].productName: サンプル商品 A
+│   │   │       ├── favorites[0].unitPrice: 1200
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -94,7 +97,7 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   │   │   ├── inject.adminSession: MyVendor\BeMart\Be\Reason\Fake\Service\FakeAdminSession
 │   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
 │   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   │   │   ├── inject.favorites: MyVendor\BeMart\Tests\Support\HttpStoryFavoriteStorage
 │   │   │   └── close being_final_close
 │   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
 │   │   │       ├── email: alice@example.com
@@ -114,7 +117,10 @@ link_request get 'page://self/admin/customer#link=self:doUpdateCustomerProfile'
 │   │   │       ├── initialPoint: 0
 │   │   │       ├── orderCount: 0
 │   │   │       ├── totalSpent: 0
-│   │   │       └── favoriteCount: 0
+│   │   │       ├── favorites[0].productCode: sample-001
+│   │   │       ├── favorites[0].productName: サンプル商品 A
+│   │   │       ├── favorites[0].unitPrice: 1200
+│   │   │       └── favoriteCount: 1
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response

@@ -6,7 +6,10 @@
   <a href="/">Home</a><span>/</span><a href="/mypage">マイページ</a><span>/</span><span>お気に入り</span>
 </nav>
 
-<section class="idea-container idea-section idea-section--tight" aria-labelledby="idea-favorite-title">
+<section class="idea-container idea-section idea-account-layout" aria-labelledby="idea-favorite-title">
+  {% include 'Page/Mypage/navi.html.twig' with { mypageno: 'favorite' } %}
+
+  <div class="idea-account-main">
   <div class="idea-section-head">
     <div>
       <p class="idea-eyebrow">My Favorites</p>
@@ -63,5 +66,6 @@
     </div>
   {% endif %}
 
+  </div>
 </section>
 {% endblock %}
