@@ -50,7 +50,7 @@ Displays the shipping-notification confirmation form.
 | Relation | URL |
 |----------|-----|
 | doSendShippingNotifyMail | [<code>page://self/admin/order/shipping-notify-mail</code>](/admin/order/shipping-notify-mail.md) |
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 ## POST
 ALPS `doSendShippingNotifyMail` に対応する POST 操作。
 
@@ -80,4 +80,4 @@ ALPS `doSendShippingNotifyMail` に対応する POST 操作。
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |

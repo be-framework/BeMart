@@ -7,9 +7,9 @@ onGet only — safe download. Admin-only.
 
 POST imports rows using the same default columns as the export
 projection: productCode, productName, price02, stock, productStatus,
-description, searchWord, note. Each row is handed to the existing
-doCreateProduct Be chain so AUTHZ, semantic validation and duplicate
-detection stay in the same place as the form flow.
+description, searchWord, note. Each row is posted to
+`app://self/products`, the same write as the form flow, so AUTHZ,
+semantic validation and duplicate detection stay in one place.
 
 Failure mapping:
   - UnauthorizedAdminAccessException → 403

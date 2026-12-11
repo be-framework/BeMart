@@ -49,5 +49,5 @@ ALPS `doUpdateTrackingNumber` に対応する PUT 操作。
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | goOrderMail | [<code>page://self/admin/order/send-mail</code>](/admin/order/send-mail.md) |

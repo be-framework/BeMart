@@ -18,10 +18,8 @@ the sibling {@see \MyVendor\BeMart\Resource\Page\Admin\Order\ShippingAddress}
 GET renderer.
 
 POST faithfully ports the single-row 登録 (register) write: it
-registers one ProductClass SKU for the supplied productCode via the
-Be domain ({@see \AdminRegisterProductClassInput} → {@see \AdminProductClassRegistered}),
-mirroring the canonical
-{@see \MyVendor\BeMart\Resource\Page\Admin\Delivery\DeliveryList} onPost.
+registers one ProductClass SKU for the supplied productCode through
+`app://self/product`.
 
 AUTHZ: GET uses a direct admin-session check (Pattern B — no Be
 transition is invoked on the GET path; no admin session → 403). POST

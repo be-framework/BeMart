@@ -45,10 +45,7 @@ Clears the application cache (doClearCache).
 
 ### Request
 
-| Name | Type | Description | Default | Required | Constraints | Example |
-|------|------|-------------|---------|----------|-------------|---------|
-| mode | string | フォーム送信モード |  | Optional | {"minLength":0,"maxLength":32,"$comment":"HTML form submit marker; Resource workflow calls omit it."} |  |
-
+_No parameters required_
 
 ### Response
 

@@ -70,4 +70,4 @@ ALPS `doCreateOrder` に対応する POST 操作。
 | Relation | URL |
 |----------|-----|
 | goOrderList | [<code>page://self/admin/order-list</code>](/admin/order-list.md) |
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |

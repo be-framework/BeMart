@@ -130,5 +130,5 @@ Wave 5 / Wave 6 admin resources.
 
 | Relation | URL |
 |----------|-----|
-| goOrder | [<code>page://self/admin/order</code>](/admin/order.md) |
+| goOrder | [<code>page://self/admin/order{?orderNo}</code>](/admin/order.md) |
 | doUpdateOrderStatus | [<code>page://self/admin/order-status</code>](/admin/order-status.md) |

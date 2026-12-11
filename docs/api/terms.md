@@ -4,9 +4,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 ## Summary
 
-- Terms used in API: 378
-- Terms with same-name ALPS descriptor: 129
-- Lexical ALPS coverage: 34.1%
+- Terms used in API: 379
+- Terms with same-name ALPS descriptor: 130
+- Lexical ALPS coverage: 34.3%
 - Reserved representation fields: 0
 - ☑︎ = ALPS descriptor binding
 
@@ -1372,18 +1372,12 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: ファイル名
 - doc: 商品画像のファイル名
 - usages:
-  - parameter: POST /admin/mail-template/create {fileName}
-  - schema property: post-admin-mail-template-create.param.json#/properties/fileName
-  - schema property: delete-admin-mail-template.json#/properties/fileName
   - schema property: get-admin-customer.json#/properties/favorites/items/properties/fileName
-  - schema property: get-admin-mail-template.json#/properties/mailTemplates/items/properties/fileName
   - schema property: get-admin-order-export-order-pdf.json#/properties/fileName
   - schema property: get-admin-product-list.json#/properties/products/items/properties/fileName
   - schema property: get-mypage-favorite-list.json#/properties/favorites/items/properties/fileName
   - schema property: get-products.json#/properties/products/items/properties/fileName
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/fileName
-  - schema property: post-admin-mail-template-create.json#/properties/fileName
-  - schema property: post-admin-mail-template.json#/properties/fileName
 
 ### `file_name`
 
@@ -2241,10 +2235,22 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-mail-template.json#/properties/mailSubject
   - schema property: post-admin-order-send-mail.json#/properties/mailSubject
 
+### `mailTemplateFileName` ☑︎
+
+- title: テンプレートファイルパス
+- doc: メール本文の Twig ファイルのパス（例: 'Mail/order.twig'）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない
+- usages:
+  - parameter: POST /admin/mail-template/create {mailTemplateFileName}
+  - schema property: post-admin-mail-template-create.param.json#/properties/mailTemplateFileName
+  - schema property: delete-admin-mail-template.json#/properties/mailTemplateFileName
+  - schema property: get-admin-mail-template.json#/properties/mailTemplates/items/properties/mailTemplateFileName
+  - schema property: post-admin-mail-template-create.json#/properties/mailTemplateFileName
+  - schema property: post-admin-mail-template.json#/properties/mailTemplateFileName
+
 ### `mailTemplateId` ☑︎
 
 - title: メールテンプレートID
-- doc: dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約）
+- doc: dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する
 - usages:
   - parameter: GET /admin/mail-template {mailTemplateId}
   - parameter: POST /admin/mail-template {mailTemplateId}
@@ -2818,18 +2824,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `mode`
 
 - usages:
-  - parameter: PUT /admin/content/cache {mode}
-  - parameter: PUT /admin/content/css {mode}
-  - parameter: PUT /admin/content/js {mode}
-  - parameter: PUT /admin/content/maintenance {mode}
   - parameter: POST /admin/login {mode}
   - parameter: POST /admin/member {mode}
   - parameter: PUT /admin/member {mode}
   - parameter: DELETE /admin/member {mode}
-  - parameter: POST /admin/order/bulk-delete {mode}
-  - parameter: POST /admin/trade-law {mode}
-  - parameter: POST /admin/two-factor-auth {mode}
-  - parameter: PUT /admin/two-factor-auth-set {mode}
   - parameter: POST /contact {mode}
   - parameter: POST /entry {mode}
   - parameter: POST /login {mode}

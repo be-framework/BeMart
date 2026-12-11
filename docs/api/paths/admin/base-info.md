@@ -117,5 +117,5 @@ Wave 8: every shop-info field is admin-form input.
 
 | Relation | URL |
 |----------|-----|
-| goTop | [<code>page://self/admin</code>](/admin.md) |
+| goTop | [<code>page://self/admin/index</code>](/admin/index.md) |
 | goPaymentList | [<code>page://self/admin/payment/payment-list</code>](/admin/payment/payment-list.md) |

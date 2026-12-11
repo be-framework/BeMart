@@ -52,7 +52,6 @@ ALPS marks it `idempotent` → PUT.
 | Name | Type | Description | Default | Required | Constraints | Example |
 |------|------|-------------|---------|----------|-------------|---------|
 | enabled | bool | 処理状態フラグ（入力） - 観察値 'true', 'false'。 |  | Required | {"$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | true |
-| mode | string | フォーム送信モード |  | Optional | {"minLength":0,"maxLength":32,"$comment":"HTML form submit marker; Resource workflow calls omit it."} |  |
 
 
 ### Response

@@ -21,7 +21,7 @@ Creates an admin mail template database row for workflow verification.
 | Name | Type | Description | Default | Required | Constraints | Example |
 |------|------|-------------|---------|----------|-------------|---------|
 | mailTemplateName | string | Admin-visible mail template name. |  | Required | {"minLength":1,"maxLength":255} |  |
-| fileName | string | Twig template file path stored in dtb_mail_template.file_name. |  | Required | {"minLength":1,"maxLength":255} |  |
+| mailTemplateFileName | string | Twig template file path stored in dtb_mail_template.file_name. |  | Required | {"minLength":1,"maxLength":255} |  |
 | mailSubject | string | Mail subject stored with the template row. |  | Required | {"minLength":1,"maxLength":255} |  |
 
 
@@ -33,7 +33,7 @@ Creates an admin mail template database row for workflow verification.
 |------|------|-------------|----------|-------------|---------|
 | mailTemplateId | int | メールテンプレートID | Required | {"minimum":1,"maximum":2147483647} |  |
 | mailTemplateName | string | テンプレート名 | Required | {"minLength":1,"maxLength":255} |  |
-| fileName | string | ファイル名 | Required | {"minLength":1,"maxLength":255} |  |
+| mailTemplateFileName | string | テンプレートファイルパス | Required | {"minLength":1,"maxLength":255} |  |
 | mailSubject | string | メール件名 | Required | {"minLength":0,"maxLength":255} |  |
 
 #### Links

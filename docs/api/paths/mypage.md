@@ -52,7 +52,7 @@ ALPS `goMypage` に対応する GET 操作。
 | Relation | URL |
 |----------|-----|
 | goOrderHistory | [<code>page://self/mypage/order-history</code>](/mypage/order-history.md) |
-| goMypageHistory | [<code>page://self/mypage/history</code>](/mypage/history.md) |
+| goMypageHistory | [<code>page://self/mypage/history{?orderNo}</code>](/mypage/history.md) |
 | goMypageChange | [<code>page://self/mypage/change</code>](/mypage/change.md) |
 | goCustomerAddressList | [<code>page://self/mypage/address-list</code>](/mypage/address-list.md) |
 | goFavoriteList | [<code>page://self/mypage/favorite-list</code>](/mypage/favorite-list.md) |

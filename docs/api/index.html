@@ -2137,7 +2137,7 @@ input — same taint discipline as the customer logout.</div><div class="method-
   <td rowspan="3" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doUpdateMailTemplate` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateMailTemplate" class="alps-link">doUpdateMailTemplate</a></div></td>
   <td><a href="../alps.json.html#mailTemplateId" class="param alps-param" title="メールテンプレートID">mailTemplateId</a><span class="req">*</span></td>
   <td><span class="badge type-int">int</span></td>
-  <td class="param-desc">メールテンプレートID（入力） - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約） Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
+  <td class="param-desc">メールテンプレートID（入力） - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">$comment: メールテンプレートID（入力）は業務上IDだが、HTTPフォームでは文字列として届く。Resource/Semantic層の検証を通すためtransport schemaではstring|integerを許容する。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
       <span class="badge constraint">minLength: 0</span>
@@ -2182,7 +2182,7 @@ concrete so the legacy route reaches a Resource with CSRF/AUTHZ
 semantics instead of generic ActionRedirect.</div><div class="method-alps"><a href="../alps.json.html#doDeleteMailTemplate" class="alps-link">doDeleteMailTemplate</a></div></td>
   <td><a href="../alps.json.html#mailTemplateId" class="param alps-param" title="メールテンプレートID">mailTemplateId</a><span class="req">*</span></td>
   <td><span class="badge type-int">int</span></td>
-  <td class="param-desc">メールテンプレートID（入力） - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約） Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
+  <td class="param-desc">メールテンプレートID（入力） - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">$comment: メールテンプレートID（入力）は業務上IDだが、HTTPフォームでは文字列として届く。Resource/Semantic層の検証を通すためtransport schemaではstring|integerを許容する。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
       <span class="badge constraint">minLength: 0</span>
@@ -3234,7 +3234,7 @@ surfaces `alreadyDeleted=true`.</div><div class="method-alps"><a href="../alps.j
 
 </tr>
 <tr>
-  <td rowspan="21" class="path-cell" id="path-admin/trade-law">/admin/trade-law</td>
+  <td rowspan="20" class="path-cell" id="path-admin/trade-law">/admin/trade-law</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">Wave 9ι: goTradeLawList — admin views the current TradeLaw body.</div><div class="method-alps"><a href="../alps.json.html#goTradeLawList" class="alps-link">goTradeLawList</a></div></td>
   <td></td>
   <td></td>
@@ -3243,7 +3243,7 @@ surfaces `alreadyDeleted=true`.</div><div class="method-alps"><a href="../alps.j
 </tr>
 <tr>
 
-  <td rowspan="20" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doUpdateTradeLaw` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateTradeLaw" class="alps-link">doUpdateTradeLaw</a></div></td>
+  <td rowspan="19" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doUpdateTradeLaw` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doUpdateTradeLaw" class="alps-link">doUpdateTradeLaw</a></div></td>
   <td><a href="../alps.json.html#tradeLawBody" class="param alps-param" title="特定商取引法本文">tradeLawBody</a></td>
   <td><span class="badge type-string">string</span></td>
   <td class="param-desc">特定商取引法本文（入力） - 特定商取引法ページ本文の単一ブロブ投影。項目別行ではなく、ページ全体を1本の本文として扱う。</td>
@@ -3252,18 +3252,7 @@ surfaces `alreadyDeleted=true`.</div><div class="method-alps"><a href="../alps.j
       <span class="badge constraint">maxLength: 65535</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="20"><a href="#POST/admin/trade-lawresponse" class="schema-link">POST /admin/trade-law response</a></td>
-</tr>
-<tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">HTMLフォーム送信時のPRG mode。</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">enum: [&quot;trade_law_form&quot;,null]</span>
-    </div></td>
-
+  <td rowspan="19"><a href="#POST/admin/trade-lawresponse" class="schema-link">POST /admin/trade-law response</a></td>
 </tr>
 <tr>
 
@@ -3464,7 +3453,7 @@ surfaces `alreadyDeleted=true`.</div><div class="method-alps"><a href="../alps.j
 
 </tr>
 <tr>
-  <td rowspan="4" class="path-cell" id="path-admin/two-factor-auth">/admin/two-factor-auth</td>
+  <td rowspan="3" class="path-cell" id="path-admin/two-factor-auth">/admin/two-factor-auth</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">Renders the admin 2FA challenge form.</div><div class="method-desc">Anonymous-accessible (login-context): returns 200 regardless of
 session state — the admin firewall guard is downstream of a
 successful challenge.</div><div class="method-alps"><a href="../alps.json.html#doVerifyTwoFactorAuth" class="alps-link">doVerifyTwoFactorAuth</a></div></td>
@@ -3475,7 +3464,7 @@ successful challenge.</div><div class="method-alps"><a href="../alps.json.html#d
 </tr>
 <tr>
 
-  <td rowspan="3" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">Verifies the submitted TOTP code (doVerifyTwoFactorAuth).</div><div class="method-desc">Login-context: no admin-firewall guard. The trusted `loginId` is
+  <td rowspan="2" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">Verifies the submitted TOTP code (doVerifyTwoFactorAuth).</div><div class="method-desc">Login-context: no admin-firewall guard. The trusted `loginId` is
 read from the password-verified session challenge and the admin
 session is elevated only after the token succeeds. Legacy
 client-supplied `loginId` is ignored.
@@ -3497,7 +3486,7 @@ Failure mapping:
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="3"><a href="#POST/admin/two-factor-authresponse" class="schema-link">POST /admin/two-factor-auth response</a></td>
+  <td rowspan="2"><a href="#POST/admin/two-factor-authresponse" class="schema-link">POST /admin/two-factor-auth response</a></td>
 </tr>
 <tr>
 
@@ -3514,19 +3503,6 @@ Failure mapping:
 
 </tr>
 <tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード - HTMLフォーム送信をResource/JSON境界と区別するための任意パラメータ。2FAチャレンジ画面では browser の 303 リダイレクト判定にだけ使う。</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge example">example: verify</span>
-    </div></td>
-
-</tr>
-<tr>
   <td rowspan="1" class="path-cell" id="path-admin/two-factor-auth-edit">/admin/two-factor-auth-edit</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goAdminTwoFactorAuthEdit` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goAdminTwoFactorAuthEdit" class="alps-link">goAdminTwoFactorAuthEdit</a></div></td>
   <td></td>
@@ -3535,7 +3511,7 @@ Failure mapping:
   <td><a href="#GET/admin/two-factor-auth-editresponse" class="schema-link">GET /admin/two-factor-auth-edit response</a></td>
 </tr>
 <tr>
-  <td rowspan="5" class="path-cell" id="path-admin/two-factor-auth-set">/admin/two-factor-auth-set</td>
+  <td rowspan="4" class="path-cell" id="path-admin/two-factor-auth-set">/admin/two-factor-auth-set</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">Renders the admin 2FA device-setup form.</div><div class="method-desc">Anonymous-accessible (login-context): returns 200 regardless of
 session state.</div><div class="method-alps"><a href="../alps.json.html#doSetTwoFactorAuth" class="alps-link">doSetTwoFactorAuth</a></div></td>
   <td></td>
@@ -3545,7 +3521,7 @@ session state.</div><div class="method-alps"><a href="../alps.json.html#doSetTwo
 </tr>
 <tr>
 
-  <td rowspan="4" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Registers the TOTP device after confirming the first code
+  <td rowspan="3" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Registers the TOTP device after confirming the first code
 (doSetTwoFactorAuth). ALPS marks this `idempotent` → PUT.</div><div class="method-desc">The pending login identity and server-generated candidate secret are
 read from {@see \HtmlAdminLoginChallengeAdapter}. Legacy client fields
 (`loginId`, `authKey`) may still arrive from old forms/tests, but are
@@ -3564,7 +3540,7 @@ Failure mapping:
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="4"><a href="#PUT/admin/two-factor-auth-setresponse" class="schema-link">PUT /admin/two-factor-auth-set response</a></td>
+  <td rowspan="3"><a href="#PUT/admin/two-factor-auth-setresponse" class="schema-link">PUT /admin/two-factor-auth-set response</a></td>
 </tr>
 <tr>
 
@@ -3590,19 +3566,6 @@ Failure mapping:
       <span class="badge constraint">minLength: 0</span>
       <span class="badge constraint">maxLength: 128</span>
       <span class="badge constraint">$comment: キー/追跡番号は照合用の不透明文字列で、数値演算対象ではない。 Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
-    </div></td>
-
-</tr>
-<tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード - HTMLフォーム送信をResource/JSON境界と区別するための任意パラメータ。2FAデバイス登録画面では browser の 303 リダイレクト判定にだけ使う。</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge example">example: set</span>
     </div></td>
 
 </tr>
@@ -5601,19 +5564,14 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
 </tr>
 <tr>
 
-  <td rowspan="1" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Clears the application cache (doClearCache).</div><div class="method-alps"><a href="../alps.json.html#doClearCache" class="alps-link">doClearCache</a></div></td>
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge constraint">$comment: HTML form submit marker; Resource workflow calls omit it.</span>
-    </div></td>
-  <td rowspan="1"><a href="#PUT/admin/content/cacheresponse" class="schema-link">PUT /admin/content/cache response</a></td>
+  <td class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Clears the application cache (doClearCache).</div><div class="method-alps"><a href="../alps.json.html#doClearCache" class="alps-link">doClearCache</a></div></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><a href="#PUT/admin/content/cacheresponse" class="schema-link">PUT /admin/content/cache response</a></td>
 </tr>
 <tr>
-  <td rowspan="3" class="path-cell" id="path-admin/content/css">/admin/content/css</td>
+  <td rowspan="2" class="path-cell" id="path-admin/content/css">/admin/content/css</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goContentCss` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goContentCss" class="alps-link">goContentCss</a></div></td>
   <td></td>
   <td></td>
@@ -5622,7 +5580,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
 </tr>
 <tr>
 
-  <td rowspan="2" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.</div><div class="method-alps"><a href="../alps.json.html#doUpdateContentCss" class="alps-link">doUpdateContentCss</a></div></td>
+  <td rowspan="1" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.</div><div class="method-alps"><a href="../alps.json.html#doUpdateContentCss" class="alps-link">doUpdateContentCss</a></div></td>
   <td><span class="param">css</span></td>
   <td><span class="badge type-string">string</span></td>
   <td class="param-desc">処理一覧（入力） - /admin/content/css のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。</td>
@@ -5632,20 +5590,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="2"><a href="#PUT/admin/content/cssresponse" class="schema-link">PUT /admin/content/css response</a></td>
-</tr>
-<tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge constraint">$comment: HTML form submit marker; Resource workflow calls omit it.</span>
-    </div></td>
-
+  <td rowspan="1"><a href="#PUT/admin/content/cssresponse" class="schema-link">PUT /admin/content/css response</a></td>
 </tr>
 <tr>
   <td rowspan="1" class="path-cell" id="path-admin/content/file-manager">/admin/content/file-manager</td>
@@ -5656,7 +5601,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
   <td><a href="#GET/admin/content/file-managerresponse" class="schema-link">GET /admin/content/file-manager response</a></td>
 </tr>
 <tr>
-  <td rowspan="3" class="path-cell" id="path-admin/content/js">/admin/content/js</td>
+  <td rowspan="2" class="path-cell" id="path-admin/content/js">/admin/content/js</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goContentJs` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goContentJs" class="alps-link">goContentJs</a></div></td>
   <td></td>
   <td></td>
@@ -5665,7 +5610,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
 </tr>
 <tr>
 
-  <td rowspan="2" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Saves the customize JS (doUpdateContentJs). ALPS idempotent → PUT.</div><div class="method-alps"><a href="../alps.json.html#doUpdateContentJs" class="alps-link">doUpdateContentJs</a></div></td>
+  <td rowspan="1" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Saves the customize JS (doUpdateContentJs). ALPS idempotent → PUT.</div><div class="method-alps"><a href="../alps.json.html#doUpdateContentJs" class="alps-link">doUpdateContentJs</a></div></td>
   <td><span class="param">js</span></td>
   <td><span class="badge type-string">string</span></td>
   <td class="param-desc">処理一覧（入力） - /admin/content/js のレスポンスで運ぶ処理一覧。CSV/PDF/ログ等の内部形式は専用境界で扱い、JSON Schemaでは輸送上の型とサイズを契約する。</td>
@@ -5675,23 +5620,10 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
       <span class="badge constraint">default: </span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="2"><a href="#PUT/admin/content/jsresponse" class="schema-link">PUT /admin/content/js response</a></td>
+  <td rowspan="1"><a href="#PUT/admin/content/jsresponse" class="schema-link">PUT /admin/content/js response</a></td>
 </tr>
 <tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge constraint">$comment: HTML form submit marker; Resource workflow calls omit it.</span>
-    </div></td>
-
-</tr>
-<tr>
-  <td rowspan="3" class="path-cell" id="path-admin/content/maintenance">/admin/content/maintenance</td>
+  <td rowspan="2" class="path-cell" id="path-admin/content/maintenance">/admin/content/maintenance</td>
   <td class="method-cell"><span class="ti safe"></span>GET<div class="method-title">ALPS `goMaintenance` に対応する GET 操作。</div><div class="method-alps"><a href="../alps.json.html#goMaintenance" class="alps-link">goMaintenance</a></div></td>
   <td></td>
   <td></td>
@@ -5700,7 +5632,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
 </tr>
 <tr>
 
-  <td rowspan="2" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Toggles maintenance mode to an explicit state (doToggleMaintenance).</div><div class="method-desc">ALPS marks it `idempotent` → PUT.</div><div class="method-alps"><a href="../alps.json.html#doToggleMaintenance" class="alps-link">doToggleMaintenance</a></div></td>
+  <td rowspan="1" class="method-cell"><span class="ti idempotent"></span>PUT<div class="method-title">Toggles maintenance mode to an explicit state (doToggleMaintenance).</div><div class="method-desc">ALPS marks it `idempotent` → PUT.</div><div class="method-alps"><a href="../alps.json.html#doToggleMaintenance" class="alps-link">doToggleMaintenance</a></div></td>
   <td><span class="param">enabled</span><span class="req">*</span></td>
   <td><span class="badge type-bool">bool</span></td>
   <td class="param-desc">処理状態フラグ（入力） - 観察値 &#039;true&#039;, &#039;false&#039;。</td>
@@ -5708,20 +5640,7 @@ multi-shipping screen instead of the main shopping screen.</div><div class="meth
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
       <span class="badge example">example: true</span>
     </div></td>
-  <td rowspan="2"><a href="#PUT/admin/content/maintenanceresponse" class="schema-link">PUT /admin/content/maintenance response</a></td>
-</tr>
-<tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォーム送信モード</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">minLength: 0</span>
-      <span class="badge constraint">maxLength: 32</span>
-      <span class="badge constraint">$comment: HTML form submit marker; Resource workflow calls omit it.</span>
-    </div></td>
-
+  <td rowspan="1"><a href="#PUT/admin/content/maintenanceresponse" class="schema-link">PUT /admin/content/maintenance response</a></td>
 </tr>
 <tr>
   <td rowspan="1" class="path-cell" id="path-admin/customer/resend-activation-mail">/admin/customer/resend-activation-mail</td>
@@ -5922,7 +5841,7 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
 <tr>
 
 
-  <td><a href="../alps.json.html#fileName" class="param alps-param" title="ファイル名">fileName</a><span class="req">*</span></td>
+  <td><a href="../alps.json.html#mailTemplateFileName" class="param alps-param" title="テンプレートファイルパス">mailTemplateFileName</a><span class="req">*</span></td>
   <td><span class="badge type-string">string</span></td>
   <td class="param-desc">Twig template file path stored in dtb_mail_template.file_name.</td>
   <td><div class="extra-info">
@@ -6127,8 +6046,8 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
 
 </tr>
 <tr>
-  <td rowspan="3" class="path-cell" id="path-admin/order/bulk-delete">/admin/order/bulk-delete</td>
-  <td rowspan="3" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doBulkDeleteOrder` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doBulkDeleteOrder" class="alps-link">doBulkDeleteOrder</a></div></td>
+  <td rowspan="2" class="path-cell" id="path-admin/order/bulk-delete">/admin/order/bulk-delete</td>
+  <td rowspan="2" class="method-cell"><span class="ti unsafe"></span>POST<div class="method-title">ALPS `doBulkDeleteOrder` に対応する POST 操作。</div><div class="method-alps"><a href="../alps.json.html#doBulkDeleteOrder" class="alps-link">doBulkDeleteOrder</a></div></td>
   <td><span class="param">orderNos</span></td>
   <td><span class="badge type-array">array</span></td>
   <td class="param-desc">注文番号一覧（入力） - /admin/order/bulk-delete のレスポンスで扱う注文番号一覧。ALPS、Fake観察、Resource境界の形状から導いた業務契約。</td>
@@ -6136,7 +6055,7 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
       <span class="badge constraint">minItems: 0</span>
       <span class="badge constraint">$comment: Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation.</span>
     </div></td>
-  <td rowspan="3"><a href="#POST/admin/order/bulk-deleteresponse" class="schema-link">POST /admin/order/bulk-delete response</a></td>
+  <td rowspan="2"><a href="#POST/admin/order/bulk-deleteresponse" class="schema-link">POST /admin/order/bulk-delete response</a></td>
 </tr>
 <tr>
 
@@ -6147,17 +6066,6 @@ list doubles as the AUTHZ gate — no admin session → 403.</div><div class="me
   <td><div class="extra-info">
       <span class="badge constraint">minItems: 0</span>
       <span class="badge constraint">$comment: Transport alias only; business contract remains orderNos.</span>
-    </div></td>
-
-</tr>
-<tr>
-
-
-  <td><span class="param">mode</span></td>
-  <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">フォームモード - HTML form submit からのPOSTを識別し、PRG応答にするためのフォーム境界値。</td>
-  <td><div class="extra-info">
-      <span class="badge constraint">enum: [&quot;order_bulk_delete_form&quot;,null]</span>
     </div></td>
 
 </tr>
@@ -8330,7 +8238,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/mypage/history</span>
+      <span class="badge href">href: page://self/mypage/history{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -8629,7 +8537,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">src: app://self/products{?nameKeyword,name}</span>
+      <span class="badge href">src: app://self/product/rows{?nameKeyword,name}#link=crawl:stock</span>
     </div>
   </td>
 </tr>
@@ -8639,7 +8547,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/product</span>
+      <span class="badge href">href: page://self/product{?productCode}</span>
     </div>
   </td>
 </tr>
@@ -9601,7 +9509,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin</span>
+      <span class="badge href">href: page://self/admin/index</span>
     </div>
   </td>
 </tr>
@@ -10119,7 +10027,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin</span>
+      <span class="badge href">href: page://self/admin/index</span>
     </div>
   </td>
 </tr>
@@ -11636,7 +11544,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">mailTemplateId</span></td>
   <td><span class="badge type-intnull">int|null</span></td>
-  <td class="param-desc">メールテンプレートID - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約） Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
+  <td class="param-desc">メールテンプレートID - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minimum: 0</span>
       <span class="badge constraint">maximum: 2147483647</span>
@@ -11655,9 +11563,9 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
     </div></td>
 </tr>
 <tr>
-  <td><span class="prop-name">fileName</span></td>
+  <td><span class="prop-name">mailTemplateFileName</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">ファイル名 - 商品画像のファイル名 Fake観察文字長 12〜15; 観察値 &#039;Mail/order.twig&#039;, &#039;Mail/entry.twig&#039;, &#039;sample-a.jpg&#039;, &#039;sample-b.jpg&#039;。</td>
+  <td class="param-desc">テンプレートファイルパス - メール本文の Twig ファイルのパス（例: &#039;Mail/order.twig&#039;）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 &#039;Mail/order.twig&#039;, &#039;Mail/entry.twig&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 1</span>
       <span class="badge constraint">maxLength: 255</span>
@@ -11688,7 +11596,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin</span>
+      <span class="badge href">href: page://self/admin/index</span>
     </div>
   </td>
 </tr>
@@ -11726,7 +11634,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">mailTemplateId</span></td>
   <td><span class="badge type-intnull">int|null</span></td>
-  <td class="param-desc">メールテンプレートID - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。SqlMailTemplateStorage は findById / update をこの id で引き、未知 id は MailTemplateNotFoundException（404）。新規テンプレート作成フローは file_name 設定と Twig ファイル書き出しを伴うため Phase 2 scope であり、ID 生成器は存在しない（更新専用契約） Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
+  <td class="param-desc">メールテンプレートID - dtb_mail_template.id（int unsigned AUTO_INCREMENT）の正の整数主キー。doUpdateMailTemplate の必須入力で、既存行を指す必要がある。未知 id は MailTemplateNotFoundException（404）。doCreateMailTemplate は既存の最大 id + 1 を採番する Fake観察数値 1〜2; 観察値 &#039;1&#039;, &#039;2&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minimum: 0</span>
       <span class="badge constraint">maximum: 2147483647</span>
@@ -11745,9 +11653,9 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
     </div></td>
 </tr>
 <tr>
-  <td><span class="prop-name">fileName</span></td>
+  <td><span class="prop-name">mailTemplateFileName</span></td>
   <td><span class="badge type-stringnull">string|null</span></td>
-  <td class="param-desc">ファイル名 - 商品画像のファイル名 Fake観察文字長 12〜15; 観察値 &#039;Mail/order.twig&#039;, &#039;Mail/entry.twig&#039;, &#039;sample-a.jpg&#039;, &#039;sample-b.jpg&#039;。</td>
+  <td class="param-desc">テンプレートファイルパス - メール本文の Twig ファイルのパス（例: &#039;Mail/order.twig&#039;）。入力値をそのまま保存する。doCreateMailTemplate でだけ設定でき、doUpdateMailTemplate では変わらない Fake観察文字長 15〜15; 観察値 &#039;Mail/order.twig&#039;, &#039;Mail/entry.twig&#039;。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 1</span>
       <span class="badge constraint">maxLength: 255</span>
@@ -12847,7 +12755,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -12921,7 +12829,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -12942,6 +12850,26 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td>
     <div class="extra-info">
       <span class="badge href">href: page://self/admin/customer-csv</span>
+    </div>
+  </td>
+</tr>
+<tr class="link-row">
+  <td class="prop-name"><span class="ti safe"></span>goExportOrder</td>
+  <td><span class="badge link">link</span></td>
+  <td class="param-desc"></td>
+  <td>
+    <div class="extra-info">
+      <span class="badge href">href: page://self/admin/order/export-order</span>
+    </div>
+  </td>
+</tr>
+<tr class="link-row">
+  <td class="prop-name"><span class="ti safe"></span>goExportShipping</td>
+  <td><span class="badge link">link</span></td>
+  <td class="param-desc"></td>
+  <td>
+    <div class="extra-info">
+      <span class="badge href">href: page://self/admin/order/export-shipping</span>
     </div>
   </td>
 </tr>
@@ -13077,7 +13005,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -13560,6 +13488,16 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td>
     <div class="extra-info">
       <span class="badge href">href: page://self/admin/category/category{?categoryId}</span>
+    </div>
+  </td>
+</tr>
+<tr class="link-row">
+  <td class="prop-name"><span class="ti safe"></span>goProductClass</td>
+  <td><span class="badge link">link</span></td>
+  <td class="param-desc"></td>
+  <td>
+    <div class="extra-info">
+      <span class="badge href">href: page://self/admin/product/product-class{?productCode}</span>
     </div>
   </td>
 </tr>
@@ -14068,7 +14006,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/product</span>
+      <span class="badge href">href: page://self/admin/product{?productCode}</span>
     </div>
   </td>
 </tr>
@@ -14487,7 +14425,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin</span>
+      <span class="badge href">href: page://self/admin/index</span>
     </div>
   </td>
 </tr>
@@ -16798,7 +16736,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/product</span>
+      <span class="badge href">href: page://self/product{?productCode}</span>
     </div>
   </td>
 </tr>
@@ -17145,7 +17083,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/product</span>
+      <span class="badge href">href: page://self/product{?productCode}</span>
     </div>
   </td>
 </tr>
@@ -17213,7 +17151,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/mypage/history</span>
+      <span class="badge href">href: page://self/mypage/history{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -19483,7 +19421,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/category/category</span>
+      <span class="badge href">href: page://self/admin/category/category{?categoryId}</span>
     </div>
   </td>
 </tr>
@@ -19564,7 +19502,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/category/category</span>
+      <span class="badge href">href: page://self/admin/category/category{?categoryId}</span>
     </div>
   </td>
 </tr>
@@ -20406,6 +20344,16 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td>
     <div class="extra-info">
       <span class="badge href">href: page://self/admin/class-category/class-category-export</span>
+    </div>
+  </td>
+</tr>
+<tr class="link-row">
+  <td class="prop-name"><span class="ti safe"></span>goProductList</td>
+  <td><span class="badge link">link</span></td>
+  <td class="param-desc"></td>
+  <td>
+    <div class="extra-info">
+      <span class="badge href">href: page://self/admin/product-list</span>
     </div>
   </td>
 </tr>
@@ -21409,9 +21357,9 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
     </div></td>
 </tr>
 <tr>
-  <td><span class="prop-name">fileName</span></td>
+  <td><span class="prop-name">mailTemplateFileName</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">ファイル名</td>
+  <td class="param-desc">テンプレートファイルパス</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 1</span>
       <span class="badge constraint">maxLength: 255</span>
@@ -22096,7 +22044,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -22286,11 +22234,10 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
 <tr>
   <td><span class="prop-name">fileName</span></td>
   <td><span class="badge type-string">string</span></td>
-  <td class="param-desc">ファイル名 - 商品画像のファイル名 Fake観察文字長 12〜15; 観察値 &#039;Mail/order.twig&#039;, &#039;Mail/entry.twig&#039;, &#039;sample-a.jpg&#039;, &#039;sample-b.jpg&#039;。</td>
+  <td class="param-desc">ファイル名 - /admin/order/export-order-pdf のレスポンスで返すPDFのファイル名。</td>
   <td><div class="extra-info">
       <span class="badge constraint">minLength: 1</span>
       <span class="badge constraint">maxLength: 255</span>
-      <span class="badge example">example: Mail/order.twig</span>
     </div></td>
 </tr>
 <tr class="link-row">
@@ -22636,7 +22583,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -22740,7 +22687,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -22840,7 +22787,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -22951,7 +22898,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -23071,7 +23018,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -23134,7 +23081,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -23193,7 +23140,7 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td class="param-desc"></td>
   <td>
     <div class="extra-info">
-      <span class="badge href">href: page://self/admin/order</span>
+      <span class="badge href">href: page://self/admin/order{?orderNo}</span>
     </div>
   </td>
 </tr>
@@ -24325,6 +24272,16 @@ marks it `unsafe` → POST.</div><div class="method-alps"><a href="../alps.json.
   <td>
     <div class="extra-info">
       <span class="badge href">href: page://self/admin/product-list</span>
+    </div>
+  </td>
+</tr>
+<tr class="link-row">
+  <td class="prop-name"><span class="ti safe"></span>goProductClass</td>
+  <td><span class="badge link">link</span></td>
+  <td class="param-desc"></td>
+  <td>
+    <div class="extra-info">
+      <span class="badge href">href: page://self/admin/product/product-class{?productCode}</span>
     </div>
   </td>
 </tr>
