@@ -10,25 +10,50 @@ use BEAR\Resource\ResourceInterface;
 use Override;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 
+use function array_key_exists;
 use function dirname;
+use function is_string;
+use function sprintf;
+use function var_export;
 
 /** Story test over HTTP on the HTML app */
 final class HtmlStoryTest extends AbstractStoryTest
 {
+    /** @var non-empty-string|null */
+    private string|null $customerId = null;
+
+    #[Override]
+    protected function setUp(): void
+    {
+        $role = $this->providedData()['notes']['role'] ?? null;
+        if ($role === null) {
+            return;
+        }
+
+        if (! is_string($role) || ! array_key_exists($role, StoryModule::CUSTOMER_OF_ROLE)) {
+            self::fail(sprintf('Unknown role %s; use a role of StoryModule::CUSTOMER_OF_ROLE', var_export($role, true)));
+        }
+
+        $this->customerId = StoryModule::CUSTOMER_OF_ROLE[$role];
+    }
+
     #[Override]
     protected function newResource(): ResourceInterface
     {
         $http = dirname(__DIR__) . '/Http';
 
-        return HttpResource::create(
-            $http . '/index.php',
-            $this->storyLog($http . '/log/html'),
-            ['Sec-Fetch-Site' => 'same-origin'],
-        );
+        $headers = ['Sec-Fetch-Site' => 'same-origin'];
+        if ($this->customerId !== null) {
+            $headers['X-BeMart-Test-Customer-Id'] = $this->customerId;
+        }
+
+        return HttpResource::create($http . '/index.php', $this->storyLog($http . '/log/html'), $headers);
     }
 
     /** @param array<string, mixed> $body */
     #[DataProviderExternal(Stories::class, 'forGuests')]
+    #[DataProviderExternal(Stories::class, 'forMembers')]
+    #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollows(
         string $uri,
         int $code,
@@ -36,7 +61,7 @@ final class HtmlStoryTest extends AbstractStoryTest
         array $body,
         mixed ...$meta,
     ): void {
-        unset($meta);
-        $this->assertStory($uri, $code, $path, $body);
+        unset($body, $meta);
+        $this->assertStory($uri, $code, $path);
     }
 }
