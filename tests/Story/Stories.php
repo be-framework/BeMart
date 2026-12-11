@@ -1127,10 +1127,10 @@ final class Stories
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
             ],
-            'セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る' => [
-                'uri' => 'page://self/admin/security#link=self:goTwoFactorAuthSet,self:goTwoFactorAuth',
+            'セキュリティ設定から 2 段階認証の設定へ進む' => [
+                'uri' => 'page://self/admin/security#link=self:goTwoFactorAuthSet',
                 'code' => 200,
-                'path' => '/admin/two-factor-auth',
+                'path' => '/admin/two-factor-auth-set',
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],

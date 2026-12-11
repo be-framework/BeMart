@@ -199,7 +199,7 @@ Story (173) · Flow (28)
 | [カテゴリ一覧から受注 CSV へ進む](カテゴリ一覧から受注-csv-へ進む.md) | /admin/category/category\-list<br>/admin/order/export\-order `200` |
 | [受注一覧から会員 CSV へ進む](受注一覧から会員-csv-へ進む.md) | /admin/order\-list<br>/admin/customer\-csv `200` |
 | [特定商取引法から CSS の画面と JS の画面へ進む](特定商取引法から-css-の画面と-js-の画面へ進む.md) | /admin/trade\-law<br>/admin/content/css (1)<br>/admin/content/js `200` |
-| [セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る](セキュリティ設定から-2-段階認証の設定へ進み-2-段階認証の画面に戻る.md) | /admin/security<br>/admin/two\-factor\-auth\-set (1)<br>/admin/two\-factor\-auth `200` |
+| [セキュリティ設定から 2 段階認証の設定へ進む](セキュリティ設定から-2-段階認証の設定へ進む.md) | /admin/security<br>/admin/two\-factor\-auth\-set `200` |
 | [タグの並び順を変える](タグの並び順を変える.md) | /admin/tag/tag\-list<br>/admin/sort\-no\-move `200` |
 | [配送方法を一覧で非表示にする](配送方法を一覧で非表示にする.md) | /admin/delivery/delivery\-list<br>/admin/toggle\-visible `200` |
 | [CSV からカテゴリをインポートする](csv-からカテゴリをインポートする.md) | /admin/category/category\-list<br>/admin/category/csv (1)<br>/admin/category/category\-list `200` |

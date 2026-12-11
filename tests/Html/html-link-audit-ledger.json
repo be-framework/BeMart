@@ -209,6 +209,11 @@
     "note": "この画面の HTML に キャッシュ管理 への導線を描画しない",
     "reason": "target-missing"
   },
+  "GET page://self/admin/two-factor-auth-set goTwoFactorAuth": {
+    "classification": "resourceOnly",
+    "note": "開くと検証が始まり、保留中の設定チャレンジが消える。初回設定中のユーザーは検証チャレンジがなく、検証画面に進めない。HTML に導線を描画しない",
+    "reason": "target-missing"
+  },
   "GET page://self/entry goCustomerRegistrationConfirm": {
     "classification": "targetOut",
     "note": "確認画面は入力 form の POST 結果として遷移する。GET affordance は描画しない",
