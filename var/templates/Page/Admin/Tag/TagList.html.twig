@@ -42,18 +42,12 @@
     'use strict';
 
     /* ── Sort-order helpers ──────────────────────────────────────────── */
-    var oldSortNos = [];
-    document.querySelectorAll('[data-tag-id]').forEach(function (row) {
-        oldSortNos.push(parseInt(row.dataset.sortNo || '0', 10));
-    });
-    oldSortNos.sort(function (a, b) { return b - a; });
-
+    /* Tag rows carry no stored sort_no, so the top row gets the largest number. */
     function pushSortNos() {
         var payload = {};
-        var i = 0;
-        document.querySelectorAll('[data-tag-id]').forEach(function (row) {
-            payload[row.dataset.tagId] = oldSortNos[i];
-            i++;
+        var rows = document.querySelectorAll('[data-tag-id]');
+        rows.forEach(function (row, i) {
+            payload[row.dataset.tagId] = rows.length - i;
         });
         var sortForm = document.getElementById('js-sort-form');
         Object.keys(payload).forEach(function (rowId) {
@@ -206,7 +200,7 @@
             </thead>
             <tbody id="js-tag-list">
                 {% for Tag in tags %}
-                <tr data-tag-id="{{ Tag.tagId }}" data-sort-no="">
+                <tr data-tag-id="{{ Tag.tagId }}">
                     <td style="cursor:move; color:var(--idea-muted); text-align:center;">
                         <i class="fa fa-bars" aria-hidden="true"></i>
                     </td>

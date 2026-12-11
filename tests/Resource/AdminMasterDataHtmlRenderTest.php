@@ -12,6 +12,8 @@ use MyVendor\BeMart\Tests\Support\HtmlTestInjector;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
 
+use function preg_match;
+
 /**
  * Phase 3 — HTML render verification for the admin マスタデータ管理 page.
  *
@@ -106,7 +108,9 @@ final class AdminMasterDataHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/master-data')->toString();
 
-        $this->assertStringContainsString('action="/admin/master-data"', $html, 'select action missing');
+        $this->assertSame(1, preg_match('#<form[^>]*id="master_select_form"[^>]*>#s', $html, $m), 'select form missing');
+        $this->assertStringContainsString('method="post"', $m[0]);
+        $this->assertStringContainsString('action="/admin/master-data"', $m[0], 'select action missing');
         $this->assertStringNotContainsString('name="_method"', $html);
     }
 
