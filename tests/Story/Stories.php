@@ -76,7 +76,7 @@ final class Stories
                 'notes' => ['role' => 'ログインしていない客'],
             ],
             '客が一覧で商品を見つけてカートに入れる' => [
-                'uri' => 'page://self/#link=self:goProductList?' . http_build_query(['nameKeyword' => 'sample'])
+                'uri' => 'page://self/#link=self:goProductList?' . http_build_query(['nameKeyword' => 'サンプル'])
                     . ',self:goProduct?' . http_build_query(['productCode' => 'sample-001'])
                     . ',self:doAddCartItem?' . http_build_query(['productCode' => 'sample-001', 'quantity' => '1']),
                 'code' => 200,
