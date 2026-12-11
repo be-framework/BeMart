@@ -19,8 +19,8 @@
   Transitions (#[Link] on Product::onGet):
     goProductList   GET  page://self/products
     doAddCartItem   POST page://self/cart/item
-    doAddFavorite   POST page://self/mypage/favorite   (お気に入り追加 — 未実装 MISSING BODY FIELD)
-    doRemoveFavorite POST   page://self/mypage/favorite-remove (お気に入り削除 — 未実装 MISSING BODY FIELD)
+    doAddFavorite   POST page://self/mypage/favorite   (お気に入り追加)
+    doRemoveFavorite POST   page://self/mypage/favorite-remove (お気に入り削除)
 
   Form fields (src/Form/AddCartForm.php):
     productCode  hidden   商品コード（Resource 側で seeded）

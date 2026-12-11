@@ -139,7 +139,7 @@ final class CartHtmlRenderTest extends TestCase
         // L2 — CSRF field uses the resource-layer field name
         $this->assertStringContainsString('name="csrfToken"', $html, 'CSRF field must be named csrfToken');
 
-        $this->assertStringNotContainsString('name="operation"', $html);
+        $this->assertStringContainsString('rel="doAddCartItem"', $html);
         $this->assertStringNotContainsString('name="_method"', $html);
 
         // L2 — productCode field on mutation forms
