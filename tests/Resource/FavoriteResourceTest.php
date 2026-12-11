@@ -100,7 +100,7 @@ final class FavoriteResourceTest extends TestCase
         // by the SQL suite. This customer already has the favorite.
         $this->rebindSession('favorite-html-customer');
 
-        $ro = $this->resource->delete('page://self/mypage/favorite', [
+        $ro = $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
 
@@ -113,7 +113,7 @@ final class FavoriteResourceTest extends TestCase
     public function testOnDeleteAbsentIsIdempotent(): void
     {
         // Delete without prior add — still 200, alreadyAbsent=true.
-        $ro = $this->resource->delete('page://self/mypage/favorite', [
+        $ro = $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
 
@@ -129,7 +129,7 @@ final class FavoriteResourceTest extends TestCase
 
         $this->expectException(\MyVendor\BeMart\Be\Exception\UnauthenticatedException::class);
 
-        $this->resource->delete('page://self/mypage/favorite', [
+        $this->resource->post('page://self/mypage/favorite-remove', [
             'productCode' => 'sample-001',
         ]);
     }

@@ -20,7 +20,7 @@
     goProductList   GET  page://self/products
     doAddCartItem   POST page://self/cart/item
     doAddFavorite   POST page://self/mypage/favorite   (お気に入り追加 — 未実装 MISSING BODY FIELD)
-    doRemoveFavorite DELETE page://self/mypage/favorite (お気に入り削除 — 未実装 MISSING BODY FIELD)
+    doRemoveFavorite POST   page://self/mypage/favorite-remove (お気に入り削除 — 未実装 MISSING BODY FIELD)
 
   Form fields (src/Form/AddCartForm.php):
     productCode  hidden   商品コード（Resource 側で seeded）
@@ -110,6 +110,12 @@
       {% else %}
         <button type="button" class="idea-button" disabled aria-disabled="true">ただいま品切れ中です</button>
       {% endif %}
+    </form>
+
+    <form class="idea-favorite-form" action="/mypage/favorite" method="post" rel="doAddFavorite">
+      {{ csrf_field() }}
+      <input type="hidden" name="productCode" value="{{ productCode }}">
+      <button type="submit" class="idea-text-button">お気に入りに追加</button>
     </form>
 
     <div class="idea-product-promises">

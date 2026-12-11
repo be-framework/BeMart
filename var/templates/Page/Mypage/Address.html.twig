@@ -53,7 +53,7 @@
       <form
         method="post"
         action="{{ submitTo.href|replace({'page://self': ''}) }}"
-        rel="doCreateCustomerAddress"
+        rel="{{ addressId is not null ? 'doUpdateCustomerAddress' : 'doCreateCustomerAddress' }}"
         novalidate
         class="h-adr idea-address-form"
       >
@@ -61,7 +61,6 @@
         {{ csrf_field() }}
         {% if addressId is not null %}
           <input type="hidden" name="addressId" value="{{ addressId }}">
-          <input type="hidden" name="_method" value="PUT">
         {% endif %}
 
         <div class="idea-form-grid">

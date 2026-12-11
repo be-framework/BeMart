@@ -1423,7 +1423,8 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'お気に入り一覧でお気に入りを追加して削除する' => [
-                'uri' => 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001'])
+                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
+                    . '#link=self:doAddFavorite?' . http_build_query(['productCode' => 'sample-001'])
                     . ',self:doRemoveFavorite?' . http_build_query(['productCode' => 'sample-001']),
                 'code' => 200,
                 'path' => '/mypage/favorite-list',
@@ -1480,7 +1481,8 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'お届け先一覧でお届け先を更新して削除する' => [
-                'uri' => 'page://self/mypage/address-list#link=self:doUpdateCustomerAddress?' . http_build_query([
+                'uri' => 'page://self/mypage/address-list#link=self:goCustomerAddress?' . http_build_query(['addressId' => self::MEMBER_ADDRESS_ID])
+                    . ',self:doUpdateCustomerAddress?' . http_build_query([
                     'addressId' => self::MEMBER_ADDRESS_ID,
                     'addr01' => '港区',
                 ])
@@ -1547,7 +1549,8 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'カートに商品を入れて外す' => [
-                'uri' => 'page://self/cart#link=self:doAddCartItem?' . http_build_query([
+                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
+                    . '#link=self:doAddCartItem?' . http_build_query([
                     'productCode' => 'sample-001',
                     'quantity' => '1',
                 ])

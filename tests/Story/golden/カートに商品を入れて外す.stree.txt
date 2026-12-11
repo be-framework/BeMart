@@ -1,38 +1,22 @@
-link_request get 'page://self/cart#link=self:doAddCartItem,self:doRemoveCartItem'
-├── uri: page://self/cart
+link_request get 'page://self/product#link=self:doAddCartItem,self:doRemoveCartItem'
+├── uri: page://self/product
 ├── method: GET
 ├── links[0]: self:doAddCartItem
 ├── links[1]: self:doRemoveCartItem
-├── resource_request get 'page://self/cart'
-│   ├── uri: page://self/cart
+├── resource_request get 'page://self/product?productCode=sample-001'
+│   ├── uri: page://self/product
 │   ├── method: GET
+│   ├── params.productCode: sample-001
 │   ├── replayable: true
-│   ├── becoming GetCartsInput
-│   │   ├── sessionPrefix: session-prefix-1
-│   │   ├── being_final CartsFetched input=[sessionPrefix] inject=[cartQuery]
-│   │   │   ├── inject.cartQuery: MyVendor\BeMart\Be\Reason\Query\CartQueryInterface<Null>
+│   ├── becoming GetProductInput
+│   │   ├── productCode: sample-001
+│   │   ├── being_final ProductFetched input=[productCode] inject=[productQuery]
+│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── carts[0].cartKey: session-prefix-1_1
-│   │   │       ├── carts[0].saleTypeId: 1
-│   │   │       ├── carts[0].saleTypeName: 通常販売
-│   │   │       ├── carts[0].items[0].productCode: sample-001
-│   │   │       ├── carts[0].items[0].quantity: 3
-│   │   │       ├── carts[0].items[0].price: 1200
-│   │   │       ├── carts[0].items[0].productClassId: 0
-│   │   │       ├── carts[0].items[0].productId: 0
-│   │   │       ├── carts[0].items[0].productName: サンプル商品 A
-│   │   │       ├── carts[0].totalPrice: 3600
-│   │   │       ├── carts[0].deliveryFeeTotal: 0
-│   │   │       ├── carts[0].preOrderId: deadbeefcafe1234567890abcdef01234567890a
-│   │   │       ├── carts[1].cartKey: session-prefix-1_2
-│   │   │       ├── carts[1].saleTypeId: 2
-│   │   │       ├── carts[1].saleTypeName: 予約販売
-│   │   │       ├── carts[1].totalPrice: 0
-│   │   │       ├── carts[1].deliveryFeeTotal: 0
-│   │   │       ├── carts[1].preOrderId: deadbeefcafe1234567890abcdef01234567890b
-│   │   │       ├── cartCount: 2
-│   │   │       ├── totalPrice: 3600
-│   │   │       └── deliveryFeeTotal: 0
+│   │   │       ├── productCode: sample-001
+│   │   │       ├── productName: サンプル商品 A
+│   │   │       ├── price02: 1200
+│   │   │       └── stock: 50
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -135,9 +119,9 @@ link_request get 'page://self/cart#link=self:doAddCartItem,self:doRemoveCartItem
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/cart/item?productCode=sample-001'
-│   ├── uri: page://self/cart/item
-│   ├── method: DELETE
+├── resource_request post 'page://self/cart/item-remove?productCode=sample-001'
+│   ├── uri: page://self/cart/item-remove
+│   ├── method: POST
 │   ├── params.productCode: sample-001
 │   ├── replayable: true
 │   ├── becoming RemoveCartItemInput

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "put-mypage-address.param.json",
-  "title": "PUT /mypage/address request parameters",
-  "description": "PUT /mypage/address request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
+  "$id": "post-mypage-address.param.json",
+  "title": "POST /mypage/address request parameters",
+  "description": "POST /mypage/address request parameters の request parameter schema。ALPSの意味、be/var/fakeの観察値、Resource境界の実形状から導いたSemantic-Ex制約。",
   "type": "object",
   "properties": {
     "addressId": {

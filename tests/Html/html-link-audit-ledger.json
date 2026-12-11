@@ -86,7 +86,7 @@
   },
   "GET page://self/admin/delivery/delivery doUpdateDelivery": {
     "classification": "resourceOnly",
-    "note": "deliveryId 無しの新規モードでは PUT form を描画しない",
+    "note": "deliveryId 無しの新規モードでは更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/delivery/delivery-list doSortNoMove": {
@@ -131,7 +131,7 @@
   },
   "GET page://self/admin/layout/layout-list doUpdateLayout": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で編集ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/mail-template doDeleteMailTemplate": {
@@ -146,7 +146,7 @@
   },
   "GET page://self/admin/member doUpdateMember": {
     "classification": "resourceOnly",
-    "note": "loginId 無しの新規モードでは PUT form を描画しない",
+    "note": "loginId 無しの新規モードでは更新 form を描画しない",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/member-list doCreateMember": {
@@ -161,7 +161,7 @@
   },
   "GET page://self/admin/member-list doUpdateMember": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で編集ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/news/news-list doCreateNews": {
@@ -221,7 +221,7 @@
   },
   "GET page://self/admin/page/page-list doUpdatePage": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で編集ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/payment/payment doDeletePayment": {
@@ -231,7 +231,7 @@
   },
   "GET page://self/admin/payment/payment doUpdatePayment": {
     "classification": "resourceOnly",
-    "note": "paymentId 無しの新規モードでは PUT form を描画しない",
+    "note": "paymentId 無しの新規モードでは更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/payment/payment-list doCreatePayment": {
@@ -281,7 +281,7 @@
   },
   "GET page://self/admin/product/edit doUpdateProduct": {
     "classification": "resourceOnly",
-    "note": "productCode 無しの新規モードでは PUT form を描画しない",
+    "note": "productCode 無しの新規モードでは更新 form を描画しない",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/product/edit goProductClass": {
@@ -319,15 +319,10 @@
     "note": "この画面の HTML に 二要素認証 への導線を描画しない",
     "reason": "target-missing"
   },
-  "GET page://self/cart doRemoveCartItem": {
+  "GET page://self/cart doAddCartItem": {
     "classification": "resourceOnly",
-    "note": "削除は operation=remove 付きの POST /cart/item の form で送り、DELETE の form は描画しない",
-    "reason": "method-mismatch"
-  },
-  "GET page://self/cart doUpdateCartItemQuantity": {
-    "classification": "resourceOnly",
-    "note": "数量の増減は operation 付きの POST /cart/item の form で送り、PUT の form は描画しない",
-    "reason": "method-mismatch"
+    "note": "カートの商品追加 form は商品ページの affordance で、カート画面には描画しない",
+    "reason": "target-missing"
   },
   "GET page://self/entry goCustomerRegistrationConfirm": {
     "classification": "targetOut",
@@ -376,7 +371,7 @@
   },
   "GET page://self/mypage/address doUpdateCustomerAddress": {
     "classification": "resourceOnly",
-    "note": "addressId 無しの新規モードでは PUT form を描画しない",
+    "note": "addressId 無しの新規モードでは更新 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/mypage/address-list doCreateCustomerAddress": {
@@ -387,11 +382,11 @@
   "GET page://self/mypage/address-list doDeleteCustomerAddress": {
     "classification": "resourceOnly",
     "note": "fixture の既定顧客に住所が無く削除 form が描画されない",
-    "reason": "method-mismatch"
+    "reason": "target-missing"
   },
   "GET page://self/mypage/address-list doUpdateCustomerAddress": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で住所編集ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で住所編集ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/mypage/change goMypageChangeComplete": {
@@ -422,11 +417,6 @@
   "GET page://self/mypage/withdraw goMypageWithdrawConfirm": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に 退会確認 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/product doAddFavorite": {
-    "classification": "resourceOnly",
-    "note": "未ログインの fixture ではお気に入り form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/product doRemoveFavorite": {

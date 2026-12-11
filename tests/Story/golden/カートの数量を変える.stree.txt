@@ -37,9 +37,9 @@ link_request get 'page://self/cart#link=self:doUpdateCartItemQuantity'
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request put 'page://self/cart/item?productCode=sample-001&quantity=2'
-│   ├── uri: page://self/cart/item
-│   ├── method: PUT
+├── resource_request post 'page://self/cart/item-update?productCode=sample-001&quantity=2'
+│   ├── uri: page://self/cart/item-update
+│   ├── method: POST
 │   ├── params.productCode: sample-001
 │   ├── params.quantity: 2
 │   ├── replayable: true

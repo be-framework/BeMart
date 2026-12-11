@@ -22,7 +22,7 @@ use function str_contains;
  *      favorite row.
  *
  * L2 — Form action / method and link href / rel: the delete form must
- *      target POST /mypage/favorite with _method=delete and the CSRF
+ *      target POST /mypage/favorite-remove and carry the CSRF
  *      token field. Product links must point to /product?productCode=…
  *
  * The FavoriteList resource requires AUTHN, so CustomerSession is rebound
@@ -105,15 +105,15 @@ final class FavoriteListHtmlRenderTest extends TestCase
         $this->assertStringContainsString('sample-001', $html);
     }
 
-    /** L2: delete form posts to /mypage/favorite with _method=delete. */
+    /** L2: remove form posts to /mypage/favorite-remove. */
     public function testDeleteFormTargetsCorrectActionAndMethod(): void
     {
         $html = $this->resource->get('page://self/mypage/favorite-list')->toString();
 
-        $this->assertStringContainsString('action="/mypage/favorite"', $html);
+        $this->assertStringContainsString('action="/mypage/favorite-remove"', $html);
+        $this->assertStringContainsString('rel="doRemoveFavorite"', $html);
         $this->assertStringContainsString('method="post"', $html);
-        $this->assertStringContainsString('name="_method"', $html);
-        $this->assertStringContainsString('value="delete"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
     }
 
     /** L2: delete form carries a CSRF token field (field name: csrfToken, per BEAR.Csrf CsrfToken attribute). */

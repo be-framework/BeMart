@@ -1,44 +1,22 @@
-link_request get 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite,self:doRemoveFavorite'
-├── uri: page://self/mypage
+link_request get 'page://self/product#link=self:doAddFavorite,self:doRemoveFavorite'
+├── uri: page://self/product
 ├── method: GET
-├── links[0]: self:goFavoriteList
-├── links[1]: self:doAddFavorite
-├── links[2]: self:doRemoveFavorite
-├── resource_request get 'page://self/mypage'
-│   ├── uri: page://self/mypage
+├── links[0]: self:doAddFavorite
+├── links[1]: self:doRemoveFavorite
+├── resource_request get 'page://self/product?productCode=sample-001'
+│   ├── uri: page://self/product
 │   ├── method: GET
+│   ├── params.productCode: sample-001
 │   ├── replayable: true
-│   ├── becoming GetMypageInput
-│   │   ├── orderLimit: 5
-│   │   ├── being_final MypageFetched input=[orderLimit] inject=[session, customerQuery, orderQuery +2 items]
-│   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
-│   │   │   ├── inject.customerQuery: MyVendor\BeMart\Be\Reason\Query\CustomerQueryInterface<Null>
-│   │   │   ├── inject.orderQuery: MyVendor\BeMart\Be\Reason\Query\OrderQueryInterface<Null>
-│   │   │   ├── inject.orderItems: MyVendor\BeMart\Be\Reason\Query\OrderItemQueryInterface<Null>
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
+│   ├── becoming GetProductInput
+│   │   ├── productCode: sample-001
+│   │   ├── being_final ProductFetched input=[productCode] inject=[productQuery]
+│   │   │   ├── inject.productQuery: MyVendor\BeMart\Be\Reason\Query\ProductQueryInterface<Null>
 │   │   │   └── close being_final_close
-│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
-│   │   │       ├── email: alice@example.com
-│   │   │       ├── name01: 山田
-│   │   │       ├── name02: アリス
-│   │   │       ├── recentOrderCount: 0
-│   │   │       └── favoriteCount: 0
-│   │   └── close becoming_close
-│   │       └── exit: success
-│   └── close resource_response
-│       ├── code: 200
-│       └── durationMs: [volatile]
-├── resource_request get 'page://self/mypage/favorite-list'
-│   ├── uri: page://self/mypage/favorite-list
-│   ├── method: GET
-│   ├── replayable: true
-│   ├── becoming GetFavoriteListInput
-│   │   ├── being_final FavoriteListFetched inject=[session, favorites]
-│   │   │   ├── inject.session: MyVendor\BeMart\Be\Reason\Fake\Service\FakeSession
-│   │   │   ├── inject.favorites: MyVendor\BeMart\Be\Reason\Query\FavoriteStorageInterface<Null>
-│   │   │   └── close being_final_close
-│   │   │       ├── customerId: 0123456789abcdef0123456789abcdef
-│   │   │       └── favoriteCount: 0
+│   │   │       ├── productCode: sample-001
+│   │   │       ├── productName: サンプル商品 A
+│   │   │       ├── price02: 1200
+│   │   │       └── stock: 50
 │   │   └── close becoming_close
 │   │       └── exit: success
 │   └── close resource_response
@@ -82,9 +60,9 @@ link_request get 'page://self/mypage#link=self:goFavoriteList,self:doAddFavorite
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/mypage/favorite?productCode=sample-001'
-│   ├── uri: page://self/mypage/favorite
-│   ├── method: DELETE
+├── resource_request post 'page://self/mypage/favorite-remove?productCode=sample-001'
+│   ├── uri: page://self/mypage/favorite-remove
+│   ├── method: POST
 │   ├── params.productCode: sample-001
 │   ├── replayable: true
 │   ├── becoming RemoveFavoriteInput

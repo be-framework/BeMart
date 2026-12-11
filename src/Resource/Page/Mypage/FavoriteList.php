@@ -41,7 +41,7 @@ class FavoriteList extends ResourceObject
     #[Alps('goFavoriteList')]
     #[JsonSchema(schema: 'get-mypage-favorite-list.json')]
     #[Link(rel: 'doAddFavorite', href: 'page://self/mypage/favorite', method: 'post')]
-    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite', method: 'delete')]
+    #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     #[Link(rel: 'goMypage', href: 'page://self/mypage')]
     #[Link(rel: 'goMypageWithdraw', href: 'page://self/mypage/withdraw')]
     public function onGet(): static

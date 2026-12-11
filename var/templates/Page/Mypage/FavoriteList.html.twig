@@ -34,8 +34,7 @@
               <span class="idea-price">¥{{ item.unitPrice|number_format }}</span>
               <span class="idea-card-bottom">
                 <a class="idea-link" href="/product?productCode={{ item.productCode }}">詳細を見る</a>
-                <form method="post" action="/mypage/favorite">
-                  <input type="hidden" name="_method" value="delete">
+                <form method="post" action="/mypage/favorite-remove" rel="doRemoveFavorite">
                   {{ csrf_field() }}
                   <input type="hidden" name="productCode" value="{{ item.productCode }}">
                   <button class="idea-text-button" type="submit" aria-label="{{ item.productName }} をお気に入りから削除">削除</button>

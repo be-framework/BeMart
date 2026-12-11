@@ -26,7 +26,7 @@
         <p class="idea-eyebrow">Address book</p>
         <h1 class="idea-section-title">お届け先の管理</h1>
       </div>
-      <a class="idea-button" href="/mypage/address">新しいお届け先を追加する</a>
+      <a class="idea-button" rel="goCustomerAddress" href="/mypage/address">新しいお届け先を追加する</a>
     </div>
 
     {% if count|default(0) > 0 %}
@@ -43,9 +43,8 @@
                 {% if address.phoneNumber %}<p class="idea-muted">{{ address.phoneNumber }}</p>{% endif %}
               </div>
               <div class="idea-actions">
-                <a class="idea-button idea-button--light" href="/mypage/address?addressId={{ address.addressId }}">編集</a>
-                <form method="post" action="/mypage/address" class="idea-address-delete-form">
-                  <input type="hidden" name="_method" value="delete">
+                <a class="idea-button idea-button--light" rel="goCustomerAddress" href="/mypage/address?addressId={{ address.addressId }}">編集</a>
+                <form method="post" action="/mypage/address-delete" rel="doDeleteCustomerAddress" class="idea-address-delete-form">
                   <input type="hidden" name="addressId" value="{{ address.addressId }}">
                   {{ csrf_field() }}
                   <button type="submit" class="idea-text-button" aria-label="{{ address.name01 }} {{ address.name02 }} のお届け先を削除">削除</button>
@@ -61,7 +60,7 @@
         <p class="idea-eyebrow">No addresses saved</p>
         <h2>お届け先がまだ登録されていません。</h2>
         <p class="idea-muted">よく利用するお届け先を登録しておくと、次回の注文がスムーズになります。</p>
-        <a class="idea-button" href="/mypage/address">お届け先を追加する</a>
+        <a class="idea-button" rel="goCustomerAddress" href="/mypage/address">お届け先を追加する</a>
       </div>
     {% endif %}
 

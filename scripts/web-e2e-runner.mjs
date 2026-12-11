@@ -1361,7 +1361,7 @@ function negativeCaseDefinitions(runId) {
       id: 'ng-mypage-address-nonexistent-id',
       name: 'お届け先編集 存在しないID/未ログイン',
       mode: 'http',
-      method: 'PUT',
+      method: 'POST',
       path: '/mypage/address',
       setupPath: '/mypage/address',
       data: { addressId: '99999999', name01: '山田', name02: '太郎' },

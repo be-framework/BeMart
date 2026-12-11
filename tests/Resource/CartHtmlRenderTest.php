@@ -19,8 +19,8 @@ use function is_dir;
  *   L1 — required data fields appear in the rendered output
  *         (productName, productCode, unit price, quantity, subtotal,
  *          cart total, delivery fee, section heading).
- *   L2 — form affordances: action="/cart/item", method="post",
- *         CSRF field name "csrfToken", operation values (remove/up/down),
+ *   L2 — form affordances: action="/cart/item-update" and "/cart/item-remove",
+ *         method="post", CSRF field name "csrfToken", rel on each form,
  *         and checkout link rel="goCheckoutEntry" href="/shopping".
  *
  * The former EC-CUBE structural parity test (ec-* class assertions and
@@ -130,17 +130,17 @@ final class CartHtmlRenderTest extends TestCase
         ])->toString();
 
         // L2 — mutation endpoint
-        $this->assertStringContainsString('action="/cart/item"', $html, 'form action must be /cart/item');
+        $this->assertStringContainsString('action="/cart/item-update"', $html, 'quantity form action');
+        $this->assertStringContainsString('action="/cart/item-remove"', $html, 'remove form action');
+        $this->assertStringContainsString('rel="doUpdateCartItemQuantity"', $html);
+        $this->assertStringContainsString('rel="doRemoveCartItem"', $html);
         $this->assertStringContainsString('method="post"', $html, 'form method must be post');
 
         // L2 — CSRF field uses the resource-layer field name
         $this->assertStringContainsString('name="csrfToken"', $html, 'CSRF field must be named csrfToken');
 
-        // L2 — operation hidden fields
-        $this->assertStringContainsString('name="operation"', $html, 'operation field must be present');
-        $this->assertStringContainsString('value="remove"', $html, 'remove operation must be present');
-        $this->assertStringContainsString('value="up"', $html, 'up operation must be present');
-        $this->assertStringContainsString('value="down"', $html, 'down operation must be present');
+        $this->assertStringNotContainsString('name="operation"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
 
         // L2 — productCode field on mutation forms
         $this->assertStringContainsString('name="productCode"', $html, 'productCode field must be present');

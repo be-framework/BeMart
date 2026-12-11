@@ -106,8 +106,8 @@ final class AddressListHtmlRenderTest extends TestCase
      * L2 — form action and link href/method contracts match resource layer.
      *
      * Resource declares:
-     *   #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'put')]
-     *   #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address', method: 'delete')]
+     *   #[Link(rel: 'doUpdateCustomerAddress', href: 'page://self/mypage/address', method: 'post')]
+     *   #[Link(rel: 'doDeleteCustomerAddress', href: 'page://self/mypage/address-delete', method: 'post')]
      *   #[Link(rel: 'doCreateCustomerAddress', href: 'page://self/mypage/address-list', method: 'post')]
      */
     public function testLinkContractsMatchResourceLayer(): void
@@ -122,17 +122,13 @@ final class AddressListHtmlRenderTest extends TestCase
             'edit link href with addressId',
         );
 
-        // Delete uses POST form with _method=delete tunnelling (REST over HTML forms)
         $this->assertStringContainsString(
-            'action="/mypage/address"',
+            'action="/mypage/address-delete"',
             $html,
             'delete form action',
         );
-        $this->assertStringContainsString(
-            'name="_method" value="delete"',
-            $html,
-            'HTTP method override: delete',
-        );
+        $this->assertStringContainsString('rel="doDeleteCustomerAddress"', $html);
+        $this->assertStringNotContainsString('name="_method"', $html);
         $this->assertStringContainsString(
             'name="addressId" value="address-001"',
             $html,

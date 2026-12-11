@@ -28,8 +28,8 @@ use function is_string;
  *
  *   - goCustomerAddressList     (GET  /mypage/address-list)
  *   - doCreateCustomerAddress   (POST /mypage/address-list)
- *   - doUpdateCustomerAddress   (PUT  /mypage/address)
- *   - doDeleteCustomerAddress   (DELETE /mypage/address)
+ *   - doUpdateCustomerAddress   (POST /mypage/address)
+ *   - doDeleteCustomerAddress   (POST /mypage/address-delete)
  *
  * Tests share AddressStorageInterface (Singleton) so a POST seeds rows that
  * subsequent GET / PUT / DELETE calls see. Each test uses
@@ -212,7 +212,7 @@ final class AddressBookResourceTest extends TestCase
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $addressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -228,7 +228,7 @@ final class AddressBookResourceTest extends TestCase
 
     public function testOnPutUnknownIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => 'deadbeefdeadbeefdeadbeefdeadbeef',
             'phoneNumber' => '0399998888',
         ]);
@@ -243,7 +243,7 @@ final class AddressBookResourceTest extends TestCase
 
         // Bob logs in and tries to update alice's address.
         $this->rebindSession(self::BOB_ID);
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $aliceAddressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -257,7 +257,7 @@ final class AddressBookResourceTest extends TestCase
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $addressId,
         ]);
 
@@ -272,7 +272,7 @@ final class AddressBookResourceTest extends TestCase
 
     public function testOnDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => 'deadbeefdeadbeefdeadbeefdeadbeef',
         ]);
 
@@ -286,7 +286,7 @@ final class AddressBookResourceTest extends TestCase
 
         // Bob logs in and tries to delete alice's address.
         $this->rebindSession(self::BOB_ID);
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $aliceAddressId,
         ]);
 
@@ -302,7 +302,7 @@ final class AddressBookResourceTest extends TestCase
     {
         $this->rebindSession(null);
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => 'deadbeefdeadbeefdeadbeefdeadbeef',
         ]);
 

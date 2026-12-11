@@ -32,7 +32,7 @@ final class HttpStoryModule extends AbstractModule
         // A null binding is answered by the FakeQuery interceptor the Fake context already installs
         $this->bind(CartQueryInterface::class)->toNull();
         $this->bind(CartCommandInterface::class)->toNull();
-        $this->bind(FavoriteStorageInterface::class)->toNull();
+        $this->bind(FavoriteStorageInterface::class)->to(HttpStoryFavoriteStorage::class);
         $this->bind(OrderQueryInterface::class)->toNull();
         $this->bind(OrderCommandInterface::class)->toNull();
         $this->bind(OrderHistoryQueryInterface::class)->toNull();

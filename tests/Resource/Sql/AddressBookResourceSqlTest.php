@@ -214,7 +214,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $addressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -230,7 +230,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnPutUnknownIdReturns404(): void
     {
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => '99999999', // numeric but unused PK
             'phoneNumber' => '0399998888',
         ]);
@@ -243,7 +243,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $aliceAddressId = $this->seedAddress();
 
         $this->loginAs($this->bobId);
-        $ro = $this->resource->put('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => $aliceAddressId,
             'phoneNumber' => '0399998888',
         ]);
@@ -257,7 +257,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $addressId = $this->seedAddress();
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $addressId,
         ]);
 
@@ -271,7 +271,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testOnDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => '99999999',
         ]);
 
@@ -283,7 +283,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
         $aliceAddressId = $this->seedAddress();
 
         $this->loginAs($this->bobId);
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => $aliceAddressId,
         ]);
 
@@ -298,7 +298,7 @@ final class AddressBookResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $this->loginAs(null);
 
-        $ro = $this->resource->delete('page://self/mypage/address', [
+        $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => '99999999',
         ]);
 
