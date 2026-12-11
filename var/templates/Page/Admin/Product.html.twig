@@ -327,6 +327,11 @@
             {% else %}
               <span style="font-size:.8rem;color:var(--idea-muted);">未設定</span>
             {% endif %}
+            <a
+              class="idea-admin-meta__link"
+              href="/admin/product/product-class?productCode={{ productCode|url_encode }}"
+              rel="goProductClass"
+            >規格編集</a>
           </div>
 
         </div>

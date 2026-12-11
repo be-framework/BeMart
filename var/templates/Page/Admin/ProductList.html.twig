@@ -196,7 +196,7 @@
 {% if count %}
 
 {# ── Bulk-action form ── #}
-<form id="form_bulk" method="POST" action="">
+<form id="form_bulk" method="post" action="/admin/product-bulk-status" rel="doBulkUpdateProductStatus">
     {{ csrf_field() }}
 
     {# Bulk bar — hidden until a checkbox is checked #}
