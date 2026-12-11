@@ -1549,8 +1549,7 @@ final class Stories
                 'notes' => ['role' => 'ログインした会員'],
             ],
             'カートに商品を入れて外す' => [
-                'uri' => 'page://self/product?' . http_build_query(['productCode' => 'sample-001'])
-                    . '#link=self:doAddCartItem?' . http_build_query([
+                'uri' => 'page://self/cart#link=self:doAddCartItem?' . http_build_query([
                     'productCode' => 'sample-001',
                     'quantity' => '1',
                 ])

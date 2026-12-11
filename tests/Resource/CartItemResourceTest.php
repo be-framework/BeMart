@@ -66,7 +66,7 @@ final class CartItemResourceTest extends TestCase
         ]);
     }
 
-    public function testOnPutUpdatesQuantityAndReturns200(): void
+    public function testUpdateUpdatesQuantityAndReturns200(): void
     {
         // First add 2, then update to 5.
         $this->resource->post('page://self/cart/item', [
@@ -138,7 +138,7 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame('sample-001', $ro->body['productCode']);
     }
 
-    public function testOnPutMissingItemReturns404(): void
+    public function testUpdateMissingItemReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\CartItemNotInCartException::class);
 
@@ -148,7 +148,7 @@ final class CartItemResourceTest extends TestCase
         ]);
     }
 
-    public function testOnDeleteRemovesItemAndReturns200(): void
+    public function testRemoveRemovesItemAndReturns200(): void
     {
         // Add 2 items, then delete one.
         $this->resource->post('page://self/cart/item', [
@@ -164,7 +164,7 @@ final class CartItemResourceTest extends TestCase
         $this->assertSame(0, $ro->body['totalPrice']);
     }
 
-    public function testOnDeleteMissingItemReturns404(): void
+    public function testRemoveMissingItemReturns404(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\CartItemNotInCartException::class);
 

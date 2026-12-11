@@ -47,7 +47,7 @@ use function assert;
  *   - UnauthenticatedException              → 401 (no session)
  *   - UnauthorizedAddressAccessException    → 403 (wrong owner)
  *   - AddressNotFoundException              → 404 (unknown id)
- *   - CSRF mismatch (POST)          → 403
+ *   - CSRF mismatch (POST)                  → 403
  */
 class Address extends ResourceObject
 {

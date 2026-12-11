@@ -151,12 +151,12 @@
   },
   "GET page://self/admin/member-list doCreateMember": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で登録ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/member-list doUpdateAuthorityRole": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で権限ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で権限ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/member-list doUpdateMember": {
@@ -166,7 +166,7 @@
   },
   "GET page://self/admin/news/news-list doCreateNews": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で登録ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/news/news-list doToggleVisible": {
@@ -236,7 +236,7 @@
   },
   "GET page://self/admin/payment/payment-list doCreatePayment": {
     "classification": "resourceOnly",
-    "note": "一覧からは GET で登録ページへ遷移する。直接の PUT form は無い",
+    "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
   "GET page://self/admin/payment/payment-list doSortNoMove": {
@@ -416,7 +416,7 @@
   },
   "GET page://self/product doRemoveFavorite": {
     "classification": "resourceOnly",
-    "note": "未ログインの fixture ではお気に入り form を描画しない",
+    "note": "商品ページには削除 form を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/shopping goShopping": {

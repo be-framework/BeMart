@@ -34,7 +34,7 @@ Story (173) · Flow (28)
 | [お届け先の変更からお届け先の選択に戻る](お届け先の変更からお届け先の選択に戻る.md) | /shopping/shipping\-edit<br>/shopping/shipping `200` |
 | [マイページからカートへ進み、商品を追加する](マイページからカートへ進み-商品を追加する.md) | /mypage<br>/cart (2)<br>/cart `200` |
 | [カートの数量を変える](カートの数量を変える.md) | /cart<br>/cart/item\-update (1)<br>/cart `200` |
-| [カートに商品を入れて外す](カートに商品を入れて外す.md) | /product<br>/cart/item (3)<br>/cart `200` |
+| [カートに商品を入れて外す](カートに商品を入れて外す.md) | /cart<br>/cart/item (3)<br>/cart `200` |
 | [注文手続きで注文を確認して確定する](注文手続きで注文を確認して確定する.md) | /mypage<br>/cart (4)<br>/shopping/complete `200` |
 | [決済の確認に失敗すると、エラー画面からカートに戻り、商品が残っている](決済の確認に失敗すると-エラー画面からカートに戻り-商品が残っている.md) | /mypage<br>/cart (4)<br>/cart `200` |
 | [購入完了からマイページへ進む](購入完了からマイページへ進む.md) | /mypage<br>/cart (5)<br>/mypage `200` |

@@ -32,7 +32,7 @@ use function is_string;
  *   - doDeleteCustomerAddress   (POST /mypage/address-delete)
  *
  * Tests share AddressStorageInterface (Singleton) so a POST seeds rows that
- * subsequent GET / PUT / DELETE calls see. Each test uses
+ * subsequent GET and POST calls see. Each test uses
  * `rebindSession` to drive the AUTHN / AUTHZ branches with two
  * fixture customers (alice + bob — same ids as the customer fixture).
  */
@@ -208,7 +208,7 @@ final class AddressBookResourceTest extends TestCase
 
     // ---- doUpdateCustomerAddress (PUT) ----
 
-    public function testOnPutMergesPartialUpdate(): void
+    public function testUpdateMergesPartialUpdate(): void
     {
         $addressId = $this->seedAddress();
 
@@ -226,7 +226,7 @@ final class AddressBookResourceTest extends TestCase
         $this->assertSame(13, $ro->body['pref']);
     }
 
-    public function testOnPutUnknownIdReturns404(): void
+    public function testUpdateUnknownIdReturns404(): void
     {
         $ro = $this->resource->post('page://self/mypage/address', [
             'addressId' => 'deadbeefdeadbeefdeadbeefdeadbeef',
@@ -236,7 +236,7 @@ final class AddressBookResourceTest extends TestCase
         $this->assertSame(Code::NOT_FOUND, $ro->code);
     }
 
-    public function testOnPutOtherCustomersAddressReturns403(): void
+    public function testUpdateOtherCustomersAddressReturns403(): void
     {
         // Alice creates an address.
         $aliceAddressId = $this->seedAddress();
@@ -253,7 +253,7 @@ final class AddressBookResourceTest extends TestCase
 
     // ---- doDeleteCustomerAddress (DELETE) ----
 
-    public function testOnDeleteRemovesAndReturns200(): void
+    public function testRemoveRemovesAndReturns200(): void
     {
         $addressId = $this->seedAddress();
 
@@ -270,7 +270,7 @@ final class AddressBookResourceTest extends TestCase
         $this->assertSame(0, $list->body['count']);
     }
 
-    public function testOnDeleteUnknownIdReturns404(): void
+    public function testRemoveUnknownIdReturns404(): void
     {
         $ro = $this->resource->post('page://self/mypage/address-delete', [
             'addressId' => 'deadbeefdeadbeefdeadbeefdeadbeef',
@@ -279,7 +279,7 @@ final class AddressBookResourceTest extends TestCase
         $this->assertSame(Code::NOT_FOUND, $ro->code);
     }
 
-    public function testOnDeleteOtherCustomersAddressReturns403(): void
+    public function testRemoveOtherCustomersAddressReturns403(): void
     {
         // Alice creates an address.
         $aliceAddressId = $this->seedAddress();
@@ -298,7 +298,7 @@ final class AddressBookResourceTest extends TestCase
         $this->assertSame(1, $list->body['count']);
     }
 
-    public function testOnDeleteUnauthenticatedReturns401(): void
+    public function testRemoveUnauthenticatedReturns401(): void
     {
         $this->rebindSession(null);
 
