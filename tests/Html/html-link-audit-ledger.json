@@ -24,11 +24,6 @@
     "note": "作成 form は categoryId 無しの新規モードだけに描画される。監査は categoryId 付きの編集モードを描画する",
     "reason": "method-mismatch"
   },
-  "GET page://self/admin/class-category/class-category-list doDeleteClassCategory": {
-    "classification": "resourceOnly",
-    "note": "削除 form の action は JS が組み立てる（静的 HTML には無い）。auditor の欠陥ではない",
-    "reason": "method-mismatch"
-  },
   "GET page://self/admin/class-category/class-category-list doSortNoMove": {
     "classification": "resourceOnly",
     "note": "この一覧の HTML に並び替えの導線を描画しない",
@@ -38,11 +33,6 @@
     "classification": "resourceOnly",
     "note": "この一覧の HTML に表示切替の導線を描画しない",
     "reason": "target-missing"
-  },
-  "GET page://self/admin/class-name/class-name-list doDeleteClassName": {
-    "classification": "resourceOnly",
-    "note": "削除 form の action は JS が組み立てる（静的 HTML には無い）。auditor の欠陥ではない",
-    "reason": "method-mismatch"
   },
   "GET page://self/admin/class-name/class-name-list doSortNoMove": {
     "classification": "resourceOnly",
@@ -92,11 +82,6 @@
   "GET page://self/admin/delivery/delivery-list doSortNoMove": {
     "classification": "resourceOnly",
     "note": "この一覧の HTML に並び替えの導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/delivery/delivery-list doToggleVisible": {
-    "classification": "resourceOnly",
-    "note": "この一覧の HTML に表示切替の導線を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/delivery/delivery-list doUpdateDelivery": {
@@ -239,11 +224,6 @@
     "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
-  "GET page://self/admin/payment/payment-list doSortNoMove": {
-    "classification": "resourceOnly",
-    "note": "並び替えは JS の fetch が URL を組み立てる（静的 HTML に form も a も無い）",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/product goCategory": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に カテゴリ への導線を描画しない",
@@ -276,13 +256,13 @@
   },
   "GET page://self/admin/product/edit doDeleteProduct": {
     "classification": "resourceOnly",
-    "note": "削除フォームは isEdit（productCode あり）のときだけ描画される。監査は新規モードを描画するため、同じパスに残る作成フォーム（POST）だけが拾われる。既存の doUpdateProduct 行と同じ理由",
-    "reason": "method-mismatch"
+    "note": "削除フォームは isEdit（productCode あり）のときだけ描画される。監査は新規モードを描画する",
+    "reason": "target-missing"
   },
   "GET page://self/admin/product/edit doUpdateProduct": {
     "classification": "resourceOnly",
-    "note": "productCode 無しの新規モードでは PUT form を描画しない",
-    "reason": "method-mismatch"
+    "note": "productCode 無しの新規モードでは更新 form を描画しない",
+    "reason": "target-missing"
   },
   "GET page://self/admin/product/edit goProductClass": {
     "classification": "resourceOnly",
@@ -297,11 +277,6 @@
   "GET page://self/admin/security goTwoFactorAuthSet": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に 二要素認証の設定 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/tag/tag-list doSortNoMove": {
-    "classification": "resourceOnly",
-    "note": "並び替えは JS の fetch が URL を組み立てる（静的 HTML に form も a も無い）",
     "reason": "target-missing"
   },
   "GET page://self/admin/tax-rule/tax-rule-list goCalendar": {

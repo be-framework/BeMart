@@ -43,9 +43,9 @@ Story (173) · Flow (28)
 | [お届け先の選択から複数お届け先へ進み、注文手続きに戻る](お届け先の選択から複数お届け先へ進み-注文手続きに戻る.md) | /cart<br>/shopping (3)<br>/shopping `200` |
 | [ログインした会員の注文手続きがエラー画面で終わり、カートに戻る](ログインした会員の注文手続きがエラー画面で終わり-カートに戻る.md) | /shopping<br>/shopping/error (1)<br>/cart `200` |
 | **flow-admin-publish-product** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-publish-product&tagOnly=1&label=title "ALPS Diagram") | |
-| [更新した商品が表示される](更新した商品が表示される.md) | /admin/product<br>/admin/product `200` |
+| [更新した商品が表示される](更新した商品が表示される.md) | /admin/product<br>/admin/product\-update (1)<br>/admin/product `200` |
 | [ステータスの一括変更ですべての商品コードを送る](ステータスの一括変更ですべての商品コードを送る.md) | /admin/product\-list<br>/admin/product\-bulk\-status (1)<br>/admin/product\-list `200` |
-| [商品一覧から商品を開いて更新する](商品一覧から商品を開いて更新する.md) | /admin/product\-list<br>/admin/product `200` |
+| [商品一覧から商品を開いて更新する](商品一覧から商品を開いて更新する.md) | /admin/product\-list<br>/admin/product (2)<br>/admin/product `200` |
 | [商品規格の画面から商品と一覧へ進む](商品規格の画面から商品と一覧へ進む.md) | /admin/product/product\-class<br>/admin/product/edit (1)<br>/admin/product\-list `200` |
 | [商品規格を登録し、一覧を表示する](商品規格を登録し-一覧を表示する.md) | /admin/product/product\-class<br>/admin/product\-list `200` |
 | [管理画面トップから商品一覧へ進む](管理画面トップから商品一覧へ進む.md) | /admin/<br>/admin/product\-list `200` |
@@ -143,7 +143,7 @@ Story (173) · Flow (28)
 | [購入エラーからカートに戻る](購入エラーからカートに戻る.md) | /shopping/error<br>/cart `200` |
 | [購入完了からトップに戻り、カートへ進む](購入完了からトップに戻り-カートへ進む.md) | /shopping/complete<br>/ (1)<br>/cart `200` |
 | [購入完了からカートに戻る](購入完了からカートに戻る.md) | /shopping/complete<br>/cart `200` |
-| [削除した商品が一覧から消える](削除した商品が一覧から消える.md) | /admin/product<br>/admin/product\-list `200` |
+| [削除した商品が一覧から消える](削除した商品が一覧から消える.md) | /admin/product<br>/admin/product\-delete (1)<br>/admin/product\-list `200` |
 | [支払方法を削除して一覧に戻る](支払方法を削除して一覧に戻る.md) | /admin/payment/payment<br>/admin/payment/payment\-list `200` |
 | [更新した支払方法がもう一度表示される](更新した支払方法がもう一度表示される.md) | /admin/payment/payment<br>/admin/payment/payment `200` |
 | [削除した配送方法が一覧から消える](削除した配送方法が一覧から消える.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery (1)<br>/admin/delivery/delivery\-list `200` |
@@ -154,20 +154,20 @@ Story (173) · Flow (28)
 | [削除したブロックが一覧から消える](削除したブロックが一覧から消える.md) | /admin/block/block<br>/admin/block/block\-delete (1)<br>/admin/block/block\-list `200` |
 | [特定商取引法を更新する](特定商取引法を更新する.md) | /admin/trade\-law<br>/admin/trade\-law `200` |
 | [一覧から開いた配送方法を更新する](一覧から開いた配送方法を更新する.md) | /admin/delivery/delivery\-list<br>/admin/delivery/delivery `200` |
-| [削除した税率が一覧から消える](削除した税率が一覧から消える.md) | /admin/tax\-rule/tax\-rule\-list<br>/admin/tax\-rule/tax\-rule (1)<br>/admin/tax\-rule/tax\-rule\-list `200` |
+| [削除した税率が一覧から消える](削除した税率が一覧から消える.md) | /admin/tax\-rule/tax\-rule\-list<br>/admin/tax\-rule/tax\-rule\-delete (1)<br>/admin/tax\-rule/tax\-rule\-list `200` |
 | [営業日カレンダーに休日を追加する](営業日カレンダーに休日を追加する.md) | /admin/calendar<br>/admin/calendar `200` |
 | [営業日カレンダーの休日を更新する](営業日カレンダーの休日を更新する.md) | /admin/calendar<br>/admin/calendar `200` |
 | [営業日カレンダーから休日を削除する](営業日カレンダーから休日を削除する.md) | /admin/calendar<br>/admin/calendar `200` |
 | [一覧から規格を更新する](一覧から規格を更新する.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-name/class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |
-| [削除した規格が一覧から消える](削除した規格が一覧から消える.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-name/class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |
+| [削除した規格が一覧から消える](削除した規格が一覧から消える.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-name/class\-name\-delete (1)<br>/admin/class\-name/class\-name\-list `200` |
 | [一覧から規格分類を更新する](一覧から規格分類を更新する.md) | /admin/class\-category/class\-category\-list<br>/admin/class\-category/class\-category (1)<br>/admin/class\-category/class\-category\-list `200` |
-| [削除した規格分類が一覧から消える](削除した規格分類が一覧から消える.md) | /admin/class\-category/class\-category\-list<br>/admin/class\-category/class\-category (1)<br>/admin/class\-category/class\-category\-list `200` |
+| [削除した規格分類が一覧から消える](削除した規格分類が一覧から消える.md) | /admin/class\-category/class\-category\-list<br>/admin/class\-category/class\-category\-delete (1)<br>/admin/class\-category/class\-category\-list `200` |
 | [規格分類一覧から規格一覧に戻る](規格分類一覧から規格一覧に戻る.md) | /admin/class\-category/class\-category\-list<br>/admin/class\-name/class\-name\-list `200` |
 | [一覧からカテゴリを開く](一覧からカテゴリを開く.md) | /admin/category/category\-list<br>/admin/category/category `200` |
 | [一覧から開いたカテゴリを更新する](一覧から開いたカテゴリを更新する.md) | /admin/category/category\-list<br>/admin/category/category `200` |
-| [一覧から開いたカテゴリを削除する](一覧から開いたカテゴリを削除する.md) | /admin/category/category\-list<br>/admin/category/category (1)<br>/admin/category/category\-list `200` |
+| [一覧から開いたカテゴリを削除する](一覧から開いたカテゴリを削除する.md) | /admin/category/category\-list<br>/admin/category/category (2)<br>/admin/category/category\-list `200` |
 | [カテゴリをエクスポートする](カテゴリをエクスポートする.md) | /admin/category/category\-list<br>/admin/category/csv `200` |
-| [削除したタグが一覧から消える](削除したタグが一覧から消える.md) | /admin/tag/tag\-list<br>/admin/tag/tag (1)<br>/admin/tag/tag\-list `200` |
+| [削除したタグが一覧から消える](削除したタグが一覧から消える.md) | /admin/tag/tag\-list<br>/admin/tag/tag\-delete (1)<br>/admin/tag/tag\-list `200` |
 | [メールテンプレートの件名を更新する](メールテンプレートの件名を更新する.md) | /admin/mail\-template<br>/admin/mail\-template `200` |
 | [削除したメールテンプレートが画面から消える](削除したメールテンプレートが画面から消える.md) | /admin/mail\-template<br>/admin/mail\-template\-delete (1)<br>/admin/mail\-template `200` |
 | [削除した会員が一覧から消える](削除した会員が一覧から消える.md) | /admin/customer\-list<br>/admin/delete\-customer (1)<br>/admin/customer\-list `200` |

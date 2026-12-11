@@ -146,7 +146,7 @@ final class AdminClassNameResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('Color');
 
-        $ro = $this->resource->put('page://self/admin/class-name/class-name', [
+        $ro = $this->resource->post('page://self/admin/class-name/class-name', [
             'classNameId' => $id,
             'classNameLabel' => 'Colour',
         ]);
@@ -160,7 +160,7 @@ final class AdminClassNameResourceSqlTest extends AbstractResourceSqlTestCase
         // `nonexistent-zzz` is non-numeric — SqlClassNameStorage::getById
         // surfaces it as a miss, so the ClassName Update Final raises its
         // normal 404, identical to the Fake-backed sibling.
-        $ro = $this->resource->put('page://self/admin/class-name/class-name', [
+        $ro = $this->resource->post('page://self/admin/class-name/class-name', [
             'classNameId' => 'nonexistent-zzz',
             'classNameLabel' => 'X',
         ]);
@@ -171,7 +171,7 @@ final class AdminClassNameResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('Color');
 
-        $ro = $this->resource->delete('page://self/admin/class-name/class-name', [
+        $ro = $this->resource->post('page://self/admin/class-name/class-name-delete', [
             'classNameId' => $id,
         ]);
 

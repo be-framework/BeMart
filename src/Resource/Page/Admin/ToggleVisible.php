@@ -24,13 +24,13 @@ use function assert;
  * EC-CUBE doToggleVisible — 表示・非表示を切り替える (Phase 3
  * ALPS-audit remediation).
  *
- *   PUT /admin/toggle-visible
+ *   POST /admin/toggle-visible
  *
  * The generic admin-list visibility transition. EC-CUBE has a
  * per-master *_visible / *_visibility route for each list screen
  * (Payment / Delivery / ClassCategory / News); BeMart folds them into
  * this one resource keyed by `masterType`. ALPS marks it `idempotent`
- * — the flag is set to an explicit `visible` value, so PUT is the verb.
+ * — the flag is set to an explicit `visible` value.
  *
  * Failure mapping:
  *   - Invalid CSRF                            → 403
@@ -47,16 +47,16 @@ class ToggleVisible extends ResourceObject
     }
 
     /**
-     * ALPS `doToggleVisible` に対応する PUT 操作。
+     * ALPS `doToggleVisible` に対応する POST 操作。
      * @psalm-taint-source input $masterType
      * @psalm-taint-source input $rowId
      * @psalm-taint-source input $visible
      */
     #[Alps('doToggleVisible')]
-    #[JsonSchema(schema: 'put-admin-toggle-visible.json', params: 'put-admin-toggle-visible.param.json')]
+    #[JsonSchema(schema: 'post-admin-toggle-visible.json', params: 'post-admin-toggle-visible.param.json')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $masterType,
         string $rowId,
         bool $visible,

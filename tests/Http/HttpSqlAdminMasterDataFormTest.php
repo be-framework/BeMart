@@ -57,7 +57,7 @@ final class HttpSqlAdminMasterDataFormTest extends TestCase
         $this->assertSame(200, $page['status'], $page['body']);
         $this->assertStringContainsString('name="masterType"', $page['body']);
 
-        $selected = $this->form('POST', '/admin/master-data?_method=put', [
+        $selected = $this->form('POST', '/admin/master-data', [
             'masterType' => 'payment',
             'csrfToken' => $this->csrfToken($page['body']),
         ]);
@@ -70,7 +70,7 @@ final class HttpSqlAdminMasterDataFormTest extends TestCase
 
         $rowId = $this->firstRowId($selected['body']);
         $updatedName = 'HTTP Master Payment ' . bin2hex(random_bytes(4));
-        $updated = $this->form('POST', '/admin/master-data-edit?_method=put', [
+        $updated = $this->form('POST', '/admin/master-data-edit', [
             'masterType' => 'payment',
             'rows' => [
                 ['id' => $rowId, 'name' => $updatedName],
@@ -81,8 +81,8 @@ final class HttpSqlAdminMasterDataFormTest extends TestCase
         $this->assertSame(303, $updated['status'], $updated['body']);
         $this->assertSame('/admin/master-data?masterType=payment', $updated['headers']['Location'] ?? null);
 
-        // Reload rows via PUT (select) to verify the update was persisted.
-        $readback = $this->form('POST', '/admin/master-data?_method=put', [
+        // Reload rows via POST (select) to verify the update was persisted.
+        $readback = $this->form('POST', '/admin/master-data', [
             'masterType' => 'payment',
             'csrfToken' => $this->csrfToken($page['body']),
         ]);

@@ -12,7 +12,8 @@ use MyVendor\BeMart\Tests\Support\HtmlTestInjector;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
 
-use function str_contains;
+use function count;
+use function preg_match_all;
 
 /**
  * HTML render tests for the admin Tag-management page (TagList).
@@ -156,9 +157,9 @@ final class AdminTagListHtmlRenderTest extends TestCase
     }
 
     /**
-     * Each tag row must carry a delete link whose href targets
-     * /admin/tag/tag?tagId={id} (doDeleteTag as declared by
-     * #[Link(rel:'doDeleteTag', href:'page://self/admin/tag/tag', method:'delete')]).
+     * Each tag row must carry a doDeleteTag form that posts its tagId to
+     * /admin/tag/tag-delete, as declared by
+     * #[Link(rel:'doDeleteTag', href:'page://self/admin/tag/tag-delete', method:'post')].
      */
     public function testTagListDeleteLinkHrefsTargetTagEndpoint(): void
     {
@@ -169,12 +170,15 @@ final class AdminTagListHtmlRenderTest extends TestCase
         $tags = $ro->body['tags'];
         $this->assertNotEmpty($tags, 'no tags in Fake seed — cannot verify delete links');
 
-        foreach ($tags as $tag) {
-            $expected = '/admin/tag/tag?tagId=' . $tag['tagId'];
-            $this->assertTrue(
-                str_contains($html, $expected),
-                "delete link href for tagId={$tag['tagId']} not found; expected: {$expected}",
-            );
+        preg_match_all('#<form[^>]*rel="doDeleteTag"[^>]*>.*?</form>#s', $html, $matches);
+        $forms = $matches[0];
+        $this->assertCount(count($tags), $forms, 'one doDeleteTag form per tag row');
+
+        foreach ($tags as $i => $tag) {
+            $form = $forms[$i];
+            $this->assertStringContainsString('method="post"', $form, "tagId={$tag['tagId']} delete form method");
+            $this->assertStringContainsString('action="/admin/tag/tag-delete"', $form, "tagId={$tag['tagId']} delete form action");
+            $this->assertStringContainsString('<input type="hidden" name="tagId" value="' . $tag['tagId'] . '">', $form);
         }
     }
 

@@ -95,7 +95,7 @@ class AdminCategoryWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReadsCreatedCategory')]
     public function testUpdatesCategory(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateCategory'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateCategory'), [
             'categoryId' => self::$categoryId,
             'categoryName' => self::$updatedCategoryName,
             'sortNo' => 91,
@@ -125,7 +125,7 @@ class AdminCategoryWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReadsUpdatedCategory')]
     public function testDeletesCategory(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteCategory'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteCategory'), [
             'categoryId' => self::$categoryId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);

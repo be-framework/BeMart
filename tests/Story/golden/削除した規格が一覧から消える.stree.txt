@@ -21,9 +21,9 @@ link_request get 'page://self/admin/class-name/class-name-list#link=self:doDelet
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/class-name/class-name?classNameId=cn-color'
-│   ├── uri: page://self/admin/class-name/class-name
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/class-name/class-name-delete?classNameId=cn-color'
+│   ├── uri: page://self/admin/class-name/class-name-delete
+│   ├── method: POST
 │   ├── params.classNameId: cn-color
 │   ├── replayable: true
 │   ├── becoming DeleteClassNameInput

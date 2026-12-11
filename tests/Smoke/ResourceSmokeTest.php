@@ -109,17 +109,17 @@ final class ResourceSmokeTest extends TestCase
         return self::normalize([
             'DELETE app://self/product?productCode=admin-active-001' => Code::OK,
             'DELETE page://self/admin/calendar' => Code::SEE_OTHER,
-            'DELETE page://self/admin/category/category?categoryId=cat-food' => Code::SEE_OTHER,
-            'DELETE page://self/admin/class-category/class-category?classCategoryId=cc-red' => Code::SEE_OTHER,
-            'DELETE page://self/admin/class-name/class-name?classNameId=cn-color' => Code::SEE_OTHER,
+            'POST page://self/admin/category/category-delete?categoryId=cat-food' => Code::SEE_OTHER,
+            'POST page://self/admin/class-category/class-category-delete?classCategoryId=cc-red' => Code::SEE_OTHER,
+            'POST page://self/admin/class-name/class-name-delete?classNameId=cn-color' => Code::SEE_OTHER,
             'DELETE page://self/admin/customer-delivery-edit?customerId=0123456789abcdef0123456789abcdef&addressId=address-001' => Code::SEE_OTHER,
             'DELETE page://self/admin/delivery/delivery?deliveryId=del-yamato' => Code::SEE_OTHER,
             'DELETE page://self/admin/member?loginId=shop-owner' => Code::OK,
             'DELETE page://self/admin/payment/payment?paymentId=pay-cod' => Code::SEE_OTHER,
             'DELETE page://self/admin/plugin?pluginCode=Sample%2FSamplePlugin' => Code::OK,
-            'DELETE page://self/admin/product?productCode=admin-active-001' => Code::SEE_OTHER,
-            'DELETE page://self/admin/tag/tag?tagId=tg-new' => Code::SEE_OTHER,
-            'DELETE page://self/admin/tax-rule/tax-rule?taxRuleId=tax-10' => Code::SEE_OTHER,
+            'POST page://self/admin/product-delete?productCode=admin-active-001' => Code::SEE_OTHER,
+            'POST page://self/admin/tag/tag-delete?tagId=tg-new' => Code::SEE_OTHER,
+            'POST page://self/admin/tax-rule/tax-rule-delete?taxRuleId=tax-10' => Code::SEE_OTHER,
             'DELETE page://self/cart/item?productCode=sample-001' => Code::SEE_OTHER,
             'DELETE page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
             'DELETE page://self/mypage/favorite?productCode=sample-001' => Code::SEE_OTHER,
@@ -343,22 +343,22 @@ final class ResourceSmokeTest extends TestCase
             'POST page://self/shopping/shipping-multiple-edit' => Code::SEE_OTHER,
             'POST page://self/unsupported-route' => Code::SEE_OTHER,
             'PUT app://self/product?productCode=admin-active-001' => Code::OK,
-            'PUT page://self/admin/category/category?categoryId=cat-food' => Code::SEE_OTHER,
-            'PUT page://self/admin/class-category/class-category?classCategoryId=cc-red' => Code::SEE_OTHER,
-            'PUT page://self/admin/class-name/class-name?classNameId=cn-color' => Code::SEE_OTHER,
+            'POST page://self/admin/category/category?categoryId=cat-food' => Code::SEE_OTHER,
+            'POST page://self/admin/class-category/class-category?classCategoryId=cc-red' => Code::SEE_OTHER,
+            'POST page://self/admin/class-name/class-name?classNameId=cn-color' => Code::SEE_OTHER,
             'PUT page://self/admin/delivery/delivery?deliveryId=del-yamato' => Code::SEE_OTHER,
-            'PUT page://self/admin/master-data' => Code::OK,
-            'PUT page://self/admin/master-data-edit?masterType=tag' => Code::SEE_OTHER,
+            'POST page://self/admin/master-data' => Code::OK,
+            'POST page://self/admin/master-data-edit?masterType=tag' => Code::SEE_OTHER,
             'PUT page://self/admin/member?loginId=shop-owner' => Code::SEE_OTHER,
             'PUT page://self/admin/order?orderNo=order-001' => Code::OK,
             'PUT page://self/admin/order-status' => Code::SEE_OTHER,
             'PUT page://self/admin/order/shipping-address?orderNo=order-001&name01=%E5%B1%B1%E7%94%B0&name02=%E5%A4%AA%E9%83%8E&postalCode=1500001&pref=13&addr01=%E6%B8%8B%E8%B0%B7%E5%8C%BA&addr02=%E7%A5%9E%E5%AE%AE%E5%89%8D1-1-1&phoneNumber=0312345678' => Code::OK,
             'PUT page://self/admin/order/tracking-number?orderNo=order-001&trackingNumber=TRACK123456789' => Code::OK,
             'PUT page://self/admin/payment/payment?paymentId=pay-cod' => Code::SEE_OTHER,
-            'PUT page://self/admin/product?productCode=admin-active-001' => Code::SEE_OTHER,
+            'POST page://self/admin/product-update?productCode=admin-active-001' => Code::SEE_OTHER,
             'PUT page://self/admin/security' => Code::SEE_OTHER,
-            'PUT page://self/admin/sort-no-move?masterType=tag&rowId=tg-new&sortNo=9' => Code::OK,
-            'PUT page://self/admin/toggle-visible?masterType=delivery&rowId=del-yamato&visible=0' => Code::OK,
+            'POST page://self/admin/sort-no-move?masterType=tag&rowId=tg-new&sortNo=9' => Code::OK,
+            'POST page://self/admin/toggle-visible?masterType=delivery&rowId=del-yamato&visible=0' => Code::OK,
             'PUT page://self/admin/two-factor-auth-set?loginId=fresh-admin&authKey=JBSWY3DPEHPK3PXP&deviceToken=123456' => Code::FORBIDDEN,
             'PUT page://self/cart/item?productCode=sample-001&quantity=1' => Code::SEE_OTHER,
             'PUT page://self/mypage/address?addressId=address-001' => Code::SEE_OTHER,
@@ -484,7 +484,7 @@ final class ResourceSmokeTest extends TestCase
             }
         }
 
-        if ($identity === 'PUT page://self/admin/toggle-visible' && isset($params['visible'])) {
+        if ($identity === 'POST page://self/admin/toggle-visible' && isset($params['visible'])) {
             $params['visible'] = self::boolValue($params['visible']);
         }
 

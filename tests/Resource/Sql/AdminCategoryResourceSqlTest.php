@@ -210,7 +210,7 @@ final class AdminCategoryResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('Food', 10);
 
-        $ro = $this->resource->put('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category', [
             'categoryId' => $id,
             'categoryName' => 'Foods',
         ]);
@@ -224,7 +224,7 @@ final class AdminCategoryResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed('Food');
 
-        $ro = $this->resource->delete('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category-delete', [
             'categoryId' => $id,
         ]);
 
@@ -234,7 +234,7 @@ final class AdminCategoryResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category-delete', [
             'categoryId' => 'nonexistent-zzz',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

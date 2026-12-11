@@ -138,7 +138,7 @@ final class PdoCascadeTest extends TestCase
 
     public function testAnAdminWriteDeletesTheListAndStoresTheProductAgain(): void
     {
-        $this->resource->put('page://self/admin/product', ['productCode' => $this->code, 'productName' => '更新後']);
+        $this->resource->post('page://self/admin/product-update', ['productCode' => $this->code, 'productName' => '更新後']);
 
         $write = $this->logger->flush();
         self::assertContains('invalidate', $this->reader->types($write), 'the write purged nothing');

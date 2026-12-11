@@ -14,8 +14,7 @@
 
   ACTIONS (derived from ALPS #[Link] declarations):
     POST   /admin/tax-rule/tax-rule-list — doCreateTaxRule  (create new rule)
-    DELETE /admin/tax-rule/tax-rule      — doDeleteTaxRule  (remove one rule)
-      via GET  ?taxRuleId=…&_method=delete  (method-override)
+    POST   /admin/tax-rule/tax-rule-delete — doDeleteTaxRule  (remove one rule)
 
   CSRF: hidden field "csrfToken" rendered by csrf_field().
 
@@ -131,10 +130,9 @@
                                         キャンセル
                                     </button>
                                     <form method="post"
-                                          action="/admin/tax-rule/tax-rule"
+                                          action="/admin/tax-rule/tax-rule-delete"
                                           rel="doDeleteTaxRule"
                                           style="display:inline;">
-                                        <input type="hidden" name="_method" value="delete">
                                         <input type="hidden" name="taxRuleId" value="{{ TaxRule.taxRuleId }}">
                                         {{ csrf_field() }}
                                         <button class="idea-admin-action idea-admin-action--destructive"

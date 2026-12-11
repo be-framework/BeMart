@@ -169,7 +169,7 @@ final class AdminCategoryResourceTest extends TestCase
     {
         $id = $this->seed('Food', 10);
 
-        $ro = $this->resource->put('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category', [
             'categoryId' => $id,
             'categoryName' => 'Foods',
         ]);
@@ -183,7 +183,7 @@ final class AdminCategoryResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
         $id = $this->seed('Food', 10);
-        $ro = $this->resource->put('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category', [
                 'categoryId' => $id,
                 'categoryName' => 'Foods',
             ]);
@@ -196,7 +196,7 @@ final class AdminCategoryResourceTest extends TestCase
     {
         $id = $this->seed('Food');
 
-        $ro = $this->resource->delete('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category-delete', [
             'categoryId' => $id,
         ]);
 
@@ -208,7 +208,7 @@ final class AdminCategoryResourceTest extends TestCase
     {
         $this->rebindAdminSession(self::TEST_ADMIN_ID, true);
         $id = $this->seed('Food');
-        $ro = $this->resource->delete('page://self/admin/category/category', [
+        $ro = $this->resource->post('page://self/admin/category/category-delete', [
                 'categoryId' => $id,
             ]);
 
@@ -220,7 +220,7 @@ final class AdminCategoryResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\CategoryNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/category/category', [
+        $this->resource->post('page://self/admin/category/category-delete', [
             'categoryId' => 'nonexistent-zzz',
         ]);
     }

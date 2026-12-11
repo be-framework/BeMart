@@ -22,8 +22,8 @@
 
   ACTIONS (derived from resource method routing):
     POST   /admin/product         — doCreateProduct (new)
-    PUT    /admin/product         — doUpdateProduct (edit, via _method=put)
-    DELETE /admin/product         — doDeleteProduct (via separate confirm)
+    POST   /admin/product-update  — doUpdateProduct (edit)
+    POST   /admin/product-delete  — doDeleteProduct (via separate confirm)
 
   CSRF: hidden field "csrfToken" rendered by csrf_field().
 
@@ -54,8 +54,8 @@
   id="idea-product-form"
   role="form"
   method="post"
-  action="{{ isEdit ? '/admin/product?_method=put' : '/admin/product' }}"
-  rel="doCreateProduct"
+  action="{{ isEdit ? '/admin/product-update' : '/admin/product' }}"
+  rel="{{ isEdit ? 'doUpdateProduct' : 'doCreateProduct' }}"
   novalidate
 >
   {{ csrf_field() }}
@@ -253,7 +253,7 @@
 </form>
 
 {# Outside the edit form: HTML forbids nested forms, so the copy and delete buttons
-   above reach these by id. The router honours _method only on POST. #}
+   above reach these by id. #}
 {% if isEdit %}
 <form id="product-copy-form"
       method="post"
@@ -264,9 +264,8 @@
 </form>
 <form id="product-delete-form"
       method="post"
-      action="/admin/product"
+      action="/admin/product-delete"
       rel="doDeleteProduct">
-  <input type="hidden" name="_method" value="delete">
   <input type="hidden" name="productCode" value="{{ productCode }}">
   {{ csrf_field() }}
 </form>

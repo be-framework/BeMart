@@ -19,7 +19,7 @@ use function str_contains;
  * (Phase 2b, G-23 storage migration contract).
  *
  * Same URIs (`page://self/admin/tax-rule/tax-rule-list` and
- * `page://self/admin/tax-rule/tax-rule`), same body-shape assertions,
+ * `page://self/admin/tax-rule/tax-rule-delete`), same body-shape assertions,
  * same AUTHZ + CSRF branches. The only differences:
  *
  *  - the storage binding (TaxRuleStorageInterface → SqlTaxRuleStorage)
@@ -137,7 +137,7 @@ final class AdminTaxRuleResourceSqlTest extends AbstractResourceSqlTestCase
     {
         $id = $this->seed(10.0);
 
-        $ro = $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $ro = $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => $id,
         ]);
 
@@ -147,7 +147,7 @@ final class AdminTaxRuleResourceSqlTest extends AbstractResourceSqlTestCase
 
     public function testDeleteUnknownIdReturns404(): void
     {
-        $ro = $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $ro = $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => 'nonexistent-zzz',
         ]);
         $this->assertSame(Code::NOT_FOUND, $ro->code);

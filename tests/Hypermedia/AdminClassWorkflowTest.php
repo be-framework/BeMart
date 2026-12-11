@@ -103,7 +103,7 @@ class AdminClassWorkflowTest extends AbstractWorkflowTest
     #[Depends('testFindsCreatedClassName')]
     public function testUpdatesClassName(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateClassName'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateClassName'), [
             'classNameId' => self::$classNameId,
             'classNameLabel' => self::$updatedClassNameLabel,
             'csrfToken' => self::CSRF_TOKEN,
@@ -173,7 +173,7 @@ class AdminClassWorkflowTest extends AbstractWorkflowTest
     #[Depends('testFindsCreatedClassCategory')]
     public function testUpdatesClassCategory(ResourceObject $response): ResourceObject
     {
-        $updated = $this->resource->put($this->linkHref($response, 'doUpdateClassCategory'), [
+        $updated = $this->resource->post($this->linkHref($response, 'doUpdateClassCategory'), [
             'classCategoryId' => self::$classCategoryId,
             'classCategoryName' => self::$updatedClassCategoryName,
             'csrfToken' => self::CSRF_TOKEN,
@@ -204,7 +204,7 @@ class AdminClassWorkflowTest extends AbstractWorkflowTest
     #[Depends('testFindsUpdatedClassCategory')]
     public function testDeletesClassCategory(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteClassCategory'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteClassCategory'), [
             'classCategoryId' => self::$classCategoryId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
@@ -242,7 +242,7 @@ class AdminClassWorkflowTest extends AbstractWorkflowTest
     #[Depends('testReturnsToClassNameList')]
     public function testDeletesClassName(ResourceObject $response): ResourceObject
     {
-        $deleted = $this->resource->delete($this->linkHref($response, 'doDeleteClassName'), [
+        $deleted = $this->resource->post($this->linkHref($response, 'doDeleteClassName'), [
             'classNameId' => self::$classNameId,
             'csrfToken' => self::CSRF_TOKEN,
         ]);
