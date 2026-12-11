@@ -173,7 +173,7 @@ final class AdminClassNameListHtmlRenderTest extends TestCase
         );
     }
 
-    public function testPerRowEditFormPostsToClassNameEndpointWithPutTunnel(): void
+    public function testPerRowEditFormPostsToClassNameEndpoint(): void
     {
         $ro = $this->resource->get('page://self/admin/class-name/class-name-list');
         $classNames = $ro->body['classNames'] ?? [];
@@ -184,13 +184,12 @@ final class AdminClassNameListHtmlRenderTest extends TestCase
 
         $html = $ro->toString();
 
-        // PUT tunnel: action contains _method=put
-        $this->assertStringContainsString('_method=put', $html, 'Per-row edit form must carry _method=put tunnel');
-        // The action targets the single-row endpoint
-        $this->assertStringContainsString('/admin/class-name/class-name?classNameId=', $html);
+        // A plain POST form to the single-row endpoint, carrying the row id
+        $this->assertStringContainsString('action="/admin/class-name/class-name"', $html);
+        $this->assertStringContainsString('<input type="hidden" name="classNameId" value="' . $classNames[0]['classNameId'] . '">', $html);
     }
 
-    public function testDeleteActionTargetsClassNameEndpointWithDeleteTunnel(): void
+    public function testDeleteActionPostsToClassNameDeleteResource(): void
     {
         $ro = $this->resource->get('page://self/admin/class-name/class-name-list');
         $classNames = $ro->body['classNames'] ?? [];
@@ -201,7 +200,9 @@ final class AdminClassNameListHtmlRenderTest extends TestCase
 
         $html = $ro->toString();
 
-        $this->assertStringContainsString('_method=delete', $html, 'Delete action must carry _method=delete tunnel');
+        $this->assertStringContainsString('action="/admin/class-name/class-name-delete"', $html);
+        $this->assertStringContainsString('rel="doDeleteClassName"', $html);
+        $this->assertStringNotContainsString('_method', $html);
     }
 
     // ── L2: navigation links (href/rel contract) ─────────────────────────────

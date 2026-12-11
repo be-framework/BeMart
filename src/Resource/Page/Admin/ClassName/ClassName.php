@@ -25,11 +25,8 @@ use BEAR\Resource\Annotation\JsonSchema;
 use function assert;
 
 /**
- * EC-CUBE doUpdateClassName + doDeleteClassName — single-row endpoint
- * (Wave 7).
- *
- *   - PUT    → doUpdateClassName (admin renames an axis — idempotent)
- *   - DELETE → doDeleteClassName (admin removes an axis — idempotent)
+ * EC-CUBE doUpdateClassName — POST renames an axis (idempotent).
+ * Removal is {@see ClassNameDelete}.
  */
 class ClassName extends ResourceObject
 {
@@ -40,17 +37,17 @@ class ClassName extends ResourceObject
     }
 
     /**
-     * ALPS `doUpdateClassName` に対応する PUT 操作。
+     * ALPS `doUpdateClassName` に対応する POST 操作。
      * @psalm-taint-source input $classNameId
      * @psalm-taint-source input $classNameLabel
      */
     #[Alps('doUpdateClassName')]
-    #[JsonSchema(schema: 'put-admin-class-name-class-name.json', params: 'put-admin-class-name-class-name.param.json')]
+    #[JsonSchema(schema: 'post-admin-class-name-class-name.json', params: 'post-admin-class-name-class-name.param.json')]
     #[Link(rel: 'goClassNameList', href: 'page://self/admin/class-name/class-name-list')]
     #[CsrfToken]
     #[SameOrigin]
     #[Purge(uri: 'app://self/product-master')]
-    public function onPut(
+    public function onPost(
         string $classNameId,
         string|null $classNameLabel = null,
     ): static {
@@ -66,28 +63,6 @@ class ClassName extends ResourceObject
             'classNameId' => $final->classNameId,
             'name' => $final->name,
         ];
-
-        return $this;
-    }
-
-    /**
-     * ALPS `doDeleteClassName` に対応する DELETE 操作。
-     * @psalm-taint-source input $classNameId
-     */
-    #[Alps('doDeleteClassName')]
-    #[JsonSchema(schema: 'delete-admin-class-name-class-name.json', params: 'delete-admin-class-name-class-name.param.json')]
-    #[Link(rel: 'goClassNameList', href: 'page://self/admin/class-name/class-name-list')]
-    #[CsrfToken]
-    #[SameOrigin]
-    #[Purge(uri: 'app://self/product-master')]
-    public function onDelete(string $classNameId): static
-    {
-        $final = ($this->becoming)(new DeleteClassNameInput(classNameId: $classNameId));
-
-        assert($final instanceof ClassNameDeleted);
-
-        ($this->mutationResponse)($this, Code::OK, '/admin/class-name/class-name-list');
-        $this->body = ['classNameId' => $final->classNameId];
 
         return $this;
     }

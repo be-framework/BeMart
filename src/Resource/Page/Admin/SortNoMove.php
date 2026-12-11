@@ -25,12 +25,12 @@ use function assert;
  * EC-CUBE doSortNoMove — 並び順を変更する (Phase 3 ALPS-audit
  * remediation).
  *
- *   PUT /admin/sort-no-move
+ *   POST /admin/sort-no-move
  *
  * The generic admin-list reorder transition. EC-CUBE has a per-master
  * *_sort_no_move route for each list screen (Payment / Delivery / Tag /
  * ClassName / ClassCategory); BeMart folds them into this one resource
- * keyed by `masterType`. ALPS marks it `idempotent` — PUT is the verb.
+ * keyed by `masterType`. ALPS marks it `idempotent`.
  *
  * Failure mapping:
  *   - Invalid CSRF                            → 403
@@ -47,17 +47,17 @@ class SortNoMove extends ResourceObject
     }
 
     /**
-     * ALPS `doSortNoMove` に対応する PUT 操作。
+     * ALPS `doSortNoMove` に対応する POST 操作。
      * @psalm-taint-source input $masterType
      * @psalm-taint-source input $rowId
      * @psalm-taint-source input $sortNo
      */
     #[Alps('doSortNoMove')]
-    #[JsonSchema(schema: 'put-admin-sort-no-move.json', params: 'put-admin-sort-no-move.param.json')]
+    #[JsonSchema(schema: 'post-admin-sort-no-move.json', params: 'post-admin-sort-no-move.param.json')]
     #[Purge(uri: 'app://self/product-master')]
     #[CsrfToken]
     #[SameOrigin]
-    public function onPut(
+    public function onPost(
         string $masterType,
         string $rowId,
         int $sortNo,

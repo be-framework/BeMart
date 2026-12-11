@@ -54,11 +54,11 @@ class ClassCategoryList extends ResourceObject
     #[Alps('goClassCategoryList')]
     #[JsonSchema(schema: 'get-admin-class-category-class-category-list.json', params: 'get-admin-class-category-class-category-list.param.json')]
     #[Link(rel: 'doCreateClassCategory', href: 'page://self/admin/class-category/class-category-list', method: 'post')]
-    #[Link(rel: 'doUpdateClassCategory', href: 'page://self/admin/class-category/class-category', method: 'put')]
-    #[Link(rel: 'doDeleteClassCategory', href: 'page://self/admin/class-category/class-category', method: 'delete')]
+    #[Link(rel: 'doUpdateClassCategory', href: 'page://self/admin/class-category/class-category', method: 'post')]
+    #[Link(rel: 'doDeleteClassCategory', href: 'page://self/admin/class-category/class-category-delete', method: 'post')]
     #[Link(rel: 'goClassNameList', href: 'page://self/admin/class-name/class-name-list')]
-    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'put')]
-    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'put')]
+    #[Link(rel: 'doSortNoMove', href: 'page://self/admin/sort-no-move', method: 'post')]
+    #[Link(rel: 'doToggleVisible', href: 'page://self/admin/toggle-visible', method: 'post')]
     public function onGet(string|null $classNameId = null): static
     {
         $final = ($this->becoming)(new GetAdminClassCategoryListInput(classNameId: $classNameId));

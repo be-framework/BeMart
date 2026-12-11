@@ -43,9 +43,9 @@ link_request get 'page://self/admin/category/category-list#link=self:goCategory,
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/category/category?categoryId=cat-food'
-│   ├── uri: page://self/admin/category/category
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/category/category-delete?categoryId=cat-food'
+│   ├── uri: page://self/admin/category/category-delete
+│   ├── method: POST
 │   ├── params.categoryId: cat-food
 │   ├── replayable: true
 │   ├── becoming DeleteCategoryInput

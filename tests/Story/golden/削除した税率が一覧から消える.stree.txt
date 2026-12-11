@@ -25,9 +25,9 @@ link_request get 'page://self/admin/tax-rule/tax-rule-list#link=self:doDeleteTax
 │   └── close resource_response
 │       ├── code: 200
 │       └── durationMs: [volatile]
-├── resource_request delete 'page://self/admin/tax-rule/tax-rule?taxRuleId=tax-8'
-│   ├── uri: page://self/admin/tax-rule/tax-rule
-│   ├── method: DELETE
+├── resource_request post 'page://self/admin/tax-rule/tax-rule-delete?taxRuleId=tax-8'
+│   ├── uri: page://self/admin/tax-rule/tax-rule-delete
+│   ├── method: POST
 │   ├── params.taxRuleId: tax-8
 │   ├── replayable: true
 │   ├── becoming DeleteTaxRuleInput

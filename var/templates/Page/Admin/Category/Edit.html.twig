@@ -10,8 +10,8 @@
 
   ACTIONS (derived from #[Link] on Edit / CategoryList / Category resources):
     POST   /admin/category/category-list            — doCreateCategory (new)
-    PUT    /admin/category/category?_method=put     — doUpdateCategory (edit)
-    DELETE /admin/category/category?categoryId=…&_method=delete — doDeleteCategory (edit)
+    POST   /admin/category/category                 — doUpdateCategory (edit)
+    POST   /admin/category/category-delete          — doDeleteCategory (edit)
 
   FORM FIELDS:
     name       text  required
@@ -73,7 +73,7 @@
   id="category_form"
   role="form"
   method="post"
-  action="{{ isEdit ? '/admin/category/category?_method=put' : '/admin/category/category-list' }}"
+  action="{{ isEdit ? '/admin/category/category' : '/admin/category/category-list' }}"
   rel="{{ isEdit ? 'doUpdateCategory' : 'doCreateCategory' }}"
   novalidate
 >
@@ -324,14 +324,15 @@
   </div>
 </div>
 
-{# Hidden DELETE form — separate so method routing is clean #}
+{# Hidden delete form #}
 <form
   id="category-delete-form"
   rel="doDeleteCategory"
   method="post"
-  action="/admin/category/category?categoryId={{ categoryId|url_encode }}&amp;_method=delete"
+  action="/admin/category/category-delete"
   aria-hidden="true"
 >
+  <input type="hidden" name="categoryId" value="{{ categoryId }}">
   {{ csrf_field() }}
 </form>
 {% endif %}

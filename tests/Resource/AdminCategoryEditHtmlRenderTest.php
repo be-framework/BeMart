@@ -167,9 +167,9 @@ final class AdminCategoryEditHtmlRenderTest extends TestCase
 
     /**
      * Edit-mode: form action must target the single-row endpoint with
-     * _method=put tunnel (doUpdateCategory — PUT /admin/category/category).
+     * a plain POST (doUpdateCategory — POST /admin/category/category).
      */
-    public function testEditFormActionTargetsItemEndpointWithPutTunnel(): void
+    public function testEditFormActionTargetsItemEndpointWithPost(): void
     {
         $html = $this->resource->get('page://self/admin/category/edit', [
             'categoryId' => self::TEST_CATEGORY_ID,
@@ -181,16 +181,16 @@ final class AdminCategoryEditHtmlRenderTest extends TestCase
             'update form must target single-row endpoint',
         );
         $this->assertStringContainsString(
-            '_method=put',
+            'rel="doUpdateCategory"',
             $html,
-            'update form must include _method=put tunnel',
+            'update form must carry its rel',
         );
+        $this->assertStringNotContainsString('_method', $html);
     }
 
     /**
-     * Edit-mode: delete affordance must be present with _method=delete tunnel
-     * and carry the categoryId in the form action URL
-     * (doDeleteCategory — DELETE /admin/category/category).
+     * Edit-mode: delete affordance must be a POST form to the delete resource
+     * carrying the categoryId (doDeleteCategory).
      */
     public function testEditModeDeleteAffordancePresent(): void
     {
@@ -199,14 +199,14 @@ final class AdminCategoryEditHtmlRenderTest extends TestCase
         ])->toString();
 
         $this->assertStringContainsString(
-            '_method=delete',
+            'action="/admin/category/category-delete"',
             $html,
-            'delete form must include _method=delete tunnel',
+            'delete form must target the delete resource',
         );
         $this->assertStringContainsString(
-            'categoryId=' . self::TEST_CATEGORY_ID,
+            'name="categoryId" value="' . self::TEST_CATEGORY_ID . '"',
             $html,
-            'delete form must carry categoryId in action URL',
+            'delete form must carry categoryId',
         );
     }
 

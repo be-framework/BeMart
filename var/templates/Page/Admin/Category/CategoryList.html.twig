@@ -12,8 +12,8 @@
   ACTIONS (derived from #[Link] annotations on CategoryList.php + Category.php)
     POST   /admin/category/category-list              doCreateCategory   (categoryName, sortNo, parentId?, csrfToken)
     GET    /admin/category/category?categoryId=…      goCategory         (edit page)
-    PUT    /admin/category/category                   doUpdateCategory   (categoryId, categoryName?, sortNo?, parentId?, csrfToken)
-    DELETE /admin/category/category?categoryId=…      doDeleteCategory   (csrfToken — anchor method-override)
+    POST   /admin/category/category                   doUpdateCategory   (categoryId, categoryName?, sortNo?, parentId?, csrfToken)
+    POST   /admin/category/category-delete           doDeleteCategory   (categoryId, csrfToken)
     GET    /admin/category/csv                        goExportCategory
     POST   /admin/category/csv                        doImportCategoryCsv
 
@@ -288,7 +288,7 @@
   </div>
 
   {# ── Delete confirmation dialogs (one per row) ── #}
-  {# doDeleteCategory: DELETE /admin/category/category — CSRF protected #}
+  {# doDeleteCategory: POST /admin/category/category-delete — CSRF protected #}
   {% for category in categories %}
   <dialog
     id="delete-dialog-{{ category.categoryId }}"
@@ -324,14 +324,12 @@
         type="button"
         onclick="this.closest('dialog').close()"
       >キャンセル</button>
-      {# Method override: DELETE via POST with _method=delete #}
       <form
         method="post"
-        action="/admin/category/category?categoryId={{ category.categoryId }}&_method=delete"
+        action="/admin/category/category-delete"
         rel="doDeleteCategory"
         style="display:contents;"
       >
-        <input type="hidden" name="_method" value="delete">
         <input type="hidden" name="categoryId" value="{{ category.categoryId }}">
         {{ csrf_field() }}
         <button class="idea-admin-action idea-admin-action--destructive" type="submit">

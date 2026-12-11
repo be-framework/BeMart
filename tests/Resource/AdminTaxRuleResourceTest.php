@@ -113,7 +113,7 @@ final class AdminTaxRuleResourceTest extends TestCase
     {
         $id = $this->seed(10.0);
 
-        $ro = $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $ro = $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => $id,
         ]);
 
@@ -125,7 +125,7 @@ final class AdminTaxRuleResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\TaxRuleNotFoundException::class);
 
-        $this->resource->delete('page://self/admin/tax-rule/tax-rule', [
+        $this->resource->post('page://self/admin/tax-rule/tax-rule-delete', [
             'taxRuleId' => 'nonexistent-zzz',
         ]);
     }

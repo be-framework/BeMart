@@ -15,9 +15,9 @@
   ACTIONS (resource #[Link] annotations):
     POST   /admin/payment/payment-list                — doCreatePayment (create new)
     GET    /admin/payment/payment?paymentId=…         — goPayment (edit row)
-    PUT    /admin/payment/payment?paymentId=…         — doUpdatePayment (update row; also toggle visible)
+    POST   /admin/payment/payment            — doUpdatePayment (update row)
     DELETE /admin/payment/payment?paymentId=…         — doDeletePayment (delete row)
-    GET    /admin/sort-no-move?masterType=payment&_method=put  — reorder (PUT via POST override)
+    POST   /admin/sort-no-move  — doSortNoMove (masterType, rowId, sortNo)
 
   IdeaStore admin design vocabulary (idea-admin-*):
     idea-admin-toolbar        header action bar (back link + primary actions)
@@ -71,14 +71,15 @@ tr.is-hidden-payment { opacity: .55; }
 
     function pushSortOrder () {
         var data = collectNewOrder();
-        data.csrfToken = '{{ csrf_token()|e('js') }}';
-        var body = Object.keys(data).map(function (k) {
-            return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]);
-        }).join('&');
-        fetch('/admin/sort-no-move?masterType=payment&_method=put', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: body
+        var sortForm = document.getElementById('js-sort-form');
+        Object.keys(data).forEach(function (rowId) {
+            var fd = new URLSearchParams({
+                masterType: sortForm.elements.masterType.value,
+                rowId: rowId,
+                csrfToken: sortForm.elements.csrfToken.value
+            });
+            fd.set('sortNo', data[rowId]);
+            fetch(sortForm.action, { method: 'POST', body: fd });
         });
         updateMoveButtons();
     }
@@ -138,6 +139,12 @@ tr.is-hidden-payment { opacity: .55; }
 {% endblock %}
 
 {% block main %}
+<form id="js-sort-form" method="post" action="/admin/sort-no-move" rel="doSortNoMove" hidden>
+    <input type="hidden" name="masterType" value="payment">
+    <input type="hidden" name="rowId" value="">
+    <input type="hidden" name="sortNo" value="">
+    {{ csrf_field() }}
+</form>
 
 {# ── Page toolbar ─────────────────────────────────────────────────── #}
 <div class="idea-admin-toolbar" role="toolbar" aria-label="支払方法操作">
@@ -237,7 +244,6 @@ tr.is-hidden-payment { opacity: .55; }
                           action="/admin/toggle-visible"
                           rel="doToggleVisible"
                           style="display:inline;">
-                        <input type="hidden" name="_method" value="put">
                         <input type="hidden" name="masterType" value="payment">
                         <input type="hidden" name="rowId" value="{{ Payment.paymentId }}">
                         <input type="hidden" name="visible" value="{{ Payment.visible ? '0' : '1' }}">

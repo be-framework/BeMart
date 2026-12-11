@@ -52,7 +52,7 @@ final class AdminMemberSortNoMoveResourceTest extends TestCase
 
     public function testMemberSortNoMoveReturnsConcreteSuccess(): void
     {
-        $ro = $this->resource->put('page://self/admin/sort-no-move', [
+        $ro = $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'member',
             'rowId' => self::SHOP_OWNER_ID,
             'sortNo' => 8,
@@ -68,7 +68,7 @@ final class AdminMemberSortNoMoveResourceTest extends TestCase
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\MasterRowNotFoundException::class);
 
-        $this->resource->put('page://self/admin/sort-no-move', [
+        $this->resource->post('page://self/admin/sort-no-move', [
             'masterType' => 'member',
             'rowId' => 'ad000000000000000000000000999999',
             'sortNo' => 8,

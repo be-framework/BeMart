@@ -204,12 +204,12 @@ final class AdminProductListHtmlRenderTest extends TestCase
     {
         $html = $this->resource->get('page://self/admin/product-list')->toString();
 
-        // data-delete-url carries productCode and _method=delete
-        $this->assertStringContainsString('data-delete-url="/admin/product?productCode=', $html);
+        $this->assertStringContainsString('data-delete-url="/admin/product-delete"', $html);
         $this->assertMatchesRegularExpression(
-            '/data-delete-url="[^"]+_method=delete"[^>]+token-for-anchor="' . preg_quote(FakeCsrfToken::DEFAULT_TOKEN, '/') . '"/',
+            '/data-delete-url="[^"]+"[^>]+token-for-anchor="' . preg_quote(FakeCsrfToken::DEFAULT_TOKEN, '/') . '"/',
             $html,
         );
+        $this->assertStringNotContainsString('_method', $html);
     }
 
     public function testBulkStatusButtonsExposeThreeStatusValues(): void
