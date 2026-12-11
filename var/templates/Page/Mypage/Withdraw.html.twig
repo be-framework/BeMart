@@ -64,18 +64,17 @@
       </div>
     {% endif %}
 
-    <form class="idea-withdraw-form" method="post" action="/mypage/withdraw" rel="doWithdrawCustomer">
-      {{ csrf_field() }}
+    <div class="idea-withdraw-form">
       <div class="idea-form-actions">
-        <button type="submit" class="idea-button idea-button--withdraw" aria-describedby="idea-withdraw-warning">
+        <a class="idea-button idea-button--withdraw" href="/mypage/withdraw-confirm" rel="goMypageWithdrawConfirm" aria-describedby="idea-withdraw-warning">
           退会手続きへ進む
-        </button>
+        </a>
         <a class="idea-link" href="/mypage">マイページへ戻る</a>
       </div>
       <p id="idea-withdraw-warning" class="idea-muted" style="margin-top:.75rem;font-size:.82rem;">
         ボタンを押すと退会確認画面へ進みます。この時点では退会は完了しません。
       </p>
-    </form>
+    </div>
 
   </div>
 </section>
