@@ -24,7 +24,7 @@ use function str_contains;
  *   L3 — idea-admin shell / content landmarks are present
  *
  * EC-CUBE parity comparison tests have been retired.
- * (The original parity tests are preserved as @group ec-cube-parity-archived
+ * (The original parity tests are preserved in the ec-cube-parity-archived group
  * with markTestSkipped so the group name remains discoverable.)
  */
 final class AdminBlockListHtmlRenderTest extends TestCase

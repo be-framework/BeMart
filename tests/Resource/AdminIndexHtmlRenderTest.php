@@ -22,9 +22,8 @@ use Ray\Di\AbstractModule;
  * L1 — required fields must appear in rendered output.
  * L2 — form actions / link hrefs derived from #[Link] annotations.
  *
- * EC-CUBE reference rendering tests have been archived:
- *
- * @group ec-cube-parity-archived
+ * EC-CUBE reference rendering tests have been archived to the
+ * ec-cube-parity-archived group.
  */
 final class AdminIndexHtmlRenderTest extends TestCase
 {
