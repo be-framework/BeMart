@@ -53,10 +53,30 @@ final class HtmlLinkAuditorTest extends TestCase
     {
         $this->auditor->audit(
             [new LinkHeader('doCheckout', '/checkout', 'post')],
-            '<form action="/checkout" method="post" class="doCheckout"></form>',
+            '<form action="/checkout" method="post" rel="doCheckout"></form>',
         );
 
         $this->assertSame([], $this->reasons());
+    }
+
+    public function testUnsafeMethodFormNamedOnlyByClass(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('doCheckout', '/checkout', 'post')],
+            '<form action="/checkout" method="post" class="doCheckout"></form>',
+        );
+
+        $this->assertSame(['doCheckout:semantic-token-missing'], $this->reasons());
+    }
+
+    public function testFormWithoutPostMethodSubmitsAsGet(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('doPut', '/checkout', 'put'), new LinkHeader('goCheckout', '/checkout')],
+            '<form action="/checkout" method="put" rel="doPut goCheckout"></form>',
+        );
+
+        $this->assertSame(['doPut:method-mismatch'], $this->reasons());
     }
 
     public function testUnsafeMethodMismatch(): void
@@ -96,44 +116,12 @@ final class HtmlLinkAuditorTest extends TestCase
         $this->assertSame(['goNext:target-missing'], $this->reasons());
     }
 
-    public function testFormMethodOverrideMatchesDeleteWithValueUppercase(): void
+    public function testHiddenMethodInputDoesNotChangeFormMethod(): void
     {
         $this->auditor->audit(
             [new LinkHeader('doDelete', '/checkout', 'delete')],
-            '<form action="/checkout" method="post" class="doDelete">'
-                . '<input type="hidden" name="_method" value="DELETE"></form>',
-        );
-
-        $this->assertSame([], $this->reasons());
-    }
-
-    public function testFormMethodOverrideMatchesDeleteWithValueBeforeName(): void
-    {
-        $this->auditor->audit(
-            [new LinkHeader('doDelete', '/checkout', 'delete')],
-            '<form action="/checkout" method="post" class="doDelete">'
-                . '<input type="hidden" value="delete" name="_method"></form>',
-        );
-
-        $this->assertSame([], $this->reasons());
-    }
-
-    public function testFormMethodOverrideMismatchAgainstPut(): void
-    {
-        $this->auditor->audit(
-            [new LinkHeader('doPut', '/checkout', 'put')],
-            '<form action="/checkout" method="post" class="doPut">'
-                . '<input type="hidden" name="_method" value="DELETE"></form>',
-        );
-
-        $this->assertSame(['doPut:method-mismatch'], $this->reasons());
-    }
-
-    public function testFormWithoutMethodOverrideKeepsLiteralMethod(): void
-    {
-        $this->auditor->audit(
-            [new LinkHeader('doDelete', '/checkout', 'delete')],
-            '<form action="/checkout" method="post" class="doDelete"></form>',
+            '<form action="/checkout" method="post" rel="doDelete">'
+                . '<input type="hidden" name="_method" value="delete"></form>',
         );
 
         $this->assertSame(['doDelete:method-mismatch'], $this->reasons());
@@ -149,35 +137,14 @@ final class HtmlLinkAuditorTest extends TestCase
         $this->assertSame([], $this->reasons());
     }
 
-    public function testFormQueryStringMethodOverrideMatches(): void
+    public function testMethodQueryParameterDoesNotChangeFormMethod(): void
     {
         $this->auditor->audit(
             [new LinkHeader('doBlock', '/admin/block/block', 'put')],
-            '<form action="/admin/block/block?blockId=42&amp;_method=put" method="post" class="doBlock"></form>',
-        );
-
-        $this->assertSame([], $this->reasons());
-    }
-
-    public function testFormQueryStringMethodOverrideMismatch(): void
-    {
-        $this->auditor->audit(
-            [new LinkHeader('doBlock', '/admin/block/block', 'delete')],
-            '<form action="/admin/block/block?blockId=42&amp;_method=put" method="post" class="doBlock"></form>',
+            '<form action="/admin/block/block?blockId=42&amp;_method=put" method="post" rel="doBlock"></form>',
         );
 
         $this->assertSame(['doBlock:method-mismatch'], $this->reasons());
-    }
-
-    public function testHiddenInputOverrideTakesPrecedenceOverQueryStringOverride(): void
-    {
-        $this->auditor->audit(
-            [new LinkHeader('doBlock', '/admin/block/block', 'put')],
-            '<form action="/admin/block/block?blockId=42&amp;_method=delete" method="post" class="doBlock">'
-                . '<input type="hidden" name="_method" value="put"></form>',
-        );
-
-        $this->assertSame([], $this->reasons());
     }
 
     /** @return list<string> */

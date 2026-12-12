@@ -147,17 +147,14 @@ final class AdminBlockListHtmlRenderTest extends TestCase
         $this->assertStringContainsString('name="blockFileName"', $this->html);
     }
 
-    public function testDeleteLinkCarriesMethodOverrideAndRel(): void
+    public function testDeleteFormPostsToBlockDelete(): void
     {
-        // Delete links use _method=delete tunnel and rel=doDeleteBlock.
-        // System blocks are not deletable, so this test requires at least one
-        // deletable block in the fake storage. If none exist, the assertion is
-        // skipped gracefully.
-        if (! str_contains($this->html, '_method=delete')) {
-            $this->markTestSkipped('No deletable blocks in fake storage — delete link assertions skipped.');
+        // System blocks are not deletable, so a fake storage without a
+        // deletable block renders no delete form.
+        if (! str_contains($this->html, 'action="/admin/block/block-delete"')) {
+            $this->markTestSkipped('No deletable blocks in fake storage — delete form assertions skipped.');
         }
 
-        $this->assertStringContainsString('_method=delete', $this->html);
         $this->assertStringContainsString('rel="doDeleteBlock"', $this->html);
     }
 

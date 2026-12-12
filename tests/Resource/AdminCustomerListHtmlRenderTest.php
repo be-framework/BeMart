@@ -207,8 +207,6 @@ final class AdminCustomerListHtmlRenderTest extends TestCase
         }
 
         $this->assertStringContainsString('action="/admin/delete-customer"', $html);
-        // The delete form must use POST (no _method override — resource uses
-        // a dedicated doDeleteCustomer POST endpoint, not DELETE on the resource).
         $this->assertStringContainsString('method="post"', $html);
     }
 

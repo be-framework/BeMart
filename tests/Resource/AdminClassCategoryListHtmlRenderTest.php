@@ -12,7 +12,6 @@ use MyVendor\BeMart\Tests\Support\HtmlTestInjector;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\AbstractModule;
 
-use function str_contains;
 
 /**
  * Functional / semantic render verification for the admin ClassCategory-list page.
@@ -138,15 +137,8 @@ final class AdminClassCategoryListHtmlRenderTest extends TestCase
         $html = $ro->toString();
 
         if ((int) ($body['count'] ?? 0) > 0) {
-            // At least one row must expose update (PUT) and delete (DELETE) affordances.
-            $this->assertTrue(
-                str_contains($html, '_method=put') || str_contains($html, 'js-edit-open'),
-                'Update affordance missing from non-empty list',
-            );
-            $this->assertTrue(
-                str_contains($html, '_method=delete') || str_contains($html, 'js-delete-open'),
-                'Delete affordance missing from non-empty list',
-            );
+            $this->assertStringContainsString('rel="doUpdateClassCategory"', $html, 'Update affordance missing from non-empty list');
+            $this->assertStringContainsString('rel="doDeleteClassCategory"', $html, 'Delete affordance missing from non-empty list');
         } else {
             // Empty state is valid; just assert the create form exists.
             $this->assertStringContainsString('name="classCategoryName"', $html);

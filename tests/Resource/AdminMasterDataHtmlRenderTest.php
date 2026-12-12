@@ -19,7 +19,7 @@ use function preg_match;
  *
  * Levels:
  *   L1 — required data is present in the rendered output (selectedMaster, masterTypes list)
- *   L2 — form actions, _method field, ALPS rel flow
+ *   L2 — form actions and ALPS rel flow
  *   Frame — idea-admin landmarks are present (shell / content)
  *
  * EC-CUBE markup parity checks are archived; they were specific to the old

@@ -27,8 +27,8 @@ use function trim;
  *
  * Hypermedia already proves the Resource choreography. This test pins the
  * actual admin HTML boundary: the selected-template page populates the edit
- * form, the browser posts `mail_subject`, and delete follows the rendered
- * `_method=delete` affordance.
+ * form, the browser posts `mail_subject`, and delete posts the rendered
+ * `/admin/mail-template-delete` form.
  */
 final class HttpSqlAdminMailTemplateFormTest extends TestCase
 {

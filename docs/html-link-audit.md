@@ -19,8 +19,8 @@ Page リソースが `#[Link]` で宣言した遷移が、描画された HTML �
 | reason | 意味 |
 |---|---|
 | `target-missing` | `href` のパスに一致する affordance が HTML にない |
-| `method-mismatch` | パスは一致するが method が一致しない。form は `method` 属性、hidden `_method`、action の `?_method=` の順で判定する |
-| `semantic-token-missing` | パスも method も一致するが、`rel` / `class` に遷移 ID（`#[Link]` の `rel`）が無い |
+| `method-mismatch` | パスは一致するが method が一致しない。form は `method` 属性が `post` のときだけ POST、それ以外は GET として扱う |
+| `semantic-token-missing` | パスも method も一致するが、遷移 ID（`#[Link]` の `rel`）が無い。GET の遷移は `rel` か `class` で、GET でない遷移は POST の form の `rel` だけで探す |
 | `html-missing` | view が空。HTML を返さないリソース |
 
 ## classification — 台帳での扱い
@@ -53,7 +53,7 @@ Page リソースが `#[Link]` で宣言した遷移が、描画された HTML �
 ## 直し方
 
 - `semantic-token-missing` — テンプレートの `<a>` / `<form>` に `rel="<rel>"` を付ける。UI は既にある
-- `method-mismatch` — form の `_method` を `#[Link]` の method に合わせる。片方が間違っている
+- `method-mismatch` — `#[Link]` の method と form の `method` を合わせる。HTML の form が送るのは GET と POST だけなので、Page の `#[Link]` は GET か POST にする
 - `target-missing` — UI を実装するか、`resourceOnly` / `targetOut` として台帳に残す
 
 直した warning は台帳から消す。消し忘れは台帳テストが `stale` として検出する。
