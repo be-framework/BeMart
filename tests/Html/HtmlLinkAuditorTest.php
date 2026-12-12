@@ -59,6 +59,36 @@ final class HtmlLinkAuditorTest extends TestCase
         $this->assertSame([], $this->reasons());
     }
 
+    public function testUppercasePostMethodIsPost(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('doCheckout', '/checkout', 'post')],
+            '<form action="/checkout" method="POST" rel="doCheckout"></form>',
+        );
+
+        $this->assertSame([], $this->reasons());
+    }
+
+    public function testUnquotedAndSingleQuotedAttributes(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('doCheckout', '/checkout', 'post'), new LinkHeader('goNext', '/next')],
+            "<form action=/checkout method=post rel=doCheckout></form><a href='/next' rel='goNext'>Next</a>",
+        );
+
+        $this->assertSame([], $this->reasons());
+    }
+
+    public function testDialogFormIsNotAnAffordance(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('goCheckout', '/checkout')],
+            '<form action="/checkout" method="dialog" rel="goCheckout"></form>',
+        );
+
+        $this->assertSame(['goCheckout:target-missing'], $this->reasons());
+    }
+
     public function testUnsafeMethodFormNamedOnlyByClass(): void
     {
         $this->auditor->audit(

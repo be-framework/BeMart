@@ -15,6 +15,7 @@ use const ENT_HTML5;
 use const ENT_QUOTES;
 use const PHP_URL_PATH;
 use const PREG_SET_ORDER;
+use const PREG_UNMATCHED_AS_NULL;
 
 final readonly class HtmlLinkAuditor
 {
@@ -130,7 +131,12 @@ final readonly class HtmlLinkAuditor
             return null;
         }
 
-        $method = strtolower($this->attribute($attrs, 'method') ?? 'get') === 'post' ? 'post' : 'get';
+        $method = strtolower($this->attribute($attrs, 'method') ?? 'get');
+        if ($method === 'dialog') {
+            return null;
+        }
+
+        $method = $method === 'post' ? 'post' : 'get';
 
         return new HtmlAffordance(
             $href,
@@ -149,7 +155,7 @@ final readonly class HtmlLinkAuditor
 
     private function attribute(string $attrs, string $name): string|null
     {
-        if (preg_match('/(?<![\w:-])' . $name . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $attrs, $match) !== 1) {
+        if (preg_match('/(?<![\w:-])' . $name . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $attrs, $match, PREG_UNMATCHED_AS_NULL) !== 1) {
             return null;
         }
 
