@@ -38,14 +38,6 @@ final class CanonicalResourceRouter implements RouterInterface
         $path = $this->normalizePath((string) (parse_url($target, PHP_URL_PATH) ?? '/'));
         $params = $this->requestParams($method, $globals, $server) + $cliQuery;
 
-        if ($method === 'post') {
-            $override = strtolower((string) ($params['_method'] ?? ''));
-            unset($params['_method']);
-            if ($override === 'put' || $override === 'delete') {
-                $method = $override;
-            }
-        }
-
         $resourcePath = $path === '/' ? 'page://self/index' : 'page://self' . $path;
 
         return new RouterMatch($method, $resourcePath, $params);

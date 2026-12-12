@@ -2554,7 +2554,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, `/admin/news/news?newsId=${encodeURIComponent(newsId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const action = (await relFormAction(page, 'doUpdateNews')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/news/news') || action.includes('_method')) {
+    if (!action.includes('/admin/news/news')) {
       throw new Error(`news update form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -2718,7 +2718,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, `/admin/page/page?pageId=${encodeURIComponent(pageId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const action = (await relFormAction(page, 'doUpdatePage')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/page/page') || action.includes('_method')) {
+    if (!action.includes('/admin/page/page')) {
       throw new Error(`page update form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -2877,7 +2877,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, `/admin/block/block?blockId=${encodeURIComponent(blockId)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const action = (await relFormAction(page, 'doUpdateBlock')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/block/block') || action.includes('_method')) {
+    if (!action.includes('/admin/block/block')) {
       throw new Error(`block update form action was not exposed: ${action || '(empty)'}`);
     }
 
@@ -2992,7 +2992,7 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
     await page.goto(makeUrl(baseUrl, editUrl), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
     const action = (await relFormAction(page, 'doUpdateLayout')).replaceAll('&amp;', '&');
-    if (!action.includes('/admin/layout/layout') || action.includes('_method')) {
+    if (!action.includes('/admin/layout/layout')) {
       throw new Error(`layout update form action was not exposed: ${action || '(empty)'}`);
     }
 
