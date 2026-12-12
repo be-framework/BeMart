@@ -7,7 +7,6 @@ namespace MyVendor\BeMart\Support\Html;
 use function html_entity_decode;
 use function is_string;
 use function parse_url;
-use function preg_match;
 use function preg_match_all;
 use function strtolower;
 
@@ -153,14 +152,26 @@ final readonly class HtmlLinkAuditor
         return is_string($path) ? $path : $href;
     }
 
+    /**
+     * Reads the attributes in order, so a name inside another attribute's value is not taken for an attribute.
+     * The first of duplicate attributes wins, as in an HTML parser.
+     */
     private function attribute(string $attrs, string $name): string|null
     {
-        if (preg_match('/(?<![\w:-])' . $name . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $attrs, $match, PREG_UNMATCHED_AS_NULL) !== 1) {
+        if (preg_match_all('/([^\s"\'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+)))?/', $attrs, $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL) === false) {
             return null;
         }
 
-        $value = $match[1] ?? $match[2] ?? $match[3] ?? '';
+        foreach ($matches as $match) {
+            if (strtolower((string) $match[1]) !== $name) {
+                continue;
+            }
 
-        return html_entity_decode($value, ENT_QUOTES | ENT_HTML5);
+            $value = $match[2] ?? $match[3] ?? $match[4] ?? '';
+
+            return html_entity_decode($value, ENT_QUOTES | ENT_HTML5);
+        }
+
+        return null;
     }
 }

@@ -79,6 +79,17 @@ final class HtmlLinkAuditorTest extends TestCase
         $this->assertSame([], $this->reasons());
     }
 
+    public function testAttributeNameInsideAnotherValueIsNotAnAttribute(): void
+    {
+        $this->auditor->audit(
+            [new LinkHeader('doCheckout', '/checkout', 'post'), new LinkHeader('goNext', '/next')],
+            '<form title="method=post here" action="/checkout" rel="doCheckout"></form>'
+            . '<a onclick="location.href=\'/elsewhere\'" href="/next" rel="goNext">Next</a>',
+        );
+
+        $this->assertSame(['doCheckout:method-mismatch'], $this->reasons());
+    }
+
     public function testDialogFormIsNotAnAffordance(): void
     {
         $this->auditor->audit(
