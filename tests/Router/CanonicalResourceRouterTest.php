@@ -54,16 +54,16 @@ final class CanonicalResourceRouterTest extends TestCase
         $this->assertNotSame('page://self/admin/product-csv', $match->path);
     }
 
-    public function testPostMethodOverrideDispatchesToPutAndRemovesMethodField(): void
+    public function testMethodFieldDoesNotChangePostMethod(): void
     {
         $match = $this->router->match(
-            ['_GET' => [], '_POST' => ['_method' => 'put', 'productCode' => 'sample-001']],
+            ['_GET' => [], '_POST' => ['_method' => 'delete', 'productCode' => 'sample-001']],
             ['REQUEST_METHOD' => 'POST', 'REQUEST_URI' => '/admin/product'],
         );
 
-        $this->assertSame('put', $match->method);
+        $this->assertSame('post', $match->method);
         $this->assertSame('page://self/admin/product', $match->path);
-        $this->assertSame(['productCode' => 'sample-001'], $match->query);
+        $this->assertSame(['_method' => 'delete', 'productCode' => 'sample-001'], $match->query);
     }
 
     public function testPostBodyParamsWinOverQueryParams(): void
@@ -79,18 +79,6 @@ final class CanonicalResourceRouterTest extends TestCase
             'productCode' => 'body-code',
             'name' => 'BeMart product',
         ], $match->query);
-    }
-
-    public function testPostMethodOverrideDispatchesToDeleteAndRemovesMethodField(): void
-    {
-        $match = $this->router->match(
-            ['_GET' => ['productCode' => 'sample-001'], '_POST' => ['_method' => 'delete']],
-            ['REQUEST_METHOD' => 'POST', 'REQUEST_URI' => '/admin/product?productCode=sample-001'],
-        );
-
-        $this->assertSame('delete', $match->method);
-        $this->assertSame('page://self/admin/product', $match->path);
-        $this->assertSame(['productCode' => 'sample-001'], $match->query);
     }
 
     public function testRouteNameGenerationIsDisabled(): void

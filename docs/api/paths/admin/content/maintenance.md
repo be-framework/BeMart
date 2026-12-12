@@ -38,10 +38,10 @@ _No parameters required_
 |----------|-----|
 | doToggleMaintenance | [<code>page://self/admin/content/maintenance</code>](/admin/content/maintenance.md) |
 | goSystemInfo | [<code>page://self/admin/system</code>](/admin/system.md) |
-## PUT
+## POST
 Toggles maintenance mode to an explicit state (doToggleMaintenance).
 
-ALPS marks it `idempotent` → PUT.
+The ALPS transition is `idempotent`.
 
 **ALPS**: `doToggleMaintenance`
 
@@ -56,7 +56,7 @@ ALPS marks it `idempotent` → PUT.
 
 ### Response
 
-[Object: PUT /admin/content/maintenance response](../schemas/put-admin-content-maintenance.json)
+[Object: POST /admin/content/maintenance response](../schemas/post-admin-content-maintenance.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

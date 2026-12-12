@@ -60,4 +60,4 @@ ALPS `goMypage` に対応する GET 操作。
 | goCart | [<code>page://self/cart</code>](/cart.md) |
 | goProductList | [<code>page://self/products</code>](/products.md) |
 | doAddFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
-| doRemoveFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
+| doRemoveFavorite | [<code>page://self/mypage/favorite-remove</code>](/mypage/favorite-remove.md) |

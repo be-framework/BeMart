@@ -2,7 +2,7 @@
 
 BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and available fake data fixtures.
 
-## Routes (147)
+## Routes (170)
 
 | HTTP Route | Methods | Resource |
 |------------|---------|----------|
@@ -24,13 +24,15 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /admin/action-redirect | GET, POST | Page/Admin/ActionRedirect |
 | /admin/authority-role | GET, POST | Page/Admin/AuthorityRole |
 | /admin/base-info | GET, POST | Page/Admin/BaseInfo |
-| /admin/calendar | GET, POST, DELETE | Page/Admin/Calendar |
+| /admin/calendar | GET, POST | Page/Admin/Calendar |
+| /admin/calendar-holiday-delete | POST | Page/Admin/CalendarHolidayDelete |
 | /admin/change-password | GET, POST | Page/Admin/ChangePassword |
 | /admin/create-customer | POST | Page/Admin/CreateCustomer |
 | /admin/csv-config | GET, POST | Page/Admin/CsvConfig |
 | /admin/customer | GET, POST | Page/Admin/Customer |
 | /admin/customer-csv | GET | Page/Admin/CustomerCsv |
-| /admin/customer-delivery-edit | GET, POST, DELETE | Page/Admin/CustomerDeliveryEdit |
+| /admin/customer-delivery-delete | POST | Page/Admin/CustomerDeliveryDelete |
+| /admin/customer-delivery-edit | GET, POST | Page/Admin/CustomerDeliveryEdit |
 | /admin/customer-list | GET | Page/Admin/CustomerList |
 | /admin/delete-customer | POST | Page/Admin/DeleteCustomer |
 | /admin/empty-page | GET | Page/Admin/EmptyPage |
@@ -39,34 +41,42 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /admin/login | GET, POST | Page/Admin/Login |
 | /admin/login-history | GET | Page/Admin/LoginHistory |
 | /admin/logout | POST | Page/Admin/Logout |
-| /admin/mail-template | GET, POST, DELETE | Page/Admin/MailTemplate |
-| /admin/master-data | GET, PUT | Page/Admin/MasterData |
-| /admin/master-data-edit | PUT | Page/Admin/MasterDataEdit |
-| /admin/member | GET, POST, PUT, DELETE | Page/Admin/Member |
+| /admin/mail-template | GET, POST | Page/Admin/MailTemplate |
+| /admin/mail-template-delete | POST | Page/Admin/MailTemplateDelete |
+| /admin/master-data | GET, POST | Page/Admin/MasterData |
+| /admin/master-data-edit | POST | Page/Admin/MasterDataEdit |
+| /admin/member | GET, POST | Page/Admin/Member |
+| /admin/member-delete | POST | Page/Admin/MemberDelete |
 | /admin/member-list | GET | Page/Admin/MemberList |
-| /admin/order | GET, PUT | Page/Admin/Order |
+| /admin/member-update | POST | Page/Admin/MemberUpdate |
+| /admin/order | GET, POST | Page/Admin/Order |
 | /admin/order-list | GET | Page/Admin/OrderList |
-| /admin/order-status | GET, PUT, POST | Page/Admin/OrderStatus |
-| /admin/plugin | DELETE | Page/Admin/Plugin |
+| /admin/order-status | GET, POST | Page/Admin/OrderStatus |
+| /admin/order-status-list-update | POST | Page/Admin/OrderStatusListUpdate |
 | /admin/plugin-disable | POST | Page/Admin/PluginDisable |
 | /admin/plugin-enable | POST | Page/Admin/PluginEnable |
 | /admin/plugin-list | GET, POST | Page/Admin/PluginList |
-| /admin/product | GET, POST, PUT, DELETE | Page/Admin/Product |
+| /admin/plugin-uninstall | POST | Page/Admin/PluginUninstall |
+| /admin/product | GET, POST | Page/Admin/Product |
 | /admin/product-bulk-status | POST | Page/Admin/ProductBulkStatus |
 | /admin/product-copy | POST | Page/Admin/ProductCopy |
 | /admin/product-csv | GET, POST | Page/Admin/ProductCsv |
+| /admin/product-delete | POST | Page/Admin/ProductDelete |
 | /admin/product-list | GET | Page/Admin/ProductList |
 | /admin/product-new | GET | Page/Admin/ProductNew |
-| /admin/security | GET, PUT | Page/Admin/Security |
-| /admin/sort-no-move | PUT | Page/Admin/SortNoMove |
+| /admin/product-update | POST | Page/Admin/ProductUpdate |
+| /admin/security | GET, POST | Page/Admin/Security |
+| /admin/sort-no-move | POST | Page/Admin/SortNoMove |
 | /admin/system | GET | Page/Admin/System |
-| /admin/toggle-visible | PUT | Page/Admin/ToggleVisible |
+| /admin/toggle-visible | POST | Page/Admin/ToggleVisible |
 | /admin/trade-law | GET, POST | Page/Admin/TradeLaw |
 | /admin/two-factor-auth | GET, POST | Page/Admin/TwoFactorAuth |
 | /admin/two-factor-auth-edit | GET | Page/Admin/TwoFactorAuthEdit |
-| /admin/two-factor-auth-set | GET, PUT | Page/Admin/TwoFactorAuthSet |
+| /admin/two-factor-auth-set | GET, POST | Page/Admin/TwoFactorAuthSet |
 | /admin/unsupported-route | GET, POST | Page/Admin/UnsupportedRoute |
-| /cart/item | POST, PUT, DELETE | Page/Cart/Item |
+| /cart/item | POST | Page/Cart/Item |
+| /cart/item-remove | POST | Page/Cart/ItemRemove |
+| /cart/item-update | POST | Page/Cart/ItemUpdate |
 | /contact/complete | GET | Page/Contact/Complete |
 | /contact/confirm | GET | Page/Contact/Confirm |
 | /entry/activate | GET, POST | Page/Entry/Activate |
@@ -77,12 +87,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /help/guide | GET | Page/Help/Guide |
 | /help/privacy | GET | Page/Help/Privacy |
 | /help/trade-law | GET | Page/Help/TradeLaw |
-| /mypage/address | GET, PUT, DELETE | Page/Mypage/Address |
+| /mypage/address | GET, POST | Page/Mypage/Address |
+| /mypage/address-delete | POST | Page/Mypage/AddressDelete |
 | /mypage/address-list | GET, POST | Page/Mypage/AddressList |
 | /mypage/change | GET, POST | Page/Mypage/Change |
 | /mypage/change-complete | GET | Page/Mypage/ChangeComplete |
-| /mypage/favorite | POST, DELETE | Page/Mypage/Favorite |
+| /mypage/favorite | POST | Page/Mypage/Favorite |
 | /mypage/favorite-list | GET | Page/Mypage/FavoriteList |
+| /mypage/favorite-remove | POST | Page/Mypage/FavoriteRemove |
 | /mypage/history | GET | Page/Mypage/History |
 | /mypage/order-history | GET | Page/Mypage/OrderHistory |
 | /mypage/reorder | POST | Page/Mypage/Reorder |
@@ -99,30 +111,36 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /shopping/shipping-edit | GET, POST | Page/Shopping/ShippingEdit |
 | /shopping/shipping-multiple | GET, POST | Page/Shopping/ShippingMultiple |
 | /shopping/shipping-multiple-edit | GET, POST | Page/Shopping/ShippingMultipleEdit |
-| /admin/block/block | GET, PUT, DELETE | Page/Admin/Block/Block |
+| /admin/block/block | GET, POST | Page/Admin/Block/Block |
+| /admin/block/block-delete | POST | Page/Admin/Block/BlockDelete |
 | /admin/block/block-list | GET, POST | Page/Admin/Block/BlockList |
-| /admin/category/category | GET, PUT, DELETE | Page/Admin/Category/Category |
+| /admin/category/category | GET, POST | Page/Admin/Category/Category |
+| /admin/category/category-delete | POST | Page/Admin/Category/CategoryDelete |
 | /admin/category/category-list | GET, POST | Page/Admin/Category/CategoryList |
 | /admin/category/csv | GET, POST | Page/Admin/Category/Csv |
 | /admin/category/edit | GET | Page/Admin/Category/Edit |
-| /admin/class-category/class-category | PUT, DELETE | Page/Admin/ClassCategory/ClassCategory |
+| /admin/class-category/class-category | POST | Page/Admin/ClassCategory/ClassCategory |
+| /admin/class-category/class-category-delete | POST | Page/Admin/ClassCategory/ClassCategoryDelete |
 | /admin/class-category/class-category-export | GET | Page/Admin/ClassCategory/ClassCategoryExport |
 | /admin/class-category/class-category-list | GET, POST | Page/Admin/ClassCategory/ClassCategoryList |
-| /admin/class-name/class-name | PUT, DELETE | Page/Admin/ClassName/ClassName |
+| /admin/class-name/class-name | POST | Page/Admin/ClassName/ClassName |
+| /admin/class-name/class-name-delete | POST | Page/Admin/ClassName/ClassNameDelete |
 | /admin/class-name/class-name-export | GET | Page/Admin/ClassName/ClassNameExport |
 | /admin/class-name/class-name-list | GET, POST | Page/Admin/ClassName/ClassNameList |
-| /admin/content/cache | GET, PUT | Page/Admin/Content/Cache |
-| /admin/content/css | GET, PUT | Page/Admin/Content/Css |
+| /admin/content/cache | GET, POST | Page/Admin/Content/Cache |
+| /admin/content/css | GET, POST | Page/Admin/Content/Css |
 | /admin/content/file-manager | GET | Page/Admin/Content/FileManager |
-| /admin/content/js | GET, PUT | Page/Admin/Content/Js |
-| /admin/content/maintenance | GET, PUT | Page/Admin/Content/Maintenance |
+| /admin/content/js | GET, POST | Page/Admin/Content/Js |
+| /admin/content/maintenance | GET, POST | Page/Admin/Content/Maintenance |
 | /admin/customer/resend-activation-mail | POST | Page/Admin/Customer/ResendActivationMail |
-| /admin/delivery/delivery | GET, PUT, DELETE | Page/Admin/Delivery/Delivery |
+| /admin/delivery/delivery | GET, POST | Page/Admin/Delivery/Delivery |
+| /admin/delivery/delivery-delete | POST | Page/Admin/Delivery/DeliveryDelete |
 | /admin/delivery/delivery-list | GET, POST | Page/Admin/Delivery/DeliveryList |
-| /admin/layout/layout | GET, PUT | Page/Admin/Layout/Layout |
+| /admin/layout/layout | GET, POST | Page/Admin/Layout/Layout |
 | /admin/layout/layout-list | GET | Page/Admin/Layout/LayoutList |
 | /admin/mail-template/create | POST | Page/Admin/MailTemplate/Create |
-| /admin/news/news | GET, PUT, DELETE | Page/Admin/News/News |
+| /admin/news/news | GET, POST | Page/Admin/News/News |
+| /admin/news/news-delete | POST | Page/Admin/News/NewsDelete |
 | /admin/news/news-list | GET, POST | Page/Admin/News/NewsList |
 | /admin/order/bulk-delete | POST | Page/Admin/Order/BulkDelete |
 | /admin/order/create | POST | Page/Admin/Order/Create |
@@ -134,12 +152,15 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /admin/order/mail-confirm | GET | Page/Admin/Order/MailConfirm |
 | /admin/order/order-pdf | GET | Page/Admin/Order/OrderPdf |
 | /admin/order/send-mail | GET, POST | Page/Admin/Order/SendMail |
-| /admin/order/shipping-address | GET, POST, PUT | Page/Admin/Order/ShippingAddress |
+| /admin/order/shipping-address | GET, POST | Page/Admin/Order/ShippingAddress |
+| /admin/order/shipping-address-update | POST | Page/Admin/Order/ShippingAddressUpdate |
 | /admin/order/shipping-notify-mail | GET, POST | Page/Admin/Order/ShippingNotifyMail |
-| /admin/order/tracking-number | PUT | Page/Admin/Order/TrackingNumber |
-| /admin/page/page | GET, PUT, DELETE | Page/Admin/Page/Page |
+| /admin/order/tracking-number | POST | Page/Admin/Order/TrackingNumber |
+| /admin/page/page | GET, POST | Page/Admin/Page/Page |
+| /admin/page/page-delete | POST | Page/Admin/Page/PageDelete |
 | /admin/page/page-list | GET, POST | Page/Admin/Page/PageList |
-| /admin/payment/payment | GET, PUT, DELETE | Page/Admin/Payment/Payment |
+| /admin/payment/payment | GET, POST | Page/Admin/Payment/Payment |
+| /admin/payment/payment-delete | POST | Page/Admin/Payment/PaymentDelete |
 | /admin/payment/payment-list | GET, POST | Page/Admin/Payment/PaymentList |
 | /admin/product/csv-category | GET | Page/Admin/Product/CsvCategory |
 | /admin/product/csv-class-category | GET, POST | Page/Admin/Product/CsvClassCategory |
@@ -147,14 +168,16 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | /admin/product/csv-product | GET | Page/Admin/Product/CsvProduct |
 | /admin/product/edit | GET | Page/Admin/Product/Edit |
 | /admin/product/product-class | GET, POST | Page/Admin/Product/ProductClass |
-| /admin/tag/tag | DELETE | Page/Admin/Tag/Tag |
+| /admin/tag/tag-delete | POST | Page/Admin/Tag/TagDelete |
 | /admin/tag/tag-list | GET, POST | Page/Admin/Tag/TagList |
-| /admin/tax-rule/tax-rule | DELETE | Page/Admin/TaxRule/TaxRule |
+| /admin/tax-rule/tax-rule-delete | POST | Page/Admin/TaxRule/TaxRuleDelete |
 | /admin/tax-rule/tax-rule-list | GET, POST | Page/Admin/TaxRule/TaxRuleList |
 | /admin/template/template-add | GET, POST | Page/Admin/Template/TemplateAdd |
-| /admin/template/template-list | GET, PUT, DELETE, POST | Page/Admin/Template/TemplateList |
+| /admin/template/template-delete | POST | Page/Admin/Template/TemplateDelete |
+| /admin/template/template-list | GET, POST | Page/Admin/Template/TemplateList |
+| /admin/template/template-select | POST | Page/Admin/Template/TemplateSelect |
 
-## ResourceObjects (147)
+## ResourceObjects (170)
 
 ### Page/ActionRedirect
 `/action-redirect`
@@ -214,7 +237,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(doLogin), href(goCustomerRegistration), href(doRequestPasswordReset) |
+| GET | - | href(doLogin), href(goCustomerRegistration), href(goPasswordResetRequest), href(doRequestPasswordReset) |
 | POST | email, password, mode | href(goMypage) |
 
 ### Page/Logout
@@ -299,7 +322,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | - | href(doCreateCalendarHoliday), href(doUpdateCalendar), href(doDeleteCalendarHoliday) |
 | POST | operation, title, holiday, calendarId | href(goCalendar) |
-| DELETE | calendarId | href(goCalendar) |
+
+### Page/Admin/CalendarHolidayDelete
+`/admin/calendar-holiday-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | calendarId | href(goCalendar) |
 
 ### Page/Admin/ChangePassword
 `/admin/change-password`
@@ -339,6 +368,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | - | href(goCustomerList), href(goExportClassName) |
 
+### Page/Admin/CustomerDeliveryDelete
+`/admin/customer-delivery-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | customerId*, addressId* | href(goCustomer), href(goCustomerList) |
+
 ### Page/Admin/CustomerDeliveryEdit
 `/admin/customer-delivery-edit`
 
@@ -346,7 +382,6 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | customerId, id | href(goCustomerList), href(doCreateCustomerDeliveryAddress), href(doUpdateCustomerDeliveryAddress), href(doDeleteCustomerDeliveryAddress) |
 | POST | customerId*, name01*, name02*, postalCode*, pref*, addr01*, addr02*, phoneNumber*, addressId, kana01, kana02, companyName | href(goCustomer), href(goCustomerList) |
-| DELETE | customerId*, addressId* | href(goCustomer), href(goCustomerList) |
 
 ### Page/Admin/CustomerList
 `/admin/customer-list`
@@ -412,7 +447,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | mailTemplateId | href(doCreateMailTemplate), href(doUpdateMailTemplate), href(doDeleteMailTemplate), href(goOrderMail), href(goPaymentList), href(goOrderList) |
 | POST | mailTemplateId*, mailSubject, mail_subject | href(goTop), href(goOrderMail), href(doDeleteMailTemplate) |
-| DELETE | mailTemplateId* | href(goMailTemplateList) |
+
+### Page/Admin/MailTemplateDelete
+`/admin/mail-template-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | mailTemplateId* | href(goMailTemplateList) |
 
 ### Page/Admin/MasterData
 `/admin/master-data`
@@ -420,14 +461,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | masterType | href(doSelectMasterData) |
-| PUT | masterType | href(doUpdateMasterData) |
+| POST | masterType | href(doUpdateMasterData) |
 
 ### Page/Admin/MasterDataEdit
 `/admin/master-data-edit`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | masterType*, rows | href(goMasterData) |
+| POST | masterType*, rows | href(goMasterData) |
 
 ### Page/Admin/Member
 `/admin/member`
@@ -436,8 +477,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | loginId | href(goMemberList), href(doUpdateMember), href(doDeleteMember) |
 | POST | loginId*, password*, name*, authority*, passwordConfirm, mode | href(goMember) |
-| PUT | loginId*, name, mode | href(goMember) |
-| DELETE | loginId*, mode | href(goMemberList) |
+
+### Page/Admin/MemberDelete
+`/admin/member-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | loginId* | href(goMemberList) |
 
 ### Page/Admin/MemberList
 `/admin/member-list`
@@ -446,13 +492,20 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | nameKeyword, limit, offset | href(goMember), href(doCreateMember), href(doUpdateMember), href(doDeleteMember), href(doUpdateAuthorityRole) |
 
+### Page/Admin/MemberUpdate
+`/admin/member-update`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | loginId*, name, mode | href(goMember) |
+
 ### Page/Admin/Order
 `/admin/order`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | orderNo* | href(goOrderList), href(doUpdateOrder), href(doUpdateOrderStatus), href(goOrderShippingAddress), href(doSendOrderMail), href(goExportOrderPdf), href(goOrderMail), href(doUpdateTrackingNumber), href(doSendShippingNotifyMail) |
-| PUT | orderNo*, discount, charge, usePoint | href(goOrder), href(doUpdateOrderStatus) |
+| POST | orderNo*, discount, charge, usePoint | href(goOrder), href(doUpdateOrderStatus) |
 
 ### Page/Admin/OrderList
 `/admin/order-list`
@@ -466,16 +519,15 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | - |
-| PUT | orderStatuses, orderStatusRows | - |
+| GET | - | href(doUpdateOrderStatusList) |
 | POST | orderNo*, orderStatus* | href(goOrder), href(goOrderList), href(goOrderShippingAddress) |
 
-### Page/Admin/Plugin
-`/admin/plugin`
+### Page/Admin/OrderStatusListUpdate
+`/admin/order-status-list-update`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| DELETE | pluginCode* | href(goPluginList) |
+| POST | orderStatuses, orderStatusRows | - |
 
 ### Page/Admin/PluginDisable
 `/admin/plugin-disable`
@@ -499,6 +551,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | GET | - | href(doEnablePlugin), href(doDisablePlugin), href(doUninstallPlugin), href(doInstallPlugin) |
 | POST | pluginCode*, pluginName*, pluginVersion* | href(goPluginList) |
 
+### Page/Admin/PluginUninstall
+`/admin/plugin-uninstall`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | pluginCode* | href(goPluginList) |
+
 ### Page/Admin/Product
 `/admin/product`
 
@@ -506,8 +565,6 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | productCode* | href(goProductList), href(doUpdateProduct), href(doDeleteProduct), href(doCopyProduct), href(goCategory), href(goProductClass) |
 | POST | productCode*, productName*, price02*, stock, productStatus, description, searchWord, note | - |
-| PUT | productCode*, productName, price02, stock, productStatus, description, searchWord, note | href(goProductList) |
-| DELETE | productCode* | - |
 
 ### Page/Admin/ProductBulkStatus
 `/admin/product-bulk-status`
@@ -531,6 +588,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | GET | - | href(goProductList), href(doImportProductCsv), href(goExportCategory) |
 | POST | csv* | href(goExportCategory) |
 
+### Page/Admin/ProductDelete
+`/admin/product-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | productCode* | - |
+
 ### Page/Admin/ProductList
 `/admin/product-list`
 
@@ -545,20 +609,27 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | - | href(doCreateProduct), href(goProductList) |
 
+### Page/Admin/ProductUpdate
+`/admin/product-update`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | productCode*, productName, price02, stock, productStatus, description, searchWord, note | href(goProductList) |
+
 ### Page/Admin/Security
 `/admin/security`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateSecurity), href(goTwoFactorAuthSet) |
-| PUT | adminAllowHosts, adminDenyHosts, frontAllowHosts, frontDenyHosts, trustedHosts | href(goTwoFactorAuthSet) |
+| POST | adminAllowHosts, adminDenyHosts, frontAllowHosts, frontDenyHosts, trustedHosts | href(goTwoFactorAuthSet) |
 
 ### Page/Admin/SortNoMove
 `/admin/sort-no-move`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | masterType*, rowId*, sortNo* | - |
+| POST | masterType*, rowId*, sortNo* | - |
 
 ### Page/Admin/System
 `/admin/system`
@@ -572,7 +643,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | masterType*, rowId*, visible* | - |
+| POST | masterType*, rowId*, visible* | - |
 
 ### Page/Admin/TradeLaw
 `/admin/trade-law`
@@ -603,7 +674,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doSetTwoFactorAuth), href(goAdminLogin), href(goTwoFactorAuth) |
-| PUT | deviceToken*, loginId, authKey | href(goTwoFactorAuth), href(goAdminHome) |
+| POST | deviceToken*, loginId, authKey | href(goTwoFactorAuth), href(goAdminHome) |
 
 ### Page/Admin/UnsupportedRoute
 `/admin/unsupported-route`
@@ -619,8 +690,20 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | POST | productCode*, quantity, sessionPrefix, operation | href(goCart), href(doRemoveCartItem), href(goCheckoutEntry) |
-| PUT | productCode*, quantity*, sessionPrefix | href(goCart) |
-| DELETE | productCode*, sessionPrefix | href(goCart) |
+
+### Page/Cart/ItemRemove
+`/cart/item-remove`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | productCode*, sessionPrefix | href(goCart) |
+
+### Page/Cart/ItemUpdate
+`/cart/item-update`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | productCode*, quantity*, sessionPrefix | href(goCart) |
 
 ### Page/Contact/Complete
 `/contact/complete`
@@ -699,15 +782,21 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | addressId | href(doCreateCustomerAddress), href(doUpdateCustomerAddress), href(goCustomerAddressList), href(doDeleteCustomerAddress) |
-| PUT | addressId*, name01, name02, kana01, kana02, companyName, postalCode, pref, addr01, addr02, phoneNumber | href(goCustomerAddressList) |
-| DELETE | addressId* | href(goFavoriteList), href(goCustomerAddressList) |
+| POST | addressId*, name01, name02, kana01, kana02, companyName, postalCode, pref, addr01, addr02, phoneNumber | href(goCustomerAddressList) |
+
+### Page/Mypage/AddressDelete
+`/mypage/address-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | addressId* | href(goFavoriteList), href(goCustomerAddressList) |
 
 ### Page/Mypage/AddressList
 `/mypage/address-list`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(doCreateCustomerAddress), href(doUpdateCustomerAddress), href(doDeleteCustomerAddress), href(goMypage), href(goFavoriteList) |
+| GET | - | href(doCreateCustomerAddress), href(goCustomerAddress), href(doUpdateCustomerAddress), href(doDeleteCustomerAddress), href(goMypage), href(goFavoriteList) |
 | POST | name01*, name02*, postalCode*, pref*, addr01*, addr02*, phoneNumber*, kana01, kana02, companyName | href(goCustomerAddressList) |
 
 ### Page/Mypage/Change
@@ -731,14 +820,20 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | POST | productCode* | href(doRemoveFavorite), href(goProduct) |
-| DELETE | productCode* | href(goMypageWithdraw), href(goMypage) |
 
 ### Page/Mypage/FavoriteList
 `/mypage/favorite-list`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | - | href(doAddFavorite), href(doRemoveFavorite), href(goMypage), href(goMypageWithdraw) |
+| GET | - | href(doAddFavorite), href(doRemoveFavorite), href(goMypage), href(goMypageChange), href(goCustomerAddressList), href(goFavoriteList), href(goMypageWithdraw) |
+
+### Page/Mypage/FavoriteRemove
+`/mypage/favorite-remove`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | productCode* | href(goMypageWithdraw), href(goMypage) |
 
 ### Page/Mypage/History
 `/mypage/history`
@@ -865,8 +960,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | blockId | href(goBlockList), href(doUpdateBlock), href(doDeleteBlock), href(goLayoutList) |
-| PUT | blockId*, blockName, blockFileName | href(goBlockList) |
-| DELETE | blockId* | href(goBlockList), href(goLayoutList) |
+| POST | blockId*, blockName, blockFileName | href(goBlockList) |
+
+### Page/Admin/Block/BlockDelete
+`/admin/block/block-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | blockId* | href(goBlockList), href(goLayoutList) |
 
 ### Page/Admin/Block/BlockList
 `/admin/block/block-list`
@@ -882,8 +983,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | categoryId* | href(goCategoryList), href(doUpdateCategory), href(doDeleteCategory) |
-| PUT | categoryId*, categoryName, sortNo, parentId | href(goCategory) |
-| DELETE | categoryId* | href(goCategoryList) |
+| POST | categoryId*, categoryName, sortNo, parentId | href(goCategory) |
+
+### Page/Admin/Category/CategoryDelete
+`/admin/category/category-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | categoryId* | href(goCategoryList) |
 
 ### Page/Admin/Category/CategoryList
 `/admin/category/category-list`
@@ -913,8 +1020,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | classCategoryId*, classCategoryName | href(goClassCategoryList) |
-| DELETE | classCategoryId* | href(goClassCategoryList) |
+| POST | classCategoryId*, classCategoryName | href(goClassCategoryList) |
+
+### Page/Admin/ClassCategory/ClassCategoryDelete
+`/admin/class-category/class-category-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | classCategoryId* | href(goClassCategoryList) |
 
 ### Page/Admin/ClassCategory/ClassCategoryExport
 `/admin/class-category/class-category-export`
@@ -936,8 +1049,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | classNameId*, classNameLabel | href(goClassNameList) |
-| DELETE | classNameId* | href(goClassNameList) |
+| POST | classNameId*, classNameLabel | href(goClassNameList) |
+
+### Page/Admin/ClassName/ClassNameDelete
+`/admin/class-name/class-name-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | classNameId* | href(goClassNameList) |
 
 ### Page/Admin/ClassName/ClassNameExport
 `/admin/class-name/class-name-export`
@@ -960,7 +1079,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doClearCache), href(goMaintenance) |
-| PUT | - | href(goMaintenance) |
+| POST | - | href(goMaintenance) |
 
 ### Page/Admin/Content/Css
 `/admin/content/css`
@@ -968,7 +1087,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateContentCss), href(goContentJs) |
-| PUT | css | href(goContentJs) |
+| POST | css | href(goContentJs) |
 
 ### Page/Admin/Content/FileManager
 `/admin/content/file-manager`
@@ -983,7 +1102,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doUpdateContentJs) |
-| PUT | js | - |
+| POST | js | - |
 
 ### Page/Admin/Content/Maintenance
 `/admin/content/maintenance`
@@ -991,7 +1110,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(doToggleMaintenance), href(goSystemInfo) |
-| PUT | enabled* | href(goSystemInfo) |
+| POST | enabled* | href(goSystemInfo) |
 
 ### Page/Admin/Customer/ResendActivationMail
 `/admin/customer/resend-activation-mail`
@@ -1006,8 +1125,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | deliveryId | href(doUpdateDelivery), href(doDeleteDelivery) |
-| PUT | deliveryId*, deliveryName, visible | href(goDeliveryList) |
-| DELETE | deliveryId* | href(goDeliveryList), href(goTaxRuleList) |
+| POST | deliveryId*, deliveryName, visible | href(goDeliveryList) |
+
+### Page/Admin/Delivery/DeliveryDelete
+`/admin/delivery/delivery-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | deliveryId* | href(goDeliveryList), href(goTaxRuleList) |
 
 ### Page/Admin/Delivery/DeliveryList
 `/admin/delivery/delivery-list`
@@ -1023,7 +1148,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | layoutId | href(goLayoutList), href(doUpdateLayout), href(goTradeLawList) |
-| PUT | layoutId*, layoutName, name | href(goLayoutList), href(goTradeLawList) |
+| POST | layoutId*, layoutName, name | href(goLayoutList), href(goTradeLawList) |
 
 ### Page/Admin/Layout/LayoutList
 `/admin/layout/layout-list`
@@ -1045,8 +1170,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | newsId | href(goNewsList), href(doUpdateNews), href(doDeleteNews), href(goPageList) |
-| PUT | newsId*, newsTitle, newsDescription, newsUrl, publishDate, linkMethod | href(goNews) |
-| DELETE | newsId* | href(goNewsList), href(goPageList) |
+| POST | newsId*, newsTitle, newsDescription, newsUrl, publishDate, linkMethod | href(goNews) |
+
+### Page/Admin/News/NewsDelete
+`/admin/news/news-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | newsId* | href(goNewsList), href(goPageList) |
 
 ### Page/Admin/News/NewsList
 `/admin/news/news-list`
@@ -1136,7 +1267,13 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 |--------|------------|-------|
 | GET | orderNo | href(doUpdateOrderShippingAddress), href(doSelectShippingAddress) |
 | POST | orderNo*, addressId* | href(goOrder), href(doUpdateOrderShippingAddress) |
-| PUT | orderNo*, name01*, name02*, postalCode*, pref*, addr01*, addr02*, phoneNumber* | href(goOrder), href(doSelectShippingAddress), href(doUpdateTrackingNumber) |
+
+### Page/Admin/Order/ShippingAddressUpdate
+`/admin/order/shipping-address-update`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | orderNo*, name01*, name02*, postalCode*, pref*, addr01*, addr02*, phoneNumber* | href(goOrder), href(doSelectShippingAddress), href(doUpdateTrackingNumber) |
 
 ### Page/Admin/Order/ShippingNotifyMail
 `/admin/order/shipping-notify-mail`
@@ -1151,16 +1288,22 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| PUT | orderNo*, trackingNumber* | href(goOrder), href(goOrderMail) |
+| POST | orderNo*, trackingNumber* | href(goOrder), href(goOrderMail) |
 
 ### Page/Admin/Page/Page
 `/admin/page/page`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| GET | pageId | href(goPageList), href(doDeletePage), href(goBlockList) |
-| PUT | pageId*, pageName, pageUrl, pageFileName | href(goPage) |
-| DELETE | pageId* | href(goPageList), href(goBlockList) |
+| GET | pageId | href(goPageList), href(doUpdatePage), href(doDeletePage), href(goBlockList) |
+| POST | pageId*, pageName, pageUrl, pageFileName | href(goPage) |
+
+### Page/Admin/Page/PageDelete
+`/admin/page/page-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | pageId* | href(goPageList), href(goBlockList) |
 
 ### Page/Admin/Page/PageList
 `/admin/page/page-list`
@@ -1176,8 +1319,14 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | paymentId | href(doUpdatePayment), href(doDeletePayment) |
-| PUT | paymentId*, paymentMethodName, charge, ruleMin, ruleMax, visible | href(goPaymentList) |
-| DELETE | paymentId* | href(goPaymentList), href(goDeliveryList) |
+| POST | paymentId*, paymentMethodName, charge, ruleMin, ruleMax, visible | href(goPaymentList) |
+
+### Page/Admin/Payment/PaymentDelete
+`/admin/payment/payment-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | paymentId* | href(goPaymentList), href(goDeliveryList) |
 
 ### Page/Admin/Payment/PaymentList
 `/admin/payment/payment-list`
@@ -1232,12 +1381,12 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | GET | productCode | href(goProduct), href(goProductList), href(doRegisterProductClass) |
 | POST | productCode*, price02, stock, stock_unlimited, delivery_fee, product_code | href(goProductList) |
 
-### Page/Admin/Tag/Tag
-`/admin/tag/tag`
+### Page/Admin/Tag/TagDelete
+`/admin/tag/tag-delete`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| DELETE | tagId* | href(goTagList) |
+| POST | tagId* | href(goTagList) |
 
 ### Page/Admin/Tag/TagList
 `/admin/tag/tag-list`
@@ -1247,12 +1396,12 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | GET | - | href(doCreateTag), href(doDeleteTag), href(doSortNoMove) |
 | POST | tagName* | href(goTagList) |
 
-### Page/Admin/TaxRule/TaxRule
-`/admin/tax-rule/tax-rule`
+### Page/Admin/TaxRule/TaxRuleDelete
+`/admin/tax-rule/tax-rule-delete`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
-| DELETE | taxRuleId* | href(goTaxRuleList), href(goCalendar) |
+| POST | taxRuleId* | href(goTaxRuleList), href(goCalendar) |
 
 ### Page/Admin/TaxRule/TaxRuleList
 `/admin/tax-rule/tax-rule-list`
@@ -1270,15 +1419,27 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | GET | - | href(goTemplateList), href(doInstallTemplate) |
 | POST | templateCode*, templateName*, file | href(goTemplateList), href(doSelectTemplate) |
 
+### Page/Admin/Template/TemplateDelete
+`/admin/template/template-delete`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | templateId* | href(goTemplateList) |
+
 ### Page/Admin/Template/TemplateList
 `/admin/template/template-list`
 
 | Method | Parameters | Links |
 |--------|------------|-------|
 | GET | - | href(goTemplateInstall), href(doSelectTemplate), href(doDownloadTemplate), href(doDeleteTemplate) |
-| PUT | templateId* | href(doDownloadTemplate) |
-| DELETE | templateId* | href(goTemplateList) |
 | POST | templateId* | href(doDeleteTemplate) |
+
+### Page/Admin/Template/TemplateSelect
+`/admin/template/template-select`
+
+| Method | Parameters | Links |
+|--------|------------|-------|
+| POST | templateId* | href(doDownloadTemplate) |
 
 ## Responses (240)
 
@@ -1314,7 +1475,7 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Post-admin-base-info | post-admin-base-info.json | phoneNumber, shopKana, changed, businessHour, addr02, postalCode, pref, addr01, shopEmail01, shopName, companyName, shopMessage, shopNameEng |
 | Get-admin-calendar | get-admin-calendar.json | form, calendars, errors |
 | Post-admin-calendar | post-admin-calendar.json | title, message, transitionId, calendarId, holiday |
-| Delete-admin-calendar | delete-admin-calendar.json | message, transitionId, calendarId |
+| Post-admin-calendar-holiday-delete | post-admin-calendar-holiday-delete.json | message, transitionId, calendarId |
 | Get-admin-change-password | get-admin-change-password.json | form, transitionId, fields |
 | Post-admin-change-password | post-admin-change-password.json | message, transitionId, loginId, adminId |
 | Post-admin-create-customer | post-admin-create-customer.json | name01, customerId, customerStatus, email, initialPoint, name02 |
@@ -1323,9 +1484,9 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-admin-customer | get-admin-customer.json | form, sex, kana02, phoneNumber, initialPoint, totalSpent, name02, kana01, name01, favorites, postalCode, addr01, birth, customerId, addr02, customerStatus, email, pref, favoriteCount, companyName, job, orders, orderCount |
 | Post-admin-update-customer | post-admin-update-customer.json | name01, customerId, email, name02 |
 | Get-admin-customer-csv | get-admin-customer-csv.json | rowCount, csv |
+| Post-admin-customer-delivery-delete | post-admin-customer-delivery-delete.json | addressId, customerId |
 | Get-admin-customer-delivery-edit | get-admin-customer-delivery-edit.json | form, customerId |
 | Post-admin-customer-delivery-edit | post-admin-customer-delivery-edit.json | addressId, customerId, name01, name02, kana01, kana02, companyName, phoneNumber, postalCode, pref, addr01, addr02 |
-| Delete-admin-customer-delivery-edit | delete-admin-customer-delivery-edit.json | addressId, customerId |
 | Get-admin-customer-list | get-admin-customer-list.json | filters, count, searchForm, customers |
 | Post-admin-delete-customer | post-admin-delete-customer.json | alreadyDeleted, originalEmail, message, customerId |
 | Get-admin-empty-page | get-admin-empty-page.json |  |
@@ -1337,53 +1498,53 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Post-admin-logout | post-admin-logout.json | message, wasLoggedIn, adminId |
 | Get-admin-mail-template | get-admin-mail-template.json | form, mailTemplates, id, count, Mail |
 | Post-admin-mail-template | post-admin-mail-template.json | mailTemplateId, mailTemplateName, mailTemplateFileName, changed, mailSubject |
-| Delete-admin-mail-template | delete-admin-mail-template.json | mailTemplateId, mailTemplateName, mailTemplateFileName, message, transitionId |
+| Post-admin-mail-template-delete | post-admin-mail-template-delete.json | mailTemplateId, mailTemplateName, mailTemplateFileName, message, transitionId |
 | Get-admin-master-data | get-admin-master-data.json | form, submitTo, masterTypes, selectedMaster, rows |
-| Put-admin-master-data | put-admin-master-data.json | message, form, submitTo, masterTypes, transitionId, selectedMaster, rows |
-| Put-admin-master-data-edit | put-admin-master-data-edit.json | message, transitionId, masterType, count |
+| Post-admin-master-data | post-admin-master-data.json | message, form, submitTo, masterTypes, transitionId, selectedMaster, rows |
+| Post-admin-master-data-edit | post-admin-master-data-edit.json | message, transitionId, masterType, count |
 | Get-admin-member | get-admin-member.json | form, name, loginId, sortNo, authority, work, adminId |
 | Post-admin-member | post-admin-member.json | name, sortNo, loginId, authority, work, adminId |
-| Put-admin-member | put-admin-member.json | name, sortNo, loginId, authority, work, adminId |
-| Delete-admin-member | delete-admin-member.json | message, adminId, loginId, alreadyDeleted |
+| Post-admin-member-delete | post-admin-member-delete.json | message, adminId, loginId, alreadyDeleted |
 | Get-admin-member-list | get-admin-member-list.json | filters, count, members |
+| Post-admin-member-update | post-admin-member-update.json | name, sortNo, loginId, authority, work, adminId |
 | Get-admin-order | get-admin-order.json | paymentDate, paymentMethodId, orderNo, orderStatus, orderDate, preOrderId, itemCount, discount, addPoint, items, customer, customerId, deliveryFeeTotal, usePoint, charge, paymentTotal, tax, orderStatusOptions, subtotal, total |
-| Put-admin-order | put-admin-order.json | orderNo, customerId, orderStatus, deliveryFeeTotal, usePoint, charge, paymentTotal, tax, subtotal, discount, total |
+| Post-admin-order | post-admin-order.json | orderNo, customerId, orderStatus, deliveryFeeTotal, usePoint, charge, paymentTotal, tax, subtotal, discount, total |
 | Get-admin-order-list | get-admin-order-list.json | offset, limit, orders, count, searchForm |
 | Get-admin-order-status | get-admin-order-status.json | form, orderStatuses |
-| Put-admin-order-status | put-admin-order-status.json | orderStatusRows, message, count, transitionId |
 | Post-admin-order-status | post-admin-order-status.json | changed, previousStatus, orderNo, orderStatus |
-| Delete-admin-plugin | delete-admin-plugin.json | pluginCode, wasInstalled |
+| Post-admin-order-status-list-update | post-admin-order-status-list-update.json | orderStatusRows, message, count, transitionId |
 | Post-admin-plugin-disable | post-admin-plugin-disable.json | changed, pluginCode, enabled |
 | Post-admin-plugin-enable | post-admin-plugin-enable.json | changed, pluginCode, enabled |
 | Get-admin-plugin-list | get-admin-plugin-list.json | plugins, count |
 | Post-admin-plugin-list | post-admin-plugin-list.json | pluginCode, alreadyInstalled, installed, pluginName, enabled, pluginVersion |
-| Get-admin-product | get-admin-product.json | stock, productName, description, classNames, price02, mainImage, tagNames, categoryNames, productCode, note, productStatusOptions, productStatus, searchWord |
+| Post-admin-plugin-uninstall | post-admin-plugin-uninstall.json | pluginCode, wasInstalled |
+| Get-admin-product | get-admin-product.json | form, stock, productName, description, classNames, price02, mainImage, tagNames, categoryNames, productCode, note, productStatusOptions, productStatus, searchWord |
 | Post-admin-product | post-admin-product.json | stock, productName, productCode, description, productStatus, price02 |
-| Put-admin-product | put-admin-product.json | stock, productName, productCode, description, productStatus, price02 |
-| Delete-admin-product | delete-admin-product.json | alreadyDeleted, productName, productCode, message |
 | Post-admin-product-bulk-status | post-admin-product-bulk-status.json | requestedCount, changedCount, productCodes, productStatus |
 | Post-admin-product-copy | post-admin-product-copy.json | productCode, newProductCode, newProductName, price02, stock |
 | Get-admin-product-csv | get-admin-product-csv.json | count, csv |
 | Post-admin-product-csv | post-admin-product-csv.json | message, transitionId, count, productCodes |
+| Post-admin-product-delete | post-admin-product-delete.json | alreadyDeleted, productName, productCode, message |
 | Get-admin-product-list | get-admin-product-list.json | filters, count, searchForm, products |
 | Get-admin-product-new | get-admin-product-new.json | productStatusOptions |
+| Post-admin-product-update | post-admin-product-update.json | stock, productName, productCode, description, productStatus, price02 |
 | Get-admin-security | get-admin-security.json | isSecureRequest, form |
-| Put-admin-security | put-admin-security.json | message, transitionId, trustedHosts |
-| Put-admin-sort-no-move | put-admin-sort-no-move.json | message, masterType, rowId, sortNo |
+| Post-admin-security | post-admin-security.json | message, transitionId, trustedHosts |
+| Post-admin-sort-no-move | post-admin-sort-no-move.json | message, masterType, rowId, sortNo |
 | Get-admin-system | get-admin-system.json | info, phpinfoEnabled |
-| Put-admin-toggle-visible | put-admin-toggle-visible.json | masterType, rowId, visible |
+| Post-admin-toggle-visible | post-admin-toggle-visible.json | masterType, rowId, visible |
 | Get-admin-trade-law | get-admin-trade-law.json | tradeLawBody, form, tradeLawRows |
 | Post-admin-trade-law | post-admin-trade-law.json | tradeLawBody, changed |
 | Get-admin-two-factor-auth | get-admin-two-factor-auth.json | form, transitionId, fields |
 | Post-admin-two-factor-auth | post-admin-two-factor-auth.json | message, transitionId, loginId |
 | Get-admin-two-factor-auth-edit | get-admin-two-factor-auth-edit.json | form, memberName, shopName, authKey |
 | Get-admin-two-factor-auth-set | get-admin-two-factor-auth-set.json | form, fields, memberName, shopName, transitionId, authKey |
-| Put-admin-two-factor-auth-set | put-admin-two-factor-auth-set.json | message, transitionId, loginId |
+| Post-admin-two-factor-auth-set | post-admin-two-factor-auth-set.json | message, transitionId, loginId |
 | Get-admin-unsupported-route | get-admin-unsupported-route.json | message, routeName |
 | Post-admin-unsupported-route | post-admin-unsupported-route.json | message, routeName |
 | Post-cart-item | post-cart-item.json | cartKey, requestedQuantity, saleTypeName, productCode, totalPrice, unitPrice, adjustedQuantity, deliveryFeeTotal |
-| Put-cart-item | put-cart-item.json | cartKey, requestedQuantity, saleTypeName, productCode, totalPrice, unitPrice, adjustedQuantity, deliveryFeeTotal |
-| Delete-cart-item | delete-cart-item.json | cartKey, productCode, totalPrice, deliveryFeeTotal |
+| Post-cart-item-remove | post-cart-item-remove.json | cartKey, productCode, totalPrice, deliveryFeeTotal |
+| Post-cart-item-update | post-cart-item-update.json | cartKey, requestedQuantity, saleTypeName, productCode, totalPrice, unitPrice, adjustedQuantity, deliveryFeeTotal |
 | Get-contact-complete | get-contact-complete.json | fields, submitTo, staticContent, transitionId, ticketId |
 | Get-contact-confirm | get-contact-confirm.json | form, fields, submitTo, staticContent, transitionId |
 | Get-entry-activate | get-entry-activate.json | fields, submitTo, staticContent, transitionId |
@@ -1396,16 +1557,16 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-help-privacy | get-help-privacy.json | fields, submitTo, staticContent, transitionId |
 | Get-help-trade-law | get-help-trade-law.json | fields, submitTo, staticContent, transitionId |
 | Get-mypage-address | get-mypage-address.json | form, submitTo, transitionId, addressId |
-| Put-mypage-address | put-mypage-address.json | kana02, phoneNumber, name02, customerId, kana01, name01, addr02, postalCode, pref, addr01, companyName, addressId |
-| Delete-mypage-address | delete-mypage-address.json | customerId, addressId |
+| Post-mypage-address | post-mypage-address.json | kana02, phoneNumber, name02, customerId, kana01, name01, addr02, postalCode, pref, addr01, companyName, addressId |
+| Post-mypage-address-delete | post-mypage-address-delete.json | customerId, addressId |
 | Get-mypage-address-list | get-mypage-address-list.json | count, addresses, customerId |
 | Post-mypage-address-list | post-mypage-address-list.json | kana02, phoneNumber, name02, customerId, kana01, name01, addr02, postalCode, pref, addr01, companyName, addressId |
 | Get-mypage-change | get-mypage-change.json | form, kana02, phoneNumber, name02, customerId, kana01, name01, addr02, email, postalCode, pref, addr01, submitTo, companyName |
 | Post-mypage-change | post-mypage-change.json | message, email, customerId, name01, name02 |
 | Get-mypage-change-complete | get-mypage-change-complete.json | fields, submitTo, staticContent, transitionId |
 | Post-mypage-favorite | post-mypage-favorite.json | alreadyExisted, productName, productCode, unitPrice, customerId |
-| Delete-mypage-favorite | delete-mypage-favorite.json | alreadyAbsent, customerId, productCode |
 | Get-mypage-favorite-list | get-mypage-favorite-list.json | favoriteCount, customerId, favorites |
+| Post-mypage-favorite-remove | post-mypage-favorite-remove.json | alreadyAbsent, customerId, productCode |
 | Get-mypage-history | get-mypage-history.json | addPoint, paymentDate, message, orderNo, deliveryFeeTotal, orderStatus, usePoint, orderDate, mailHistories, charge, paymentTotal, tax, paymentMethod, subtotal, discount, shippings, total |
 | Get-mypage-order-history | get-mypage-order-history.json | offset, limit, orders, customerId, orderCount |
 | Post-mypage-reorder | post-mypage-reorder.json | skippedCount, skippedProductCodes, addedCount, cartKeys, orderNo, customerId |
@@ -1429,50 +1590,50 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-shopping-shipping-multiple-edit | get-shopping-shipping-multiple-edit.json | form, fields, submitTo, staticContent, transitionId |
 | Post-shopping-shipping-multiple-edit | post-shopping-shipping-multiple-edit.json | kana02, phoneNumber, message, name02, kana01, name01, addr02, postalCode, pref, addr01, companyName, transitionId |
 | Get-admin-block-block | get-admin-block-block.json | blockId, blockName, blockFileName, blockDeletable, form |
-| Put-admin-block-block | put-admin-block-block.json | blockDeletable, blockName, blockId, blockFileName |
-| Delete-admin-block-block | delete-admin-block-block.json | message, blockId |
+| Post-admin-block-block | post-admin-block-block.json | blockDeletable, blockName, blockId, blockFileName |
+| Post-admin-block-block-delete | post-admin-block-block-delete.json | message, blockId |
 | Get-admin-block-block-list | get-admin-block-block-list.json | count, blocks |
 | Post-admin-block-block-list | post-admin-block-block-list.json | blockDeletable, blockName, blockId, blockFileName |
 | Get-admin-category-category | get-admin-category-category.json | parentId, categoryName, sortNo, categoryId |
-| Put-admin-category-category | put-admin-category-category.json | parentId, categoryName, sortNo, categoryId |
-| Delete-admin-category-category | delete-admin-category-category.json | categoryId |
+| Post-admin-category-category | post-admin-category-category.json | parentId, categoryName, sortNo, categoryId |
+| Post-admin-category-category-delete | post-admin-category-category-delete.json | categoryId |
 | Get-admin-category-category-list | get-admin-category-category-list.json | count, categories |
 | Post-admin-category-category-list | post-admin-category-category-list.json | parentId, categoryName, sortNo, categoryId |
 | Get-admin-category-csv | get-admin-category-csv.json | rowCount, csv |
 | Post-admin-category-csv | post-admin-category-csv.json | deleted, imported, message, transitionId, accepted, lineCount |
 | Get-admin-category-edit | get-admin-category-edit.json | form, categories, category, count, categoryId |
-| Put-admin-class-category-class-category | put-admin-class-category-class-category.json | classCategoryId, name, classNameId |
-| Delete-admin-class-category-class-category | delete-admin-class-category-class-category.json | classCategoryId |
+| Post-admin-class-category-class-category | post-admin-class-category-class-category.json | classCategoryId, name, classNameId |
+| Post-admin-class-category-class-category-delete | post-admin-class-category-class-category-delete.json | classCategoryId |
 | Get-admin-class-category-class-category-export | get-admin-class-category-class-category-export.json | content |
 | Get-admin-class-category-class-category-list | get-admin-class-category-class-category-list.json | form, classNameId, count, classCategories |
 | Post-admin-class-category-class-category-list | post-admin-class-category-class-category-list.json | classCategoryId, name, classNameId |
-| Put-admin-class-name-class-name | put-admin-class-name-class-name.json | name, classNameId |
-| Delete-admin-class-name-class-name | delete-admin-class-name-class-name.json | classNameId |
+| Post-admin-class-name-class-name | post-admin-class-name-class-name.json | name, classNameId |
+| Post-admin-class-name-class-name-delete | post-admin-class-name-class-name-delete.json | classNameId |
 | Get-admin-class-name-class-name-export | get-admin-class-name-class-name-export.json | content |
 | Get-admin-class-name-class-name-list | get-admin-class-name-class-name-list.json | form, count, classNames |
 | Post-admin-class-name-class-name-list | post-admin-class-name-class-name-list.json | name, classNameId |
 | Get-admin-content-cache | get-admin-content-cache.json |  |
-| Put-admin-content-cache | put-admin-content-cache.json | message, transitionId |
+| Post-admin-content-cache | post-admin-content-cache.json | message, transitionId |
 | Get-admin-content-css | get-admin-content-css.json | form |
-| Put-admin-content-css | put-admin-content-css.json | length, message, transitionId |
+| Post-admin-content-css | post-admin-content-css.json | length, message, transitionId |
 | Get-admin-content-file-manager | get-admin-content-file-manager.json | form, tplIsTopDir, arrFileList, errors, tplNowDir, tplParentDir |
 | Get-admin-content-js | get-admin-content-js.json | form |
-| Put-admin-content-js | put-admin-content-js.json | length, message, transitionId |
+| Post-admin-content-js | post-admin-content-js.json | length, message, transitionId |
 | Get-admin-content-maintenance | get-admin-content-maintenance.json | isMaintenance |
-| Put-admin-content-maintenance | put-admin-content-maintenance.json | message, transitionId, isMaintenance |
+| Post-admin-content-maintenance | post-admin-content-maintenance.json | message, transitionId, isMaintenance |
 | Post-admin-customer-resend-activation-mail | post-admin-customer-resend-activation-mail.json | message, customerId, email |
 | Get-admin-delivery-delivery | get-admin-delivery-delivery.json | deliveryId, form, delivery |
-| Put-admin-delivery-delivery | put-admin-delivery-delivery.json | deliveryId, deliveryName, visible |
-| Delete-admin-delivery-delivery | delete-admin-delivery-delivery.json | deliveryId |
+| Post-admin-delivery-delivery | post-admin-delivery-delivery.json | deliveryId, deliveryName, visible |
+| Post-admin-delivery-delivery-delete | post-admin-delivery-delivery-delete.json | deliveryId |
 | Get-admin-delivery-delivery-list | get-admin-delivery-delivery-list.json | deliveries, count |
 | Post-admin-delivery-delivery-list | post-admin-delivery-delivery-list.json | deliveryId, deliveryName, visible |
 | Get-admin-layout-layout | get-admin-layout-layout.json | layoutId, layoutName, deviceType, form |
-| Put-admin-layout-layout | put-admin-layout-layout.json | deviceType, layoutId, layoutName |
+| Post-admin-layout-layout | post-admin-layout-layout.json | deviceType, layoutId, layoutName |
 | Get-admin-layout-layout-list | get-admin-layout-layout-list.json | count, layouts |
 | Post-admin-mail-template-create | post-admin-mail-template-create.json | mailTemplateId, mailTemplateName, mailTemplateFileName, mailSubject |
 | Get-admin-news-news | get-admin-news-news.json | form, newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
-| Put-admin-news-news | put-admin-news-news.json | newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
-| Delete-admin-news-news | delete-admin-news-news.json | newsId |
+| Post-admin-news-news | post-admin-news-news.json | newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
+| Post-admin-news-news-delete | post-admin-news-news-delete.json | newsId |
 | Get-admin-news-news-list | get-admin-news-news-list.json | news, count |
 | Post-admin-news-news-list | post-admin-news-news-list.json | newsUrl, linkMethod, newsId, newsTitle, publishDate, newsDescription |
 | Post-admin-order-bulk-delete | post-admin-order-bulk-delete.json | requestedCount, orderNos, changedCount |
@@ -1489,18 +1650,18 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Post-admin-order-send-mail | post-admin-order-send-mail.json | mailBody, message, sendDate, orderNo, mailSubject, customerId |
 | Get-admin-order-shipping-address | get-admin-order-shipping-address.json | form, orderNo |
 | Post-admin-order-shipping-address | post-admin-order-shipping-address.json | message |
-| Put-admin-order-shipping-address | put-admin-order-shipping-address.json | name01, addr02, postalCode, pref, addr01, phoneNumber, orderNo, name02 |
+| Post-admin-order-shipping-address-update | post-admin-order-shipping-address-update.json | name01, addr02, postalCode, pref, addr01, phoneNumber, orderNo, name02 |
 | Get-admin-order-shipping-notify-mail | get-admin-order-shipping-notify-mail.json | orderNo, customerId, message, submitTo |
 | Post-admin-order-shipping-notify-mail | post-admin-order-shipping-notify-mail.json | trackingNumber, message, orderNo, customerId |
-| Put-admin-order-tracking-number | put-admin-order-tracking-number.json | status, message, trackingNumber, orderNo |
+| Post-admin-order-tracking-number | post-admin-order-tracking-number.json | status, message, trackingNumber, orderNo |
 | Get-admin-page-page | get-admin-page-page.json | form, pageFileName, pageUrl, pageId, pageName, pageEditType |
-| Put-admin-page-page | put-admin-page-page.json | pageFileName, pageUrl, pageId, pageName, pageEditType |
-| Delete-admin-page-page | delete-admin-page-page.json | message, pageId |
+| Post-admin-page-page | post-admin-page-page.json | pageFileName, pageUrl, pageId, pageName, pageEditType |
+| Post-admin-page-page-delete | post-admin-page-page-delete.json | message, pageId |
 | Get-admin-page-page-list | get-admin-page-page-list.json | count, pages |
 | Post-admin-page-page-list | post-admin-page-page-list.json | pageFileName, pageUrl, pageId, pageName, pageEditType |
 | Get-admin-payment-payment | get-admin-payment-payment.json | form, paymentId, payment |
-| Put-admin-payment-payment | put-admin-payment-payment.json | charge, paymentMethodName, ruleMin, ruleMax, visible, paymentId |
-| Delete-admin-payment-payment | delete-admin-payment-payment.json | paymentId |
+| Post-admin-payment-payment | post-admin-payment-payment.json | charge, paymentMethodName, ruleMin, ruleMax, visible, paymentId |
+| Post-admin-payment-payment-delete | post-admin-payment-payment-delete.json | paymentId |
 | Get-admin-payment-payment-list | get-admin-payment-payment-list.json | payments, count |
 | Post-admin-payment-payment-list | post-admin-payment-payment-list.json | charge, paymentMethodName, ruleMin, ruleMax, visible, paymentId |
 | Get-admin-product-csv-category | get-admin-product-csv-category.json | form, csvTitle, skeletonRoute, columns |
@@ -1512,18 +1673,18 @@ BeMart page resources generated from BEAR.Sunday source, ALPS vocabulary, and av
 | Get-admin-product-edit | get-admin-product-edit.json | form, product, productCode |
 | Get-admin-product-product-class | get-admin-product-product-class.json | form, productCode, classes |
 | Post-admin-product-product-class | post-admin-product-product-class.json | productClassId, productCode |
-| Delete-admin-tag-tag | delete-admin-tag-tag.json | tagId |
+| Post-admin-tag-tag-delete | post-admin-tag-tag-delete.json | tagId |
 | Get-admin-tag-tag-list | get-admin-tag-tag-list.json | form, count, tags |
 | Post-admin-tag-tag-list | post-admin-tag-tag-list.json | tagId, tagName |
-| Delete-admin-tax-rule-tax-rule | delete-admin-tax-rule-tax-rule.json | taxRuleId |
+| Post-admin-tax-rule-tax-rule-delete | post-admin-tax-rule-tax-rule-delete.json | taxRuleId |
 | Get-admin-tax-rule-tax-rule-list | get-admin-tax-rule-tax-rule-list.json | form, taxRules, count |
 | Post-admin-tax-rule-tax-rule-list | post-admin-tax-rule-tax-rule-list.json | roundingType, taxRate, taxRuleId, applyDate |
 | Get-admin-template-template-add | get-admin-template-template-add.json | form |
 | Post-admin-template-template-add | post-admin-template-template-add.json | message, templateId, archiveName, archiveSize, transitionId |
+| Post-admin-template-template-delete | post-admin-template-template-delete.json | message, transitionId, templateId |
 | Get-admin-template-template-list | get-admin-template-template-list.json | count, templates |
-| Put-admin-template-template-list | put-admin-template-template-list.json | message, transitionId, templateId |
-| Delete-admin-template-template-list | delete-admin-template-template-list.json | message, transitionId, templateId |
 | Post-admin-template-template-list | post-admin-template-template-list.json | message, value |
+| Post-admin-template-template-select | post-admin-template-template-select.json | message, transitionId, templateId |
 
 ## SQL (169)
 

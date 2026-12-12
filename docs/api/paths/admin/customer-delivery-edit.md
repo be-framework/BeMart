@@ -9,7 +9,6 @@ Renders + persists the admin customer address-book entry editor
   - GET    → goCustomerDeliveryEdit          (render the edit form)
   - POST   → doCreateCustomerDeliveryAddress  (addressId empty → create)
            / doUpdateCustomerDeliveryAddress  (addressId present → update)
-  - DELETE → doDeleteCustomerDeliveryAddress  (drop one address row)
 
 Unlike the storefront Mypage flow, the admin acts on a customer keyed by
 the route-param `customerId` (the admin firewall has no CustomerSession),
@@ -25,8 +24,8 @@ matching the sibling Setting/System Tier-2 renderers ({@see \System},
 
 KNOWN UI LIMITATION (#143): the rendered form has no `addressId` hidden
 field and no existing-address list, so `onPost` can only ever take the
-addressId-empty (create) branch and `onDelete` cannot be reached at all
-from this page today — both are exercised directly in
+addressId-empty (create) branch and {@see \CustomerDeliveryDelete} cannot be
+reached from this page today — both are exercised directly in
 {@see \MyVendor\BeMart\Tests\Resource\AdminCustomerDeliveryEditResourceTest}
 but have no click path. Wiring an edit/delete affordance per existing
 address (e.g. from `/admin/customer`'s address list) is a separate,
@@ -68,7 +67,7 @@ user-controlled — same taint discipline as the sibling
 | goCustomerList | [<code>page://self/admin/customer-list</code>](/admin/customer-list.md) |
 | doCreateCustomerDeliveryAddress | [<code>page://self/admin/customer-delivery-edit</code>](/admin/customer-delivery-edit.md) |
 | doUpdateCustomerDeliveryAddress | [<code>page://self/admin/customer-delivery-edit</code>](/admin/customer-delivery-edit.md) |
-| doDeleteCustomerDeliveryAddress | [<code>page://self/admin/customer-delivery-edit</code>](/admin/customer-delivery-edit.md) |
+| doDeleteCustomerDeliveryAddress | [<code>page://self/admin/customer-delivery-delete</code>](/admin/customer-delivery-delete.md) |
 ## POST
 Persist a customer delivery address. Empty `addressId` creates a new
 row (doCreateCustomerDeliveryAddress); a present `addressId` updates
@@ -116,38 +115,6 @@ customer / address ownership before writing.
 | pref | int|null | 都道府県ID - 1=北海道〜47=沖縄県。 | Required | {"minimum":0,"maximum":47} | 13 |
 | addr01 | string|null | 市区町村 - 市区町村名。 | Required | {"minLength":0,"maxLength":255} | 渋谷区 |
 | addr02 | string|null | 番地・建物名 - 番地・ビル名・部屋番号等。 | Required | {"minLength":0,"maxLength":255} | 神宮前1-1-1 |
-
-#### Links
-
-| Relation | URL |
-|----------|-----|
-| goCustomer | [<code>page://self/admin/customer</code>](/admin/customer.md) |
-| goCustomerList | [<code>page://self/admin/customer-list</code>](/admin/customer-list.md) |
-## DELETE
-Remove one customer delivery address. The Be Final guards the
-AdminSession (403 first) then verifies the address is owned by the
-route-param customer before deleting.
-
-**ALPS**: `doDeleteCustomerDeliveryAddress`
-
-
-
-### Request
-
-| Name | Type | Description | Default | Required | Constraints | Example |
-|------|------|-------------|---------|----------|-------------|---------|
-| customerId | string | 会員ID - 対象会員の不透明ID（route param）。 |  | Required | {"minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]+$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | 0123456789abcdef0123456789abcdef |
-| addressId | string | 配送先ID - 削除対象の配送先ID。 |  | Required | {"minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]+$","$comment":"Request schema is transport-level; business invalid values are allowed through to Resource/Semantic validation."} | address-001 |
-
-
-### Response
-
-[Object: DELETE /admin/customer-delivery-edit response](../schemas/delete-admin-customer-delivery-edit.json)
-
-| Name | Type | Description | Required | Constraints | Example |
-|------|------|-------------|----------|-------------|---------|
-| addressId | string|null | 配送先ID - dtb_customer_address.id の不透明な文字列ハンドル。サーバ採番。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | address-001 |
-| customerId | string|null | 会員ID - dtb_customer.id の不透明な文字列ハンドル。管理画面では route param 由来。 | Required | {"minLength":0,"maxLength":128,"pattern":"^[A-Za-z0-9._:@/-]*$"} | 0123456789abcdef0123456789abcdef |
 
 #### Links
 

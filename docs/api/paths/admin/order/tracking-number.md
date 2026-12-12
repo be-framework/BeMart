@@ -4,11 +4,11 @@
 EC-CUBE doUpdateTrackingNumber — 伝票番号を更新する (Phase 3
 ALPS-audit remediation).
 
-PUT /admin/order/tracking-number
+POST /admin/order/tracking-number
 
 Inline single-row update of an order's shipping tracking number,
 derived from EC-CUBE's `admin_shipping_update_tracking_number` route.
-ALPS marks it `idempotent`; PUT is the matching verb.
+ALPS marks it `idempotent`.
 
 Failure mapping:
   - Invalid CSRF                          → 403
@@ -19,8 +19,8 @@ Failure mapping:
 
 
 
-## PUT
-ALPS `doUpdateTrackingNumber` に対応する PUT 操作。
+## POST
+ALPS `doUpdateTrackingNumber` に対応する POST 操作。
 
 **ALPS**: `doUpdateTrackingNumber`
 
@@ -36,7 +36,7 @@ ALPS `doUpdateTrackingNumber` に対応する PUT 操作。
 
 ### Response
 
-[Object: PUT /admin/order/tracking-number response](../schemas/put-admin-order-tracking-number.json)
+[Object: POST /admin/order/tracking-number response](../schemas/post-admin-order-tracking-number.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

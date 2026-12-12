@@ -22,8 +22,8 @@ use function str_contains;
  *   L2  Action links carry correct href / rel.
  *   Frame  Shell landmark classes produced by admin-base.html.twig.
  *
- * EC-CUBE layout_list.twig parity tests were retired:
- *   @group ec-cube-parity-archived
+ * EC-CUBE layout_list.twig parity tests were retired to the
+ * ec-cube-parity-archived group.
  *   Reason: LayoutList.html.twig is a clean-room idea-admin-* design.
  *   The former markup-diff assertions are superseded by semantic tests here.
  */

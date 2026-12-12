@@ -4,12 +4,12 @@
 EC-CUBE doSortNoMove — 並び順を変更する (Phase 3 ALPS-audit
 remediation).
 
-PUT /admin/sort-no-move
+POST /admin/sort-no-move
 
 The generic admin-list reorder transition. EC-CUBE has a per-master
 *_sort_no_move route for each list screen (Payment / Delivery / Tag /
 ClassName / ClassCategory); BeMart folds them into this one resource
-keyed by `masterType`. ALPS marks it `idempotent` — PUT is the verb.
+keyed by `masterType`. ALPS marks it `idempotent`.
 
 Failure mapping:
   - Invalid CSRF                            → 403
@@ -21,8 +21,8 @@ Failure mapping:
 
 
 
-## PUT
-ALPS `doSortNoMove` に対応する PUT 操作。
+## POST
+ALPS `doSortNoMove` に対応する POST 操作。
 
 **ALPS**: `doSortNoMove`
 
@@ -39,7 +39,7 @@ ALPS `doSortNoMove` に対応する PUT 操作。
 
 ### Response
 
-[Object: PUT /admin/sort-no-move response](../schemas/put-admin-sort-no-move.json)
+[Object: POST /admin/sort-no-move response](../schemas/post-admin-sort-no-move.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

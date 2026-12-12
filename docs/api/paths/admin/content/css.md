@@ -41,8 +41,8 @@ _No parameters required_
 |----------|-----|
 | doUpdateContentCss | [<code>page://self/admin/content/css</code>](/admin/content/css.md) |
 | goContentJs | [<code>page://self/admin/content/js</code>](/admin/content/js.md) |
-## PUT
-Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.
+## POST
+Saves the customize CSS (doUpdateContentCss). The ALPS transition is `idempotent`.
 
 **ALPS**: `doUpdateContentCss`
 
@@ -57,7 +57,7 @@ Saves the customize CSS (doUpdateContentCss). ALPS idempotent → PUT.
 
 ### Response
 
-[Object: PUT /admin/content/css response](../schemas/put-admin-content-css.json)
+[Object: POST /admin/content/css response](../schemas/post-admin-content-css.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

@@ -68,7 +68,7 @@ title: "Context composition plan"
 
 | 項目 | 判断 |
 |---|---|
-| `CanonicalResourceRouterModule` | `_method` / CLI / legacy form 互換が残るため、template 側の整理後に別 PR で削る。 |
+| `CanonicalResourceRouterModule` | CLI / legacy form 互換が残るため、template 側の整理後に別 PR で削る。 |
 | `DownloadResponder` | CSV/PDF/ZIP の標準 streaming 化後に別 PR で削る。 |
 | `MediaQueryRuntimeModule` / `MediaQueryProxyModule` | Query discovery は `MediaQueryQueries::fromAppRoot()` に寄せ済み。runtime DB 接続 module として残す。 |
 | `AppErrorModule` | アプリ固有 error handler として残す。BEAR.Package prod error handling との重複は別途確認する。 |

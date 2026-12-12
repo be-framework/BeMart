@@ -5,7 +5,7 @@ EC-CUBE セキュリティ管理 — Setting/System Tier-2.
 
 Hard ActionRedirect completion: `onGet` renders the current settings
 read through the {@see \SecurityConfigWriterInterface} boundary, and
-`onPut` drives the Be `doUpdateSecurity` transition
+`onPost` drives the Be `doUpdateSecurity` transition
 ({@see \UpdateSecurityInput} → {@see \SecuritySettingsUpdated}) — the host
 allow/deny lists and trusted-hosts pattern are written behind that
 boundary (config/firewall side-effect isolated).
@@ -39,9 +39,8 @@ _No parameters required_
 |----------|-----|
 | doUpdateSecurity | [<code>page://self/admin/security</code>](/admin/security.md) |
 | goTwoFactorAuthSet | [<code>page://self/admin/two-factor-auth-set</code>](/admin/two-factor-auth-set.md) |
-## PUT
-Updates the security settings (doUpdateSecurity). ALPS marks this
-`idempotent` → PUT.
+## POST
+Updates the security settings (doUpdateSecurity).
 
 Failure mapping:
 - Invalid CSRF                     → 403 (interceptor)
@@ -65,7 +64,7 @@ Failure mapping:
 
 ### Response
 
-[Object: PUT /admin/security response](../schemas/put-admin-security.json)
+[Object: POST /admin/security response](../schemas/post-admin-security.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

@@ -6,17 +6,15 @@ namespace MyVendor\BeMart\Support\Html;
 
 use function html_entity_decode;
 use function is_string;
-use function parse_str;
 use function parse_url;
-use function preg_match;
 use function preg_match_all;
 use function strtolower;
 
 use const ENT_HTML5;
 use const ENT_QUOTES;
 use const PHP_URL_PATH;
-use const PHP_URL_QUERY;
 use const PREG_SET_ORDER;
+use const PREG_UNMATCHED_AS_NULL;
 
 final readonly class HtmlLinkAuditor
 {
@@ -78,7 +76,8 @@ final readonly class HtmlLinkAuditor
         }
 
         foreach ($methodMatches as $affordance) {
-            if ($affordance->hasToken($link->rel)) {
+            $named = $method === 'get' ? $affordance->hasToken($link->rel) : $affordance->hasRel($link->rel);
+            if ($named) {
                 return;
             }
         }
@@ -90,12 +89,12 @@ final readonly class HtmlLinkAuditor
     private function affordances(string $html): array
     {
         $affordances = [];
-        if (preg_match_all('/<form\b(?P<attrs>[^>]*)>(?P<body>.*?)<\/form>/is', $html, $formMatches, PREG_SET_ORDER) === false) {
+        if (preg_match_all('/<form\b(?P<attrs>[^>]*)>.*?<\/form>/is', $html, $formMatches, PREG_SET_ORDER) === false) {
             return $affordances;
         }
 
         foreach ($formMatches as $match) {
-            $affordance = $this->formAffordance($match['attrs'], $match['body']);
+            $affordance = $this->formAffordance($match['attrs']);
             if ($affordance === null) {
                 continue;
             }
@@ -124,16 +123,19 @@ final readonly class HtmlLinkAuditor
         return $affordances;
     }
 
-    private function formAffordance(string $attrs, string $body): HtmlAffordance|null
+    private function formAffordance(string $attrs): HtmlAffordance|null
     {
         $href = $this->attribute($attrs, 'action');
         if ($href === null || $href === '') {
             return null;
         }
 
-        $method = $this->methodOverride($body)
-            ?? $this->queryMethodOverride($href)
-            ?? strtolower($this->attribute($attrs, 'method') ?? 'get');
+        $method = strtolower($this->attribute($attrs, 'method') ?? 'get');
+        if ($method === 'dialog') {
+            return null;
+        }
+
+        $method = $method === 'post' ? 'post' : 'get';
 
         return new HtmlAffordance(
             $href,
@@ -143,38 +145,6 @@ final readonly class HtmlLinkAuditor
         );
     }
 
-    private function methodOverride(string $body): string|null
-    {
-        if (preg_match_all('/<input\b(?P<attrs>[^>]*)>/is', $body, $matches, PREG_SET_ORDER) === false) {
-            return null;
-        }
-
-        foreach ($matches as $match) {
-            if ($this->attribute($match['attrs'], 'name') !== '_method') {
-                continue;
-            }
-
-            $value = $this->attribute($match['attrs'], 'value');
-
-            return $value === null ? null : strtolower($value);
-        }
-
-        return null;
-    }
-
-    private function queryMethodOverride(string $href): string|null
-    {
-        $query = parse_url($href, PHP_URL_QUERY);
-        if (! is_string($query) || $query === '') {
-            return null;
-        }
-
-        parse_str($query, $params);
-        $method = $params['_method'] ?? null;
-
-        return is_string($method) ? strtolower($method) : null;
-    }
-
     private function path(string $href): string
     {
         $path = parse_url($href, PHP_URL_PATH);
@@ -182,14 +152,26 @@ final readonly class HtmlLinkAuditor
         return is_string($path) ? $path : $href;
     }
 
+    /**
+     * Reads the attributes in order, so a name inside another attribute's value is not taken for an attribute.
+     * The first of duplicate attributes wins, as in an HTML parser.
+     */
     private function attribute(string $attrs, string $name): string|null
     {
-        if (preg_match('/(?<![\w:-])' . $name . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $attrs, $match) !== 1) {
+        if (preg_match_all('/([^\s"\'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+)))?/', $attrs, $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL) === false) {
             return null;
         }
 
-        $value = $match[1] ?? $match[2] ?? $match[3] ?? '';
+        foreach ($matches as $match) {
+            if (strtolower((string) $match[1]) !== $name) {
+                continue;
+            }
 
-        return html_entity_decode($value, ENT_QUOTES | ENT_HTML5);
+            $value = $match[2] ?? $match[3] ?? $match[4] ?? '';
+
+            return html_entity_decode($value, ENT_QUOTES | ENT_HTML5);
+        }
+
+        return null;
     }
 }

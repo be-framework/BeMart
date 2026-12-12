@@ -41,8 +41,8 @@ _No parameters required_
 | Relation | URL |
 |----------|-----|
 | doUpdateContentJs | [<code>page://self/admin/content/js</code>](/admin/content/js.md) |
-## PUT
-Saves the customize JS (doUpdateContentJs). ALPS idempotent → PUT.
+## POST
+Saves the customize JS (doUpdateContentJs). The ALPS transition is `idempotent`.
 
 **ALPS**: `doUpdateContentJs`
 
@@ -57,7 +57,7 @@ Saves the customize JS (doUpdateContentJs). ALPS idempotent → PUT.
 
 ### Response
 
-[Object: PUT /admin/content/js response](../schemas/put-admin-content-js.json)
+[Object: POST /admin/content/js response](../schemas/post-admin-content-js.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

@@ -22,8 +22,8 @@ use PHPUnit\Framework\TestCase;
  *  L1 — required fields present in rendered HTML (semantic / data output)
  *  L2 — form action/method and navigation link href/rel (hypermedia contract)
  *
- * EC-CUBE parity tests are archived in the @group ec-cube-parity-archived
- * group and skipped; they verify structural identity with the EC-CUBE 4.3
+ * EC-CUBE parity tests are archived in the ec-cube-parity-archived group
+ * and skipped; they verify structural identity with the EC-CUBE 4.3
  * default-theme template which this page no longer mirrors.
  */
 final class ShoppingShippingMultipleEditHtmlRenderTest extends TestCase

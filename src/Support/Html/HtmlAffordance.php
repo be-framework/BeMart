@@ -24,6 +24,11 @@ final readonly class HtmlAffordance
         return $this->containsToken($this->rel, $token) || $this->containsToken($this->class, $token);
     }
 
+    public function hasRel(string $token): bool
+    {
+        return $this->containsToken($this->rel, $token);
+    }
+
     private function containsToken(string $value, string $token): bool
     {
         $value = trim($value);
