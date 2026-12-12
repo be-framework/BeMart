@@ -19,7 +19,7 @@ Page リソースが `#[Link]` で宣言した遷移が、描画された HTML �
 | reason | 意味 |
 |---|---|
 | `target-missing` | `href` のパスに一致する affordance が HTML にない |
-| `method-mismatch` | パスは一致するが method が一致しない。form は `method` 属性が `post` のときだけ POST、それ以外は GET として扱う |
+| `method-mismatch` | パスは一致するが method が一致しない。form は `method` 属性が `post` のときだけ POST、それ以外は GET として扱う。`method="dialog"` の form はリクエストを送らないので数えない |
 | `semantic-token-missing` | パスも method も一致するが、遷移 ID（`#[Link]` の `rel`）が無い。GET の遷移は `rel` か `class` で、GET でない遷移は POST の form の `rel` だけで探す |
 | `html-missing` | view が空。HTML を返さないリソース |
 
