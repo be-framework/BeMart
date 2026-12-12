@@ -182,7 +182,7 @@
             </div>
             <div class="idea-admin-field__input">
               {{ form.input('stock')|raw }}
-              <span style="font-size:.75rem;color:var(--idea-muted);">空欄で在庫無制限</span>
+              <span style="font-size:.75rem;color:var(--idea-muted);">空欄なら在庫数は変わりません</span>
               {% if form.error('stock') %}
                 <span class="idea-admin-error">{{ form.error('stock') }}</span>
               {% endif %}
@@ -327,6 +327,11 @@
             {% else %}
               <span style="font-size:.8rem;color:var(--idea-muted);">未設定</span>
             {% endif %}
+            <a
+              class="idea-admin-meta__link"
+              href="/admin/product/product-class?productCode={{ productCode|url_encode }}"
+              rel="goProductClass"
+            >規格編集</a>
           </div>
 
         </div>

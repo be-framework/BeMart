@@ -16,6 +16,7 @@
     POST /admin/member                                — doCreateMember
     POST /admin/member-update                         — doUpdateMember
     POST /admin/member-delete                         — doDeleteMember
+    POST /admin/authority-role                        — doUpdateAuthorityRole
 
   authority: 0=システム管理者 / 1=店舗オーナー
   work:      0=非稼働 / 1=稼働
@@ -128,6 +129,22 @@
             {% else %}
               <span class="idea-admin-badge">—</span>
             {% endif %}
+            <form
+              method="post"
+              action="/admin/authority-role"
+              rel="doUpdateAuthorityRole"
+              style="display:flex;gap:.4rem;margin-top:.3rem;"
+            >
+              {{ csrf_field() }}
+              <input type="hidden" name="loginId" value="{{ member.loginId }}">
+              <select name="authority" aria-label="{{ member.name }}の権限">
+                <option value="0"{{ member.authority is same as(0) ? ' selected' : '' }}>システム管理者</option>
+                <option value="1"{{ member.authority is same as(1) ? ' selected' : '' }}>店舗オーナー</option>
+              </select>
+              <button class="idea-admin-icon-btn" type="submit" aria-label="{{ member.name }}の権限を更新">
+                <i class="fa fa-check" aria-hidden="true"></i>
+              </button>
+            </form>
           </td>
 
           <td>

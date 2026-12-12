@@ -668,14 +668,6 @@ final class Stories
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
-            '受注 CSV から出荷 CSV へ進み、受注一覧に戻る' => [
-                'uri' => 'page://self/admin/order/export-order#link=self:goExportShipping,self:goOrderList',
-                'code' => 200,
-                'path' => '/admin/order-list',
-                'body' => [],
-                'flow' => 'flow-admin-import-shipping',
-                'notes' => ['role' => '管理者'],
-            ],
             '帳票 PDF から受注一覧に戻る' => [
                 'uri' => 'page://self/admin/order/order-pdf#link=self:goOrderList',
                 'code' => 200,
@@ -758,7 +750,7 @@ final class Stories
                 ]),
                 'code' => 200,
                 'path' => '/admin/authority-role',
-                'body' => ['loginId' => 'shop-owner'],
+                'body' => [],
                 'flow' => 'flow-admin-manage-staff',
                 'notes' => ['role' => '管理者'],
             ],
@@ -870,27 +862,6 @@ final class Stories
                     . ',self:doUpdateMasterData?' . http_build_query(['masterType' => 'tag']),
                 'code' => 200,
                 'path' => '/admin/master-data',
-                'body' => [],
-                'notes' => ['role' => '管理者'],
-            ],
-            'エクスポートした CSV から規格をインポートする' => [
-                'uri' => 'page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv?' . http_build_query(['csv' => "規格名ID,規格名\r\ncn-color,Color\r\n"]),
-                'code' => 200,
-                'path' => '/admin/class-name/class-name-list',
-                'body' => [],
-                'notes' => ['role' => '管理者'],
-            ],
-            'エクスポートした CSV から規格分類をインポートする' => [
-                'uri' => 'page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv?' . http_build_query(['csv' => "規格分類ID,規格ID,規格分類名\r\ncc-red,cn-color,Red\r\n"]),
-                'code' => 200,
-                'path' => '/admin/class-category/class-category-list',
-                'body' => [],
-                'notes' => ['role' => '管理者'],
-            ],
-            '会員 CSV から規格 CSV へ進む' => [
-                'uri' => 'page://self/admin/customer-csv#link=self:goExportClassName',
-                'code' => 200,
-                'path' => '/admin/class-name/class-name-export',
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
@@ -1118,24 +1089,10 @@ final class Stories
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
-            '規格一覧から規格分類 CSV へ進む' => [
-                'uri' => 'page://self/admin/class-name/class-name-list#link=self:goExportClassCategory',
-                'code' => 200,
-                'path' => '/admin/class-category/class-category-export',
-                'body' => [],
-                'notes' => ['role' => '管理者'],
-            ],
             '受注一覧から会員 CSV へ進む' => [
                 'uri' => 'page://self/admin/order-list#link=self:goExportCustomer',
                 'code' => 200,
                 'path' => '/admin/customer-csv',
-                'body' => [],
-                'notes' => ['role' => '管理者'],
-            ],
-            '会員一覧から規格 CSV へ進む' => [
-                'uri' => 'page://self/admin/customer-list#link=self:goExportClassName',
-                'code' => 200,
-                'path' => '/admin/class-name/class-name-export',
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
@@ -1170,10 +1127,10 @@ final class Stories
                 'flow' => 'flow-admin-maintain-site',
                 'notes' => ['role' => '管理者'],
             ],
-            'セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る' => [
-                'uri' => 'page://self/admin/security#link=self:goTwoFactorAuthSet,self:goTwoFactorAuth',
+            'セキュリティ設定から 2 段階認証の設定へ進む' => [
+                'uri' => 'page://self/admin/security#link=self:goTwoFactorAuthSet',
                 'code' => 200,
-                'path' => '/admin/two-factor-auth',
+                'path' => '/admin/two-factor-auth-set',
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
@@ -1225,14 +1182,6 @@ final class Stories
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
-            '商品一覧から商品 CSV へ進み、商品をインポートする' => [
-                'uri' => 'page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?' . http_build_query(['csv' => "productCode,productName,price02\r\nstory-csv-001,Story CSV Product,1200\r\n"]),
-                'code' => 200,
-                'path' => '/admin/product-list',
-                'body' => [],
-                'flow' => 'flow-admin-import-products',
-                'notes' => ['role' => '管理者'],
-            ],
             'プラグインを有効にする' => [
                 'uri' => 'page://self/admin/plugin-list#link=self:doEnablePlugin?' . http_build_query(['pluginCode' => 'Sample/DisabledPlugin']),
                 'code' => 200,
@@ -1263,12 +1212,16 @@ final class Stories
                 'flow' => 'flow-admin-import-shipping',
                 'notes' => ['role' => '管理者'],
             ],
-            '受注一覧から出荷 CSV へ進み、出荷結果を取り込む' => [
-                'uri' => 'page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?' . http_build_query(['csv' => "orderNo,trackingNumber\r\n" . self::BUYER_ORDER_NO . ",TRK0002\r\n"]),
+            '対応状況管理で対応状況の一覧を保存する' => [
+                'uri' => 'page://self/admin/order-status#link=self:doUpdateOrderStatusList?' . http_build_query([
+                    'order_status_1_name' => '新規受付',
+                    'order_status_1_customer_order_status_name' => '注文受付',
+                    'order_status_1_color' => '#437ec4',
+                    'order_status_1_display_order_count' => '1',
+                ]),
                 'code' => 200,
-                'path' => '/admin/order/import-shipping',
-                'body' => ['imported' => 1],
-                'flow' => 'flow-admin-import-shipping',
+                'path' => '/admin/order-status',
+                'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
         ];
@@ -1349,8 +1302,8 @@ final class Stories
                 'body' => [],
                 'notes' => ['role' => '管理者'],
             ],
-            '受注ページから出荷通知を送る' => [
-                'uri' => 'page://self/admin/order?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
+            '出荷通知の確認画面から送る' => [
+                'uri' => 'page://self/admin/order/shipping-notify-mail?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO])
                     . '#link=self:doSendShippingNotifyMail?' . http_build_query(['orderNo' => self::BUYER_ORDER_NO]),
                 'code' => 200,
                 'path' => '/admin/order/shipping-notify-mail',
@@ -1375,6 +1328,78 @@ final class Stories
                 'path' => '/admin/order/shipping-address-update',
                 'body' => [],
                 'flow' => 'flow-admin-fulfill-order',
+                'notes' => ['role' => '管理者'],
+            ],
+        ];
+    }
+
+    /**
+     * Stories that reach a CSV download. HtmlStoryTest does not run them: a browser cannot follow a link
+     * out of a downloaded file, and some list pages leave their CSV link out of the HTML (resourceOnly in
+     * tests/Html/html-link-audit-ledger.json).
+     *
+     * @return array<string, Story>
+     */
+    public static function downloads(): array
+    {
+        return [
+            '規格一覧から規格分類 CSV へ進む' => [
+                'uri' => 'page://self/admin/class-name/class-name-list#link=self:goExportClassCategory',
+                'code' => 200,
+                'path' => '/admin/class-category/class-category-export',
+                'body' => [],
+                'notes' => ['role' => '管理者'],
+            ],
+            '会員一覧から規格 CSV へ進む' => [
+                'uri' => 'page://self/admin/customer-list#link=self:goExportClassName',
+                'code' => 200,
+                'path' => '/admin/class-name/class-name-export',
+                'body' => [],
+                'notes' => ['role' => '管理者'],
+            ],
+            '受注 CSV から出荷 CSV へ進み、受注一覧に戻る' => [
+                'uri' => 'page://self/admin/order/export-order#link=self:goExportShipping,self:goOrderList',
+                'code' => 200,
+                'path' => '/admin/order-list',
+                'body' => [],
+                'flow' => 'flow-admin-import-shipping',
+                'notes' => ['role' => '管理者'],
+            ],
+            'エクスポートした CSV から規格をインポートする' => [
+                'uri' => 'page://self/admin/class-name/class-name-export#link=self:doImportClassNameCsv?' . http_build_query(['csv' => "規格名ID,規格名\r\ncn-color,Color\r\n"]),
+                'code' => 200,
+                'path' => '/admin/class-name/class-name-list',
+                'body' => [],
+                'notes' => ['role' => '管理者'],
+            ],
+            'エクスポートした CSV から規格分類をインポートする' => [
+                'uri' => 'page://self/admin/class-category/class-category-export#link=self:doImportClassCategoryCsv?' . http_build_query(['csv' => "規格分類ID,規格ID,規格分類名\r\ncc-red,cn-color,Red\r\n"]),
+                'code' => 200,
+                'path' => '/admin/class-category/class-category-list',
+                'body' => [],
+                'notes' => ['role' => '管理者'],
+            ],
+            '会員 CSV から規格 CSV へ進む' => [
+                'uri' => 'page://self/admin/customer-csv#link=self:goExportClassName',
+                'code' => 200,
+                'path' => '/admin/class-name/class-name-export',
+                'body' => [],
+                'notes' => ['role' => '管理者'],
+            ],
+            '商品一覧から商品 CSV へ進み、商品をインポートする' => [
+                'uri' => 'page://self/admin/product-list#link=self:goExportProduct,self:doImportProductCsv?' . http_build_query(['csv' => "productCode,productName,price02\r\nstory-csv-001,Story CSV Product,1200\r\n"]),
+                'code' => 200,
+                'path' => '/admin/product-list',
+                'body' => [],
+                'flow' => 'flow-admin-import-products',
+                'notes' => ['role' => '管理者'],
+            ],
+            '受注一覧から出荷 CSV へ進み、出荷結果を取り込む' => [
+                'uri' => 'page://self/admin/order-list#link=self:goExportShipping,self:doImportShippingCsv?' . http_build_query(['csv' => "orderNo,trackingNumber\r\n" . self::BUYER_ORDER_NO . ",TRK0002\r\n"]),
+                'code' => 200,
+                'path' => '/admin/order/import-shipping',
+                'body' => ['imported' => 1],
+                'flow' => 'flow-admin-import-shipping',
                 'notes' => ['role' => '管理者'],
             ],
         ];
@@ -1892,6 +1917,27 @@ final class Stories
                 'code' => 200,
                 'path' => '/admin/product',
                 'body' => ['productCode' => 'story-product.copy', 'productName' => '(コピー) Story Product'],
+                'flow' => 'flow-admin-publish-product',
+            ],
+            '作成した商品を更新し、新しい値で表示される' => [
+                'uri' => 'page://self/admin/product-new#link=self:doCreateProduct?' . http_build_query([
+                    'productCode' => 'story-product',
+                    'productName' => 'Story Product',
+                    'price02' => '2468',
+                    'stock' => '8',
+                    'productStatus' => '1',
+                    'description' => 'Created by a story.',
+                    'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+                ])
+                    . ',self:doUpdateProduct?' . http_build_query([
+                        'productCode' => 'story-product',
+                        'productName' => 'Story Product Updated',
+                        'price02' => '1500',
+                        'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+                    ]),
+                'code' => 200,
+                'path' => '/admin/product',
+                'body' => ['productCode' => 'story-product', 'productName' => 'Story Product Updated', 'price02' => 1500, 'stock' => 8],
                 'flow' => 'flow-admin-publish-product',
             ],
             '作成したカテゴリがその URL で表示される' => [

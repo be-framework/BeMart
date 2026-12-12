@@ -14,7 +14,9 @@ use BEAR\Resource\ResourceObject;
 use Be\Framework\BecomingInterface;
 use MyVendor\BeMart\Be\Final\AdminProductFetched;
 use MyVendor\BeMart\Be\Input\GetAdminProductInput;
+use MyVendor\BeMart\Form\AdminProductEditForm;
 use BEAR\Resource\Annotation\JsonSchema;
+use Ray\WebFormModule\FormFactory;
 
 use function assert;
 use function sprintf;
@@ -44,6 +46,7 @@ class Product extends ResourceObject
     public function __construct(
         private readonly BecomingInterface $becoming,
         private readonly ResourceInterface $resource,
+        private readonly FormFactory $formFactory,
     ) {
     }
 
@@ -66,8 +69,22 @@ class Product extends ResourceObject
 
         assert($final instanceof AdminProductFetched);
 
+        $form = $this->formFactory->newInstance(AdminProductEditForm::class);
+        assert($form instanceof AdminProductEditForm);
+        $form->fillValues([
+            'productName' => $final->productName,
+            'productCode' => $final->productCode,
+            'price02' => (string) $final->price02,
+            'stock' => $final->stock === null ? '' : (string) $final->stock,
+            'productStatus' => (string) $final->productStatus,
+            'description' => $final->description ?? '',
+            'searchWord' => $final->searchWord ?? '',
+            'note' => $final->note ?? '',
+        ]);
+
         $this->code = Code::OK;
         $this->body = [
+            'form' => $form,
             'productCode' => $final->productCode,
             'productName' => $final->productName,
             'price02' => $final->price02,
@@ -110,7 +127,7 @@ class Product extends ResourceObject
         string $productCode,
         string $productName,
         int $price02,
-        int|null $stock = null,
+        int|string|null $stock = null,
         int|null $productStatus = null,
         string|null $description = null,
         string|null $searchWord = null,
@@ -120,7 +137,7 @@ class Product extends ResourceObject
             'productCode' => $productCode,
             'productName' => $productName,
             'price02' => $price02,
-            'stock' => $stock,
+            'stock' => $stock === '' ? null : $stock,
             'productStatus' => $productStatus,
             'description' => $description,
             'searchWord' => $searchWord,

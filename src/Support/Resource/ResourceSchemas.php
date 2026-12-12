@@ -105,6 +105,7 @@ final class ResourceSchemas
             'tagNames' => 'array',
             'classNames' => 'array',
             'productStatusOptions' => 'array',
+            'form' => 'object',
         ]);
     }
 }

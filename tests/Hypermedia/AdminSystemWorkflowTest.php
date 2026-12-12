@@ -167,7 +167,8 @@ class AdminSystemWorkflowTest extends AbstractWorkflowTest
             'csrfToken' => self::CSRF_TOKEN,
         ]);
 
-        $this->assertSame(Code::OK, $updated->code);
+        $this->assertSame(Code::SEE_OTHER, $updated->code);
+        $this->assertSame('/admin/authority-role', $this->header($updated, 'Location'));
         $this->assertSame(self::$memberLoginId, $this->bodyValue($updated, 'loginId'));
 
         return $updated;

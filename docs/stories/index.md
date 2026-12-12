@@ -6,7 +6,7 @@ title: "Story Docs"
 
 [![ALPS Diagram](../alps.svg)](../alps.svg)
 
-Story (172) · Flow (28)
+Story (173) · Flow (28)
 
 | Story | Flow |
 | --- | --- |
@@ -82,10 +82,6 @@ Story (172) · Flow (28)
 | **flow-admin-manage-customer** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-manage-customer&tagOnly=1&label=title "ALPS Diagram") | |
 | [会員を一覧から開き、また一覧を表示する](会員を一覧から開き-また一覧を表示する.md) | /admin/customer\-list<br>/admin/customer (1)<br>/admin/customer\-list `200` |
 | [会員の登録情報を更新する](会員の登録情報を更新する.md) | /admin/customer<br>/admin/customer `200` |
-| **flow-admin-import-shipping** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "ALPS Diagram") | |
-| [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](受注-csv-から出荷-csv-へ進み-受注一覧に戻る.md) | /admin/order/export\-order<br>/admin/order/export\-shipping (1)<br>/admin/order\-list `200` |
-| [出荷 CSV をインポートする](出荷-csv-をインポートする.md) | /admin/order/import\-shipping<br>/admin/order/import\-shipping `200` |
-| [受注一覧から出荷 CSV へ進み、出荷結果を取り込む](受注一覧から出荷-csv-へ進み-出荷結果を取り込む.md) | /admin/order\-list<br>/admin/order/export\-shipping (1)<br>/admin/order/import\-shipping `200` |
 | **flow-admin-sign-in** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-sign-in&tagOnly=1&label=title "ALPS Diagram") | |
 | [管理者がログインし、2 段階認証を求められる](管理者がログインし-2-段階認証を求められる.md) | /admin/login<br>/admin/two\-factor\-auth `200` |
 | [管理者がログインし、2 段階認証を確かめて管理画面トップに着く](管理者がログインし-2-段階認証を確かめて管理画面トップに着く.md) | /admin/login<br>/admin/two\-factor\-auth (1)<br>/admin/ `200` |
@@ -109,11 +105,15 @@ Story (172) · Flow (28)
 | [商品一覧から商品 CSV へ進み、商品をインポートする](商品一覧から商品-csv-へ進み-商品をインポートする.md) | /admin/product\-list<br>/admin/product\-csv (1)<br>/admin/product\-list `200` |
 | **flow-admin-extend-with-plugin** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-extend-with-plugin&tagOnly=1&label=title "ALPS Diagram") | |
 | [プラグインを有効にする](プラグインを有効にする.md) | /admin/plugin\-list<br>/admin/plugin\-enable `200` |
+| **flow-admin-import-shipping** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-import-shipping&tagOnly=1&label=title "ALPS Diagram") | |
+| [出荷 CSV をインポートする](出荷-csv-をインポートする.md) | /admin/order/import\-shipping<br>/admin/order/import\-shipping `200` |
+| [受注 CSV から出荷 CSV へ進み、受注一覧に戻る](受注-csv-から出荷-csv-へ進み-受注一覧に戻る.md) | /admin/order/export\-order<br>/admin/order/export\-shipping (1)<br>/admin/order\-list `200` |
+| [受注一覧から出荷 CSV へ進み、出荷結果を取り込む](受注一覧から出荷-csv-へ進み-出荷結果を取り込む.md) | /admin/order\-list<br>/admin/order/export\-shipping (1)<br>/admin/order/import\-shipping `200` |
 | **flow-admin-fulfill-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-fulfill-order&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注を一覧から選んで編集し、ステータスを変える](受注を一覧から選んで編集し-ステータスを変える.md) | /admin/order\-list<br>/admin/order (1)<br>/admin/order\-status `200` |
 | [受注を一覧から編集画面で開いて更新する](受注を一覧から編集画面で開いて更新する.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order `200` |
 | [受注の送り状番号を更新する](受注の送り状番号を更新する.md) | /admin/order<br>/admin/order/tracking\-number (1)<br>/admin/order `200` |
-| [受注ページから出荷通知を送る](受注ページから出荷通知を送る.md) | /admin/order<br>/admin/order/shipping\-notify\-mail `200` |
+| [出荷通知の確認画面から送る](出荷通知の確認画面から送る.md) | /admin/order/shipping\-notify\-mail<br>/admin/order/shipping\-notify\-mail `200` |
 | [受注のお届け先を更新する](受注のお届け先を更新する.md) | /admin/order<br>/admin/order/shipping\-address (1)<br>/admin/order/shipping\-address\-update `200` |
 | **flow-admin-create-order** [↗](https://be-framework.github.io/BeMart/alps.json.html?tag=flow-admin-create-order&tagOnly=1&label=title "ALPS Diagram") | |
 | [受注を一覧から編集画面で開いて更新する](受注を一覧から編集画面で開いて更新する.md) | /admin/order\-list<br>/admin/order/edit (1)<br>/admin/order `200` |
@@ -184,9 +184,6 @@ Story (172) · Flow (28)
 | [一覧からテンプレートを削除する](一覧からテンプレートを削除する.md) | /admin/template/template\-list<br>/admin/template/template\-delete (1)<br>/admin/template/template\-list `200` |
 | [テンプレート追加からテンプレート一覧に戻る](テンプレート追加からテンプレート一覧に戻る.md) | /admin/template/template\-add<br>/admin/template/template\-list `200` |
 | [マスタデータを選んで更新する](マスタデータを選んで更新する.md) | /admin/master\-data<br>/admin/master\-data\-edit (1)<br>/admin/master\-data `200` |
-| [エクスポートした CSV から規格をインポートする](エクスポートした-csv-から規格をインポートする.md) | /admin/class\-name/class\-name\-export<br>/admin/product/csv\-class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |
-| [エクスポートした CSV から規格分類をインポートする](エクスポートした-csv-から規格分類をインポートする.md) | /admin/class\-category/class\-category\-export<br>/admin/product/csv\-class\-category (1)<br>/admin/class\-category/class\-category\-list `200` |
-| [会員 CSV から規格 CSV へ進む](会員-csv-から規格-csv-へ進む.md) | /admin/customer\-csv<br>/admin/class\-name/class\-name\-export `200` |
 | [管理画面トップから基本情報へ進む](管理画面トップから基本情報へ進む.md) | /admin/<br>/admin/base\-info `200` |
 | [管理画面トップから規格一覧へ進む](管理画面トップから規格一覧へ進む.md) | /admin/<br>/admin/class\-name/class\-name\-list `200` |
 | [管理画面トップから会員一覧へ進む](管理画面トップから会員一覧へ進む.md) | /admin/<br>/admin/customer\-list `200` |
@@ -200,17 +197,21 @@ Story (172) · Flow (28)
 | [管理画面トップから特定商取引法の画面へ進む](管理画面トップから特定商取引法の画面へ進む.md) | /admin/<br>/admin/trade\-law `200` |
 | [商品一覧からカテゴリ一覧とその CSV へ進む](商品一覧からカテゴリ一覧とその-csv-へ進む.md) | /admin/product\-list<br>/admin/category/category\-list (1)<br>/admin/category/csv `200` |
 | [カテゴリ一覧から受注 CSV へ進む](カテゴリ一覧から受注-csv-へ進む.md) | /admin/category/category\-list<br>/admin/order/export\-order `200` |
-| [規格一覧から規格分類 CSV へ進む](規格一覧から規格分類-csv-へ進む.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-category/class\-category\-export `200` |
 | [受注一覧から会員 CSV へ進む](受注一覧から会員-csv-へ進む.md) | /admin/order\-list<br>/admin/customer\-csv `200` |
-| [会員一覧から規格 CSV へ進む](会員一覧から規格-csv-へ進む.md) | /admin/customer\-list<br>/admin/class\-name/class\-name\-export `200` |
 | [特定商取引法から CSS の画面と JS の画面へ進む](特定商取引法から-css-の画面と-js-の画面へ進む.md) | /admin/trade\-law<br>/admin/content/css (1)<br>/admin/content/js `200` |
-| [セキュリティ設定から 2 段階認証の設定へ進み、2 段階認証の画面に戻る](セキュリティ設定から-2-段階認証の設定へ進み-2-段階認証の画面に戻る.md) | /admin/security<br>/admin/two\-factor\-auth\-set (1)<br>/admin/two\-factor\-auth `200` |
+| [セキュリティ設定から 2 段階認証の設定へ進む](セキュリティ設定から-2-段階認証の設定へ進む.md) | /admin/security<br>/admin/two\-factor\-auth\-set `200` |
 | [タグの並び順を変える](タグの並び順を変える.md) | /admin/tag/tag\-list<br>/admin/sort\-no\-move `200` |
 | [配送方法を一覧で非表示にする](配送方法を一覧で非表示にする.md) | /admin/delivery/delivery\-list<br>/admin/toggle\-visible `200` |
 | [CSV からカテゴリをインポートする](csv-からカテゴリをインポートする.md) | /admin/category/category\-list<br>/admin/category/csv (1)<br>/admin/category/category\-list `200` |
 | [プラグインを無効にする](プラグインを無効にする.md) | /admin/plugin\-list<br>/admin/plugin\-disable `200` |
 | [プラグインをアンインストールする](プラグインをアンインストールする.md) | /admin/plugin\-list<br>/admin/plugin\-uninstall `200` |
+| [対応状況管理で対応状況の一覧を保存する](対応状況管理で対応状況の一覧を保存する.md) | /admin/order\-status<br>/admin/order\-status\-list\-update (1)<br>/admin/order\-status `200` |
 | [受注ページから帳票 PDF を要求すると、未実装（501）が返る](受注ページから帳票-pdf-を要求すると-未実装-501-が返る.md) | /admin/order<br>/admin/order/export\-order\-pdf `501` |
+| [規格一覧から規格分類 CSV へ進む](規格一覧から規格分類-csv-へ進む.md) | /admin/class\-name/class\-name\-list<br>/admin/class\-category/class\-category\-export `200` |
+| [会員一覧から規格 CSV へ進む](会員一覧から規格-csv-へ進む.md) | /admin/customer\-list<br>/admin/class\-name/class\-name\-export `200` |
+| [エクスポートした CSV から規格をインポートする](エクスポートした-csv-から規格をインポートする.md) | /admin/class\-name/class\-name\-export<br>/admin/product/csv\-class\-name (1)<br>/admin/class\-name/class\-name\-list `200` |
+| [エクスポートした CSV から規格分類をインポートする](エクスポートした-csv-から規格分類をインポートする.md) | /admin/class\-category/class\-category\-export<br>/admin/product/csv\-class\-category (1)<br>/admin/class\-category/class\-category\-list `200` |
+| [会員 CSV から規格 CSV へ進む](会員-csv-から規格-csv-へ進む.md) | /admin/customer\-csv<br>/admin/class\-name/class\-name\-export `200` |
 | [会員情報変更画面からマイページに戻る](会員情報変更画面からマイページに戻る.md) | /mypage/change<br>/mypage `200` |
 | [退会確認からマイページに戻る](退会確認からマイページに戻る.md) | /mypage/withdraw\-confirm<br>/mypage `200` |
 | [マイページから注文履歴へ進む](マイページから注文履歴へ進む.md) | /mypage<br>/mypage/order\-history `200` |

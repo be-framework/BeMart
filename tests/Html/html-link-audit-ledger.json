@@ -1,9 +1,4 @@
 {
-  "GET page://self/admin/authority-role goLoginHistoryList": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に ログイン履歴 への導線を描画しない",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/block/block doDeleteBlock": {
     "classification": "resourceOnly",
     "note": "削除フォームは blockDeletable な既存ブロックのときだけ描画される。監査は blockId 無しの新規モードを描画するため affordance が無い。admin/payment/payment doUpdatePayment と同じ形",
@@ -42,11 +37,6 @@
   "GET page://self/admin/class-name/class-name-list goExportClassCategory": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に 規格分類 CSV への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/content/maintenance goSystemInfo": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に システム情報 への導線を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/customer-delivery-edit doDeleteCustomerDeliveryAddress": {
@@ -89,30 +79,10 @@
     "note": "一覧の編集アイコンリンク（rel=\"goDelivery\", GET, パス /admin/delivery/delivery が一致）が auditor に doUpdateDelivery（POST）の候補として拾われ method-mismatch になる。一覧に更新の affordance は元々無く、更新は編集ページ（Delivery.html.twig）の役割 — #130 で Block/Payment の doUpdateBlock/doUpdatePayment に適用したのと同じ再分類",
     "reason": "method-mismatch"
   },
-  "GET page://self/admin/index goLoginHistoryList": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に ログイン履歴 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/index goMailTemplateList": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に メールテンプレート一覧 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/index goTradeLawList": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 特定商取引法 への導線を描画しない",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/layout/layout doUpdateLayout": {
     "classification": "resourceOnly",
     "note": "layoutId 無しの新規モードでは更新先の layoutId が無いため、form に rel=\"doUpdateLayout\" を付けない。layoutId 付きの編集モードでは付与する",
     "reason": "semantic-token-missing"
-  },
-  "GET page://self/admin/layout/layout goTradeLawList": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 特定商取引法 への導線を描画しない",
-    "reason": "target-missing"
   },
   "GET page://self/admin/layout/layout-list doUpdateLayout": {
     "classification": "resourceOnly",
@@ -139,11 +109,6 @@
     "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
     "reason": "method-mismatch"
   },
-  "GET page://self/admin/member-list doUpdateAuthorityRole": {
-    "classification": "resourceOnly",
-    "note": "一覧からは GET で権限ページへ遷移する。直接の POST form は無い",
-    "reason": "method-mismatch"
-  },
   "GET page://self/admin/news/news-list doCreateNews": {
     "classification": "resourceOnly",
     "note": "一覧からは GET で登録ページへ遷移する。直接の POST form は無い",
@@ -161,22 +126,12 @@
   },
   "GET page://self/admin/order doSendOrderMail": {
     "classification": "resourceOnly",
-    "note": "メール送信 form は送信画面（/admin/order/send-mail）にあり、受注ページには描画しない",
-    "reason": "target-missing"
+    "note": "メール送信 form は送信画面（/admin/order/send-mail）にあり、受注ページには描画しない。受注ページにあるのは同じ href への GET リンク goOrderMail だけ",
+    "reason": "method-mismatch"
   },
   "GET page://self/admin/order doSendShippingNotifyMail": {
     "classification": "resourceOnly",
     "note": "出荷通知メールの送信 form は確認画面（/admin/order/shipping-notify-mail）にあり、受注ページには描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/order doUpdateOrderStatus": {
-    "classification": "resourceOnly",
-    "note": "受注詳細に /admin/order-status への form が無い（リンクのみ）",
-    "reason": "method-mismatch"
-  },
-  "GET page://self/admin/order goOrderMail": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に メール送信画面 への導線を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/order/edit doUpdateOrder": {
@@ -187,11 +142,6 @@
   "GET page://self/admin/order/send-mail goExportOrderPdf": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に 受注 PDF への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/order/send-mail goOrderMailConfirm": {
-    "classification": "targetOut",
-    "note": "確認画面は入力 form の POST 結果として遷移する。GET affordance は描画しない",
     "reason": "target-missing"
   },
   "GET page://self/admin/page/page-list doUpdatePage": {
@@ -217,16 +167,6 @@
   "GET page://self/admin/product goCategory": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に カテゴリ への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/product goProductClass": {
-    "classification": "resourceOnly",
-    "note": "規格編集へのリンクは編集画面（isEdit）のメタ欄にだけ描画される。この画面の HTML には描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/product-list doBulkUpdateProductStatus": {
-    "classification": "resourceOnly",
-    "note": "一括ステータス変更 form は fixture 描画に現れない（行が無い）",
     "reason": "target-missing"
   },
   "GET page://self/admin/product-list doCreateProduct": {
@@ -264,16 +204,6 @@
     "note": "productCode 無しでは商品詳細へのリンクを描画しない",
     "reason": "target-missing"
   },
-  "GET page://self/admin/security goTwoFactorAuthSet": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 二要素認証の設定 への導線を描画しない",
-    "reason": "target-missing"
-  },
-  "GET page://self/admin/tax-rule/tax-rule-list goCalendar": {
-    "classification": "resourceOnly",
-    "note": "この画面の HTML に 営業日カレンダー への導線を描画しない",
-    "reason": "target-missing"
-  },
   "GET page://self/admin/two-factor-auth goContentCache": {
     "classification": "resourceOnly",
     "note": "この画面の HTML に キャッシュ管理 への導線を描画しない",
@@ -281,7 +211,7 @@
   },
   "GET page://self/admin/two-factor-auth-set goTwoFactorAuth": {
     "classification": "resourceOnly",
-    "note": "この画面の HTML に 二要素認証 への導線を描画しない",
+    "note": "開くと検証が始まり、保留中の設定チャレンジが消える。初回設定中のユーザーは検証チャレンジがなく、検証画面に進めない。HTML に導線を描画しない",
     "reason": "target-missing"
   },
   "GET page://self/entry goCustomerRegistrationConfirm": {

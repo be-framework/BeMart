@@ -170,7 +170,7 @@ class AuthorityRole extends ResourceObject
 
         assert($final instanceof AuthorityRoleUpdated);
 
-        $this->code = Code::OK;
+        ($this->mutationResponse)($this, Code::OK, '/admin/authority-role');
         $this->body = [
             'adminId' => $final->adminId,
             'loginId' => $final->loginId,

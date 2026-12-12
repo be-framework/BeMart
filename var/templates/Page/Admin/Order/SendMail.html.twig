@@ -17,7 +17,7 @@
     Zone 1 — context strip: order number badge so operator always knows which order
     Zone 2 — template picker: select → JS auto-expands the compose panel
     Zone 3 — compose panel: subject (required), header + footer (progressive disclosure)
-    Zone 4 — action toolbar: back-nav (goOrder) + send button (doSendOrderMail)
+    Zone 4 — action toolbar: back-nav (goOrder) + confirm link (goOrderMailConfirm) + send button (doSendOrderMail)
 
   idea-admin vocabulary:
     idea-admin-panel / idea-admin-panel__head / idea-admin-panel__body
@@ -209,6 +209,14 @@
       </a>
     </div>
     <div class="idea-admin-toolbar__actions">
+      <a
+        class="idea-admin-action"
+        href="/admin/order/mail-confirm?orderNo={{ orderNo|default('')|url_encode }}"
+        rel="goOrderMailConfirm"
+      >
+        <i class="fa fa-eye" aria-hidden="true"></i>
+        確認画面へ
+      </a>
       <button
         id="send-mail-btn"
         class="idea-admin-action idea-admin-action--primary"

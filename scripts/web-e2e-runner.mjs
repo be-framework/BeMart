@@ -4502,10 +4502,11 @@ async function maybeSeedBusinessState(page, context, baseUrl, runId, setup, scre
   await step('admin-product-bulk-status', async () => {
     await page.goto(makeUrl(baseUrl, `/admin/product-list?nameKeyword=${encodeURIComponent(productName)}`), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
     await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
-    const actionButton = page.locator('button.action-submit[data-product-status="2"]').first();
-    const action = await actionButton.getAttribute('data-action').catch(() => '') || '';
-    const bulkToken = await actionButton.getAttribute('token-for-anchor').catch(() => '') || '';
-    if (!action.includes('/admin/product-bulk-status')) {
+    const bulkForm = page.locator('#form_bulk').first();
+    const action = await bulkForm.getAttribute('action').catch(() => '') || '';
+    const bulkToken = await inputValue(page, '#form_bulk input[name="csrfToken"]');
+    const statusButtons = await bulkForm.locator('button[type="submit"][name="productStatus"][value="2"]').count().catch(() => 0);
+    if (!action.includes('/admin/product-bulk-status') || statusButtons === 0) {
       throw new Error(`product bulk-status action was not exposed: ${action || '(empty)'}`);
     }
 

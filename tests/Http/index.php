@@ -27,6 +27,8 @@ $_SESSION['cart_session_prefix'] ??= 'session-prefix-1';
 require __DIR__ . '/../../vendor/autoload.php';
 
 // HtmlStoryTest names the customer of a signed-in role or marks a guest; with neither header, FakeModule signs in customer-001
+// An admin story runs the admin app, whose FakeAdminSession signs in the admin
+$context = isset($_SERVER['HTTP_X_BEMART_TEST_ADMIN']) ? 'admin-html-test-hal-app' : 'html-test-hal-app';
 $customerId = $_SERVER['HTTP_X_BEMART_TEST_CUSTOMER_ID'] ?? null;
 $isGuest = isset($_SERVER['HTTP_X_BEMART_TEST_GUEST']);
 $override = match (true) {
@@ -35,4 +37,4 @@ $override = match (true) {
     default => null,
 };
 
-exit((new Bootstrap())('html-test-hal-app', $GLOBALS, $_SERVER, $override));
+exit((new Bootstrap())($context, $GLOBALS, $_SERVER, $override));

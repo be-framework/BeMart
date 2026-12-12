@@ -105,6 +105,19 @@ final class AdminProductResourceTest extends TestCase
         $this->assertArrayHasKey('Location', $ro->headers);
     }
 
+    public function testOnPostBlankStockCreatesUnlimitedStockProduct(): void
+    {
+        $ro = $this->resource->post('page://self/admin/product', [
+            'productCode' => 'wave8-unlimited-001',
+            'productName' => 'Wave 8 Unlimited',
+            'price02' => '2500',
+            'stock' => '',
+        ]);
+
+        $this->assertSame(Code::CREATED, $ro->code);
+        $this->assertNull($ro->body['stock']);
+    }
+
     public function testOnPostDuplicateReturns409(): void
     {
         $this->expectException(\MyVendor\BeMart\Be\Exception\ProductCodeAlreadyInUseException::class);

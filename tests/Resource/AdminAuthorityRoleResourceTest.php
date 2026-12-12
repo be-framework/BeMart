@@ -21,7 +21,7 @@ use function dirname;
  * critical AUTHZ extension. The privilege-escalation guard is
  * exercised through HTTP semantics: peer-level callers get 403; a
  * strictly-higher-privilege caller succeeds; idempotent replays
- * return 200 with `changed=false`.
+ * return 303 with `changed=false`.
  */
 final class AdminAuthorityRoleResourceTest extends TestCase
 {
@@ -60,7 +60,8 @@ final class AdminAuthorityRoleResourceTest extends TestCase
             'authority' => 0,
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/authority-role', $ro->headers['Location']);
         $this->assertTrue($ro->body['changed']);
         $this->assertSame(1, $ro->body['previousAuthority']);
         $this->assertSame(0, $ro->body['authority']);
@@ -75,7 +76,8 @@ final class AdminAuthorityRoleResourceTest extends TestCase
             'authority' => 1,  // already this value
         ]);
 
-        $this->assertSame(Code::OK, $ro->code);
+        $this->assertSame(Code::SEE_OTHER, $ro->code);
+        $this->assertSame('/admin/authority-role', $ro->headers['Location']);
         $this->assertFalse($ro->body['changed']);
     }
 

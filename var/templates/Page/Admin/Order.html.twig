@@ -29,8 +29,9 @@
 
   ACTIONS (derived from Resource #[Link] declarations):
     POST /admin/order          (save adjustments: discount/charge/usePoint, rel=doUpdateOrder)
-    POST /admin/order-status   (flip order status: orderNo + orderStatus)
+    POST /admin/order-status   (flip order status: orderNo + orderStatus, rel=doUpdateOrderStatus)
     GET  /admin/order/shipping-address?orderNo=... (rel=goOrderShippingAddress)
+    GET  /admin/order/send-mail?orderNo=...        (rel=goOrderMail)
     GET  /admin/order-list     (rel=goOrderList — back nav)
 
   UX design decisions (clean-room, not mirroring EC-CUBE):
@@ -308,6 +309,14 @@
             </a>
             <a
               class="idea-admin-action"
+              href="/admin/order/send-mail?orderNo={{ orderNo|url_encode }}"
+              rel="goOrderMail"
+            >
+              <i class="fa fa-envelope" aria-hidden="true"></i>
+              メールを作成
+            </a>
+            <a
+              class="idea-admin-action"
               href="/admin/order/export-order-pdf?orderNo={{ orderNo|url_encode }}"
               rel="goExportOrderPdf"
             >
@@ -336,42 +345,33 @@
           <h3 id="section-status-change">対応状況を変更</h3>
         </div>
         <div class="idea-admin-panel__body">
-          <form
-            id="order_status_form"
-            method="post"
-            action="/admin/order-status"
-            novalidate
-          >
-            {{ csrf_field() }}
-            <input type="hidden" name="orderNo" value="{{ orderNo }}">
-
-            <div class="idea-admin-field">
-              <div class="idea-admin-field__label">
-                <label for="order_status_select">ステータス</label>
-              </div>
-              <div class="idea-admin-field__input">
-                <select id="order_status_select" name="orderStatus">
-                  {% for statusId, statusName in orderStatusOptions %}
-                    <option
-                      value="{{ statusId }}"
-                      {% if statusId == orderStatus %}selected{% endif %}
-                    >{{ statusName }}</option>
-                  {% endfor %}
-                </select>
-              </div>
+          <div class="idea-admin-field">
+            <div class="idea-admin-field__label">
+              <label for="order_status_select">ステータス</label>
             </div>
-
-            <div style="margin-top:.75rem; text-align:right;">
-              <button
-                class="idea-admin-action idea-admin-action--primary"
-                type="submit"
-                id="order_status_submit"
-              >
-                <i class="fa fa-check" aria-hidden="true"></i>
-                ステータスを更新
-              </button>
+            <div class="idea-admin-field__input">
+              <select id="order_status_select" name="orderStatus" form="order_status_form">
+                {% for statusId, statusName in orderStatusOptions %}
+                  <option
+                    value="{{ statusId }}"
+                    {% if statusId == orderStatus %}selected{% endif %}
+                  >{{ statusName }}</option>
+                {% endfor %}
+              </select>
             </div>
-          </form>
+          </div>
+
+          <div style="margin-top:.75rem; text-align:right;">
+            <button
+              class="idea-admin-action idea-admin-action--primary"
+              type="submit"
+              id="order_status_submit"
+              form="order_status_form"
+            >
+              <i class="fa fa-check" aria-hidden="true"></i>
+              ステータスを更新
+            </button>
+          </div>
         </div>
       </section>
 
@@ -469,6 +469,18 @@
     </div>
   </div>
 
+</form>
+
+{# ── Status change — outside order_edit_form (no nested forms); its fields in the side panel use form="order_status_form" ── #}
+<form
+  id="order_status_form"
+  method="post"
+  action="/admin/order-status"
+  rel="doUpdateOrderStatus"
+  novalidate
+>
+  {{ csrf_field() }}
+  <input type="hidden" name="orderNo" value="{{ orderNo }}">
 </form>
 
 {# ── Tracking number — separate POST form ── #}

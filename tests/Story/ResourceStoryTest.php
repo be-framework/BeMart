@@ -60,6 +60,7 @@ class ResourceStoryTest extends AbstractStoryTest
     #[DataProviderExternal(Stories::class, 'forGuests')]
     #[DataProviderExternal(Stories::class, 'forAdmins')]
     #[DataProviderExternal(Stories::class, 'forAdminOrders')]
+    #[DataProviderExternal(Stories::class, 'downloads')]
     #[DataProviderExternal(Stories::class, 'forMembers')]
     #[DataProviderExternal(Stories::class, 'forBuyers')]
     public function testFollows(
