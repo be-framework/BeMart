@@ -19,8 +19,8 @@ use function session_status;
 use const PHP_SESSION_ACTIVE;
 
 /**
- * Session-backed Fake product store for browser HTML contexts: the products an admin updates
- * are read back from the session, every other product from the static FakeQuery fixtures.
+ * Browser Fake product store: updates are kept in the session and read back over the fixtures; searches still match the fixture values.
+ * Create, delete and copy go to the static FakeQuery fixtures, so their results do not show.
  */
 final class SessionProductStorage implements ProductQueryInterface, ProductCommandInterface
 {
