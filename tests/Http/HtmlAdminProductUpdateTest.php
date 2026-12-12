@@ -9,10 +9,11 @@ use BEAR\Resource\Code;
 use MyVendor\BeMart\Tests\Fake\Csrf\FakeCsrfToken;
 use PHPUnit\Framework\TestCase;
 
-/** The admin product page of the browser Fake app shows an update after its redirect, to that session only */
+/** The admin product pages of the browser Fake app show an update or a delete after its redirect, to that session only */
 final class HtmlAdminProductUpdateTest extends TestCase
 {
     private const string PAGE = 'page://self/admin/product?productCode=admin-active-001';
+    private const string UPDATED_ROW_WITHDRAWN = '#<tr id="ex-product-admin-active-001">(?:(?!</tr>).)*Story Product(?:(?!</tr>).)*idea-admin-badge--discontinued">廃止<#s';
 
     public function testUpdatedProductIsShownAfterTheRedirect(): void
     {
@@ -29,6 +30,24 @@ final class HtmlAdminProductUpdateTest extends TestCase
         $this->assertStringContainsString('name="productName" class="form-control" placeholder="商品名" value="Story Product"', $page);
         $this->assertStringContainsString('name="price02" class="form-control" value="1500"', $page);
         $this->assertStringContainsString('name="stock" class="form-control" value="20"', $page);
+    }
+
+    public function testUpdatedThenDeletedProductIsListedAsWithdrawn(): void
+    {
+        $resource = $this->newResource();
+        $resource->post('page://self/admin/product-update', [
+            'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+            'productCode' => 'admin-active-001',
+            'productName' => 'Story Product',
+        ]);
+        $delete = $resource->post('page://self/admin/product-delete', [
+            'csrfToken' => FakeCsrfToken::DEFAULT_TOKEN,
+            'productCode' => 'admin-active-001',
+        ]);
+        $this->assertSame(Code::SEE_OTHER, $delete->code);
+
+        $list = (string) $resource->get('page://self/admin/product-list')->view;
+        $this->assertMatchesRegularExpression(self::UPDATED_ROW_WITHDRAWN, $list);
     }
 
     public function testAnotherSessionStillSeesTheFixture(): void

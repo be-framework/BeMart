@@ -19,8 +19,8 @@ use function session_status;
 use const PHP_SESSION_ACTIVE;
 
 /**
- * Browser Fake product store: updates are kept in the session and read back over the fixtures; searches still match the fixture values.
- * Create, delete and copy go to the static FakeQuery fixtures, so their results do not show.
+ * Browser Fake product store: updates and deletes are kept in the session and read back over the fixtures; searches still match the fixture values.
+ * Create and copy go to the static FakeQuery fixtures, so their results do not show.
  */
 final class SessionProductStorage implements ProductQueryInterface, ProductCommandInterface
 {
@@ -100,7 +100,25 @@ final class SessionProductStorage implements ProductQueryInterface, ProductComma
     #[Override]
     public function delete(string $productCode): void
     {
-        $this->fixtureCommand->delete($productCode);
+        $current = $this->item($productCode);
+        if ($current === null) {
+            return;
+        }
+
+        $this->update(new ProductEntity(
+            productCode: $current->productCode,
+            productName: $current->productName,
+            price02: $current->price02,
+            stock: $current->stock,
+            productStatus: ProductEntity::STATUS_WITHDRAWN,
+            description: $current->description,
+            searchWord: $current->searchWord,
+            note: $current->note,
+            imagePath: $current->imagePath,
+            categoryNames: $current->categoryNames,
+            tagNames: $current->tagNames,
+            classNames: $current->classNames,
+        ));
     }
 
     #[Override]
