@@ -21,6 +21,7 @@ use function assert;
 final class AdminProductHtmlRenderTest extends TestCase
 {
     private const string PRODUCT_CODE = 'admin-active-001';
+    private const string UNLIMITED_STOCK_PRODUCT_CODE = 'sample-002';
 
     private ResourceInterface $resource;
 
@@ -43,7 +44,7 @@ final class AdminProductHtmlRenderTest extends TestCase
 
     public function testUpdateFormIsFilledWithTheProduct(): void
     {
-        $fields = $this->updateFormFields();
+        $fields = $this->updateFormFields(self::PRODUCT_CODE);
 
         $this->assertSame([
             'productCode' => self::PRODUCT_CODE,
@@ -59,16 +60,27 @@ final class AdminProductHtmlRenderTest extends TestCase
 
     public function testUpdateFormReachesTheUpdate(): void
     {
-        $update = $this->resource->post('page://self/admin/product-update', $this->updateFormFields());
+        $update = $this->resource->post('page://self/admin/product-update', $this->updateFormFields(self::PRODUCT_CODE));
 
         $this->assertSame(Code::SEE_OTHER, $update->code);
         $this->assertSame('/admin/product?productCode=' . self::PRODUCT_CODE, $update->headers['Location']);
     }
 
-    /** @return array<string, string> */
-    private function updateFormFields(): array
+    public function testUpdateFormOfAnUnlimitedStockProductKeepsItUnlimited(): void
     {
-        $html = $this->resource->get('page://self/admin/product?productCode=' . self::PRODUCT_CODE)->toString();
+        $fields = $this->updateFormFields(self::UNLIMITED_STOCK_PRODUCT_CODE);
+        $this->assertSame('', $fields['stock']);
+
+        $update = $this->resource->post('page://self/admin/product-update', $fields);
+
+        $this->assertSame(Code::SEE_OTHER, $update->code);
+        $this->assertNull($update->body['stock']);
+    }
+
+    /** @return array<string, string> */
+    private function updateFormFields(string $productCode): array
+    {
+        $html = $this->resource->get('page://self/admin/product?productCode=' . $productCode)->toString();
         $dom = new DOMDocument();
         @$dom->loadHTML('<?xml encoding="UTF-8">' . $html);
         $xpath = new DOMXPath($dom);

@@ -182,7 +182,7 @@
             </div>
             <div class="idea-admin-field__input">
               {{ form.input('stock')|raw }}
-              <span style="font-size:.75rem;color:var(--idea-muted);">空欄で在庫無制限</span>
+              <span style="font-size:.75rem;color:var(--idea-muted);">空欄なら在庫数は変わりません</span>
               {% if form.error('stock') %}
                 <span class="idea-admin-error">{{ form.error('stock') }}</span>
               {% endif %}
