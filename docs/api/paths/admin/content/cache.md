@@ -3,11 +3,11 @@
 # /admin/content/cache
 EC-CUBE キャッシュ管理 — admin CMS page.
 
-Hard ActionRedirect completion: `onPut` drives the Be `doClearCache`
+Hard ActionRedirect completion: `onPost` drives the Be `doClearCache`
 transition ({@see \ClearCacheInput} → {@see \CacheCleared}); the actual
 cache-directory purge is isolated behind
 {@see \MyVendor\BeMart\Be\Reason\Service\CacheClearerInterface}. ALPS
-marks the transition `idempotent` → PUT. `onGet` renders the screen.
+marks the transition `idempotent`. `onGet` renders the screen.
 
 
 
@@ -36,7 +36,7 @@ _No parameters required_
 |----------|-----|
 | doClearCache | [<code>page://self/admin/content/cache</code>](/admin/content/cache.md) |
 | goMaintenance | [<code>page://self/admin/content/maintenance</code>](/admin/content/maintenance.md) |
-## PUT
+## POST
 Clears the application cache (doClearCache).
 
 **ALPS**: `doClearCache`
@@ -49,7 +49,7 @@ _No parameters required_
 
 ### Response
 
-[Object: PUT /admin/content/cache response](../schemas/put-admin-content-cache.json)
+[Object: POST /admin/content/cache response](../schemas/post-admin-content-cache.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

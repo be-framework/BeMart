@@ -8,8 +8,8 @@ Two responsibilities at one URI per BEAR.Sunday REST convention:
   - GET  → goCustomerAddressList       (list the book — safe read)
   - POST → doCreateCustomerAddress     (add a new row)
 
-Single-resource operations (PUT / DELETE) live at
-`page://self/mypage/address` (see Address resource).
+Single-resource operations live at `page://self/mypage/address` (update)
+and `page://self/mypage/address-delete` (see Address and AddressDelete).
 
 Failure mapping:
   - SemanticVariableException → 400 (parameter format invalid)
@@ -48,8 +48,9 @@ _No parameters required_
 | Relation | URL |
 |----------|-----|
 | doCreateCustomerAddress | [<code>page://self/mypage/address-list</code>](/mypage/address-list.md) |
+| goCustomerAddress | [<code>page://self/mypage/address{?addressId}</code>](/mypage/address.md) |
 | doUpdateCustomerAddress | [<code>page://self/mypage/address</code>](/mypage/address.md) |
-| doDeleteCustomerAddress | [<code>page://self/mypage/address</code>](/mypage/address.md) |
+| doDeleteCustomerAddress | [<code>page://self/mypage/address-delete</code>](/mypage/address-delete.md) |
 | goMypage | [<code>page://self/mypage</code>](/mypage.md) |
 | goFavoriteList | [<code>page://self/mypage/favorite-list</code>](/mypage/favorite-list.md) |
 ## POST

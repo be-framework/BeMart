@@ -16,13 +16,13 @@ BeMart mirrors that boundary through a session-backed login challenge:
 `onGet` exposes the server-generated secret only when the password
 step has established pending setup state.
 
-Hard ActionRedirect completion: `onPut` drives the Be
+Hard ActionRedirect completion: `onPost` drives the Be
 `doSetTwoFactorAuth` transition ({@see \SetTwoFactorAuthInput} →
 {@see \TwoFactorAuthConfigured}) — register the secret, then confirm by
 verifying the first device code.
 
 Without pending setup state `onGet` keeps the empty `authKey`
-placeholder for render-test fidelity, and `onPut` refuses to configure
+placeholder for render-test fidelity, and `onPost` refuses to configure
 a device. Client-supplied legacy `loginId` / `authKey` fields are
 ignored; the trusted identity and secret come only from the challenge.
 
@@ -63,9 +63,9 @@ _No parameters required_
 | doSetTwoFactorAuth | [<code>page://self/admin/two-factor-auth-set</code>](/admin/two-factor-auth-set.md) |
 | goAdminLogin | [<code>page://self/admin/login</code>](/admin/login.md) |
 | goTwoFactorAuth | [<code>page://self/admin/two-factor-auth</code>](/admin/two-factor-auth.md) |
-## PUT
+## POST
 Registers the TOTP device after confirming the first code
-(doSetTwoFactorAuth). ALPS marks this `idempotent` → PUT.
+(doSetTwoFactorAuth). ALPS marks this `idempotent`.
 
 The pending login identity and server-generated candidate secret are
 read from {@see \HtmlAdminLoginChallengeAdapter}. Legacy client fields
@@ -93,7 +93,7 @@ Failure mapping:
 
 ### Response
 
-[Object: PUT /admin/two-factor-auth-set response](../schemas/put-admin-two-factor-auth-set.json)
+[Object: POST /admin/two-factor-auth-set response](../schemas/post-admin-two-factor-auth-set.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

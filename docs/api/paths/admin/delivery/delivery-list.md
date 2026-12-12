@@ -39,7 +39,7 @@ _No parameters required_
 | doCreateDelivery | [<code>page://self/admin/delivery/delivery-list</code>](/admin/delivery/delivery-list.md) |
 | goDelivery | [<code>page://self/admin/delivery/delivery</code>](/admin/delivery/delivery.md) |
 | doUpdateDelivery | [<code>page://self/admin/delivery/delivery</code>](/admin/delivery/delivery.md) |
-| doDeleteDelivery | [<code>page://self/admin/delivery/delivery</code>](/admin/delivery/delivery.md) |
+| doDeleteDelivery | [<code>page://self/admin/delivery/delivery-delete</code>](/admin/delivery/delivery-delete.md) |
 | doSortNoMove | [<code>page://self/admin/sort-no-move</code>](/admin/sort-no-move.md) |
 | doToggleVisible | [<code>page://self/admin/toggle-visible</code>](/admin/toggle-visible.md) |
 | goTaxRuleList | [<code>page://self/admin/tax-rule/tax-rule-list</code>](/admin/tax-rule/tax-rule-list.md) |

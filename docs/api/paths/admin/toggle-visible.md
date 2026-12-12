@@ -4,13 +4,13 @@
 EC-CUBE doToggleVisible — 表示・非表示を切り替える (Phase 3
 ALPS-audit remediation).
 
-PUT /admin/toggle-visible
+POST /admin/toggle-visible
 
 The generic admin-list visibility transition. EC-CUBE has a
 per-master *_visible / *_visibility route for each list screen
 (Payment / Delivery / ClassCategory / News); BeMart folds them into
 this one resource keyed by `masterType`. ALPS marks it `idempotent`
-— the flag is set to an explicit `visible` value, so PUT is the verb.
+— the flag is set to an explicit `visible` value.
 
 Failure mapping:
   - Invalid CSRF                            → 403
@@ -22,8 +22,8 @@ Failure mapping:
 
 
 
-## PUT
-ALPS `doToggleVisible` に対応する PUT 操作。
+## POST
+ALPS `doToggleVisible` に対応する POST 操作。
 
 **ALPS**: `doToggleVisible`
 
@@ -40,7 +40,7 @@ ALPS `doToggleVisible` に対応する PUT 操作。
 
 ### Response
 
-[Object: PUT /admin/toggle-visible response](../schemas/put-admin-toggle-visible.json)
+[Object: POST /admin/toggle-visible response](../schemas/post-admin-toggle-visible.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

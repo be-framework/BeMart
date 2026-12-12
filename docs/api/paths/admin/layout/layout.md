@@ -1,7 +1,7 @@
 <a href="../index.md" style="color: black; text-decoration: none;">BeMart Page Resource API Doc</a>
 
 # /admin/layout/layout
-EC-CUBE doUpdateLayout — single-row endpoint (Wave 9 CMS). Only PUT
+EC-CUBE doUpdateLayout — single-row endpoint (Wave 9 CMS). Only POST
 is exposed to the domain; layouts can be neither created nor deleted
 via the admin UI (system-managed).
 
@@ -51,8 +51,8 @@ The JSON contexts (`app`, `prod`, `test`) ignore `body['form']`.
 | goLayoutList | [<code>page://self/admin/layout/layout-list</code>](/admin/layout/layout-list.md) |
 | doUpdateLayout | [<code>page://self/admin/layout/layout</code>](/admin/layout/layout.md) |
 | goTradeLawList | [<code>page://self/admin/trade-law</code>](/admin/trade-law.md) |
-## PUT
-ALPS `doUpdateLayout` に対応する PUT 操作。
+## POST
+ALPS `doUpdateLayout` に対応する POST 操作。
 
 **ALPS**: `doUpdateLayout`
 
@@ -69,7 +69,7 @@ ALPS `doUpdateLayout` に対応する PUT 操作。
 
 ### Response
 
-[Object: PUT /admin/layout/layout response](../schemas/put-admin-layout-layout.json)
+[Object: POST /admin/layout/layout response](../schemas/post-admin-layout-layout.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

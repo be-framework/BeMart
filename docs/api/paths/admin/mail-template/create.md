@@ -42,4 +42,4 @@ Creates an admin mail template database row for workflow verification.
 |----------|-----|
 | goMailTemplateList | [<code>page://self/admin/mail-template</code>](/admin/mail-template.md) |
 | doUpdateMailTemplate | [<code>page://self/admin/mail-template</code>](/admin/mail-template.md) |
-| doDeleteMailTemplate | [<code>page://self/admin/mail-template</code>](/admin/mail-template.md) |
+| doDeleteMailTemplate | [<code>page://self/admin/mail-template-delete</code>](/admin/mail-template-delete.md) |

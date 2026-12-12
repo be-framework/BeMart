@@ -69,4 +69,4 @@ still need to defend (e.g. bound parameters for SQL).
 | goProductList | [<code>page://self/products</code>](/products.md) |
 | doAddCartItem | [<code>page://self/cart/item</code>](/cart/item.md) |
 | doAddFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
-| doRemoveFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
+| doRemoveFavorite | [<code>page://self/mypage/favorite-remove</code>](/mypage/favorite-remove.md) |

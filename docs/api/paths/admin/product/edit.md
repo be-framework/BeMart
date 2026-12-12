@@ -54,7 +54,7 @@ ALPS `goProduct` に対応する GET 操作。
 | Relation | URL |
 |----------|-----|
 | doCreateProduct | [<code>page://self/admin/product</code>](/admin/product.md) |
-| doUpdateProduct | [<code>page://self/admin/product</code>](/admin/product.md) |
-| doDeleteProduct | [<code>page://self/admin/product</code>](/admin/product.md) |
+| doUpdateProduct | [<code>page://self/admin/product-update</code>](/admin/product-update.md) |
+| doDeleteProduct | [<code>page://self/admin/product-delete</code>](/admin/product-delete.md) |
 | goProductList | [<code>page://self/admin/product-list</code>](/admin/product-list.md) |
 | goProductClass | [<code>page://self/admin/product/product-class{?productCode}</code>](/admin/product/product-class.md) |

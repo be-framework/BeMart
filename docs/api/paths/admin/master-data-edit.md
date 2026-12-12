@@ -4,16 +4,16 @@
 EC-CUBE マスタデータ編集 — Setting/System (doUpdateMasterData).
 
 Separate resource from {@see \MasterData} (which owns GET + the
-`doSelectMasterData` PUT on the same `/admin/master-data`
-URL) so the edit verb does not collide. `onPut` drives the Be
+`doSelectMasterData` POST on `/admin/master-data`)
+so the two POSTs do not collide. `onPost` drives the Be
 `doUpdateMasterData` transition; the destructive bulk write is isolated
 behind {@see \MyVendor\BeMart\Be\Reason\Service\MasterDataWriterInterface}.
 
 
 
 
-## PUT
-ALPS `doUpdateMasterData` に対応する PUT 操作。
+## POST
+ALPS `doUpdateMasterData` に対応する POST 操作。
 
 **ALPS**: `doUpdateMasterData`
 
@@ -29,7 +29,7 @@ ALPS `doUpdateMasterData` に対応する PUT 操作。
 
 ### Response
 
-[Object: PUT /admin/master-data-edit response](../schemas/put-admin-master-data-edit.json)
+[Object: POST /admin/master-data-edit response](../schemas/post-admin-master-data-edit.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

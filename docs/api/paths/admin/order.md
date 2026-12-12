@@ -4,20 +4,20 @@
 EC-CUBE goOrder / doUpdateOrder — 受注詳細 (Wave 7).
 
 - GET → goOrder        (read header + items + customer summary)
-  - PUT → doUpdateOrder  (partial-update: discount / charge / usePoint)
+  - POST → doUpdateOrder (partial-update: discount / charge / usePoint)
 
 The status-flip flow (doUpdateOrderStatus) lives at a sibling resource
 `/admin/order-status` ({@see \OrderStatus}) — it is a sub-resource of
 the order with workflow-significant semantics, so we keep its URL
-distinct rather than overloading PUT here. Choice (B) from the Wave 7
+distinct rather than overloading POST here. Choice (B) from the Wave 7
 design note.
 
 Admin-only — both methods raise {@see \UnauthorizedAdminAccessException}
 via the Be Final when the admin firewall is unset. CSRF is enforced
-on PUT only (read-only GET does not need a token).
+on POST only (read-only GET does not need a token).
 
 Failure mapping (cross-firewall AUTHZ → existence ladder):
-  - Invalid CSRF (PUT)                    → 403
+  - Invalid CSRF (POST)                   → 403
   - SemanticVariableException             → 400 (input format)
   - UnauthorizedAdminAccessException      → 403 (no admin session)
   - OrderNotFoundException                → 404 (unknown orderNo)
@@ -25,7 +25,7 @@ Failure mapping (cross-firewall AUTHZ → existence ladder):
 The 403-before-404 ordering matches the Be Final's check sequence —
 an admin-anonymous client learns NOTHING about which orderNos resolve.
 
-Mass-assignment safety (PUT): see {@see \AdminUpdateOrderInput} — only
+Mass-assignment safety (POST): see {@see \AdminUpdateOrderInput} — only
 discount / charge / usePoint are editable. `orderNo` IS in the body
 because it is the target selector (admin needs to pick which order),
 but `customerId` / `total` / `orderStatus` are NOT writable from
@@ -89,7 +89,7 @@ row, or pasted into the URL).
 | goOrderMail | [<code>page://self/admin/order/send-mail</code>](/admin/order/send-mail.md) |
 | doUpdateTrackingNumber | [<code>page://self/admin/order/tracking-number</code>](/admin/order/tracking-number.md) |
 | doSendShippingNotifyMail | [<code>page://self/admin/order/shipping-notify-mail</code>](/admin/order/shipping-notify-mail.md) |
-## PUT
+## POST
 Wave 7: every editable field is admin-form input. The orderNo
 selector is also admin-controlled. Same taint discipline as the
 Wave 5 / Wave 6 admin resources.
@@ -110,7 +110,7 @@ Wave 5 / Wave 6 admin resources.
 
 ### Response
 
-[Object: PUT /admin/order response](../schemas/put-admin-order.json)
+[Object: POST /admin/order response](../schemas/post-admin-order.json)
 
 | Name | Type | Description | Required | Constraints | Example |
 |------|------|-------------|----------|-------------|---------|

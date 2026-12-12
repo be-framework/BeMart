@@ -67,9 +67,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {addr01}
   - parameter: POST /admin/customer {addr01}
   - parameter: POST /admin/customer-delivery-edit {addr01}
-  - parameter: PUT /admin/order/shipping-address {addr01}
+  - parameter: POST /admin/order/shipping-address-update {addr01}
   - parameter: POST /entry {addr01}
-  - parameter: PUT /mypage/address {addr01}
+  - parameter: POST /mypage/address {addr01}
   - parameter: POST /mypage/address-list {addr01}
   - parameter: POST /mypage/change {addr01}
   - parameter: POST /shopping/non-member {addr01}
@@ -78,15 +78,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.param.json#/properties/addr01
   - schema property: post-admin-create-customer.param.json#/properties/addr01
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/addr01
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/addr01
   - schema property: post-admin-update-customer.param.json#/properties/addr01
   - schema property: post-entry.param.json#/properties/addr01
   - schema property: post-mypage-address-list.param.json#/properties/addr01
+  - schema property: post-mypage-address.param.json#/properties/addr01
   - schema property: post-mypage-change.param.json#/properties/addr01
   - schema property: post-shopping-non-member.param.json#/properties/addr01
   - schema property: post-shopping-shipping-edit.param.json#/properties/addr01
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/addr01
-  - schema property: put-admin-order-shipping-address.param.json#/properties/addr01
-  - schema property: put-mypage-address.param.json#/properties/addr01
   - schema property: get-admin-base-info.json#/properties/addr01
   - schema property: get-admin-customer.json#/properties/addr01
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/addr01
@@ -97,11 +97,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/defaultShippingAddress/properties/addr01
   - schema property: post-admin-base-info.json#/properties/addr01
   - schema property: post-admin-customer-delivery-edit.json#/properties/addr01
+  - schema property: post-admin-order-shipping-address-update.json#/properties/addr01
   - schema property: post-mypage-address-list.json#/properties/addr01
+  - schema property: post-mypage-address.json#/properties/addr01
   - schema property: post-shopping-shipping-edit.json#/properties/addr01
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/addr01
-  - schema property: put-admin-order-shipping-address.json#/properties/addr01
-  - schema property: put-mypage-address.json#/properties/addr01
 
 ### `addr02` ☑︎
 
@@ -113,9 +113,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {addr02}
   - parameter: POST /admin/customer {addr02}
   - parameter: POST /admin/customer-delivery-edit {addr02}
-  - parameter: PUT /admin/order/shipping-address {addr02}
+  - parameter: POST /admin/order/shipping-address-update {addr02}
   - parameter: POST /entry {addr02}
-  - parameter: PUT /mypage/address {addr02}
+  - parameter: POST /mypage/address {addr02}
   - parameter: POST /mypage/address-list {addr02}
   - parameter: POST /mypage/change {addr02}
   - parameter: POST /shopping/non-member {addr02}
@@ -124,15 +124,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.param.json#/properties/addr02
   - schema property: post-admin-create-customer.param.json#/properties/addr02
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/addr02
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/addr02
   - schema property: post-admin-update-customer.param.json#/properties/addr02
   - schema property: post-entry.param.json#/properties/addr02
   - schema property: post-mypage-address-list.param.json#/properties/addr02
+  - schema property: post-mypage-address.param.json#/properties/addr02
   - schema property: post-mypage-change.param.json#/properties/addr02
   - schema property: post-shopping-non-member.param.json#/properties/addr02
   - schema property: post-shopping-shipping-edit.param.json#/properties/addr02
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/addr02
-  - schema property: put-admin-order-shipping-address.param.json#/properties/addr02
-  - schema property: put-mypage-address.param.json#/properties/addr02
   - schema property: get-admin-base-info.json#/properties/addr02
   - schema property: get-admin-customer.json#/properties/addr02
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/addr02
@@ -143,39 +143,39 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/defaultShippingAddress/properties/addr02
   - schema property: post-admin-base-info.json#/properties/addr02
   - schema property: post-admin-customer-delivery-edit.json#/properties/addr02
+  - schema property: post-admin-order-shipping-address-update.json#/properties/addr02
   - schema property: post-mypage-address-list.json#/properties/addr02
+  - schema property: post-mypage-address.json#/properties/addr02
   - schema property: post-shopping-shipping-edit.json#/properties/addr02
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/addr02
-  - schema property: put-admin-order-shipping-address.json#/properties/addr02
-  - schema property: put-mypage-address.json#/properties/addr02
 
 ### `addressId` ☑︎
 
 - title: 配送先住所ID
 - doc: dtb_customer_address.id の不透明な文字列ハンドル。BeMart の AddressEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_customer_address.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。所有者は customerId、AUTHZ 検査は CustomerAddressUpdated / CustomerAddressDeleted で getById → customerId 一致確認の順で実施
 - usages:
+  - parameter: POST /admin/customer-delivery-delete {addressId}
   - parameter: POST /admin/customer-delivery-edit {addressId}
-  - parameter: DELETE /admin/customer-delivery-edit {addressId}
   - parameter: POST /admin/order/shipping-address {addressId}
   - parameter: GET /mypage/address {addressId}
-  - parameter: PUT /mypage/address {addressId}
-  - parameter: DELETE /mypage/address {addressId}
-  - schema property: delete-admin-customer-delivery-edit.param.json#/properties/addressId
-  - schema property: delete-mypage-address.param.json#/properties/addressId
+  - parameter: POST /mypage/address {addressId}
+  - parameter: POST /mypage/address-delete {addressId}
   - schema property: get-mypage-address.param.json#/properties/addressId
+  - schema property: post-admin-customer-delivery-delete.param.json#/properties/addressId
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/addressId
   - schema property: post-admin-order-shipping-address.param.json#/properties/addressId
+  - schema property: post-mypage-address-delete.param.json#/properties/addressId
+  - schema property: post-mypage-address.param.json#/properties/addressId
   - schema property: post-shopping-shipping-multiple.param.json#/properties/allocations/items/properties/addressId
-  - schema property: put-mypage-address.param.json#/properties/addressId
-  - schema property: delete-admin-customer-delivery-edit.json#/properties/addressId
-  - schema property: delete-mypage-address.json#/properties/addressId
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/addressId
   - schema property: get-mypage-address.json#/properties/addressId
   - schema property: get-shopping-shipping-multiple.json#/properties/addresses/items/properties/addressId
   - schema property: get-shopping-shipping.json#/properties/addresses/items/properties/addressId
+  - schema property: post-admin-customer-delivery-delete.json#/properties/addressId
   - schema property: post-admin-customer-delivery-edit.json#/properties/addressId
+  - schema property: post-mypage-address-delete.json#/properties/addressId
   - schema property: post-mypage-address-list.json#/properties/addressId
-  - schema property: put-mypage-address.json#/properties/addressId
+  - schema property: post-mypage-address.json#/properties/addressId
 
 ### `addresses`
 
@@ -187,35 +187,35 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `adjustedQuantity`
 
 - usages:
+  - schema property: post-cart-item-update.json#/properties/adjustedQuantity
   - schema property: post-cart-item.json#/properties/adjustedQuantity
-  - schema property: put-cart-item.json#/properties/adjustedQuantity
 
 ### `adminAllowHosts`
 
 - usages:
-  - parameter: PUT /admin/security {adminAllowHosts}
-  - schema property: put-admin-security.param.json#/properties/adminAllowHosts
+  - parameter: POST /admin/security {adminAllowHosts}
+  - schema property: post-admin-security.param.json#/properties/adminAllowHosts
 
 ### `adminDenyHosts`
 
 - usages:
-  - parameter: PUT /admin/security {adminDenyHosts}
-  - schema property: put-admin-security.param.json#/properties/adminDenyHosts
+  - parameter: POST /admin/security {adminDenyHosts}
+  - schema property: post-admin-security.param.json#/properties/adminDenyHosts
 
 ### `adminId` ☑︎
 
 - title: 管理者ID
 - doc: 管理者メンバーを識別する不透明な文字列ハンドル。Fake と SQL の ID 形状差を隠す。
 - usages:
-  - schema property: delete-admin-member.json#/properties/adminId
   - schema property: get-admin-member-list.json#/properties/members/items/properties/adminId
   - schema property: get-admin-member.json#/properties/adminId
   - schema property: post-admin-authority-role.json#/properties/adminId
   - schema property: post-admin-change-password.json#/properties/adminId
   - schema property: post-admin-login.json#/properties/adminId
   - schema property: post-admin-logout.json#/properties/adminId
+  - schema property: post-admin-member-delete.json#/properties/adminId
+  - schema property: post-admin-member-update.json#/properties/adminId
   - schema property: post-admin-member.json#/properties/adminId
-  - schema property: put-admin-member.json#/properties/adminId
 
 ### `allocationCount`
 
@@ -231,14 +231,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `alreadyAbsent`
 
 - usages:
-  - schema property: delete-mypage-favorite.json#/properties/alreadyAbsent
+  - schema property: post-mypage-favorite-remove.json#/properties/alreadyAbsent
 
 ### `alreadyDeleted`
 
 - usages:
-  - schema property: delete-admin-member.json#/properties/alreadyDeleted
-  - schema property: delete-admin-product.json#/properties/alreadyDeleted
   - schema property: post-admin-delete-customer.json#/properties/alreadyDeleted
+  - schema property: post-admin-member-delete.json#/properties/alreadyDeleted
+  - schema property: post-admin-product-delete.json#/properties/alreadyDeleted
 
 ### `alreadyExisted`
 
@@ -278,8 +278,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `authKey`
 
 - usages:
-  - parameter: PUT /admin/two-factor-auth-set {authKey}
-  - schema property: put-admin-two-factor-auth-set.param.json#/properties/authKey
+  - parameter: POST /admin/two-factor-auth-set {authKey}
+  - schema property: post-admin-two-factor-auth-set.param.json#/properties/authKey
   - schema property: get-admin-two-factor-auth-edit.json#/properties/authKey
   - schema property: get-admin-two-factor-auth-set.json#/properties/authKey
 
@@ -299,8 +299,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-authority-role.json#/properties/authority
   - schema property: post-admin-authority-role.json#/properties/rules/items/properties/authority
   - schema property: post-admin-login.json#/properties/authority
+  - schema property: post-admin-member-update.json#/properties/authority
   - schema property: post-admin-member.json#/properties/authority
-  - schema property: put-admin-member.json#/properties/authority
 
 ### `authorityOptions`
 
@@ -347,21 +347,21 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-block-block-list.json#/properties/blocks/items/properties/blockDeletable
   - schema property: get-admin-block-block.json#/properties/blockDeletable
   - schema property: post-admin-block-block-list.json#/properties/blockDeletable
-  - schema property: put-admin-block-block.json#/properties/blockDeletable
+  - schema property: post-admin-block-block.json#/properties/blockDeletable
 
 ### `blockFileName` ☑︎
 
 - title: ブロックファイル名
 - doc: ブロックのテンプレートファイル名
 - usages:
-  - parameter: PUT /admin/block/block {blockFileName}
+  - parameter: POST /admin/block/block {blockFileName}
   - parameter: POST /admin/block/block-list {blockFileName}
   - schema property: post-admin-block-block-list.param.json#/properties/blockFileName
-  - schema property: put-admin-block-block.param.json#/properties/blockFileName
+  - schema property: post-admin-block-block.param.json#/properties/blockFileName
   - schema property: get-admin-block-block-list.json#/properties/blocks/items/properties/blockFileName
   - schema property: get-admin-block-block.json#/properties/blockFileName
   - schema property: post-admin-block-block-list.json#/properties/blockFileName
-  - schema property: put-admin-block-block.json#/properties/blockFileName
+  - schema property: post-admin-block-block.json#/properties/blockFileName
 
 ### `blockId` ☑︎
 
@@ -369,30 +369,30 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_block.id の不透明な文字列ハンドル。BeMart の BlockEntity 層は数値ではなく文字列として保持する。Fake 実装は `bk-` プレフィックス付きの英数字を生成し（シード `bk-header` を含む）、SQL 実装は dtb_block.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlBlockStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (BlockUpdated / BlockDeleted) を踏むため、シードハンドル `bk-header` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形
 - usages:
   - parameter: GET /admin/block/block {blockId}
-  - parameter: PUT /admin/block/block {blockId}
-  - parameter: DELETE /admin/block/block {blockId}
-  - schema property: delete-admin-block-block.param.json#/properties/blockId
+  - parameter: POST /admin/block/block {blockId}
+  - parameter: POST /admin/block/block-delete {blockId}
   - schema property: get-admin-block-block.param.json#/properties/blockId
-  - schema property: put-admin-block-block.param.json#/properties/blockId
-  - schema property: delete-admin-block-block.json#/properties/blockId
+  - schema property: post-admin-block-block-delete.param.json#/properties/blockId
+  - schema property: post-admin-block-block.param.json#/properties/blockId
   - schema property: get-admin-block-block-list.json#/properties/blocks/items/properties/blockId
   - schema property: get-admin-block-block.json#/properties/blockId
+  - schema property: post-admin-block-block-delete.json#/properties/blockId
   - schema property: post-admin-block-block-list.json#/properties/blockId
-  - schema property: put-admin-block-block.json#/properties/blockId
+  - schema property: post-admin-block-block.json#/properties/blockId
 
 ### `blockName` ☑︎
 
 - title: ブロック名
 - doc: ブロックの表示名
 - usages:
-  - parameter: PUT /admin/block/block {blockName}
+  - parameter: POST /admin/block/block {blockName}
   - parameter: POST /admin/block/block-list {blockName}
   - schema property: post-admin-block-block-list.param.json#/properties/blockName
-  - schema property: put-admin-block-block.param.json#/properties/blockName
+  - schema property: post-admin-block-block.param.json#/properties/blockName
   - schema property: get-admin-block-block-list.json#/properties/blocks/items/properties/blockName
   - schema property: get-admin-block-block.json#/properties/blockName
   - schema property: post-admin-block-block-list.json#/properties/blockName
-  - schema property: put-admin-block-block.json#/properties/blockName
+  - schema property: post-admin-block-block.json#/properties/blockName
 
 ### `blocks`
 
@@ -423,10 +423,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - parameter: POST /admin/calendar {calendarId}
-  - parameter: DELETE /admin/calendar {calendarId}
-  - schema property: delete-admin-calendar.param.json#/properties/calendarId
+  - parameter: POST /admin/calendar-holiday-delete {calendarId}
+  - schema property: post-admin-calendar-holiday-delete.param.json#/properties/calendarId
   - schema property: post-admin-calendar.param.json#/properties/calendarId
-  - schema property: delete-admin-calendar.json#/properties/calendarId
+  - schema property: post-admin-calendar-holiday-delete.json#/properties/calendarId
   - schema property: post-admin-calendar.json#/properties/calendarId
 
 ### `calendars`
@@ -456,12 +456,12 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: カート分離キー。形式: {セッションプレフィックス}_{販売種別ID}。EC-CUBEは販売種別ごとにカートを分離するため、異なる販売種別の商品は別カートになる
 - usages:
   - schema property: post-shopping-shipping-multiple.param.json#/properties/allocations/items/properties/cartKey
-  - schema property: delete-cart-item.json#/properties/cartKey
   - schema property: get-cart.json#/properties/carts/items/properties/cartKey
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/cartKey
   - schema property: get-shopping.json#/properties/carts/items/properties/cartKey
+  - schema property: post-cart-item-remove.json#/properties/cartKey
+  - schema property: post-cart-item-update.json#/properties/cartKey
   - schema property: post-cart-item.json#/properties/cartKey
-  - schema property: put-cart-item.json#/properties/cartKey
 
 ### `cartKeys`
 
@@ -491,36 +491,36 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_category.id の不透明な文字列ハンドル。BeMart の CategoryEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_category.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlCategoryStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (CategoryUpdated / CategoryDeleted / CategoryCreated の親解決) を踏むため、シードハンドル `nonexistent-zzz` は Fake / SQL 双方で 404 が同形。parentId（自己参照 FK parent_category_id）も同じ文字列ハンドルで表現され、非数値 parentId は SQL では NULL（ルート）に倒れる。blockId / pageId / tagId と同じ Fake↔SQL 二重性
 - usages:
   - parameter: GET /admin/category/category {categoryId}
-  - parameter: PUT /admin/category/category {categoryId}
-  - parameter: DELETE /admin/category/category {categoryId}
+  - parameter: POST /admin/category/category {categoryId}
+  - parameter: POST /admin/category/category-delete {categoryId}
   - parameter: GET /admin/category/edit {categoryId}
-  - schema property: delete-admin-category-category.param.json#/properties/categoryId
   - schema property: get-admin-category-category.param.json#/properties/categoryId
   - schema property: get-admin-category-edit.param.json#/properties/categoryId
-  - schema property: put-admin-category-category.param.json#/properties/categoryId
-  - schema property: delete-admin-category-category.json#/properties/categoryId
+  - schema property: post-admin-category-category-delete.param.json#/properties/categoryId
+  - schema property: post-admin-category-category.param.json#/properties/categoryId
   - schema property: get-admin-category-category-list.json#/properties/categories/items/properties/categoryId
   - schema property: get-admin-category-category.json#/properties/categoryId
   - schema property: get-admin-category-edit.json#/properties/categories/items/properties/categoryId
   - schema property: get-admin-category-edit.json#/properties/categoryId
+  - schema property: post-admin-category-category-delete.json#/properties/categoryId
   - schema property: post-admin-category-category-list.json#/properties/categoryId
-  - schema property: put-admin-category-category.json#/properties/categoryId
+  - schema property: post-admin-category-category.json#/properties/categoryId
 
 ### `categoryName` ☑︎
 
 - title: カテゴリ名
 - doc: カテゴリの表示名
 - usages:
-  - parameter: PUT /admin/category/category {categoryName}
+  - parameter: POST /admin/category/category {categoryName}
   - parameter: POST /admin/category/category-list {categoryName}
   - schema property: post-admin-category-category-list.param.json#/properties/categoryName
-  - schema property: put-admin-category-category.param.json#/properties/categoryName
+  - schema property: post-admin-category-category.param.json#/properties/categoryName
   - schema property: get-admin-category-category-list.json#/properties/categories/items/properties/categoryName
   - schema property: get-admin-category-category.json#/properties/categoryName
   - schema property: get-admin-category-edit.json#/properties/categories/items/properties/categoryName
   - schema property: get-products.json#/properties/filters/properties/categoryName
   - schema property: post-admin-category-category-list.json#/properties/categoryName
-  - schema property: put-admin-category-category.json#/properties/categoryName
+  - schema property: post-admin-category-category.json#/properties/categoryName
 
 ### `categoryNames`
 
@@ -571,22 +571,22 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 手数料
 - doc: 受注の決済手数料。paymentCharge（支払方法マスタの手数料）のスナップショット。PaymentChargePreprocessorにより受注作成時にコピーされる
 - usages:
-  - parameter: PUT /admin/order {charge}
+  - parameter: POST /admin/order {charge}
   - parameter: POST /admin/order/create {charge}
-  - parameter: PUT /admin/payment/payment {charge}
+  - parameter: POST /admin/payment/payment {charge}
   - parameter: POST /admin/payment/payment-list {charge}
   - schema property: post-admin-order-create.param.json#/properties/charge
+  - schema property: post-admin-order.param.json#/properties/charge
   - schema property: post-admin-payment-payment-list.param.json#/properties/charge
-  - schema property: put-admin-order.param.json#/properties/charge
-  - schema property: put-admin-payment-payment.param.json#/properties/charge
+  - schema property: post-admin-payment-payment.param.json#/properties/charge
   - schema property: get-admin-order.json#/properties/charge
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/charge
   - schema property: get-mypage-history.json#/properties/charge
   - schema property: get-shopping-confirm.json#/properties/charge
   - schema property: post-admin-order-create.json#/properties/charge
+  - schema property: post-admin-order.json#/properties/charge
   - schema property: post-admin-payment-payment-list.json#/properties/charge
-  - schema property: put-admin-order.json#/properties/charge
-  - schema property: put-admin-payment-payment.json#/properties/charge
+  - schema property: post-admin-payment-payment.json#/properties/charge
 
 ### `classCategories`
 
@@ -598,25 +598,25 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 規格分類ID
 - doc: dtb_class_category.id の不透明な文字列ハンドル。BeMart の ClassCategoryEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_class_category.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlClassCategoryStorage では miss として扱われ getById / put / remove のいずれも 404 経路（規格分類の更新・削除 Final）を踏むため、シードハンドル `nonexistent-zzz` は Fake / SQL 双方で 404 が同形。classNameId / categoryId / blockId / tagId と同じ Fake↔SQL 二重性
 - usages:
-  - parameter: PUT /admin/class-category/class-category {classCategoryId}
-  - parameter: DELETE /admin/class-category/class-category {classCategoryId}
-  - schema property: delete-admin-class-category-class-category.param.json#/properties/classCategoryId
-  - schema property: put-admin-class-category-class-category.param.json#/properties/classCategoryId
-  - schema property: delete-admin-class-category-class-category.json#/properties/classCategoryId
+  - parameter: POST /admin/class-category/class-category {classCategoryId}
+  - parameter: POST /admin/class-category/class-category-delete {classCategoryId}
+  - schema property: post-admin-class-category-class-category-delete.param.json#/properties/classCategoryId
+  - schema property: post-admin-class-category-class-category.param.json#/properties/classCategoryId
   - schema property: get-admin-class-category-class-category-list.json#/properties/classCategories/items/properties/classCategoryId
   - schema property: get-admin-product-product-class.json#/properties/classes/items/properties/classCategoryId
+  - schema property: post-admin-class-category-class-category-delete.json#/properties/classCategoryId
   - schema property: post-admin-class-category-class-category-list.json#/properties/classCategoryId
-  - schema property: put-admin-class-category-class-category.json#/properties/classCategoryId
+  - schema property: post-admin-class-category-class-category.json#/properties/classCategoryId
 
 ### `classCategoryName` ☑︎
 
 - title: 規格分類名
 - doc: 商品バリエーション軸の具体的な値（例: 赤、Lサイズ）。EC-CUBEの"classCategory"はOOPのカテゴリではなく規格値を意味する
 - usages:
-  - parameter: PUT /admin/class-category/class-category {classCategoryName}
+  - parameter: POST /admin/class-category/class-category {classCategoryName}
   - parameter: POST /admin/class-category/class-category-list {classCategoryName}
   - schema property: post-admin-class-category-class-category-list.param.json#/properties/classCategoryName
-  - schema property: put-admin-class-category-class-category.param.json#/properties/classCategoryName
+  - schema property: post-admin-class-category-class-category.param.json#/properties/classCategoryName
   - schema property: get-admin-product-product-class.json#/properties/classes/items/properties/classCategoryName
 
 ### `classCategoryName1`
@@ -652,32 +652,32 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: GET /admin/class-category/class-category-export {classNameId}
   - parameter: GET /admin/class-category/class-category-list {classNameId}
   - parameter: POST /admin/class-category/class-category-list {classNameId}
-  - parameter: PUT /admin/class-name/class-name {classNameId}
-  - parameter: DELETE /admin/class-name/class-name {classNameId}
-  - schema property: delete-admin-class-name-class-name.param.json#/properties/classNameId
+  - parameter: POST /admin/class-name/class-name {classNameId}
+  - parameter: POST /admin/class-name/class-name-delete {classNameId}
   - schema property: get-admin-class-category-class-category-export.param.json#/properties/classNameId
   - schema property: get-admin-class-category-class-category-list.param.json#/properties/classNameId
   - schema property: post-admin-class-category-class-category-list.param.json#/properties/classNameId
-  - schema property: put-admin-class-name-class-name.param.json#/properties/classNameId
-  - schema property: delete-admin-class-name-class-name.json#/properties/classNameId
+  - schema property: post-admin-class-name-class-name-delete.param.json#/properties/classNameId
+  - schema property: post-admin-class-name-class-name.param.json#/properties/classNameId
   - schema property: get-admin-class-category-class-category-list.json#/properties/classCategories/items/properties/classNameId
   - schema property: get-admin-class-category-class-category-list.json#/properties/classNameId
   - schema property: get-admin-class-name-class-name-list.json#/properties/classNames/items/properties/classNameId
   - schema property: get-admin-product-product-class.json#/properties/classes/items/properties/classNameId
   - schema property: post-admin-class-category-class-category-list.json#/properties/classNameId
+  - schema property: post-admin-class-category-class-category.json#/properties/classNameId
+  - schema property: post-admin-class-name-class-name-delete.json#/properties/classNameId
   - schema property: post-admin-class-name-class-name-list.json#/properties/classNameId
-  - schema property: put-admin-class-category-class-category.json#/properties/classNameId
-  - schema property: put-admin-class-name-class-name.json#/properties/classNameId
+  - schema property: post-admin-class-name-class-name.json#/properties/classNameId
 
 ### `classNameLabel` ☑︎
 
 - title: 規格名
 - doc: 商品バリエーション軸の名前（例: カラー、サイズ）。EC-CUBEの"class"はOOPのクラスではなく商品規格を意味する
 - usages:
-  - parameter: PUT /admin/class-name/class-name {classNameLabel}
+  - parameter: POST /admin/class-name/class-name {classNameLabel}
   - parameter: POST /admin/class-name/class-name-list {classNameLabel}
   - schema property: post-admin-class-name-class-name-list.param.json#/properties/classNameLabel
-  - schema property: put-admin-class-name-class-name.param.json#/properties/classNameLabel
+  - schema property: post-admin-class-name-class-name.param.json#/properties/classNameLabel
 
 ### `classNames`
 
@@ -706,7 +706,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `color`
 
 - usages:
-  - schema property: put-admin-order-status.param.json#/properties/orderStatuses/items/properties/color
+  - schema property: post-admin-order-status-list-update.param.json#/properties/orderStatuses/items/properties/color
   - schema property: get-admin-index.json#/properties/orderStatuses/items/properties/color
 
 ### `colorKey`
@@ -741,7 +741,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/customer {companyName}
   - parameter: POST /admin/customer-delivery-edit {companyName}
   - parameter: POST /entry {companyName}
-  - parameter: PUT /mypage/address {companyName}
+  - parameter: POST /mypage/address {companyName}
   - parameter: POST /mypage/address-list {companyName}
   - parameter: POST /mypage/change {companyName}
   - parameter: POST /shopping/shipping-edit {companyName}
@@ -752,11 +752,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-update-customer.param.json#/properties/companyName
   - schema property: post-entry.param.json#/properties/companyName
   - schema property: post-mypage-address-list.param.json#/properties/companyName
+  - schema property: post-mypage-address.param.json#/properties/companyName
   - schema property: post-mypage-change.param.json#/properties/companyName
   - schema property: post-shopping-non-member.param.json#/properties/companyName
   - schema property: post-shopping-shipping-edit.param.json#/properties/companyName
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/companyName
-  - schema property: put-mypage-address.param.json#/properties/companyName
   - schema property: get-admin-base-info.json#/properties/companyName
   - schema property: get-admin-customer.json#/properties/companyName
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/companyName
@@ -764,9 +764,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.json#/properties/companyName
   - schema property: post-admin-customer-delivery-edit.json#/properties/companyName
   - schema property: post-mypage-address-list.json#/properties/companyName
+  - schema property: post-mypage-address.json#/properties/companyName
   - schema property: post-shopping-shipping-edit.json#/properties/companyName
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/companyName
-  - schema property: put-mypage-address.json#/properties/companyName
 
 ### `completeMessage` ☑︎
 
@@ -827,7 +827,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `count`
 
 - usages:
-  - schema property: put-admin-order-status.param.json#/properties/orderStatuses/items/properties/count
+  - schema property: post-admin-order-status-list-update.param.json#/properties/orderStatuses/items/properties/count
   - schema property: get-admin-block-block-list.json#/properties/count
   - schema property: get-admin-category-category-list.json#/properties/count
   - schema property: get-admin-category-edit.json#/properties/count
@@ -853,9 +853,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage-address-list.json#/properties/count
   - schema property: post-admin-authority-role.json#/properties/count
   - schema property: post-admin-csv-config.json#/properties/count
+  - schema property: post-admin-master-data-edit.json#/properties/count
+  - schema property: post-admin-order-status-list-update.json#/properties/count
   - schema property: post-admin-product-csv.json#/properties/count
-  - schema property: put-admin-master-data-edit.json#/properties/count
-  - schema property: put-admin-order-status.json#/properties/count
 
 ### `countCustomers`
 
@@ -875,8 +875,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `css`
 
 - usages:
-  - parameter: PUT /admin/content/css {css}
-  - schema property: put-admin-content-css.param.json#/properties/css
+  - parameter: POST /admin/content/css {css}
+  - schema property: post-admin-content-css.param.json#/properties/css
 
 ### `csv`
 
@@ -953,21 +953,18 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: GET /admin/customer {customerId}
   - parameter: POST /admin/customer {customerId}
+  - parameter: POST /admin/customer-delivery-delete {customerId}
   - parameter: GET /admin/customer-delivery-edit {customerId}
   - parameter: POST /admin/customer-delivery-edit {customerId}
-  - parameter: DELETE /admin/customer-delivery-edit {customerId}
   - parameter: POST /admin/delete-customer {customerId}
   - parameter: POST /admin/order/create {customerId}
-  - schema property: delete-admin-customer-delivery-edit.param.json#/properties/customerId
   - schema property: get-admin-customer-delivery-edit.param.json#/properties/customerId
   - schema property: get-admin-customer.param.json#/properties/customerId
+  - schema property: post-admin-customer-delivery-delete.param.json#/properties/customerId
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/customerId
   - schema property: post-admin-delete-customer.param.json#/properties/customerId
   - schema property: post-admin-order-create.param.json#/properties/customerId
   - schema property: post-admin-update-customer.param.json#/properties/customerId
-  - schema property: delete-admin-customer-delivery-edit.json#/properties/customerId
-  - schema property: delete-mypage-address.json#/properties/customerId
-  - schema property: delete-mypage-favorite.json#/properties/customerId
   - schema property: get-admin-customer-delivery-edit.json#/properties/customerId
   - schema property: get-admin-customer-list.json#/properties/customers/items/properties/customerId
   - schema property: get-admin-customer.json#/properties/customerId
@@ -982,25 +979,28 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage.json#/properties/customerId
   - schema property: get-shopping.json#/properties/customerId
   - schema property: post-admin-create-customer.json#/properties/customerId
+  - schema property: post-admin-customer-delivery-delete.json#/properties/customerId
   - schema property: post-admin-customer-delivery-edit.json#/properties/customerId
   - schema property: post-admin-customer-resend-activation-mail.json#/properties/customerId
   - schema property: post-admin-delete-customer.json#/properties/customerId
   - schema property: post-admin-order-create.json#/properties/customerId
   - schema property: post-admin-order-send-mail.json#/properties/customerId
   - schema property: post-admin-order-shipping-notify-mail.json#/properties/customerId
+  - schema property: post-admin-order.json#/properties/customerId
   - schema property: post-admin-update-customer.json#/properties/customerId
   - schema property: post-entry.json#/properties/customerId
   - schema property: post-login.json#/properties/customerId
   - schema property: post-logout.json#/properties/customerId
+  - schema property: post-mypage-address-delete.json#/properties/customerId
   - schema property: post-mypage-address-list.json#/properties/customerId
+  - schema property: post-mypage-address.json#/properties/customerId
   - schema property: post-mypage-change.json#/properties/customerId
+  - schema property: post-mypage-favorite-remove.json#/properties/customerId
   - schema property: post-mypage-favorite.json#/properties/customerId
   - schema property: post-mypage-reorder.json#/properties/customerId
   - schema property: post-mypage-withdraw.json#/properties/customerId
   - schema property: post-reset.json#/properties/customerId
   - schema property: post-shopping-checkout.json#/properties/customerId
-  - schema property: put-admin-order.json#/properties/customerId
-  - schema property: put-mypage-address.json#/properties/customerId
 
 ### `customerName`
 
@@ -1071,7 +1071,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: POST /admin/order/create {deliveryFeeTotal}
   - schema property: post-admin-order-create.param.json#/properties/deliveryFeeTotal
-  - schema property: delete-cart-item.json#/properties/deliveryFeeTotal
   - schema property: get-admin-order.json#/properties/deliveryFeeTotal
   - schema property: get-cart.json#/properties/carts/items/properties/deliveryFeeTotal
   - schema property: get-cart.json#/properties/deliveryFeeTotal
@@ -1080,9 +1079,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/carts/items/properties/deliveryFeeTotal
   - schema property: get-shopping.json#/properties/deliveryFeeTotal
   - schema property: post-admin-order-create.json#/properties/deliveryFeeTotal
+  - schema property: post-admin-order.json#/properties/deliveryFeeTotal
+  - schema property: post-cart-item-remove.json#/properties/deliveryFeeTotal
+  - schema property: post-cart-item-update.json#/properties/deliveryFeeTotal
   - schema property: post-cart-item.json#/properties/deliveryFeeTotal
-  - schema property: put-admin-order.json#/properties/deliveryFeeTotal
-  - schema property: put-cart-item.json#/properties/deliveryFeeTotal
 
 ### `deliveryId` ☑︎
 
@@ -1090,31 +1090,31 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_delivery.id の不透明な文字列ハンドル。BeMart の DeliveryEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_delivery.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlDeliveryStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (DeliveryUpdated / DeliveryDeleted) を踏むため、シードハンドル `nonexistent-zzz` は Fake / SQL 双方で 404 が同形。blockId / pageId / categoryId と同じ Fake↔SQL 二重性
 - usages:
   - parameter: GET /admin/delivery/delivery {deliveryId}
-  - parameter: PUT /admin/delivery/delivery {deliveryId}
-  - parameter: DELETE /admin/delivery/delivery {deliveryId}
-  - schema property: delete-admin-delivery-delivery.param.json#/properties/deliveryId
+  - parameter: POST /admin/delivery/delivery {deliveryId}
+  - parameter: POST /admin/delivery/delivery-delete {deliveryId}
   - schema property: get-admin-delivery-delivery.param.json#/properties/deliveryId
-  - schema property: put-admin-delivery-delivery.param.json#/properties/deliveryId
-  - schema property: delete-admin-delivery-delivery.json#/properties/deliveryId
+  - schema property: post-admin-delivery-delivery-delete.param.json#/properties/deliveryId
+  - schema property: post-admin-delivery-delivery.param.json#/properties/deliveryId
   - schema property: get-admin-delivery-delivery-list.json#/properties/deliveries/items/properties/deliveryId
   - schema property: get-admin-delivery-delivery.json#/properties/deliveryId
+  - schema property: post-admin-delivery-delivery-delete.json#/properties/deliveryId
   - schema property: post-admin-delivery-delivery-list.json#/properties/deliveryId
-  - schema property: put-admin-delivery-delivery.json#/properties/deliveryId
+  - schema property: post-admin-delivery-delivery.json#/properties/deliveryId
 
 ### `deliveryName` ☑︎
 
 - title: 配送業者名
 - doc: 注文時点の配送業者名スナップショット
 - usages:
-  - parameter: PUT /admin/delivery/delivery {deliveryName}
+  - parameter: POST /admin/delivery/delivery {deliveryName}
   - parameter: POST /admin/delivery/delivery-list {deliveryName}
   - schema property: post-admin-delivery-delivery-list.param.json#/properties/deliveryName
-  - schema property: put-admin-delivery-delivery.param.json#/properties/deliveryName
+  - schema property: post-admin-delivery-delivery.param.json#/properties/deliveryName
   - schema property: get-admin-csv-config.json#/properties/notOutputColumns/properties/deliveryName
   - schema property: get-admin-delivery-delivery-list.json#/properties/deliveries/items/properties/deliveryName
   - schema property: get-mypage-history.json#/properties/shippings/items/properties/deliveryName
   - schema property: post-admin-delivery-delivery-list.json#/properties/deliveryName
-  - schema property: put-admin-delivery-delivery.json#/properties/deliveryName
+  - schema property: post-admin-delivery-delivery.json#/properties/deliveryName
 
 ### `deliveryTime` ☑︎
 
@@ -1152,9 +1152,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - parameter: POST /admin/product {description}
-  - parameter: PUT /admin/product {description}
+  - parameter: POST /admin/product-update {description}
+  - schema property: post-admin-product-update.param.json#/properties/description
   - schema property: post-admin-product.param.json#/properties/description
-  - schema property: put-admin-product.param.json#/properties/description
   - schema property: get-admin-product-csv-category.json#/properties/columns/items/properties/description
   - schema property: get-admin-product-csv-class-category.json#/properties/columns/items/properties/description
   - schema property: get-admin-product-csv-class-name.json#/properties/columns/items/properties/description
@@ -1162,8 +1162,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-product.json#/properties/description
   - schema property: get-admin-trade-law.json#/properties/tradeLawRows/items/properties/description
   - schema property: get-product.json#/properties/description
+  - schema property: post-admin-product-update.json#/properties/description
   - schema property: post-admin-product.json#/properties/description
-  - schema property: put-admin-product.json#/properties/description
 
 ### `descriptionKey`
 
@@ -1182,9 +1182,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - parameter: POST /admin/two-factor-auth {deviceToken}
-  - parameter: PUT /admin/two-factor-auth-set {deviceToken}
+  - parameter: POST /admin/two-factor-auth-set {deviceToken}
+  - schema property: post-admin-two-factor-auth-set.param.json#/properties/deviceToken
   - schema property: post-admin-two-factor-auth.param.json#/properties/deviceToken
-  - schema property: put-admin-two-factor-auth-set.param.json#/properties/deviceToken
 
 ### `deviceType` ☑︎
 
@@ -1194,22 +1194,22 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-layout-layout-list.json#/properties/layouts/items/properties/deviceType
   - schema property: get-admin-layout-layout.json#/properties/deviceType
   - schema property: get-admin-template-template-list.json#/properties/templates/items/properties/deviceType
-  - schema property: put-admin-layout-layout.json#/properties/deviceType
+  - schema property: post-admin-layout-layout.json#/properties/deviceType
 
 ### `discount` ☑︎
 
 - title: 値引き額
 - doc: 受注全体の値引き合計額。クーポン等による値引き
 - usages:
-  - parameter: PUT /admin/order {discount}
+  - parameter: POST /admin/order {discount}
   - parameter: POST /admin/order/create {discount}
   - schema property: post-admin-order-create.param.json#/properties/discount
-  - schema property: put-admin-order.param.json#/properties/discount
+  - schema property: post-admin-order.param.json#/properties/discount
   - schema property: get-admin-order.json#/properties/discount
   - schema property: get-mypage-history.json#/properties/discount
   - schema property: get-shopping-confirm.json#/properties/discount
   - schema property: post-admin-order-create.json#/properties/discount
-  - schema property: put-admin-order.json#/properties/discount
+  - schema property: post-admin-order.json#/properties/discount
 
 ### `disp_number`
 
@@ -1290,10 +1290,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `enabled`
 
 - usages:
-  - parameter: PUT /admin/content/maintenance {enabled}
+  - parameter: POST /admin/content/maintenance {enabled}
+  - schema property: post-admin-content-maintenance.param.json#/properties/enabled
   - schema property: post-admin-csv-config.param.json#/properties/columns/items/properties/enabled
-  - schema property: put-admin-content-maintenance.param.json#/properties/enabled
-  - schema property: put-admin-master-data-edit.param.json#/properties/rows/items/properties/enabled
+  - schema property: post-admin-master-data-edit.param.json#/properties/rows/items/properties/enabled
   - schema property: get-admin-index.json#/properties/recommendedPlugins/items/properties/enabled
   - schema property: get-admin-plugin-list.json#/properties/plugins/items/properties/enabled
   - schema property: post-admin-csv-config.json#/properties/columns/items/properties/enabled
@@ -1430,6 +1430,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-product-csv-product.json#/properties/form
   - schema property: get-admin-product-edit.json#/properties/form
   - schema property: get-admin-product-product-class.json#/properties/form
+  - schema property: get-admin-product.json#/properties/form
   - schema property: get-admin-security.json#/properties/form
   - schema property: get-admin-tag-tag-list.json#/properties/form
   - schema property: get-admin-tax-rule-tax-rule-list.json#/properties/form
@@ -1453,19 +1454,19 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping-shipping-edit.json#/properties/form
   - schema property: get-shopping-shipping-multiple-edit.json#/properties/form
   - schema property: get-shopping.json#/properties/form
-  - schema property: put-admin-master-data.json#/properties/form
+  - schema property: post-admin-master-data.json#/properties/form
 
 ### `frontAllowHosts`
 
 - usages:
-  - parameter: PUT /admin/security {frontAllowHosts}
-  - schema property: put-admin-security.param.json#/properties/frontAllowHosts
+  - parameter: POST /admin/security {frontAllowHosts}
+  - schema property: post-admin-security.param.json#/properties/frontAllowHosts
 
 ### `frontDenyHosts`
 
 - usages:
-  - parameter: PUT /admin/security {frontDenyHosts}
-  - schema property: put-admin-security.param.json#/properties/frontDenyHosts
+  - parameter: POST /admin/security {frontDenyHosts}
+  - schema property: post-admin-security.param.json#/properties/frontDenyHosts
 
 ### `hasError`
 
@@ -1489,26 +1490,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `href`
 
 - usages:
-  - schema property: delete-admin-block-block.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-calendar.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-category-category.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-class-category-class-category.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-class-name-class-name.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-customer-delivery-edit.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-delivery-delivery.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-mail-template.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-member.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-news-news.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-page-page.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-payment-payment.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-plugin.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-product.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-tag-tag.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-tax-rule-tax-rule.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-template-template-list.param.json#/$defs/link/properties/href
-  - schema property: delete-cart-item.param.json#/$defs/link/properties/href
-  - schema property: delete-mypage-address.param.json#/$defs/link/properties/href
-  - schema property: delete-mypage-favorite.param.json#/$defs/link/properties/href
   - schema property: get-action-redirect.param.json#/$defs/link/properties/href
   - schema property: get-admin-action-redirect.param.json#/$defs/link/properties/href
   - schema property: get-admin-category-category.param.json#/$defs/link/properties/href
@@ -1558,57 +1539,104 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.param.json#/$defs/link/properties/href
   - schema property: post-admin-authority-role.param.json#/$defs/link/properties/href
   - schema property: post-admin-base-info.param.json#/$defs/link/properties/href
+  - schema property: post-admin-block-block-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-block-block-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-block-block.param.json#/$defs/link/properties/href
+  - schema property: post-admin-calendar-holiday-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-calendar.param.json#/$defs/link/properties/href
+  - schema property: post-admin-category-category-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-category-category-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-category-category.param.json#/$defs/link/properties/href
   - schema property: post-admin-category-csv.param.json#/$defs/link/properties/href
   - schema property: post-admin-change-password.param.json#/$defs/link/properties/href
+  - schema property: post-admin-class-category-class-category-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-class-category-class-category-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-class-category-class-category.param.json#/$defs/link/properties/href
+  - schema property: post-admin-class-name-class-name-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-class-name-class-name-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-class-name-class-name.param.json#/$defs/link/properties/href
+  - schema property: post-admin-content-css.param.json#/$defs/link/properties/href
+  - schema property: post-admin-content-js.param.json#/$defs/link/properties/href
+  - schema property: post-admin-content-maintenance.param.json#/$defs/link/properties/href
   - schema property: post-admin-create-customer.param.json#/$defs/link/properties/href
   - schema property: post-admin-csv-config.param.json#/$defs/link/properties/href
+  - schema property: post-admin-customer-delivery-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-customer-delivery-edit.param.json#/$defs/link/properties/href
   - schema property: post-admin-customer-resend-activation-mail.param.json#/$defs/link/properties/href
   - schema property: post-admin-delete-customer.param.json#/$defs/link/properties/href
+  - schema property: post-admin-delivery-delivery-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-delivery-delivery-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-delivery-delivery.param.json#/$defs/link/properties/href
+  - schema property: post-admin-layout-layout.param.json#/$defs/link/properties/href
   - schema property: post-admin-login.param.json#/$defs/link/properties/href
+  - schema property: post-admin-mail-template-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-mail-template.param.json#/$defs/link/properties/href
+  - schema property: post-admin-master-data-edit.param.json#/$defs/link/properties/href
+  - schema property: post-admin-master-data.param.json#/$defs/link/properties/href
+  - schema property: post-admin-member-delete.param.json#/$defs/link/properties/href
+  - schema property: post-admin-member-update.param.json#/$defs/link/properties/href
   - schema property: post-admin-member.param.json#/$defs/link/properties/href
+  - schema property: post-admin-news-news-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-news-news-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-news-news.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-bulk-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-create.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-import-shipping.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-send-mail.param.json#/$defs/link/properties/href
+  - schema property: post-admin-order-shipping-address-update.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-shipping-address.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-shipping-notify-mail.param.json#/$defs/link/properties/href
+  - schema property: post-admin-order-status-list-update.param.json#/$defs/link/properties/href
   - schema property: post-admin-order-status.param.json#/$defs/link/properties/href
+  - schema property: post-admin-order-tracking-number.param.json#/$defs/link/properties/href
+  - schema property: post-admin-order.param.json#/$defs/link/properties/href
+  - schema property: post-admin-page-page-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-page-page-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-page-page.param.json#/$defs/link/properties/href
+  - schema property: post-admin-payment-payment-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-payment-payment-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-payment-payment.param.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-disable.param.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-enable.param.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-plugin-uninstall.param.json#/$defs/link/properties/href
   - schema property: post-admin-product-bulk-status.param.json#/$defs/link/properties/href
   - schema property: post-admin-product-copy.param.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv-class-category.param.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv-class-name.param.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv.param.json#/$defs/link/properties/href
+  - schema property: post-admin-product-delete.param.json#/$defs/link/properties/href
+  - schema property: post-admin-product-update.param.json#/$defs/link/properties/href
   - schema property: post-admin-product.param.json#/$defs/link/properties/href
+  - schema property: post-admin-security.param.json#/$defs/link/properties/href
+  - schema property: post-admin-sort-no-move.param.json#/$defs/link/properties/href
+  - schema property: post-admin-tag-tag-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-tag-tag-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-tax-rule-tax-rule-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-tax-rule-tax-rule-list.param.json#/$defs/link/properties/href
   - schema property: post-admin-template-template-add.param.json#/$defs/link/properties/href
+  - schema property: post-admin-template-template-delete.param.json#/$defs/link/properties/href
   - schema property: post-admin-template-template-list.param.json#/$defs/link/properties/href
+  - schema property: post-admin-template-template-select.param.json#/$defs/link/properties/href
+  - schema property: post-admin-toggle-visible.param.json#/$defs/link/properties/href
   - schema property: post-admin-trade-law.param.json#/$defs/link/properties/href
+  - schema property: post-admin-two-factor-auth-set.param.json#/$defs/link/properties/href
   - schema property: post-admin-two-factor-auth.param.json#/$defs/link/properties/href
   - schema property: post-admin-unsupported-route.param.json#/$defs/link/properties/href
   - schema property: post-admin-update-customer.param.json#/$defs/link/properties/href
+  - schema property: post-cart-item-remove.param.json#/$defs/link/properties/href
+  - schema property: post-cart-item-update.param.json#/$defs/link/properties/href
   - schema property: post-cart-item.param.json#/$defs/link/properties/href
   - schema property: post-contact.param.json#/$defs/link/properties/href
   - schema property: post-entry-activate.param.json#/$defs/link/properties/href
   - schema property: post-entry.param.json#/$defs/link/properties/href
   - schema property: post-forgot-password.param.json#/$defs/link/properties/href
   - schema property: post-login.param.json#/$defs/link/properties/href
+  - schema property: post-mypage-address-delete.param.json#/$defs/link/properties/href
   - schema property: post-mypage-address-list.param.json#/$defs/link/properties/href
+  - schema property: post-mypage-address.param.json#/$defs/link/properties/href
   - schema property: post-mypage-change.param.json#/$defs/link/properties/href
+  - schema property: post-mypage-favorite-remove.param.json#/$defs/link/properties/href
   - schema property: post-mypage-favorite.param.json#/$defs/link/properties/href
   - schema property: post-mypage-reorder.param.json#/$defs/link/properties/href
   - schema property: post-mypage-withdraw.param.json#/$defs/link/properties/href
@@ -1621,53 +1649,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.param.json#/$defs/link/properties/href
   - schema property: post-shopping-shipping.param.json#/$defs/link/properties/href
   - schema property: post-unsupported-route.param.json#/$defs/link/properties/href
-  - schema property: put-admin-block-block.param.json#/$defs/link/properties/href
-  - schema property: put-admin-category-category.param.json#/$defs/link/properties/href
-  - schema property: put-admin-class-category-class-category.param.json#/$defs/link/properties/href
-  - schema property: put-admin-class-name-class-name.param.json#/$defs/link/properties/href
-  - schema property: put-admin-content-css.param.json#/$defs/link/properties/href
-  - schema property: put-admin-content-js.param.json#/$defs/link/properties/href
-  - schema property: put-admin-content-maintenance.param.json#/$defs/link/properties/href
-  - schema property: put-admin-delivery-delivery.param.json#/$defs/link/properties/href
-  - schema property: put-admin-layout-layout.param.json#/$defs/link/properties/href
-  - schema property: put-admin-master-data-edit.param.json#/$defs/link/properties/href
-  - schema property: put-admin-master-data.param.json#/$defs/link/properties/href
-  - schema property: put-admin-member.param.json#/$defs/link/properties/href
-  - schema property: put-admin-news-news.param.json#/$defs/link/properties/href
-  - schema property: put-admin-order-shipping-address.param.json#/$defs/link/properties/href
-  - schema property: put-admin-order-status.param.json#/$defs/link/properties/href
-  - schema property: put-admin-order-tracking-number.param.json#/$defs/link/properties/href
-  - schema property: put-admin-order.param.json#/$defs/link/properties/href
-  - schema property: put-admin-page-page.param.json#/$defs/link/properties/href
-  - schema property: put-admin-payment-payment.param.json#/$defs/link/properties/href
-  - schema property: put-admin-product.param.json#/$defs/link/properties/href
-  - schema property: put-admin-security.param.json#/$defs/link/properties/href
-  - schema property: put-admin-sort-no-move.param.json#/$defs/link/properties/href
-  - schema property: put-admin-template-template-list.param.json#/$defs/link/properties/href
-  - schema property: put-admin-toggle-visible.param.json#/$defs/link/properties/href
-  - schema property: put-admin-two-factor-auth-set.param.json#/$defs/link/properties/href
-  - schema property: put-cart-item.param.json#/$defs/link/properties/href
-  - schema property: put-mypage-address.param.json#/$defs/link/properties/href
-  - schema property: delete-admin-block-block.json#/$defs/link/properties/href
-  - schema property: delete-admin-calendar.json#/$defs/link/properties/href
-  - schema property: delete-admin-category-category.json#/$defs/link/properties/href
-  - schema property: delete-admin-class-category-class-category.json#/$defs/link/properties/href
-  - schema property: delete-admin-class-name-class-name.json#/$defs/link/properties/href
-  - schema property: delete-admin-customer-delivery-edit.json#/$defs/link/properties/href
-  - schema property: delete-admin-delivery-delivery.json#/$defs/link/properties/href
-  - schema property: delete-admin-mail-template.json#/$defs/link/properties/href
-  - schema property: delete-admin-member.json#/$defs/link/properties/href
-  - schema property: delete-admin-news-news.json#/$defs/link/properties/href
-  - schema property: delete-admin-page-page.json#/$defs/link/properties/href
-  - schema property: delete-admin-payment-payment.json#/$defs/link/properties/href
-  - schema property: delete-admin-plugin.json#/$defs/link/properties/href
-  - schema property: delete-admin-product.json#/$defs/link/properties/href
-  - schema property: delete-admin-tag-tag.json#/$defs/link/properties/href
-  - schema property: delete-admin-tax-rule-tax-rule.json#/$defs/link/properties/href
-  - schema property: delete-admin-template-template-list.json#/$defs/link/properties/href
-  - schema property: delete-cart-item.json#/$defs/link/properties/href
-  - schema property: delete-mypage-address.json#/$defs/link/properties/href
-  - schema property: delete-mypage-favorite.json#/$defs/link/properties/href
   - schema property: get-action-redirect.json#/$defs/link/properties/href
   - schema property: get-admin-action-redirect.json#/$defs/link/properties/href
   - schema property: get-admin-authority-role.json#/$defs/link/properties/href
@@ -1813,50 +1794,96 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.json#/$defs/link/properties/href
   - schema property: post-admin-authority-role.json#/$defs/link/properties/href
   - schema property: post-admin-base-info.json#/$defs/link/properties/href
+  - schema property: post-admin-block-block-delete.json#/$defs/link/properties/href
   - schema property: post-admin-block-block-list.json#/$defs/link/properties/href
+  - schema property: post-admin-block-block.json#/$defs/link/properties/href
+  - schema property: post-admin-calendar-holiday-delete.json#/$defs/link/properties/href
   - schema property: post-admin-calendar.json#/$defs/link/properties/href
+  - schema property: post-admin-category-category-delete.json#/$defs/link/properties/href
   - schema property: post-admin-category-category-list.json#/$defs/link/properties/href
+  - schema property: post-admin-category-category.json#/$defs/link/properties/href
   - schema property: post-admin-category-csv.json#/$defs/link/properties/href
   - schema property: post-admin-change-password.json#/$defs/link/properties/href
+  - schema property: post-admin-class-category-class-category-delete.json#/$defs/link/properties/href
   - schema property: post-admin-class-category-class-category-list.json#/$defs/link/properties/href
+  - schema property: post-admin-class-category-class-category.json#/$defs/link/properties/href
+  - schema property: post-admin-class-name-class-name-delete.json#/$defs/link/properties/href
   - schema property: post-admin-class-name-class-name-list.json#/$defs/link/properties/href
+  - schema property: post-admin-class-name-class-name.json#/$defs/link/properties/href
+  - schema property: post-admin-content-cache.json#/$defs/link/properties/href
+  - schema property: post-admin-content-css.json#/$defs/link/properties/href
+  - schema property: post-admin-content-js.json#/$defs/link/properties/href
+  - schema property: post-admin-content-maintenance.json#/$defs/link/properties/href
   - schema property: post-admin-create-customer.json#/$defs/link/properties/href
   - schema property: post-admin-csv-config.json#/$defs/link/properties/href
+  - schema property: post-admin-customer-delivery-delete.json#/$defs/link/properties/href
   - schema property: post-admin-customer-delivery-edit.json#/$defs/link/properties/href
   - schema property: post-admin-customer-resend-activation-mail.json#/$defs/link/properties/href
   - schema property: post-admin-delete-customer.json#/$defs/link/properties/href
+  - schema property: post-admin-delivery-delivery-delete.json#/$defs/link/properties/href
   - schema property: post-admin-delivery-delivery-list.json#/$defs/link/properties/href
+  - schema property: post-admin-delivery-delivery.json#/$defs/link/properties/href
+  - schema property: post-admin-layout-layout.json#/$defs/link/properties/href
   - schema property: post-admin-login.json#/$defs/link/properties/href
   - schema property: post-admin-logout.json#/$defs/link/properties/href
+  - schema property: post-admin-mail-template-delete.json#/$defs/link/properties/href
   - schema property: post-admin-mail-template.json#/$defs/link/properties/href
+  - schema property: post-admin-master-data-edit.json#/$defs/link/properties/href
+  - schema property: post-admin-master-data.json#/$defs/link/properties/href
+  - schema property: post-admin-master-data.json#/properties/submitTo/properties/href
+  - schema property: post-admin-member-delete.json#/$defs/link/properties/href
+  - schema property: post-admin-member-update.json#/$defs/link/properties/href
   - schema property: post-admin-member.json#/$defs/link/properties/href
+  - schema property: post-admin-news-news-delete.json#/$defs/link/properties/href
   - schema property: post-admin-news-news-list.json#/$defs/link/properties/href
+  - schema property: post-admin-news-news.json#/$defs/link/properties/href
   - schema property: post-admin-order-bulk-delete.json#/$defs/link/properties/href
   - schema property: post-admin-order-create.json#/$defs/link/properties/href
   - schema property: post-admin-order-import-shipping.json#/$defs/link/properties/href
   - schema property: post-admin-order-send-mail.json#/$defs/link/properties/href
+  - schema property: post-admin-order-shipping-address-update.json#/$defs/link/properties/href
   - schema property: post-admin-order-shipping-address.json#/$defs/link/properties/href
   - schema property: post-admin-order-shipping-notify-mail.json#/$defs/link/properties/href
+  - schema property: post-admin-order-status-list-update.json#/$defs/link/properties/href
   - schema property: post-admin-order-status.json#/$defs/link/properties/href
+  - schema property: post-admin-order-tracking-number.json#/$defs/link/properties/href
+  - schema property: post-admin-order.json#/$defs/link/properties/href
+  - schema property: post-admin-page-page-delete.json#/$defs/link/properties/href
   - schema property: post-admin-page-page-list.json#/$defs/link/properties/href
+  - schema property: post-admin-page-page.json#/$defs/link/properties/href
+  - schema property: post-admin-payment-payment-delete.json#/$defs/link/properties/href
   - schema property: post-admin-payment-payment-list.json#/$defs/link/properties/href
+  - schema property: post-admin-payment-payment.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-disable.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-enable.json#/$defs/link/properties/href
   - schema property: post-admin-plugin-list.json#/$defs/link/properties/href
+  - schema property: post-admin-plugin-uninstall.json#/$defs/link/properties/href
   - schema property: post-admin-product-bulk-status.json#/$defs/link/properties/href
   - schema property: post-admin-product-copy.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv-class-category.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv-class-name.json#/$defs/link/properties/href
   - schema property: post-admin-product-csv.json#/$defs/link/properties/href
+  - schema property: post-admin-product-delete.json#/$defs/link/properties/href
+  - schema property: post-admin-product-update.json#/$defs/link/properties/href
   - schema property: post-admin-product.json#/$defs/link/properties/href
+  - schema property: post-admin-security.json#/$defs/link/properties/href
+  - schema property: post-admin-sort-no-move.json#/$defs/link/properties/href
+  - schema property: post-admin-tag-tag-delete.json#/$defs/link/properties/href
   - schema property: post-admin-tag-tag-list.json#/$defs/link/properties/href
+  - schema property: post-admin-tax-rule-tax-rule-delete.json#/$defs/link/properties/href
   - schema property: post-admin-tax-rule-tax-rule-list.json#/$defs/link/properties/href
   - schema property: post-admin-template-template-add.json#/$defs/link/properties/href
+  - schema property: post-admin-template-template-delete.json#/$defs/link/properties/href
   - schema property: post-admin-template-template-list.json#/$defs/link/properties/href
+  - schema property: post-admin-template-template-select.json#/$defs/link/properties/href
+  - schema property: post-admin-toggle-visible.json#/$defs/link/properties/href
   - schema property: post-admin-trade-law.json#/$defs/link/properties/href
+  - schema property: post-admin-two-factor-auth-set.json#/$defs/link/properties/href
   - schema property: post-admin-two-factor-auth.json#/$defs/link/properties/href
   - schema property: post-admin-unsupported-route.json#/$defs/link/properties/href
   - schema property: post-admin-update-customer.json#/$defs/link/properties/href
+  - schema property: post-cart-item-remove.json#/$defs/link/properties/href
+  - schema property: post-cart-item-update.json#/$defs/link/properties/href
   - schema property: post-cart-item.json#/$defs/link/properties/href
   - schema property: post-contact.json#/$defs/link/properties/href
   - schema property: post-entry-activate.json#/$defs/link/properties/href
@@ -1864,8 +1891,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-forgot-password.json#/$defs/link/properties/href
   - schema property: post-login.json#/$defs/link/properties/href
   - schema property: post-logout.json#/$defs/link/properties/href
+  - schema property: post-mypage-address-delete.json#/$defs/link/properties/href
   - schema property: post-mypage-address-list.json#/$defs/link/properties/href
+  - schema property: post-mypage-address.json#/$defs/link/properties/href
   - schema property: post-mypage-change.json#/$defs/link/properties/href
+  - schema property: post-mypage-favorite-remove.json#/$defs/link/properties/href
   - schema property: post-mypage-favorite.json#/$defs/link/properties/href
   - schema property: post-mypage-reorder.json#/$defs/link/properties/href
   - schema property: post-mypage-withdraw.json#/$defs/link/properties/href
@@ -1877,35 +1907,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.json#/$defs/link/properties/href
   - schema property: post-shopping-shipping.json#/$defs/link/properties/href
   - schema property: post-unsupported-route.json#/$defs/link/properties/href
-  - schema property: put-admin-block-block.json#/$defs/link/properties/href
-  - schema property: put-admin-category-category.json#/$defs/link/properties/href
-  - schema property: put-admin-class-category-class-category.json#/$defs/link/properties/href
-  - schema property: put-admin-class-name-class-name.json#/$defs/link/properties/href
-  - schema property: put-admin-content-cache.json#/$defs/link/properties/href
-  - schema property: put-admin-content-css.json#/$defs/link/properties/href
-  - schema property: put-admin-content-js.json#/$defs/link/properties/href
-  - schema property: put-admin-content-maintenance.json#/$defs/link/properties/href
-  - schema property: put-admin-delivery-delivery.json#/$defs/link/properties/href
-  - schema property: put-admin-layout-layout.json#/$defs/link/properties/href
-  - schema property: put-admin-master-data-edit.json#/$defs/link/properties/href
-  - schema property: put-admin-master-data.json#/$defs/link/properties/href
-  - schema property: put-admin-master-data.json#/properties/submitTo/properties/href
-  - schema property: put-admin-member.json#/$defs/link/properties/href
-  - schema property: put-admin-news-news.json#/$defs/link/properties/href
-  - schema property: put-admin-order-shipping-address.json#/$defs/link/properties/href
-  - schema property: put-admin-order-status.json#/$defs/link/properties/href
-  - schema property: put-admin-order-tracking-number.json#/$defs/link/properties/href
-  - schema property: put-admin-order.json#/$defs/link/properties/href
-  - schema property: put-admin-page-page.json#/$defs/link/properties/href
-  - schema property: put-admin-payment-payment.json#/$defs/link/properties/href
-  - schema property: put-admin-product.json#/$defs/link/properties/href
-  - schema property: put-admin-security.json#/$defs/link/properties/href
-  - schema property: put-admin-sort-no-move.json#/$defs/link/properties/href
-  - schema property: put-admin-template-template-list.json#/$defs/link/properties/href
-  - schema property: put-admin-toggle-visible.json#/$defs/link/properties/href
-  - schema property: put-admin-two-factor-auth-set.json#/$defs/link/properties/href
-  - schema property: put-cart-item.json#/$defs/link/properties/href
-  - schema property: put-mypage-address.json#/$defs/link/properties/href
 
 ### `id`
 
@@ -1922,7 +1923,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-order-status.json#/properties/orderStatuses/items/properties/id
   - schema property: get-admin-trade-law.json#/properties/tradeLawRows/items/properties/id
   - schema property: get-products.json#/properties/products/items/properties/id
-  - schema property: put-admin-master-data.json#/properties/rows/items/properties/id
+  - schema property: post-admin-master-data.json#/properties/rows/items/properties/id
 
 ### `ids`
 
@@ -1969,7 +1970,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - schema property: get-admin-content-maintenance.json#/properties/isMaintenance
-  - schema property: put-admin-content-maintenance.json#/properties/isMaintenance
+  - schema property: post-admin-content-maintenance.json#/properties/isMaintenance
 
 ### `isSecureRequest`
 
@@ -2012,8 +2013,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `js`
 
 - usages:
-  - parameter: PUT /admin/content/js {js}
-  - schema property: put-admin-content-js.param.json#/properties/js
+  - parameter: POST /admin/content/js {js}
+  - schema property: post-admin-content-js.param.json#/properties/js
 
 ### `kana01` ☑︎
 
@@ -2024,7 +2025,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/customer {kana01}
   - parameter: POST /admin/customer-delivery-edit {kana01}
   - parameter: POST /entry {kana01}
-  - parameter: PUT /mypage/address {kana01}
+  - parameter: POST /mypage/address {kana01}
   - parameter: POST /mypage/address-list {kana01}
   - parameter: POST /mypage/change {kana01}
   - parameter: POST /shopping/non-member {kana01}
@@ -2035,20 +2036,20 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-update-customer.param.json#/properties/kana01
   - schema property: post-entry.param.json#/properties/kana01
   - schema property: post-mypage-address-list.param.json#/properties/kana01
+  - schema property: post-mypage-address.param.json#/properties/kana01
   - schema property: post-mypage-change.param.json#/properties/kana01
   - schema property: post-shopping-non-member.param.json#/properties/kana01
   - schema property: post-shopping-shipping-edit.param.json#/properties/kana01
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/kana01
-  - schema property: put-mypage-address.param.json#/properties/kana01
   - schema property: get-admin-customer.json#/properties/kana01
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/kana01
   - schema property: get-mypage-change.json#/properties/kana01
   - schema property: get-mypage-history.json#/properties/shippings/items/properties/kana01
   - schema property: post-admin-customer-delivery-edit.json#/properties/kana01
   - schema property: post-mypage-address-list.json#/properties/kana01
+  - schema property: post-mypage-address.json#/properties/kana01
   - schema property: post-shopping-shipping-edit.json#/properties/kana01
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/kana01
-  - schema property: put-mypage-address.json#/properties/kana01
 
 ### `kana02` ☑︎
 
@@ -2059,7 +2060,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/customer {kana02}
   - parameter: POST /admin/customer-delivery-edit {kana02}
   - parameter: POST /entry {kana02}
-  - parameter: PUT /mypage/address {kana02}
+  - parameter: POST /mypage/address {kana02}
   - parameter: POST /mypage/address-list {kana02}
   - parameter: POST /mypage/change {kana02}
   - parameter: POST /shopping/non-member {kana02}
@@ -2070,20 +2071,20 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-update-customer.param.json#/properties/kana02
   - schema property: post-entry.param.json#/properties/kana02
   - schema property: post-mypage-address-list.param.json#/properties/kana02
+  - schema property: post-mypage-address.param.json#/properties/kana02
   - schema property: post-mypage-change.param.json#/properties/kana02
   - schema property: post-shopping-non-member.param.json#/properties/kana02
   - schema property: post-shopping-shipping-edit.param.json#/properties/kana02
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/kana02
-  - schema property: put-mypage-address.param.json#/properties/kana02
   - schema property: get-admin-customer.json#/properties/kana02
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/kana02
   - schema property: get-mypage-change.json#/properties/kana02
   - schema property: get-mypage-history.json#/properties/shippings/items/properties/kana02
   - schema property: post-admin-customer-delivery-edit.json#/properties/kana02
   - schema property: post-mypage-address-list.json#/properties/kana02
+  - schema property: post-mypage-address.json#/properties/kana02
   - schema property: post-shopping-shipping-edit.json#/properties/kana02
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/kana02
-  - schema property: put-mypage-address.json#/properties/kana02
 
 ### `label`
 
@@ -2092,7 +2093,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-authority-role.json#/properties/authorityOptions/items/properties/label
   - schema property: get-admin-master-data.json#/properties/masterTypes/items/properties/label
   - schema property: post-admin-csv-config.json#/properties/columns/items/properties/label
-  - schema property: put-admin-master-data.json#/properties/masterTypes/items/properties/label
+  - schema property: post-admin-master-data.json#/properties/masterTypes/items/properties/label
 
 ### `layoutId` ☑︎
 
@@ -2100,23 +2101,23 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: CMSレイアウトを識別する不透明な文字列ハンドル。seed 済みレイアウトを Fake/SQL 同型に扱う。
 - usages:
   - parameter: GET /admin/layout/layout {layoutId}
-  - parameter: PUT /admin/layout/layout {layoutId}
+  - parameter: POST /admin/layout/layout {layoutId}
   - schema property: get-admin-layout-layout.param.json#/properties/layoutId
-  - schema property: put-admin-layout-layout.param.json#/properties/layoutId
+  - schema property: post-admin-layout-layout.param.json#/properties/layoutId
   - schema property: get-admin-layout-layout-list.json#/properties/layouts/items/properties/layoutId
   - schema property: get-admin-layout-layout.json#/properties/layoutId
-  - schema property: put-admin-layout-layout.json#/properties/layoutId
+  - schema property: post-admin-layout-layout.json#/properties/layoutId
 
 ### `layoutName` ☑︎
 
 - title: レイアウト名
 - doc: レイアウトの表示名
 - usages:
-  - parameter: PUT /admin/layout/layout {layoutName}
-  - schema property: put-admin-layout-layout.param.json#/properties/layoutName
+  - parameter: POST /admin/layout/layout {layoutName}
+  - schema property: post-admin-layout-layout.param.json#/properties/layoutName
   - schema property: get-admin-layout-layout-list.json#/properties/layouts/items/properties/layoutName
   - schema property: get-admin-layout-layout.json#/properties/layoutName
-  - schema property: put-admin-layout-layout.json#/properties/layoutName
+  - schema property: post-admin-layout-layout.json#/properties/layoutName
 
 ### `layouts`
 
@@ -2126,8 +2127,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `length`
 
 - usages:
-  - schema property: put-admin-content-css.json#/properties/length
-  - schema property: put-admin-content-js.json#/properties/length
+  - schema property: post-admin-content-css.json#/properties/length
+  - schema property: post-admin-content-js.json#/properties/length
 
 ### `limit`
 
@@ -2160,14 +2161,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 新規ウィンドウで開く
 - doc: 外部URLのリンク開き方（boolean）。false=同一ウィンドウ, true=新規ウィンドウ（target="_blank"）。テンプレートでtarget属性の出力制御に使用
 - usages:
-  - parameter: PUT /admin/news/news {linkMethod}
+  - parameter: POST /admin/news/news {linkMethod}
   - parameter: POST /admin/news/news-list {linkMethod}
   - schema property: post-admin-news-news-list.param.json#/properties/linkMethod
-  - schema property: put-admin-news-news.param.json#/properties/linkMethod
+  - schema property: post-admin-news-news.param.json#/properties/linkMethod
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/linkMethod
   - schema property: get-admin-news-news.json#/properties/linkMethod
   - schema property: post-admin-news-news-list.json#/properties/linkMethod
-  - schema property: put-admin-news-news.json#/properties/linkMethod
+  - schema property: post-admin-news-news.json#/properties/linkMethod
 
 ### `log`
 
@@ -2183,29 +2184,29 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/login {loginId}
   - parameter: GET /admin/member {loginId}
   - parameter: POST /admin/member {loginId}
-  - parameter: PUT /admin/member {loginId}
-  - parameter: DELETE /admin/member {loginId}
+  - parameter: POST /admin/member-delete {loginId}
+  - parameter: POST /admin/member-update {loginId}
   - parameter: POST /admin/two-factor-auth {loginId}
-  - parameter: PUT /admin/two-factor-auth-set {loginId}
-  - schema property: delete-admin-member.param.json#/properties/loginId
+  - parameter: POST /admin/two-factor-auth-set {loginId}
   - schema property: get-admin-member.param.json#/properties/loginId
   - schema property: post-admin-authority-role.param.json#/properties/loginId
   - schema property: post-admin-login.param.json#/properties/loginId
+  - schema property: post-admin-member-delete.param.json#/properties/loginId
+  - schema property: post-admin-member-update.param.json#/properties/loginId
   - schema property: post-admin-member.param.json#/properties/loginId
+  - schema property: post-admin-two-factor-auth-set.param.json#/properties/loginId
   - schema property: post-admin-two-factor-auth.param.json#/properties/loginId
-  - schema property: put-admin-member.param.json#/properties/loginId
-  - schema property: put-admin-two-factor-auth-set.param.json#/properties/loginId
-  - schema property: delete-admin-member.json#/properties/loginId
   - schema property: get-admin-login-history.json#/properties/entries/items/properties/loginId
   - schema property: get-admin-member-list.json#/properties/members/items/properties/loginId
   - schema property: get-admin-member.json#/properties/loginId
   - schema property: post-admin-authority-role.json#/properties/loginId
   - schema property: post-admin-change-password.json#/properties/loginId
   - schema property: post-admin-login.json#/properties/loginId
+  - schema property: post-admin-member-delete.json#/properties/loginId
+  - schema property: post-admin-member-update.json#/properties/loginId
   - schema property: post-admin-member.json#/properties/loginId
+  - schema property: post-admin-two-factor-auth-set.json#/properties/loginId
   - schema property: post-admin-two-factor-auth.json#/properties/loginId
-  - schema property: put-admin-member.json#/properties/loginId
-  - schema property: put-admin-two-factor-auth-set.json#/properties/loginId
 
 ### `mailBody` ☑︎
 
@@ -2242,9 +2243,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: POST /admin/mail-template/create {mailTemplateFileName}
   - schema property: post-admin-mail-template-create.param.json#/properties/mailTemplateFileName
-  - schema property: delete-admin-mail-template.json#/properties/mailTemplateFileName
   - schema property: get-admin-mail-template.json#/properties/mailTemplates/items/properties/mailTemplateFileName
   - schema property: post-admin-mail-template-create.json#/properties/mailTemplateFileName
+  - schema property: post-admin-mail-template-delete.json#/properties/mailTemplateFileName
   - schema property: post-admin-mail-template.json#/properties/mailTemplateFileName
 
 ### `mailTemplateId` ☑︎
@@ -2254,12 +2255,12 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: GET /admin/mail-template {mailTemplateId}
   - parameter: POST /admin/mail-template {mailTemplateId}
-  - parameter: DELETE /admin/mail-template {mailTemplateId}
-  - schema property: delete-admin-mail-template.param.json#/properties/mailTemplateId
+  - parameter: POST /admin/mail-template-delete {mailTemplateId}
+  - schema property: post-admin-mail-template-delete.param.json#/properties/mailTemplateId
   - schema property: post-admin-mail-template.param.json#/properties/mailTemplateId
-  - schema property: delete-admin-mail-template.json#/properties/mailTemplateId
   - schema property: get-admin-mail-template.json#/properties/mailTemplates/items/properties/mailTemplateId
   - schema property: post-admin-mail-template-create.json#/properties/mailTemplateId
+  - schema property: post-admin-mail-template-delete.json#/properties/mailTemplateId
   - schema property: post-admin-mail-template.json#/properties/mailTemplateId
 
 ### `mailTemplateName` ☑︎
@@ -2269,9 +2270,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: POST /admin/mail-template/create {mailTemplateName}
   - schema property: post-admin-mail-template-create.param.json#/properties/mailTemplateName
-  - schema property: delete-admin-mail-template.json#/properties/mailTemplateName
   - schema property: get-admin-mail-template.json#/properties/mailTemplates/items/properties/mailTemplateName
   - schema property: post-admin-mail-template-create.json#/properties/mailTemplateName
+  - schema property: post-admin-mail-template-delete.json#/properties/mailTemplateName
   - schema property: post-admin-mail-template.json#/properties/mailTemplateName
 
 ### `mailTemplates`
@@ -2303,24 +2304,24 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - parameter: GET /admin/master-data {masterType}
-  - parameter: PUT /admin/master-data {masterType}
-  - parameter: PUT /admin/master-data-edit {masterType}
-  - parameter: PUT /admin/sort-no-move {masterType}
-  - parameter: PUT /admin/toggle-visible {masterType}
+  - parameter: POST /admin/master-data {masterType}
+  - parameter: POST /admin/master-data-edit {masterType}
+  - parameter: POST /admin/sort-no-move {masterType}
+  - parameter: POST /admin/toggle-visible {masterType}
   - schema property: get-admin-master-data.param.json#/properties/masterType
-  - schema property: put-admin-master-data-edit.param.json#/properties/masterType
-  - schema property: put-admin-master-data.param.json#/properties/masterType
-  - schema property: put-admin-sort-no-move.param.json#/properties/masterType
-  - schema property: put-admin-toggle-visible.param.json#/properties/masterType
-  - schema property: put-admin-master-data-edit.json#/properties/masterType
-  - schema property: put-admin-sort-no-move.json#/properties/masterType
-  - schema property: put-admin-toggle-visible.json#/properties/masterType
+  - schema property: post-admin-master-data-edit.param.json#/properties/masterType
+  - schema property: post-admin-master-data.param.json#/properties/masterType
+  - schema property: post-admin-sort-no-move.param.json#/properties/masterType
+  - schema property: post-admin-toggle-visible.param.json#/properties/masterType
+  - schema property: post-admin-master-data-edit.json#/properties/masterType
+  - schema property: post-admin-sort-no-move.json#/properties/masterType
+  - schema property: post-admin-toggle-visible.json#/properties/masterType
 
 ### `masterTypes`
 
 - usages:
   - schema property: get-admin-master-data.json#/properties/masterTypes
-  - schema property: put-admin-master-data.json#/properties/masterTypes
+  - schema property: post-admin-master-data.json#/properties/masterTypes
 
 ### `memberName` ☑︎
 
@@ -2341,13 +2342,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 顧客が注文時に入力するお問い合わせ欄。EC-CUBEのラベルは「お問い合わせ」で、備考欄ではない。最大3000文字
 - usages:
   - schema property: post-shopping-confirm.param.json#/properties/message
-  - schema property: delete-admin-block-block.json#/properties/message
-  - schema property: delete-admin-calendar.json#/properties/message
-  - schema property: delete-admin-mail-template.json#/properties/message
-  - schema property: delete-admin-member.json#/properties/message
-  - schema property: delete-admin-page-page.json#/properties/message
-  - schema property: delete-admin-product.json#/properties/message
-  - schema property: delete-admin-template-template-list.json#/properties/message
   - schema property: get-action-redirect.json#/properties/message
   - schema property: get-admin-action-redirect.json#/properties/message
   - schema property: get-admin-order-export-order-pdf.json#/properties/message
@@ -2358,23 +2352,42 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-action-redirect.json#/properties/message
   - schema property: post-admin-action-redirect.json#/properties/message
   - schema property: post-admin-authority-role.json#/properties/message
+  - schema property: post-admin-block-block-delete.json#/properties/message
+  - schema property: post-admin-calendar-holiday-delete.json#/properties/message
   - schema property: post-admin-calendar.json#/properties/message
   - schema property: post-admin-category-csv.json#/properties/message
   - schema property: post-admin-change-password.json#/properties/message
+  - schema property: post-admin-content-cache.json#/properties/message
+  - schema property: post-admin-content-css.json#/properties/message
+  - schema property: post-admin-content-js.json#/properties/message
+  - schema property: post-admin-content-maintenance.json#/properties/message
   - schema property: post-admin-csv-config.json#/properties/message
   - schema property: post-admin-customer-resend-activation-mail.json#/properties/message
   - schema property: post-admin-delete-customer.json#/properties/message
   - schema property: post-admin-logout.json#/properties/message
+  - schema property: post-admin-mail-template-delete.json#/properties/message
+  - schema property: post-admin-master-data-edit.json#/properties/message
+  - schema property: post-admin-master-data.json#/properties/message
+  - schema property: post-admin-member-delete.json#/properties/message
   - schema property: post-admin-order-create.json#/properties/message
   - schema property: post-admin-order-import-shipping.json#/properties/message
   - schema property: post-admin-order-send-mail.json#/properties/message
   - schema property: post-admin-order-shipping-address.json#/properties/message
   - schema property: post-admin-order-shipping-notify-mail.json#/properties/message
+  - schema property: post-admin-order-status-list-update.json#/properties/message
+  - schema property: post-admin-order-tracking-number.json#/properties/message
+  - schema property: post-admin-page-page-delete.json#/properties/message
   - schema property: post-admin-product-csv-class-category.json#/properties/message
   - schema property: post-admin-product-csv-class-name.json#/properties/message
   - schema property: post-admin-product-csv.json#/properties/message
+  - schema property: post-admin-product-delete.json#/properties/message
+  - schema property: post-admin-security.json#/properties/message
+  - schema property: post-admin-sort-no-move.json#/properties/message
   - schema property: post-admin-template-template-add.json#/properties/message
+  - schema property: post-admin-template-template-delete.json#/properties/message
   - schema property: post-admin-template-template-list.json#/properties/message
+  - schema property: post-admin-template-template-select.json#/properties/message
+  - schema property: post-admin-two-factor-auth-set.json#/properties/message
   - schema property: post-admin-two-factor-auth.json#/properties/message
   - schema property: post-admin-unsupported-route.json#/properties/message
   - schema property: post-entry-activate.json#/properties/message
@@ -2387,42 +2400,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.json#/properties/message
   - schema property: post-shopping-shipping.json#/properties/message
   - schema property: post-unsupported-route.json#/properties/message
-  - schema property: put-admin-content-cache.json#/properties/message
-  - schema property: put-admin-content-css.json#/properties/message
-  - schema property: put-admin-content-js.json#/properties/message
-  - schema property: put-admin-content-maintenance.json#/properties/message
-  - schema property: put-admin-master-data-edit.json#/properties/message
-  - schema property: put-admin-master-data.json#/properties/message
-  - schema property: put-admin-order-status.json#/properties/message
-  - schema property: put-admin-order-tracking-number.json#/properties/message
-  - schema property: put-admin-security.json#/properties/message
-  - schema property: put-admin-sort-no-move.json#/properties/message
-  - schema property: put-admin-template-template-list.json#/properties/message
-  - schema property: put-admin-two-factor-auth-set.json#/properties/message
 
 ### `method`
 
 - usages:
-  - schema property: delete-admin-block-block.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-calendar.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-category-category.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-class-category-class-category.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-class-name-class-name.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-customer-delivery-edit.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-delivery-delivery.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-mail-template.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-member.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-news-news.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-page-page.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-payment-payment.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-plugin.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-product.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-tag-tag.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-tax-rule-tax-rule.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-template-template-list.param.json#/$defs/link/properties/method
-  - schema property: delete-cart-item.param.json#/$defs/link/properties/method
-  - schema property: delete-mypage-address.param.json#/$defs/link/properties/method
-  - schema property: delete-mypage-favorite.param.json#/$defs/link/properties/method
   - schema property: get-action-redirect.param.json#/$defs/link/properties/method
   - schema property: get-admin-action-redirect.param.json#/$defs/link/properties/method
   - schema property: get-admin-category-category.param.json#/$defs/link/properties/method
@@ -2472,57 +2453,104 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.param.json#/$defs/link/properties/method
   - schema property: post-admin-authority-role.param.json#/$defs/link/properties/method
   - schema property: post-admin-base-info.param.json#/$defs/link/properties/method
+  - schema property: post-admin-block-block-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-block-block-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-block-block.param.json#/$defs/link/properties/method
+  - schema property: post-admin-calendar-holiday-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-calendar.param.json#/$defs/link/properties/method
+  - schema property: post-admin-category-category-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-category-category-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-category-category.param.json#/$defs/link/properties/method
   - schema property: post-admin-category-csv.param.json#/$defs/link/properties/method
   - schema property: post-admin-change-password.param.json#/$defs/link/properties/method
+  - schema property: post-admin-class-category-class-category-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-class-category-class-category-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-class-category-class-category.param.json#/$defs/link/properties/method
+  - schema property: post-admin-class-name-class-name-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-class-name-class-name-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-class-name-class-name.param.json#/$defs/link/properties/method
+  - schema property: post-admin-content-css.param.json#/$defs/link/properties/method
+  - schema property: post-admin-content-js.param.json#/$defs/link/properties/method
+  - schema property: post-admin-content-maintenance.param.json#/$defs/link/properties/method
   - schema property: post-admin-create-customer.param.json#/$defs/link/properties/method
   - schema property: post-admin-csv-config.param.json#/$defs/link/properties/method
+  - schema property: post-admin-customer-delivery-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-customer-delivery-edit.param.json#/$defs/link/properties/method
   - schema property: post-admin-customer-resend-activation-mail.param.json#/$defs/link/properties/method
   - schema property: post-admin-delete-customer.param.json#/$defs/link/properties/method
+  - schema property: post-admin-delivery-delivery-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-delivery-delivery-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-delivery-delivery.param.json#/$defs/link/properties/method
+  - schema property: post-admin-layout-layout.param.json#/$defs/link/properties/method
   - schema property: post-admin-login.param.json#/$defs/link/properties/method
+  - schema property: post-admin-mail-template-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-mail-template.param.json#/$defs/link/properties/method
+  - schema property: post-admin-master-data-edit.param.json#/$defs/link/properties/method
+  - schema property: post-admin-master-data.param.json#/$defs/link/properties/method
+  - schema property: post-admin-member-delete.param.json#/$defs/link/properties/method
+  - schema property: post-admin-member-update.param.json#/$defs/link/properties/method
   - schema property: post-admin-member.param.json#/$defs/link/properties/method
+  - schema property: post-admin-news-news-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-news-news-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-news-news.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-bulk-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-create.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-import-shipping.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-send-mail.param.json#/$defs/link/properties/method
+  - schema property: post-admin-order-shipping-address-update.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-shipping-address.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-shipping-notify-mail.param.json#/$defs/link/properties/method
+  - schema property: post-admin-order-status-list-update.param.json#/$defs/link/properties/method
   - schema property: post-admin-order-status.param.json#/$defs/link/properties/method
+  - schema property: post-admin-order-tracking-number.param.json#/$defs/link/properties/method
+  - schema property: post-admin-order.param.json#/$defs/link/properties/method
+  - schema property: post-admin-page-page-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-page-page-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-page-page.param.json#/$defs/link/properties/method
+  - schema property: post-admin-payment-payment-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-payment-payment-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-payment-payment.param.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-disable.param.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-enable.param.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-plugin-uninstall.param.json#/$defs/link/properties/method
   - schema property: post-admin-product-bulk-status.param.json#/$defs/link/properties/method
   - schema property: post-admin-product-copy.param.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv-class-category.param.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv-class-name.param.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv.param.json#/$defs/link/properties/method
+  - schema property: post-admin-product-delete.param.json#/$defs/link/properties/method
+  - schema property: post-admin-product-update.param.json#/$defs/link/properties/method
   - schema property: post-admin-product.param.json#/$defs/link/properties/method
+  - schema property: post-admin-security.param.json#/$defs/link/properties/method
+  - schema property: post-admin-sort-no-move.param.json#/$defs/link/properties/method
+  - schema property: post-admin-tag-tag-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-tag-tag-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-tax-rule-tax-rule-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-tax-rule-tax-rule-list.param.json#/$defs/link/properties/method
   - schema property: post-admin-template-template-add.param.json#/$defs/link/properties/method
+  - schema property: post-admin-template-template-delete.param.json#/$defs/link/properties/method
   - schema property: post-admin-template-template-list.param.json#/$defs/link/properties/method
+  - schema property: post-admin-template-template-select.param.json#/$defs/link/properties/method
+  - schema property: post-admin-toggle-visible.param.json#/$defs/link/properties/method
   - schema property: post-admin-trade-law.param.json#/$defs/link/properties/method
+  - schema property: post-admin-two-factor-auth-set.param.json#/$defs/link/properties/method
   - schema property: post-admin-two-factor-auth.param.json#/$defs/link/properties/method
   - schema property: post-admin-unsupported-route.param.json#/$defs/link/properties/method
   - schema property: post-admin-update-customer.param.json#/$defs/link/properties/method
+  - schema property: post-cart-item-remove.param.json#/$defs/link/properties/method
+  - schema property: post-cart-item-update.param.json#/$defs/link/properties/method
   - schema property: post-cart-item.param.json#/$defs/link/properties/method
   - schema property: post-contact.param.json#/$defs/link/properties/method
   - schema property: post-entry-activate.param.json#/$defs/link/properties/method
   - schema property: post-entry.param.json#/$defs/link/properties/method
   - schema property: post-forgot-password.param.json#/$defs/link/properties/method
   - schema property: post-login.param.json#/$defs/link/properties/method
+  - schema property: post-mypage-address-delete.param.json#/$defs/link/properties/method
   - schema property: post-mypage-address-list.param.json#/$defs/link/properties/method
+  - schema property: post-mypage-address.param.json#/$defs/link/properties/method
   - schema property: post-mypage-change.param.json#/$defs/link/properties/method
+  - schema property: post-mypage-favorite-remove.param.json#/$defs/link/properties/method
   - schema property: post-mypage-favorite.param.json#/$defs/link/properties/method
   - schema property: post-mypage-reorder.param.json#/$defs/link/properties/method
   - schema property: post-mypage-withdraw.param.json#/$defs/link/properties/method
@@ -2535,53 +2563,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.param.json#/$defs/link/properties/method
   - schema property: post-shopping-shipping.param.json#/$defs/link/properties/method
   - schema property: post-unsupported-route.param.json#/$defs/link/properties/method
-  - schema property: put-admin-block-block.param.json#/$defs/link/properties/method
-  - schema property: put-admin-category-category.param.json#/$defs/link/properties/method
-  - schema property: put-admin-class-category-class-category.param.json#/$defs/link/properties/method
-  - schema property: put-admin-class-name-class-name.param.json#/$defs/link/properties/method
-  - schema property: put-admin-content-css.param.json#/$defs/link/properties/method
-  - schema property: put-admin-content-js.param.json#/$defs/link/properties/method
-  - schema property: put-admin-content-maintenance.param.json#/$defs/link/properties/method
-  - schema property: put-admin-delivery-delivery.param.json#/$defs/link/properties/method
-  - schema property: put-admin-layout-layout.param.json#/$defs/link/properties/method
-  - schema property: put-admin-master-data-edit.param.json#/$defs/link/properties/method
-  - schema property: put-admin-master-data.param.json#/$defs/link/properties/method
-  - schema property: put-admin-member.param.json#/$defs/link/properties/method
-  - schema property: put-admin-news-news.param.json#/$defs/link/properties/method
-  - schema property: put-admin-order-shipping-address.param.json#/$defs/link/properties/method
-  - schema property: put-admin-order-status.param.json#/$defs/link/properties/method
-  - schema property: put-admin-order-tracking-number.param.json#/$defs/link/properties/method
-  - schema property: put-admin-order.param.json#/$defs/link/properties/method
-  - schema property: put-admin-page-page.param.json#/$defs/link/properties/method
-  - schema property: put-admin-payment-payment.param.json#/$defs/link/properties/method
-  - schema property: put-admin-product.param.json#/$defs/link/properties/method
-  - schema property: put-admin-security.param.json#/$defs/link/properties/method
-  - schema property: put-admin-sort-no-move.param.json#/$defs/link/properties/method
-  - schema property: put-admin-template-template-list.param.json#/$defs/link/properties/method
-  - schema property: put-admin-toggle-visible.param.json#/$defs/link/properties/method
-  - schema property: put-admin-two-factor-auth-set.param.json#/$defs/link/properties/method
-  - schema property: put-cart-item.param.json#/$defs/link/properties/method
-  - schema property: put-mypage-address.param.json#/$defs/link/properties/method
-  - schema property: delete-admin-block-block.json#/$defs/link/properties/method
-  - schema property: delete-admin-calendar.json#/$defs/link/properties/method
-  - schema property: delete-admin-category-category.json#/$defs/link/properties/method
-  - schema property: delete-admin-class-category-class-category.json#/$defs/link/properties/method
-  - schema property: delete-admin-class-name-class-name.json#/$defs/link/properties/method
-  - schema property: delete-admin-customer-delivery-edit.json#/$defs/link/properties/method
-  - schema property: delete-admin-delivery-delivery.json#/$defs/link/properties/method
-  - schema property: delete-admin-mail-template.json#/$defs/link/properties/method
-  - schema property: delete-admin-member.json#/$defs/link/properties/method
-  - schema property: delete-admin-news-news.json#/$defs/link/properties/method
-  - schema property: delete-admin-page-page.json#/$defs/link/properties/method
-  - schema property: delete-admin-payment-payment.json#/$defs/link/properties/method
-  - schema property: delete-admin-plugin.json#/$defs/link/properties/method
-  - schema property: delete-admin-product.json#/$defs/link/properties/method
-  - schema property: delete-admin-tag-tag.json#/$defs/link/properties/method
-  - schema property: delete-admin-tax-rule-tax-rule.json#/$defs/link/properties/method
-  - schema property: delete-admin-template-template-list.json#/$defs/link/properties/method
-  - schema property: delete-cart-item.json#/$defs/link/properties/method
-  - schema property: delete-mypage-address.json#/$defs/link/properties/method
-  - schema property: delete-mypage-favorite.json#/$defs/link/properties/method
   - schema property: get-action-redirect.json#/$defs/link/properties/method
   - schema property: get-admin-action-redirect.json#/$defs/link/properties/method
   - schema property: get-admin-authority-role.json#/$defs/link/properties/method
@@ -2727,50 +2708,96 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.json#/$defs/link/properties/method
   - schema property: post-admin-authority-role.json#/$defs/link/properties/method
   - schema property: post-admin-base-info.json#/$defs/link/properties/method
+  - schema property: post-admin-block-block-delete.json#/$defs/link/properties/method
   - schema property: post-admin-block-block-list.json#/$defs/link/properties/method
+  - schema property: post-admin-block-block.json#/$defs/link/properties/method
+  - schema property: post-admin-calendar-holiday-delete.json#/$defs/link/properties/method
   - schema property: post-admin-calendar.json#/$defs/link/properties/method
+  - schema property: post-admin-category-category-delete.json#/$defs/link/properties/method
   - schema property: post-admin-category-category-list.json#/$defs/link/properties/method
+  - schema property: post-admin-category-category.json#/$defs/link/properties/method
   - schema property: post-admin-category-csv.json#/$defs/link/properties/method
   - schema property: post-admin-change-password.json#/$defs/link/properties/method
+  - schema property: post-admin-class-category-class-category-delete.json#/$defs/link/properties/method
   - schema property: post-admin-class-category-class-category-list.json#/$defs/link/properties/method
+  - schema property: post-admin-class-category-class-category.json#/$defs/link/properties/method
+  - schema property: post-admin-class-name-class-name-delete.json#/$defs/link/properties/method
   - schema property: post-admin-class-name-class-name-list.json#/$defs/link/properties/method
+  - schema property: post-admin-class-name-class-name.json#/$defs/link/properties/method
+  - schema property: post-admin-content-cache.json#/$defs/link/properties/method
+  - schema property: post-admin-content-css.json#/$defs/link/properties/method
+  - schema property: post-admin-content-js.json#/$defs/link/properties/method
+  - schema property: post-admin-content-maintenance.json#/$defs/link/properties/method
   - schema property: post-admin-create-customer.json#/$defs/link/properties/method
   - schema property: post-admin-csv-config.json#/$defs/link/properties/method
+  - schema property: post-admin-customer-delivery-delete.json#/$defs/link/properties/method
   - schema property: post-admin-customer-delivery-edit.json#/$defs/link/properties/method
   - schema property: post-admin-customer-resend-activation-mail.json#/$defs/link/properties/method
   - schema property: post-admin-delete-customer.json#/$defs/link/properties/method
+  - schema property: post-admin-delivery-delivery-delete.json#/$defs/link/properties/method
   - schema property: post-admin-delivery-delivery-list.json#/$defs/link/properties/method
+  - schema property: post-admin-delivery-delivery.json#/$defs/link/properties/method
+  - schema property: post-admin-layout-layout.json#/$defs/link/properties/method
   - schema property: post-admin-login.json#/$defs/link/properties/method
   - schema property: post-admin-logout.json#/$defs/link/properties/method
+  - schema property: post-admin-mail-template-delete.json#/$defs/link/properties/method
   - schema property: post-admin-mail-template.json#/$defs/link/properties/method
+  - schema property: post-admin-master-data-edit.json#/$defs/link/properties/method
+  - schema property: post-admin-master-data.json#/$defs/link/properties/method
+  - schema property: post-admin-master-data.json#/properties/submitTo/properties/method
+  - schema property: post-admin-member-delete.json#/$defs/link/properties/method
+  - schema property: post-admin-member-update.json#/$defs/link/properties/method
   - schema property: post-admin-member.json#/$defs/link/properties/method
+  - schema property: post-admin-news-news-delete.json#/$defs/link/properties/method
   - schema property: post-admin-news-news-list.json#/$defs/link/properties/method
+  - schema property: post-admin-news-news.json#/$defs/link/properties/method
   - schema property: post-admin-order-bulk-delete.json#/$defs/link/properties/method
   - schema property: post-admin-order-create.json#/$defs/link/properties/method
   - schema property: post-admin-order-import-shipping.json#/$defs/link/properties/method
   - schema property: post-admin-order-send-mail.json#/$defs/link/properties/method
+  - schema property: post-admin-order-shipping-address-update.json#/$defs/link/properties/method
   - schema property: post-admin-order-shipping-address.json#/$defs/link/properties/method
   - schema property: post-admin-order-shipping-notify-mail.json#/$defs/link/properties/method
+  - schema property: post-admin-order-status-list-update.json#/$defs/link/properties/method
   - schema property: post-admin-order-status.json#/$defs/link/properties/method
+  - schema property: post-admin-order-tracking-number.json#/$defs/link/properties/method
+  - schema property: post-admin-order.json#/$defs/link/properties/method
+  - schema property: post-admin-page-page-delete.json#/$defs/link/properties/method
   - schema property: post-admin-page-page-list.json#/$defs/link/properties/method
+  - schema property: post-admin-page-page.json#/$defs/link/properties/method
+  - schema property: post-admin-payment-payment-delete.json#/$defs/link/properties/method
   - schema property: post-admin-payment-payment-list.json#/$defs/link/properties/method
+  - schema property: post-admin-payment-payment.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-disable.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-enable.json#/$defs/link/properties/method
   - schema property: post-admin-plugin-list.json#/$defs/link/properties/method
+  - schema property: post-admin-plugin-uninstall.json#/$defs/link/properties/method
   - schema property: post-admin-product-bulk-status.json#/$defs/link/properties/method
   - schema property: post-admin-product-copy.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv-class-category.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv-class-name.json#/$defs/link/properties/method
   - schema property: post-admin-product-csv.json#/$defs/link/properties/method
+  - schema property: post-admin-product-delete.json#/$defs/link/properties/method
+  - schema property: post-admin-product-update.json#/$defs/link/properties/method
   - schema property: post-admin-product.json#/$defs/link/properties/method
+  - schema property: post-admin-security.json#/$defs/link/properties/method
+  - schema property: post-admin-sort-no-move.json#/$defs/link/properties/method
+  - schema property: post-admin-tag-tag-delete.json#/$defs/link/properties/method
   - schema property: post-admin-tag-tag-list.json#/$defs/link/properties/method
+  - schema property: post-admin-tax-rule-tax-rule-delete.json#/$defs/link/properties/method
   - schema property: post-admin-tax-rule-tax-rule-list.json#/$defs/link/properties/method
   - schema property: post-admin-template-template-add.json#/$defs/link/properties/method
+  - schema property: post-admin-template-template-delete.json#/$defs/link/properties/method
   - schema property: post-admin-template-template-list.json#/$defs/link/properties/method
+  - schema property: post-admin-template-template-select.json#/$defs/link/properties/method
+  - schema property: post-admin-toggle-visible.json#/$defs/link/properties/method
   - schema property: post-admin-trade-law.json#/$defs/link/properties/method
+  - schema property: post-admin-two-factor-auth-set.json#/$defs/link/properties/method
   - schema property: post-admin-two-factor-auth.json#/$defs/link/properties/method
   - schema property: post-admin-unsupported-route.json#/$defs/link/properties/method
   - schema property: post-admin-update-customer.json#/$defs/link/properties/method
+  - schema property: post-cart-item-remove.json#/$defs/link/properties/method
+  - schema property: post-cart-item-update.json#/$defs/link/properties/method
   - schema property: post-cart-item.json#/$defs/link/properties/method
   - schema property: post-contact.json#/$defs/link/properties/method
   - schema property: post-entry-activate.json#/$defs/link/properties/method
@@ -2778,8 +2805,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-forgot-password.json#/$defs/link/properties/method
   - schema property: post-login.json#/$defs/link/properties/method
   - schema property: post-logout.json#/$defs/link/properties/method
+  - schema property: post-mypage-address-delete.json#/$defs/link/properties/method
   - schema property: post-mypage-address-list.json#/$defs/link/properties/method
+  - schema property: post-mypage-address.json#/$defs/link/properties/method
   - schema property: post-mypage-change.json#/$defs/link/properties/method
+  - schema property: post-mypage-favorite-remove.json#/$defs/link/properties/method
   - schema property: post-mypage-favorite.json#/$defs/link/properties/method
   - schema property: post-mypage-reorder.json#/$defs/link/properties/method
   - schema property: post-mypage-withdraw.json#/$defs/link/properties/method
@@ -2791,76 +2821,46 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.json#/$defs/link/properties/method
   - schema property: post-shopping-shipping.json#/$defs/link/properties/method
   - schema property: post-unsupported-route.json#/$defs/link/properties/method
-  - schema property: put-admin-block-block.json#/$defs/link/properties/method
-  - schema property: put-admin-category-category.json#/$defs/link/properties/method
-  - schema property: put-admin-class-category-class-category.json#/$defs/link/properties/method
-  - schema property: put-admin-class-name-class-name.json#/$defs/link/properties/method
-  - schema property: put-admin-content-cache.json#/$defs/link/properties/method
-  - schema property: put-admin-content-css.json#/$defs/link/properties/method
-  - schema property: put-admin-content-js.json#/$defs/link/properties/method
-  - schema property: put-admin-content-maintenance.json#/$defs/link/properties/method
-  - schema property: put-admin-delivery-delivery.json#/$defs/link/properties/method
-  - schema property: put-admin-layout-layout.json#/$defs/link/properties/method
-  - schema property: put-admin-master-data-edit.json#/$defs/link/properties/method
-  - schema property: put-admin-master-data.json#/$defs/link/properties/method
-  - schema property: put-admin-master-data.json#/properties/submitTo/properties/method
-  - schema property: put-admin-member.json#/$defs/link/properties/method
-  - schema property: put-admin-news-news.json#/$defs/link/properties/method
-  - schema property: put-admin-order-shipping-address.json#/$defs/link/properties/method
-  - schema property: put-admin-order-status.json#/$defs/link/properties/method
-  - schema property: put-admin-order-tracking-number.json#/$defs/link/properties/method
-  - schema property: put-admin-order.json#/$defs/link/properties/method
-  - schema property: put-admin-page-page.json#/$defs/link/properties/method
-  - schema property: put-admin-payment-payment.json#/$defs/link/properties/method
-  - schema property: put-admin-product.json#/$defs/link/properties/method
-  - schema property: put-admin-security.json#/$defs/link/properties/method
-  - schema property: put-admin-sort-no-move.json#/$defs/link/properties/method
-  - schema property: put-admin-template-template-list.json#/$defs/link/properties/method
-  - schema property: put-admin-toggle-visible.json#/$defs/link/properties/method
-  - schema property: put-admin-two-factor-auth-set.json#/$defs/link/properties/method
-  - schema property: put-cart-item.json#/$defs/link/properties/method
-  - schema property: put-mypage-address.json#/$defs/link/properties/method
 
 ### `mode`
 
 - usages:
   - parameter: POST /admin/login {mode}
   - parameter: POST /admin/member {mode}
-  - parameter: PUT /admin/member {mode}
-  - parameter: DELETE /admin/member {mode}
+  - parameter: POST /admin/member-update {mode}
   - parameter: POST /contact {mode}
   - parameter: POST /entry {mode}
   - parameter: POST /login {mode}
-  - schema property: delete-admin-member.param.json#/properties/mode
+  - schema property: post-admin-content-cache.param.json#/properties/mode
+  - schema property: post-admin-content-css.param.json#/properties/mode
+  - schema property: post-admin-content-js.param.json#/properties/mode
+  - schema property: post-admin-content-maintenance.param.json#/properties/mode
   - schema property: post-admin-login.param.json#/properties/mode
+  - schema property: post-admin-member-delete.param.json#/properties/mode
+  - schema property: post-admin-member-update.param.json#/properties/mode
   - schema property: post-admin-member.param.json#/properties/mode
   - schema property: post-admin-order-bulk-delete.param.json#/properties/mode
   - schema property: post-admin-trade-law.param.json#/properties/mode
+  - schema property: post-admin-two-factor-auth-set.param.json#/properties/mode
   - schema property: post-admin-two-factor-auth.param.json#/properties/mode
   - schema property: post-contact.param.json#/properties/mode
   - schema property: post-entry.param.json#/properties/mode
   - schema property: post-login.param.json#/properties/mode
-  - schema property: put-admin-content-cache.param.json#/properties/mode
-  - schema property: put-admin-content-css.param.json#/properties/mode
-  - schema property: put-admin-content-js.param.json#/properties/mode
-  - schema property: put-admin-content-maintenance.param.json#/properties/mode
-  - schema property: put-admin-member.param.json#/properties/mode
-  - schema property: put-admin-two-factor-auth-set.param.json#/properties/mode
 
 ### `name`
 
 - usages:
-  - parameter: PUT /admin/layout/layout {name}
+  - parameter: POST /admin/layout/layout {name}
   - parameter: POST /admin/member {name}
-  - parameter: PUT /admin/member {name}
+  - parameter: POST /admin/member-update {name}
   - parameter: GET /products {name}
   - schema property: get-products.param.json#/properties/name
   - schema property: post-admin-csv-config.param.json#/properties/columns/items/properties/name
+  - schema property: post-admin-layout-layout.param.json#/properties/name
+  - schema property: post-admin-master-data-edit.param.json#/properties/rows/items/properties/name
+  - schema property: post-admin-member-update.param.json#/properties/name
   - schema property: post-admin-member.param.json#/properties/name
-  - schema property: put-admin-layout-layout.param.json#/properties/name
-  - schema property: put-admin-master-data-edit.param.json#/properties/rows/items/properties/name
-  - schema property: put-admin-member.param.json#/properties/name
-  - schema property: put-admin-order-status.param.json#/properties/orderStatuses/items/properties/name
+  - schema property: post-admin-order-status-list-update.param.json#/properties/orderStatuses/items/properties/name
   - schema property: get-admin-class-category-class-category-list.json#/properties/classCategories/items/properties/name
   - schema property: get-admin-class-name-class-name-list.json#/properties/classNames/items/properties/name
   - schema property: get-admin-customer.json#/properties/favorites/items/properties/name
@@ -2878,14 +2878,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-products.json#/properties/filters/properties/name
   - schema property: get-products.json#/properties/products/items/properties/name
   - schema property: post-admin-class-category-class-category-list.json#/properties/name
+  - schema property: post-admin-class-category-class-category.json#/properties/name
   - schema property: post-admin-class-name-class-name-list.json#/properties/name
+  - schema property: post-admin-class-name-class-name.json#/properties/name
   - schema property: post-admin-csv-config.json#/properties/columns/items/properties/name
   - schema property: post-admin-login.json#/properties/name
+  - schema property: post-admin-master-data.json#/properties/rows/items/properties/name
+  - schema property: post-admin-member-update.json#/properties/name
   - schema property: post-admin-member.json#/properties/name
-  - schema property: put-admin-class-category-class-category.json#/properties/name
-  - schema property: put-admin-class-name-class-name.json#/properties/name
-  - schema property: put-admin-master-data.json#/properties/rows/items/properties/name
-  - schema property: put-admin-member.json#/properties/name
 
 ### `name01` ☑︎
 
@@ -2896,9 +2896,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {name01}
   - parameter: POST /admin/customer {name01}
   - parameter: POST /admin/customer-delivery-edit {name01}
-  - parameter: PUT /admin/order/shipping-address {name01}
+  - parameter: POST /admin/order/shipping-address-update {name01}
   - parameter: POST /entry {name01}
-  - parameter: PUT /mypage/address {name01}
+  - parameter: POST /mypage/address {name01}
   - parameter: POST /mypage/address-list {name01}
   - parameter: POST /mypage/change {name01}
   - parameter: POST /shopping/non-member {name01}
@@ -2906,15 +2906,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /shopping/shipping-multiple-edit {name01}
   - schema property: post-admin-create-customer.param.json#/properties/name01
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/name01
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/name01
   - schema property: post-admin-update-customer.param.json#/properties/name01
   - schema property: post-entry.param.json#/properties/name01
   - schema property: post-mypage-address-list.param.json#/properties/name01
+  - schema property: post-mypage-address.param.json#/properties/name01
   - schema property: post-mypage-change.param.json#/properties/name01
   - schema property: post-shopping-non-member.param.json#/properties/name01
   - schema property: post-shopping-shipping-edit.param.json#/properties/name01
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/name01
-  - schema property: put-admin-order-shipping-address.param.json#/properties/name01
-  - schema property: put-mypage-address.param.json#/properties/name01
   - schema property: get-admin-customer-list.json#/properties/customers/items/properties/name01
   - schema property: get-admin-customer.json#/properties/name01
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/name01
@@ -2927,16 +2927,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/name01
   - schema property: post-admin-create-customer.json#/properties/name01
   - schema property: post-admin-customer-delivery-edit.json#/properties/name01
+  - schema property: post-admin-order-shipping-address-update.json#/properties/name01
   - schema property: post-admin-update-customer.json#/properties/name01
   - schema property: post-entry.json#/properties/name01
   - schema property: post-login.json#/properties/name01
   - schema property: post-mypage-address-list.json#/properties/name01
+  - schema property: post-mypage-address.json#/properties/name01
   - schema property: post-mypage-change.json#/properties/name01
   - schema property: post-shopping-non-member.json#/properties/name01
   - schema property: post-shopping-shipping-edit.json#/properties/name01
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/name01
-  - schema property: put-admin-order-shipping-address.json#/properties/name01
-  - schema property: put-mypage-address.json#/properties/name01
 
 ### `name02` ☑︎
 
@@ -2947,9 +2947,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {name02}
   - parameter: POST /admin/customer {name02}
   - parameter: POST /admin/customer-delivery-edit {name02}
-  - parameter: PUT /admin/order/shipping-address {name02}
+  - parameter: POST /admin/order/shipping-address-update {name02}
   - parameter: POST /entry {name02}
-  - parameter: PUT /mypage/address {name02}
+  - parameter: POST /mypage/address {name02}
   - parameter: POST /mypage/address-list {name02}
   - parameter: POST /mypage/change {name02}
   - parameter: POST /shopping/non-member {name02}
@@ -2957,15 +2957,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /shopping/shipping-multiple-edit {name02}
   - schema property: post-admin-create-customer.param.json#/properties/name02
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/name02
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/name02
   - schema property: post-admin-update-customer.param.json#/properties/name02
   - schema property: post-entry.param.json#/properties/name02
   - schema property: post-mypage-address-list.param.json#/properties/name02
+  - schema property: post-mypage-address.param.json#/properties/name02
   - schema property: post-mypage-change.param.json#/properties/name02
   - schema property: post-shopping-non-member.param.json#/properties/name02
   - schema property: post-shopping-shipping-edit.param.json#/properties/name02
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/name02
-  - schema property: put-admin-order-shipping-address.param.json#/properties/name02
-  - schema property: put-mypage-address.param.json#/properties/name02
   - schema property: get-admin-customer-list.json#/properties/customers/items/properties/name02
   - schema property: get-admin-customer.json#/properties/name02
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/name02
@@ -2978,16 +2978,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/name02
   - schema property: post-admin-create-customer.json#/properties/name02
   - schema property: post-admin-customer-delivery-edit.json#/properties/name02
+  - schema property: post-admin-order-shipping-address-update.json#/properties/name02
   - schema property: post-admin-update-customer.json#/properties/name02
   - schema property: post-entry.json#/properties/name02
   - schema property: post-login.json#/properties/name02
   - schema property: post-mypage-address-list.json#/properties/name02
+  - schema property: post-mypage-address.json#/properties/name02
   - schema property: post-mypage-change.json#/properties/name02
   - schema property: post-shopping-non-member.json#/properties/name02
   - schema property: post-shopping-shipping-edit.json#/properties/name02
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/name02
-  - schema property: put-admin-order-shipping-address.json#/properties/name02
-  - schema property: put-mypage-address.json#/properties/name02
 
 ### `nameKey`
 
@@ -3037,14 +3037,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - def: https://schema.org/articleBody
 - doc: ニュース記事の本文。HTML入力可能でHTMLPurifierによる浄化あり
 - usages:
-  - parameter: PUT /admin/news/news {newsDescription}
+  - parameter: POST /admin/news/news {newsDescription}
   - parameter: POST /admin/news/news-list {newsDescription}
   - schema property: post-admin-news-news-list.param.json#/properties/newsDescription
-  - schema property: put-admin-news-news.param.json#/properties/newsDescription
+  - schema property: post-admin-news-news.param.json#/properties/newsDescription
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/newsDescription
   - schema property: get-admin-news-news.json#/properties/newsDescription
   - schema property: post-admin-news-news-list.json#/properties/newsDescription
-  - schema property: put-admin-news-news.json#/properties/newsDescription
+  - schema property: post-admin-news-news.json#/properties/newsDescription
 
 ### `newsId` ☑︎
 
@@ -3052,16 +3052,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_news.id の不透明な文字列ハンドル。BeMart の NewsEntity 層は数値ではなく文字列として保持する。Fake 実装は `nw-` プレフィックス付きの英数字を生成し（シード `nw-welcome` を含む）、SQL 実装は dtb_news.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlNewsStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminNewsFetched / NewsUpdated / NewsDeleted) を踏むため、シードハンドル `nw-welcome` や `nonexistent` は Fake / SQL 双方で 404 が同形
 - usages:
   - parameter: GET /admin/news/news {newsId}
-  - parameter: PUT /admin/news/news {newsId}
-  - parameter: DELETE /admin/news/news {newsId}
-  - schema property: delete-admin-news-news.param.json#/properties/newsId
+  - parameter: POST /admin/news/news {newsId}
+  - parameter: POST /admin/news/news-delete {newsId}
   - schema property: get-admin-news-news.param.json#/properties/newsId
-  - schema property: put-admin-news-news.param.json#/properties/newsId
-  - schema property: delete-admin-news-news.json#/properties/newsId
+  - schema property: post-admin-news-news-delete.param.json#/properties/newsId
+  - schema property: post-admin-news-news.param.json#/properties/newsId
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/newsId
   - schema property: get-admin-news-news.json#/properties/newsId
+  - schema property: post-admin-news-news-delete.json#/properties/newsId
   - schema property: post-admin-news-news-list.json#/properties/newsId
-  - schema property: put-admin-news-news.json#/properties/newsId
+  - schema property: post-admin-news-news.json#/properties/newsId
 
 ### `newsTitle` ☑︎
 
@@ -3069,14 +3069,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - def: https://schema.org/headline
 - doc: ニュース記事の見出し
 - usages:
-  - parameter: PUT /admin/news/news {newsTitle}
+  - parameter: POST /admin/news/news {newsTitle}
   - parameter: POST /admin/news/news-list {newsTitle}
   - schema property: post-admin-news-news-list.param.json#/properties/newsTitle
-  - schema property: put-admin-news-news.param.json#/properties/newsTitle
+  - schema property: post-admin-news-news.param.json#/properties/newsTitle
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/newsTitle
   - schema property: get-admin-news-news.json#/properties/newsTitle
   - schema property: post-admin-news-news-list.json#/properties/newsTitle
-  - schema property: put-admin-news-news.json#/properties/newsTitle
+  - schema property: post-admin-news-news.json#/properties/newsTitle
 
 ### `newsUrl` ☑︎
 
@@ -3084,14 +3084,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - def: https://schema.org/url
 - doc: 外部リンクURL。設定時はニュース本文の代わりにこのURLへ遷移
 - usages:
-  - parameter: PUT /admin/news/news {newsUrl}
+  - parameter: POST /admin/news/news {newsUrl}
   - parameter: POST /admin/news/news-list {newsUrl}
   - schema property: post-admin-news-news-list.param.json#/properties/newsUrl
-  - schema property: put-admin-news-news.param.json#/properties/newsUrl
+  - schema property: post-admin-news-news.param.json#/properties/newsUrl
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/newsUrl
   - schema property: get-admin-news-news.json#/properties/newsUrl
   - schema property: post-admin-news-news-list.json#/properties/newsUrl
-  - schema property: put-admin-news-news.json#/properties/newsUrl
+  - schema property: post-admin-news-news.json#/properties/newsUrl
 
 ### `next`
 
@@ -3107,9 +3107,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - parameter: POST /admin/product {note}
-  - parameter: PUT /admin/product {note}
+  - parameter: POST /admin/product-update {note}
+  - schema property: post-admin-product-update.param.json#/properties/note
   - schema property: post-admin-product.param.json#/properties/note
-  - schema property: put-admin-product.param.json#/properties/note
   - schema property: get-admin-product.json#/properties/note
 
 ### `offset`
@@ -3185,7 +3185,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 顧客向けの注文番号。フォーマットはカスタマイズ可能
 - usages:
   - parameter: GET /admin/order {orderNo}
-  - parameter: PUT /admin/order {orderNo}
+  - parameter: POST /admin/order {orderNo}
   - parameter: POST /admin/order-status {orderNo}
   - parameter: GET /admin/order/edit {orderNo}
   - parameter: GET /admin/order/export-order-pdf {orderNo}
@@ -3196,10 +3196,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/order/send-mail {orderNo}
   - parameter: GET /admin/order/shipping-address {orderNo}
   - parameter: POST /admin/order/shipping-address {orderNo}
-  - parameter: PUT /admin/order/shipping-address {orderNo}
+  - parameter: POST /admin/order/shipping-address-update {orderNo}
   - parameter: GET /admin/order/shipping-notify-mail {orderNo}
   - parameter: POST /admin/order/shipping-notify-mail {orderNo}
-  - parameter: PUT /admin/order/tracking-number {orderNo}
+  - parameter: POST /admin/order/tracking-number {orderNo}
   - parameter: GET /mypage/history {orderNo}
   - parameter: POST /mypage/reorder {orderNo}
   - parameter: GET /shopping/complete {orderNo}
@@ -3214,13 +3214,13 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage-history.param.json#/properties/orderNo
   - schema property: get-shopping-complete.param.json#/properties/orderNo
   - schema property: post-admin-order-send-mail.param.json#/properties/orderNo
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/orderNo
   - schema property: post-admin-order-shipping-address.param.json#/properties/orderNo
   - schema property: post-admin-order-shipping-notify-mail.param.json#/properties/orderNo
   - schema property: post-admin-order-status.param.json#/properties/orderNo
+  - schema property: post-admin-order-tracking-number.param.json#/properties/orderNo
+  - schema property: post-admin-order.param.json#/properties/orderNo
   - schema property: post-mypage-reorder.param.json#/properties/orderNo
-  - schema property: put-admin-order-shipping-address.param.json#/properties/orderNo
-  - schema property: put-admin-order-tracking-number.param.json#/properties/orderNo
-  - schema property: put-admin-order.param.json#/properties/orderNo
   - schema property: get-admin-csv-config.json#/properties/outputColumns/properties/orderNo
   - schema property: get-admin-customer.json#/properties/orders/items/properties/orderNo
   - schema property: get-admin-index.json#/properties/orders/items/properties/orderNo
@@ -3239,13 +3239,13 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping-complete.json#/properties/orderNo
   - schema property: post-admin-order-create.json#/properties/orderNo
   - schema property: post-admin-order-send-mail.json#/properties/orderNo
+  - schema property: post-admin-order-shipping-address-update.json#/properties/orderNo
   - schema property: post-admin-order-shipping-notify-mail.json#/properties/orderNo
   - schema property: post-admin-order-status.json#/properties/orderNo
+  - schema property: post-admin-order-tracking-number.json#/properties/orderNo
+  - schema property: post-admin-order.json#/properties/orderNo
   - schema property: post-mypage-reorder.json#/properties/orderNo
   - schema property: post-shopping-checkout.json#/properties/orderNo
-  - schema property: put-admin-order-shipping-address.json#/properties/orderNo
-  - schema property: put-admin-order-tracking-number.json#/properties/orderNo
-  - schema property: put-admin-order.json#/properties/orderNo
 
 ### `orderNos`
 
@@ -3274,8 +3274,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage.json#/properties/recentOrders/items/properties/orderStatus
   - schema property: post-admin-order-create.json#/properties/orderStatus
   - schema property: post-admin-order-status.json#/properties/orderStatus
+  - schema property: post-admin-order.json#/properties/orderStatus
   - schema property: post-shopping-checkout.json#/properties/orderStatus
-  - schema property: put-admin-order.json#/properties/orderStatus
 
 ### `orderStatusOptions`
 
@@ -3285,15 +3285,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `orderStatusRows`
 
 - usages:
-  - parameter: PUT /admin/order-status {orderStatusRows}
-  - schema property: put-admin-order-status.param.json#/properties/orderStatusRows
-  - schema property: put-admin-order-status.json#/properties/orderStatusRows
+  - parameter: POST /admin/order-status-list-update {orderStatusRows}
+  - schema property: post-admin-order-status-list-update.param.json#/properties/orderStatusRows
+  - schema property: post-admin-order-status-list-update.json#/properties/orderStatusRows
 
 ### `orderStatuses`
 
 - usages:
-  - parameter: PUT /admin/order-status {orderStatuses}
-  - schema property: put-admin-order-status.param.json#/properties/orderStatuses
+  - parameter: POST /admin/order-status-list-update {orderStatuses}
+  - schema property: post-admin-order-status-list-update.param.json#/properties/orderStatuses
   - schema property: get-admin-index.json#/properties/orderStatuses
   - schema property: get-admin-order-status.json#/properties/orderStatuses
 
@@ -3353,21 +3353,21 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-admin-page-page-list.json#/properties/pages/items/properties/pageEditType
   - schema property: get-admin-page-page.json#/properties/pageEditType
   - schema property: post-admin-page-page-list.json#/properties/pageEditType
-  - schema property: put-admin-page-page.json#/properties/pageEditType
+  - schema property: post-admin-page-page.json#/properties/pageEditType
 
 ### `pageFileName` ☑︎
 
 - title: テンプレートファイル名
 - doc: ページのテンプレートファイル名
 - usages:
-  - parameter: PUT /admin/page/page {pageFileName}
+  - parameter: POST /admin/page/page {pageFileName}
   - parameter: POST /admin/page/page-list {pageFileName}
   - schema property: post-admin-page-page-list.param.json#/properties/pageFileName
-  - schema property: put-admin-page-page.param.json#/properties/pageFileName
+  - schema property: post-admin-page-page.param.json#/properties/pageFileName
   - schema property: get-admin-page-page-list.json#/properties/pages/items/properties/pageFileName
   - schema property: get-admin-page-page.json#/properties/pageFileName
   - schema property: post-admin-page-page-list.json#/properties/pageFileName
-  - schema property: put-admin-page-page.json#/properties/pageFileName
+  - schema property: post-admin-page-page.json#/properties/pageFileName
 
 ### `pageId` ☑︎
 
@@ -3375,44 +3375,44 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_page.id の不透明な文字列ハンドル。BeMart の PageEntity 層は数値ではなく文字列として保持する。Fake 実装は `pg-` プレフィックス付きの英数字を生成し（シード `pg-homepage` を含む）、SQL 実装は dtb_page.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlPageStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (AdminPageFetched / PageUpdated / PageDeleted) を踏むため、シードハンドル `pg-homepage` や `nonexistent-zzz` は Fake / SQL 双方で 404 が同形
 - usages:
   - parameter: GET /admin/page/page {pageId}
-  - parameter: PUT /admin/page/page {pageId}
-  - parameter: DELETE /admin/page/page {pageId}
-  - schema property: delete-admin-page-page.param.json#/properties/pageId
+  - parameter: POST /admin/page/page {pageId}
+  - parameter: POST /admin/page/page-delete {pageId}
   - schema property: get-admin-page-page.param.json#/properties/pageId
-  - schema property: put-admin-page-page.param.json#/properties/pageId
-  - schema property: delete-admin-page-page.json#/properties/pageId
+  - schema property: post-admin-page-page-delete.param.json#/properties/pageId
+  - schema property: post-admin-page-page.param.json#/properties/pageId
   - schema property: get-admin-page-page-list.json#/properties/pages/items/properties/pageId
   - schema property: get-admin-page-page.json#/properties/pageId
+  - schema property: post-admin-page-page-delete.json#/properties/pageId
   - schema property: post-admin-page-page-list.json#/properties/pageId
-  - schema property: put-admin-page-page.json#/properties/pageId
+  - schema property: post-admin-page-page.json#/properties/pageId
 
 ### `pageName` ☑︎
 
 - title: ページ名
 - doc: 管理画面でのページ表示名
 - usages:
-  - parameter: PUT /admin/page/page {pageName}
+  - parameter: POST /admin/page/page {pageName}
   - parameter: POST /admin/page/page-list {pageName}
   - schema property: post-admin-page-page-list.param.json#/properties/pageName
-  - schema property: put-admin-page-page.param.json#/properties/pageName
+  - schema property: post-admin-page-page.param.json#/properties/pageName
   - schema property: get-admin-page-page-list.json#/properties/pages/items/properties/pageName
   - schema property: get-admin-page-page.json#/properties/pageName
   - schema property: post-admin-page-page-list.json#/properties/pageName
-  - schema property: put-admin-page-page.json#/properties/pageName
+  - schema property: post-admin-page-page.json#/properties/pageName
 
 ### `pageUrl` ☑︎
 
 - title: ページURL
 - doc: ページのURLパス（Symfonyルート名。例: homepage, product_list）
 - usages:
-  - parameter: PUT /admin/page/page {pageUrl}
+  - parameter: POST /admin/page/page {pageUrl}
   - parameter: POST /admin/page/page-list {pageUrl}
   - schema property: post-admin-page-page-list.param.json#/properties/pageUrl
-  - schema property: put-admin-page-page.param.json#/properties/pageUrl
+  - schema property: post-admin-page-page.param.json#/properties/pageUrl
   - schema property: get-admin-page-page-list.json#/properties/pages/items/properties/pageUrl
   - schema property: get-admin-page-page.json#/properties/pageUrl
   - schema property: post-admin-page-page-list.json#/properties/pageUrl
-  - schema property: put-admin-page-page.json#/properties/pageUrl
+  - schema property: post-admin-page-page.json#/properties/pageUrl
 
 ### `pageno`
 
@@ -3435,15 +3435,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `parentId`
 
 - usages:
-  - parameter: PUT /admin/category/category {parentId}
+  - parameter: POST /admin/category/category {parentId}
   - parameter: POST /admin/category/category-list {parentId}
   - schema property: post-admin-category-category-list.param.json#/properties/parentId
-  - schema property: put-admin-category-category.param.json#/properties/parentId
+  - schema property: post-admin-category-category.param.json#/properties/parentId
   - schema property: get-admin-category-category-list.json#/properties/categories/items/properties/parentId
   - schema property: get-admin-category-category.json#/properties/parentId
   - schema property: get-admin-category-edit.json#/properties/categories/items/properties/parentId
   - schema property: post-admin-category-category-list.json#/properties/parentId
-  - schema property: put-admin-category-category.json#/properties/parentId
+  - schema property: post-admin-category-category.json#/properties/parentId
 
 ### `password` ☑︎
 
@@ -3500,16 +3500,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: dtb_payment.id の不透明な文字列ハンドル。BeMart の PaymentMethodAdminEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_payment.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlPaymentMethodAdminStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (PaymentMethodAdminUpdated / PaymentMethodAdminDeleted) を踏むため、シードハンドル `nonexistent-zzz` は Fake / SQL 双方で 404 が同形。categoryId / blockId / tagId と同じ Fake↔SQL 二重性
 - usages:
   - parameter: GET /admin/payment/payment {paymentId}
-  - parameter: PUT /admin/payment/payment {paymentId}
-  - parameter: DELETE /admin/payment/payment {paymentId}
-  - schema property: delete-admin-payment-payment.param.json#/properties/paymentId
+  - parameter: POST /admin/payment/payment {paymentId}
+  - parameter: POST /admin/payment/payment-delete {paymentId}
   - schema property: get-admin-payment-payment.param.json#/properties/paymentId
-  - schema property: put-admin-payment-payment.param.json#/properties/paymentId
-  - schema property: delete-admin-payment-payment.json#/properties/paymentId
+  - schema property: post-admin-payment-payment-delete.param.json#/properties/paymentId
+  - schema property: post-admin-payment-payment.param.json#/properties/paymentId
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/paymentId
   - schema property: get-admin-payment-payment.json#/properties/paymentId
+  - schema property: post-admin-payment-payment-delete.json#/properties/paymentId
   - schema property: post-admin-payment-payment-list.json#/properties/paymentId
-  - schema property: put-admin-payment-payment.json#/properties/paymentId
+  - schema property: post-admin-payment-payment.json#/properties/paymentId
 
 ### `paymentMethod` ☑︎
 
@@ -3538,15 +3538,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 支払方法名
 - doc: 支払方法の表示名
 - usages:
-  - parameter: PUT /admin/payment/payment {paymentMethodName}
+  - parameter: POST /admin/payment/payment {paymentMethodName}
   - parameter: POST /admin/payment/payment-list {paymentMethodName}
   - schema property: post-admin-payment-payment-list.param.json#/properties/paymentMethodName
-  - schema property: put-admin-payment-payment.param.json#/properties/paymentMethodName
+  - schema property: post-admin-payment-payment.param.json#/properties/paymentMethodName
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/paymentMethodName
   - schema property: get-shopping-confirm.json#/properties/paymentMethodName
   - schema property: get-shopping.json#/properties/paymentMethods/items/properties/paymentMethodName
   - schema property: post-admin-payment-payment-list.json#/properties/paymentMethodName
-  - schema property: put-admin-payment-payment.json#/properties/paymentMethodName
+  - schema property: post-admin-payment-payment.json#/properties/paymentMethodName
 
 ### `paymentMethods`
 
@@ -3568,8 +3568,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage.json#/properties/recentOrders/items/properties/paymentTotal
   - schema property: get-shopping-confirm.json#/properties/paymentTotal
   - schema property: post-admin-order-create.json#/properties/paymentTotal
+  - schema property: post-admin-order.json#/properties/paymentTotal
   - schema property: post-shopping-checkout.json#/properties/paymentTotal
-  - schema property: put-admin-order.json#/properties/paymentTotal
 
 ### `payments`
 
@@ -3591,9 +3591,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {phoneNumber}
   - parameter: POST /admin/customer {phoneNumber}
   - parameter: POST /admin/customer-delivery-edit {phoneNumber}
-  - parameter: PUT /admin/order/shipping-address {phoneNumber}
+  - parameter: POST /admin/order/shipping-address-update {phoneNumber}
   - parameter: POST /entry {phoneNumber}
-  - parameter: PUT /mypage/address {phoneNumber}
+  - parameter: POST /mypage/address {phoneNumber}
   - parameter: POST /mypage/address-list {phoneNumber}
   - parameter: POST /mypage/change {phoneNumber}
   - parameter: POST /shopping/non-member {phoneNumber}
@@ -3602,15 +3602,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.param.json#/properties/phoneNumber
   - schema property: post-admin-create-customer.param.json#/properties/phoneNumber
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/phoneNumber
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/phoneNumber
   - schema property: post-admin-update-customer.param.json#/properties/phoneNumber
   - schema property: post-entry.param.json#/properties/phoneNumber
   - schema property: post-mypage-address-list.param.json#/properties/phoneNumber
+  - schema property: post-mypage-address.param.json#/properties/phoneNumber
   - schema property: post-mypage-change.param.json#/properties/phoneNumber
   - schema property: post-shopping-non-member.param.json#/properties/phoneNumber
   - schema property: post-shopping-shipping-edit.param.json#/properties/phoneNumber
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/phoneNumber
-  - schema property: put-admin-order-shipping-address.param.json#/properties/phoneNumber
-  - schema property: put-mypage-address.param.json#/properties/phoneNumber
   - schema property: get-admin-base-info.json#/properties/phoneNumber
   - schema property: get-admin-customer.json#/properties/phoneNumber
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/phoneNumber
@@ -3621,11 +3621,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/defaultShippingAddress/properties/phoneNumber
   - schema property: post-admin-base-info.json#/properties/phoneNumber
   - schema property: post-admin-customer-delivery-edit.json#/properties/phoneNumber
+  - schema property: post-admin-order-shipping-address-update.json#/properties/phoneNumber
   - schema property: post-mypage-address-list.json#/properties/phoneNumber
+  - schema property: post-mypage-address.json#/properties/phoneNumber
   - schema property: post-shopping-shipping-edit.json#/properties/phoneNumber
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/phoneNumber
-  - schema property: put-admin-order-shipping-address.json#/properties/phoneNumber
-  - schema property: put-mypage-address.json#/properties/phoneNumber
 
 ### `phpinfoEnabled`
 
@@ -3637,20 +3637,20 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: プラグインコード
 - doc: プラグインの一意識別子。dtb_plugin.code に格納する自然キー — 列名は `code` であって `plugin_code` ではない（dtb_plugin は EC-CUBE 後発の dtb_*_code 命名規約より古い）。findByCode / install / uninstall / setEnabled の全ライフサイクルメソッドがこの列をプローブする。dtb_plugin は FK 制約を持たないが structure-only ダンプでは空のため、SQL ハイパーメディアテストは seedPlugins で2つのデモプラグイン（Sample/SamplePlugin, Sample/DisabledPlugin）をシードする
 - usages:
-  - parameter: DELETE /admin/plugin {pluginCode}
   - parameter: POST /admin/plugin-disable {pluginCode}
   - parameter: POST /admin/plugin-enable {pluginCode}
   - parameter: POST /admin/plugin-list {pluginCode}
-  - schema property: delete-admin-plugin.param.json#/properties/pluginCode
+  - parameter: POST /admin/plugin-uninstall {pluginCode}
   - schema property: post-admin-plugin-disable.param.json#/properties/pluginCode
   - schema property: post-admin-plugin-enable.param.json#/properties/pluginCode
   - schema property: post-admin-plugin-list.param.json#/properties/pluginCode
-  - schema property: delete-admin-plugin.json#/properties/pluginCode
+  - schema property: post-admin-plugin-uninstall.param.json#/properties/pluginCode
   - schema property: get-admin-index.json#/properties/recommendedPlugins/items/properties/pluginCode
   - schema property: get-admin-plugin-list.json#/properties/plugins/items/properties/pluginCode
   - schema property: post-admin-plugin-disable.json#/properties/pluginCode
   - schema property: post-admin-plugin-enable.json#/properties/pluginCode
   - schema property: post-admin-plugin-list.json#/properties/pluginCode
+  - schema property: post-admin-plugin-uninstall.json#/properties/pluginCode
 
 ### `pluginName` ☑︎
 
@@ -3688,9 +3688,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {postalCode}
   - parameter: POST /admin/customer {postalCode}
   - parameter: POST /admin/customer-delivery-edit {postalCode}
-  - parameter: PUT /admin/order/shipping-address {postalCode}
+  - parameter: POST /admin/order/shipping-address-update {postalCode}
   - parameter: POST /entry {postalCode}
-  - parameter: PUT /mypage/address {postalCode}
+  - parameter: POST /mypage/address {postalCode}
   - parameter: POST /mypage/address-list {postalCode}
   - parameter: POST /mypage/change {postalCode}
   - parameter: POST /shopping/non-member {postalCode}
@@ -3699,15 +3699,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.param.json#/properties/postalCode
   - schema property: post-admin-create-customer.param.json#/properties/postalCode
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/postalCode
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/postalCode
   - schema property: post-admin-update-customer.param.json#/properties/postalCode
   - schema property: post-entry.param.json#/properties/postalCode
   - schema property: post-mypage-address-list.param.json#/properties/postalCode
+  - schema property: post-mypage-address.param.json#/properties/postalCode
   - schema property: post-mypage-change.param.json#/properties/postalCode
   - schema property: post-shopping-non-member.param.json#/properties/postalCode
   - schema property: post-shopping-shipping-edit.param.json#/properties/postalCode
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/postalCode
-  - schema property: put-admin-order-shipping-address.param.json#/properties/postalCode
-  - schema property: put-mypage-address.param.json#/properties/postalCode
   - schema property: get-admin-base-info.json#/properties/postalCode
   - schema property: get-admin-customer-list.json#/properties/customers/items/properties/postalCode
   - schema property: get-admin-customer.json#/properties/postalCode
@@ -3719,11 +3719,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/defaultShippingAddress/properties/postalCode
   - schema property: post-admin-base-info.json#/properties/postalCode
   - schema property: post-admin-customer-delivery-edit.json#/properties/postalCode
+  - schema property: post-admin-order-shipping-address-update.json#/properties/postalCode
   - schema property: post-mypage-address-list.json#/properties/postalCode
+  - schema property: post-mypage-address.json#/properties/postalCode
   - schema property: post-shopping-shipping-edit.json#/properties/postalCode
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/postalCode
-  - schema property: put-admin-order-shipping-address.json#/properties/postalCode
-  - schema property: put-mypage-address.json#/properties/postalCode
 
 ### `preOrderId` ☑︎
 
@@ -3751,9 +3751,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - parameter: POST /admin/create-customer {pref}
   - parameter: POST /admin/customer {pref}
   - parameter: POST /admin/customer-delivery-edit {pref}
-  - parameter: PUT /admin/order/shipping-address {pref}
+  - parameter: POST /admin/order/shipping-address-update {pref}
   - parameter: POST /entry {pref}
-  - parameter: PUT /mypage/address {pref}
+  - parameter: POST /mypage/address {pref}
   - parameter: POST /mypage/address-list {pref}
   - parameter: POST /mypage/change {pref}
   - parameter: POST /shopping/non-member {pref}
@@ -3762,15 +3762,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-base-info.param.json#/properties/pref
   - schema property: post-admin-create-customer.param.json#/properties/pref
   - schema property: post-admin-customer-delivery-edit.param.json#/properties/pref
+  - schema property: post-admin-order-shipping-address-update.param.json#/properties/pref
   - schema property: post-admin-update-customer.param.json#/properties/pref
   - schema property: post-entry.param.json#/properties/pref
   - schema property: post-mypage-address-list.param.json#/properties/pref
+  - schema property: post-mypage-address.param.json#/properties/pref
   - schema property: post-mypage-change.param.json#/properties/pref
   - schema property: post-shopping-non-member.param.json#/properties/pref
   - schema property: post-shopping-shipping-edit.param.json#/properties/pref
   - schema property: post-shopping-shipping-multiple-edit.param.json#/properties/pref
-  - schema property: put-admin-order-shipping-address.param.json#/properties/pref
-  - schema property: put-mypage-address.param.json#/properties/pref
   - schema property: get-admin-base-info.json#/properties/pref
   - schema property: get-admin-customer.json#/properties/pref
   - schema property: get-mypage-address-list.json#/properties/addresses/items/properties/pref
@@ -3780,11 +3780,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping.json#/properties/defaultShippingAddress/properties/pref
   - schema property: post-admin-base-info.json#/properties/pref
   - schema property: post-admin-customer-delivery-edit.json#/properties/pref
+  - schema property: post-admin-order-shipping-address-update.json#/properties/pref
   - schema property: post-mypage-address-list.json#/properties/pref
+  - schema property: post-mypage-address.json#/properties/pref
   - schema property: post-shopping-shipping-edit.json#/properties/pref
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/pref
-  - schema property: put-admin-order-shipping-address.json#/properties/pref
-  - schema property: put-mypage-address.json#/properties/pref
 
 ### `prefName` ☑︎
 
@@ -3824,11 +3824,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 実際の販売価格（税抜）。税計算・小計計算のベース
 - usages:
   - parameter: POST /admin/product {price02}
-  - parameter: PUT /admin/product {price02}
+  - parameter: POST /admin/product-update {price02}
   - parameter: POST /admin/product/product-class {price02}
   - schema property: post-admin-product-product-class.param.json#/properties/price02
+  - schema property: post-admin-product-update.param.json#/properties/price02
   - schema property: post-admin-product.param.json#/properties/price02
-  - schema property: put-admin-product.param.json#/properties/price02
   - schema property: get-admin-customer.json#/properties/favorites/items/properties/price02
   - schema property: get-admin-product-list.json#/properties/products/items/properties/price02
   - schema property: get-admin-product-product-class.json#/properties/classes/items/properties/price02
@@ -3838,8 +3838,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-products.json#/properties/products/items/properties/price02
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/price02
   - schema property: post-admin-product-copy.json#/properties/price02
+  - schema property: post-admin-product-update.json#/properties/price02
   - schema property: post-admin-product.json#/properties/price02
-  - schema property: put-admin-product.json#/properties/price02
 
 ### `product`
 
@@ -3863,37 +3863,34 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: GET /admin/product {productCode}
   - parameter: POST /admin/product {productCode}
-  - parameter: PUT /admin/product {productCode}
-  - parameter: DELETE /admin/product {productCode}
   - parameter: POST /admin/product-copy {productCode}
+  - parameter: POST /admin/product-delete {productCode}
+  - parameter: POST /admin/product-update {productCode}
   - parameter: GET /admin/product/edit {productCode}
   - parameter: GET /admin/product/product-class {productCode}
   - parameter: POST /admin/product/product-class {productCode}
   - parameter: POST /cart/item {productCode}
-  - parameter: PUT /cart/item {productCode}
-  - parameter: DELETE /cart/item {productCode}
+  - parameter: POST /cart/item-remove {productCode}
+  - parameter: POST /cart/item-update {productCode}
   - parameter: POST /mypage/favorite {productCode}
-  - parameter: DELETE /mypage/favorite {productCode}
+  - parameter: POST /mypage/favorite-remove {productCode}
   - parameter: GET /product {productCode}
-  - schema property: delete-admin-product.param.json#/properties/productCode
-  - schema property: delete-cart-item.param.json#/properties/productCode
-  - schema property: delete-mypage-favorite.param.json#/properties/productCode
   - schema property: get-admin-product-edit.param.json#/properties/productCode
   - schema property: get-admin-product-product-class.param.json#/properties/productCode
   - schema property: get-admin-product.param.json#/properties/productCode
   - schema property: get-product.param.json#/properties/productCode
   - schema property: post-admin-order-create.param.json#/properties/orderItems/items/properties/productCode
   - schema property: post-admin-product-copy.param.json#/properties/productCode
+  - schema property: post-admin-product-delete.param.json#/properties/productCode
   - schema property: post-admin-product-product-class.param.json#/properties/productCode
+  - schema property: post-admin-product-update.param.json#/properties/productCode
   - schema property: post-admin-product.param.json#/properties/productCode
+  - schema property: post-cart-item-remove.param.json#/properties/productCode
+  - schema property: post-cart-item-update.param.json#/properties/productCode
   - schema property: post-cart-item.param.json#/properties/productCode
+  - schema property: post-mypage-favorite-remove.param.json#/properties/productCode
   - schema property: post-mypage-favorite.param.json#/properties/productCode
   - schema property: post-shopping-shipping-multiple.param.json#/properties/allocations/items/properties/productCode
-  - schema property: put-admin-product.param.json#/properties/productCode
-  - schema property: put-cart-item.param.json#/properties/productCode
-  - schema property: delete-admin-product.json#/properties/productCode
-  - schema property: delete-cart-item.json#/properties/productCode
-  - schema property: delete-mypage-favorite.json#/properties/productCode
   - schema property: get-admin-customer.json#/properties/favorites/items/properties/productCode
   - schema property: get-admin-order-edit.json#/properties/items/items/properties/productCode
   - schema property: get-admin-order.json#/properties/items/items/properties/productCode
@@ -3912,12 +3909,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/productCode
   - schema property: get-shopping.json#/properties/carts/items/properties/items/items/properties/productCode
   - schema property: post-admin-product-copy.json#/properties/productCode
+  - schema property: post-admin-product-delete.json#/properties/productCode
   - schema property: post-admin-product-product-class.json#/properties/productCode
+  - schema property: post-admin-product-update.json#/properties/productCode
   - schema property: post-admin-product.json#/properties/productCode
+  - schema property: post-cart-item-remove.json#/properties/productCode
+  - schema property: post-cart-item-update.json#/properties/productCode
   - schema property: post-cart-item.json#/properties/productCode
+  - schema property: post-mypage-favorite-remove.json#/properties/productCode
   - schema property: post-mypage-favorite.json#/properties/productCode
-  - schema property: put-admin-product.json#/properties/productCode
-  - schema property: put-cart-item.json#/properties/productCode
 
 ### `productCodes`
 
@@ -3942,11 +3942,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 商品の表示名
 - usages:
   - parameter: POST /admin/product {productName}
-  - parameter: PUT /admin/product {productName}
+  - parameter: POST /admin/product-update {productName}
   - schema property: post-admin-order-create.param.json#/properties/orderItems/items/properties/productName
+  - schema property: post-admin-product-update.param.json#/properties/productName
   - schema property: post-admin-product.param.json#/properties/productName
-  - schema property: put-admin-product.param.json#/properties/productName
-  - schema property: delete-admin-product.json#/properties/productName
   - schema property: get-admin-customer.json#/properties/favorites/items/properties/productName
   - schema property: get-admin-order-edit.json#/properties/items/items/properties/productName
   - schema property: get-admin-order.json#/properties/items/items/properties/productName
@@ -3960,9 +3959,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-products.json#/properties/products/items/properties/productName
   - schema property: get-shopping-confirm.json#/properties/items/items/properties/productName
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/productName
+  - schema property: post-admin-product-delete.json#/properties/productName
+  - schema property: post-admin-product-update.json#/properties/productName
   - schema property: post-admin-product.json#/properties/productName
   - schema property: post-mypage-favorite.json#/properties/productName
-  - schema property: put-admin-product.json#/properties/productName
 
 ### `productStatus` ☑︎
 
@@ -3970,16 +3970,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 1=公開（フロント表示）, 2=非公開（フロント非表示）, 3=廃止（論理削除、管理画面でもデフォルト非表示）
 - usages:
   - parameter: POST /admin/product {productStatus}
-  - parameter: PUT /admin/product {productStatus}
   - parameter: POST /admin/product-bulk-status {productStatus}
+  - parameter: POST /admin/product-update {productStatus}
   - schema property: post-admin-product-bulk-status.param.json#/properties/productStatus
+  - schema property: post-admin-product-update.param.json#/properties/productStatus
   - schema property: post-admin-product.param.json#/properties/productStatus
-  - schema property: put-admin-product.param.json#/properties/productStatus
   - schema property: get-admin-product-list.json#/properties/products/items/properties/productStatus
   - schema property: get-admin-product.json#/properties/productStatus
   - schema property: post-admin-product-bulk-status.json#/properties/productStatus
+  - schema property: post-admin-product-update.json#/properties/productStatus
   - schema property: post-admin-product.json#/properties/productStatus
-  - schema property: put-admin-product.json#/properties/productStatus
 
 ### `productStatusOptions`
 
@@ -4005,14 +4005,14 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - def: https://schema.org/datePublished
 - doc: ニュースの公開日時。フロントの表示順を制御
 - usages:
-  - parameter: PUT /admin/news/news {publishDate}
+  - parameter: POST /admin/news/news {publishDate}
   - parameter: POST /admin/news/news-list {publishDate}
   - schema property: post-admin-news-news-list.param.json#/properties/publishDate
-  - schema property: put-admin-news-news.param.json#/properties/publishDate
+  - schema property: post-admin-news-news.param.json#/properties/publishDate
   - schema property: get-admin-news-news-list.json#/properties/news/items/properties/publishDate
   - schema property: get-admin-news-news.json#/properties/publishDate
   - schema property: post-admin-news-news-list.json#/properties/publishDate
-  - schema property: put-admin-news-news.json#/properties/publishDate
+  - schema property: post-admin-news-news.json#/properties/publishDate
 
 ### `quantity` ☑︎
 
@@ -4020,11 +4020,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 購入数量。カート明細と受注明細で共通使用
 - usages:
   - parameter: POST /cart/item {quantity}
-  - parameter: PUT /cart/item {quantity}
+  - parameter: POST /cart/item-update {quantity}
   - schema property: post-admin-order-create.param.json#/properties/orderItems/items/properties/quantity
+  - schema property: post-cart-item-update.param.json#/properties/quantity
   - schema property: post-cart-item.param.json#/properties/quantity
   - schema property: post-shopping-shipping-multiple.param.json#/properties/allocations/items/properties/quantity
-  - schema property: put-cart-item.param.json#/properties/quantity
   - schema property: get-admin-order-edit.json#/properties/items/items/properties/quantity
   - schema property: get-admin-order.json#/properties/items/items/properties/quantity
   - schema property: get-cart.json#/properties/carts/items/properties/items/items/properties/quantity
@@ -4057,26 +4057,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `rel`
 
 - usages:
-  - schema property: delete-admin-block-block.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-calendar.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-category-category.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-class-category-class-category.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-class-name-class-name.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-customer-delivery-edit.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-delivery-delivery.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-mail-template.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-member.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-news-news.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-page-page.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-payment-payment.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-plugin.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-product.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-tag-tag.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-tax-rule-tax-rule.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-template-template-list.param.json#/$defs/link/properties/rel
-  - schema property: delete-cart-item.param.json#/$defs/link/properties/rel
-  - schema property: delete-mypage-address.param.json#/$defs/link/properties/rel
-  - schema property: delete-mypage-favorite.param.json#/$defs/link/properties/rel
   - schema property: get-action-redirect.param.json#/$defs/link/properties/rel
   - schema property: get-admin-action-redirect.param.json#/$defs/link/properties/rel
   - schema property: get-admin-category-category.param.json#/$defs/link/properties/rel
@@ -4126,57 +4106,104 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.param.json#/$defs/link/properties/rel
   - schema property: post-admin-authority-role.param.json#/$defs/link/properties/rel
   - schema property: post-admin-base-info.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-block-block-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-block-block-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-block-block.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-calendar-holiday-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-calendar.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-category-category-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-category-category-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-category-category.param.json#/$defs/link/properties/rel
   - schema property: post-admin-category-csv.param.json#/$defs/link/properties/rel
   - schema property: post-admin-change-password.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-category-class-category-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-class-category-class-category-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-category-class-category.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-name-class-name-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-class-name-class-name-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-name-class-name.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-css.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-js.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-maintenance.param.json#/$defs/link/properties/rel
   - schema property: post-admin-create-customer.param.json#/$defs/link/properties/rel
   - schema property: post-admin-csv-config.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-customer-delivery-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-customer-delivery-edit.param.json#/$defs/link/properties/rel
   - schema property: post-admin-customer-resend-activation-mail.param.json#/$defs/link/properties/rel
   - schema property: post-admin-delete-customer.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-delivery-delivery-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-delivery-delivery-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-delivery-delivery.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-layout-layout.param.json#/$defs/link/properties/rel
   - schema property: post-admin-login.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-mail-template-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-mail-template.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-master-data-edit.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-master-data.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-member-delete.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-member-update.param.json#/$defs/link/properties/rel
   - schema property: post-admin-member.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-news-news-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-news-news-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-news-news.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-bulk-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-create.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-import-shipping.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-send-mail.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-shipping-address-update.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-shipping-address.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-shipping-notify-mail.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-status-list-update.param.json#/$defs/link/properties/rel
   - schema property: post-admin-order-status.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-tracking-number.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-order.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-page-page-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-page-page-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-page-page.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-payment-payment-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-payment-payment-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-payment-payment.param.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-disable.param.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-enable.param.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-plugin-uninstall.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product-bulk-status.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product-copy.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv-class-category.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv-class-name.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-product-delete.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-product-update.param.json#/$defs/link/properties/rel
   - schema property: post-admin-product.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-security.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-sort-no-move.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-tag-tag-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-tag-tag-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-tax-rule-tax-rule-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-tax-rule-tax-rule-list.param.json#/$defs/link/properties/rel
   - schema property: post-admin-template-template-add.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-template-template-delete.param.json#/$defs/link/properties/rel
   - schema property: post-admin-template-template-list.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-template-template-select.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-toggle-visible.param.json#/$defs/link/properties/rel
   - schema property: post-admin-trade-law.param.json#/$defs/link/properties/rel
+  - schema property: post-admin-two-factor-auth-set.param.json#/$defs/link/properties/rel
   - schema property: post-admin-two-factor-auth.param.json#/$defs/link/properties/rel
   - schema property: post-admin-unsupported-route.param.json#/$defs/link/properties/rel
   - schema property: post-admin-update-customer.param.json#/$defs/link/properties/rel
+  - schema property: post-cart-item-remove.param.json#/$defs/link/properties/rel
+  - schema property: post-cart-item-update.param.json#/$defs/link/properties/rel
   - schema property: post-cart-item.param.json#/$defs/link/properties/rel
   - schema property: post-contact.param.json#/$defs/link/properties/rel
   - schema property: post-entry-activate.param.json#/$defs/link/properties/rel
   - schema property: post-entry.param.json#/$defs/link/properties/rel
   - schema property: post-forgot-password.param.json#/$defs/link/properties/rel
   - schema property: post-login.param.json#/$defs/link/properties/rel
+  - schema property: post-mypage-address-delete.param.json#/$defs/link/properties/rel
   - schema property: post-mypage-address-list.param.json#/$defs/link/properties/rel
+  - schema property: post-mypage-address.param.json#/$defs/link/properties/rel
   - schema property: post-mypage-change.param.json#/$defs/link/properties/rel
+  - schema property: post-mypage-favorite-remove.param.json#/$defs/link/properties/rel
   - schema property: post-mypage-favorite.param.json#/$defs/link/properties/rel
   - schema property: post-mypage-reorder.param.json#/$defs/link/properties/rel
   - schema property: post-mypage-withdraw.param.json#/$defs/link/properties/rel
@@ -4189,53 +4216,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.param.json#/$defs/link/properties/rel
   - schema property: post-shopping-shipping.param.json#/$defs/link/properties/rel
   - schema property: post-unsupported-route.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-block-block.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-category-category.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-class-category-class-category.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-class-name-class-name.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-css.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-js.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-maintenance.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-delivery-delivery.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-layout-layout.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-master-data-edit.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-master-data.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-member.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-news-news.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-shipping-address.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-status.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-tracking-number.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-order.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-page-page.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-payment-payment.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-product.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-security.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-sort-no-move.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-template-template-list.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-toggle-visible.param.json#/$defs/link/properties/rel
-  - schema property: put-admin-two-factor-auth-set.param.json#/$defs/link/properties/rel
-  - schema property: put-cart-item.param.json#/$defs/link/properties/rel
-  - schema property: put-mypage-address.param.json#/$defs/link/properties/rel
-  - schema property: delete-admin-block-block.json#/$defs/link/properties/rel
-  - schema property: delete-admin-calendar.json#/$defs/link/properties/rel
-  - schema property: delete-admin-category-category.json#/$defs/link/properties/rel
-  - schema property: delete-admin-class-category-class-category.json#/$defs/link/properties/rel
-  - schema property: delete-admin-class-name-class-name.json#/$defs/link/properties/rel
-  - schema property: delete-admin-customer-delivery-edit.json#/$defs/link/properties/rel
-  - schema property: delete-admin-delivery-delivery.json#/$defs/link/properties/rel
-  - schema property: delete-admin-mail-template.json#/$defs/link/properties/rel
-  - schema property: delete-admin-member.json#/$defs/link/properties/rel
-  - schema property: delete-admin-news-news.json#/$defs/link/properties/rel
-  - schema property: delete-admin-page-page.json#/$defs/link/properties/rel
-  - schema property: delete-admin-payment-payment.json#/$defs/link/properties/rel
-  - schema property: delete-admin-plugin.json#/$defs/link/properties/rel
-  - schema property: delete-admin-product.json#/$defs/link/properties/rel
-  - schema property: delete-admin-tag-tag.json#/$defs/link/properties/rel
-  - schema property: delete-admin-tax-rule-tax-rule.json#/$defs/link/properties/rel
-  - schema property: delete-admin-template-template-list.json#/$defs/link/properties/rel
-  - schema property: delete-cart-item.json#/$defs/link/properties/rel
-  - schema property: delete-mypage-address.json#/$defs/link/properties/rel
-  - schema property: delete-mypage-favorite.json#/$defs/link/properties/rel
   - schema property: get-action-redirect.json#/$defs/link/properties/rel
   - schema property: get-admin-action-redirect.json#/$defs/link/properties/rel
   - schema property: get-admin-authority-role.json#/$defs/link/properties/rel
@@ -4364,50 +4344,96 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-admin-action-redirect.json#/$defs/link/properties/rel
   - schema property: post-admin-authority-role.json#/$defs/link/properties/rel
   - schema property: post-admin-base-info.json#/$defs/link/properties/rel
+  - schema property: post-admin-block-block-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-block-block-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-block-block.json#/$defs/link/properties/rel
+  - schema property: post-admin-calendar-holiday-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-calendar.json#/$defs/link/properties/rel
+  - schema property: post-admin-category-category-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-category-category-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-category-category.json#/$defs/link/properties/rel
   - schema property: post-admin-category-csv.json#/$defs/link/properties/rel
   - schema property: post-admin-change-password.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-category-class-category-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-class-category-class-category-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-category-class-category.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-name-class-name-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-class-name-class-name-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-class-name-class-name.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-cache.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-css.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-js.json#/$defs/link/properties/rel
+  - schema property: post-admin-content-maintenance.json#/$defs/link/properties/rel
   - schema property: post-admin-create-customer.json#/$defs/link/properties/rel
   - schema property: post-admin-csv-config.json#/$defs/link/properties/rel
+  - schema property: post-admin-customer-delivery-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-customer-delivery-edit.json#/$defs/link/properties/rel
   - schema property: post-admin-customer-resend-activation-mail.json#/$defs/link/properties/rel
   - schema property: post-admin-delete-customer.json#/$defs/link/properties/rel
+  - schema property: post-admin-delivery-delivery-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-delivery-delivery-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-delivery-delivery.json#/$defs/link/properties/rel
+  - schema property: post-admin-layout-layout.json#/$defs/link/properties/rel
   - schema property: post-admin-login.json#/$defs/link/properties/rel
   - schema property: post-admin-logout.json#/$defs/link/properties/rel
+  - schema property: post-admin-mail-template-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-mail-template.json#/$defs/link/properties/rel
+  - schema property: post-admin-master-data-edit.json#/$defs/link/properties/rel
+  - schema property: post-admin-master-data.json#/$defs/link/properties/rel
+  - schema property: post-admin-master-data.json#/properties/submitTo/properties/rel
+  - schema property: post-admin-member-delete.json#/$defs/link/properties/rel
+  - schema property: post-admin-member-update.json#/$defs/link/properties/rel
   - schema property: post-admin-member.json#/$defs/link/properties/rel
+  - schema property: post-admin-news-news-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-news-news-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-news-news.json#/$defs/link/properties/rel
   - schema property: post-admin-order-bulk-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-order-create.json#/$defs/link/properties/rel
   - schema property: post-admin-order-import-shipping.json#/$defs/link/properties/rel
   - schema property: post-admin-order-send-mail.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-shipping-address-update.json#/$defs/link/properties/rel
   - schema property: post-admin-order-shipping-address.json#/$defs/link/properties/rel
   - schema property: post-admin-order-shipping-notify-mail.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-status-list-update.json#/$defs/link/properties/rel
   - schema property: post-admin-order-status.json#/$defs/link/properties/rel
+  - schema property: post-admin-order-tracking-number.json#/$defs/link/properties/rel
+  - schema property: post-admin-order.json#/$defs/link/properties/rel
+  - schema property: post-admin-page-page-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-page-page-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-page-page.json#/$defs/link/properties/rel
+  - schema property: post-admin-payment-payment-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-payment-payment-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-payment-payment.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-disable.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-enable.json#/$defs/link/properties/rel
   - schema property: post-admin-plugin-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-plugin-uninstall.json#/$defs/link/properties/rel
   - schema property: post-admin-product-bulk-status.json#/$defs/link/properties/rel
   - schema property: post-admin-product-copy.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv-class-category.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv-class-name.json#/$defs/link/properties/rel
   - schema property: post-admin-product-csv.json#/$defs/link/properties/rel
+  - schema property: post-admin-product-delete.json#/$defs/link/properties/rel
+  - schema property: post-admin-product-update.json#/$defs/link/properties/rel
   - schema property: post-admin-product.json#/$defs/link/properties/rel
+  - schema property: post-admin-security.json#/$defs/link/properties/rel
+  - schema property: post-admin-sort-no-move.json#/$defs/link/properties/rel
+  - schema property: post-admin-tag-tag-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-tag-tag-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-tax-rule-tax-rule-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-tax-rule-tax-rule-list.json#/$defs/link/properties/rel
   - schema property: post-admin-template-template-add.json#/$defs/link/properties/rel
+  - schema property: post-admin-template-template-delete.json#/$defs/link/properties/rel
   - schema property: post-admin-template-template-list.json#/$defs/link/properties/rel
+  - schema property: post-admin-template-template-select.json#/$defs/link/properties/rel
+  - schema property: post-admin-toggle-visible.json#/$defs/link/properties/rel
   - schema property: post-admin-trade-law.json#/$defs/link/properties/rel
+  - schema property: post-admin-two-factor-auth-set.json#/$defs/link/properties/rel
   - schema property: post-admin-two-factor-auth.json#/$defs/link/properties/rel
   - schema property: post-admin-unsupported-route.json#/$defs/link/properties/rel
   - schema property: post-admin-update-customer.json#/$defs/link/properties/rel
+  - schema property: post-cart-item-remove.json#/$defs/link/properties/rel
+  - schema property: post-cart-item-update.json#/$defs/link/properties/rel
   - schema property: post-cart-item.json#/$defs/link/properties/rel
   - schema property: post-contact.json#/$defs/link/properties/rel
   - schema property: post-entry-activate.json#/$defs/link/properties/rel
@@ -4415,8 +4441,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-forgot-password.json#/$defs/link/properties/rel
   - schema property: post-login.json#/$defs/link/properties/rel
   - schema property: post-logout.json#/$defs/link/properties/rel
+  - schema property: post-mypage-address-delete.json#/$defs/link/properties/rel
   - schema property: post-mypage-address-list.json#/$defs/link/properties/rel
+  - schema property: post-mypage-address.json#/$defs/link/properties/rel
   - schema property: post-mypage-change.json#/$defs/link/properties/rel
+  - schema property: post-mypage-favorite-remove.json#/$defs/link/properties/rel
   - schema property: post-mypage-favorite.json#/$defs/link/properties/rel
   - schema property: post-mypage-reorder.json#/$defs/link/properties/rel
   - schema property: post-mypage-withdraw.json#/$defs/link/properties/rel
@@ -4428,35 +4457,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: post-shopping-shipping-multiple.json#/$defs/link/properties/rel
   - schema property: post-shopping-shipping.json#/$defs/link/properties/rel
   - schema property: post-unsupported-route.json#/$defs/link/properties/rel
-  - schema property: put-admin-block-block.json#/$defs/link/properties/rel
-  - schema property: put-admin-category-category.json#/$defs/link/properties/rel
-  - schema property: put-admin-class-category-class-category.json#/$defs/link/properties/rel
-  - schema property: put-admin-class-name-class-name.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-cache.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-css.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-js.json#/$defs/link/properties/rel
-  - schema property: put-admin-content-maintenance.json#/$defs/link/properties/rel
-  - schema property: put-admin-delivery-delivery.json#/$defs/link/properties/rel
-  - schema property: put-admin-layout-layout.json#/$defs/link/properties/rel
-  - schema property: put-admin-master-data-edit.json#/$defs/link/properties/rel
-  - schema property: put-admin-master-data.json#/$defs/link/properties/rel
-  - schema property: put-admin-master-data.json#/properties/submitTo/properties/rel
-  - schema property: put-admin-member.json#/$defs/link/properties/rel
-  - schema property: put-admin-news-news.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-shipping-address.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-status.json#/$defs/link/properties/rel
-  - schema property: put-admin-order-tracking-number.json#/$defs/link/properties/rel
-  - schema property: put-admin-order.json#/$defs/link/properties/rel
-  - schema property: put-admin-page-page.json#/$defs/link/properties/rel
-  - schema property: put-admin-payment-payment.json#/$defs/link/properties/rel
-  - schema property: put-admin-product.json#/$defs/link/properties/rel
-  - schema property: put-admin-security.json#/$defs/link/properties/rel
-  - schema property: put-admin-sort-no-move.json#/$defs/link/properties/rel
-  - schema property: put-admin-template-template-list.json#/$defs/link/properties/rel
-  - schema property: put-admin-toggle-visible.json#/$defs/link/properties/rel
-  - schema property: put-admin-two-factor-auth-set.json#/$defs/link/properties/rel
-  - schema property: put-cart-item.json#/$defs/link/properties/rel
-  - schema property: put-mypage-address.json#/$defs/link/properties/rel
 
 ### `requestedCount`
 
@@ -4467,8 +4467,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `requestedQuantity`
 
 - usages:
+  - schema property: post-cart-item-update.json#/properties/requestedQuantity
   - schema property: post-cart-item.json#/properties/requestedQuantity
-  - schema property: put-cart-item.json#/properties/requestedQuantity
 
 ### `resetKey` ☑︎
 
@@ -4534,42 +4534,42 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `rowId`
 
 - usages:
-  - parameter: PUT /admin/sort-no-move {rowId}
-  - parameter: PUT /admin/toggle-visible {rowId}
-  - schema property: put-admin-sort-no-move.param.json#/properties/rowId
-  - schema property: put-admin-toggle-visible.param.json#/properties/rowId
-  - schema property: put-admin-sort-no-move.json#/properties/rowId
-  - schema property: put-admin-toggle-visible.json#/properties/rowId
+  - parameter: POST /admin/sort-no-move {rowId}
+  - parameter: POST /admin/toggle-visible {rowId}
+  - schema property: post-admin-sort-no-move.param.json#/properties/rowId
+  - schema property: post-admin-toggle-visible.param.json#/properties/rowId
+  - schema property: post-admin-sort-no-move.json#/properties/rowId
+  - schema property: post-admin-toggle-visible.json#/properties/rowId
 
 ### `rows`
 
 - usages:
-  - parameter: PUT /admin/master-data-edit {rows}
-  - schema property: put-admin-master-data-edit.param.json#/properties/rows
+  - parameter: POST /admin/master-data-edit {rows}
+  - schema property: post-admin-master-data-edit.param.json#/properties/rows
   - schema property: get-admin-master-data.json#/properties/rows
-  - schema property: put-admin-master-data.json#/properties/rows
+  - schema property: post-admin-master-data.json#/properties/rows
 
 ### `ruleMax`
 
 - usages:
-  - parameter: PUT /admin/payment/payment {ruleMax}
+  - parameter: POST /admin/payment/payment {ruleMax}
   - parameter: POST /admin/payment/payment-list {ruleMax}
   - schema property: post-admin-payment-payment-list.param.json#/properties/ruleMax
-  - schema property: put-admin-payment-payment.param.json#/properties/ruleMax
+  - schema property: post-admin-payment-payment.param.json#/properties/ruleMax
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/ruleMax
   - schema property: post-admin-payment-payment-list.json#/properties/ruleMax
-  - schema property: put-admin-payment-payment.json#/properties/ruleMax
+  - schema property: post-admin-payment-payment.json#/properties/ruleMax
 
 ### `ruleMin`
 
 - usages:
-  - parameter: PUT /admin/payment/payment {ruleMin}
+  - parameter: POST /admin/payment/payment {ruleMin}
   - parameter: POST /admin/payment/payment-list {ruleMin}
   - schema property: post-admin-payment-payment-list.param.json#/properties/ruleMin
-  - schema property: put-admin-payment-payment.param.json#/properties/ruleMin
+  - schema property: post-admin-payment-payment.param.json#/properties/ruleMin
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/ruleMin
   - schema property: post-admin-payment-payment-list.json#/properties/ruleMin
-  - schema property: put-admin-payment-payment.json#/properties/ruleMin
+  - schema property: post-admin-payment-payment.json#/properties/ruleMin
 
 ### `rules`
 
@@ -4591,8 +4591,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - schema property: get-cart.json#/properties/carts/items/properties/saleTypeName
   - schema property: get-shopping.json#/properties/carts/items/properties/saleTypeName
+  - schema property: post-cart-item-update.json#/properties/saleTypeName
   - schema property: post-cart-item.json#/properties/saleTypeName
-  - schema property: put-cart-item.json#/properties/saleTypeName
 
 ### `salesThisMonth`
 
@@ -4622,9 +4622,9 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: フロント検索でヒットさせるためのキーワード。画面には表示されない検索補助データ
 - usages:
   - parameter: POST /admin/product {searchWord}
-  - parameter: PUT /admin/product {searchWord}
+  - parameter: POST /admin/product-update {searchWord}
+  - schema property: post-admin-product-update.param.json#/properties/searchWord
   - schema property: post-admin-product.param.json#/properties/searchWord
-  - schema property: put-admin-product.param.json#/properties/searchWord
   - schema property: get-admin-product.json#/properties/searchWord
 
 ### `secretKey` ☑︎
@@ -4649,7 +4649,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - schema property: get-admin-master-data.json#/properties/selectedMaster
-  - schema property: put-admin-master-data.json#/properties/selectedMaster
+  - schema property: post-admin-master-data.json#/properties/selectedMaster
 
 ### `sendDate` ☑︎
 
@@ -4666,16 +4666,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - parameter: GET /cart {sessionPrefix}
   - parameter: POST /cart/item {sessionPrefix}
-  - parameter: PUT /cart/item {sessionPrefix}
-  - parameter: DELETE /cart/item {sessionPrefix}
+  - parameter: POST /cart/item-remove {sessionPrefix}
+  - parameter: POST /cart/item-update {sessionPrefix}
   - parameter: GET /shopping {sessionPrefix}
   - parameter: POST /shopping/non-member {sessionPrefix}
-  - schema property: delete-cart-item.param.json#/properties/sessionPrefix
   - schema property: get-cart.param.json#/properties/sessionPrefix
   - schema property: get-shopping.param.json#/properties/sessionPrefix
+  - schema property: post-cart-item-remove.param.json#/properties/sessionPrefix
+  - schema property: post-cart-item-update.param.json#/properties/sessionPrefix
   - schema property: post-cart-item.param.json#/properties/sessionPrefix
   - schema property: post-shopping-non-member.param.json#/properties/sessionPrefix
-  - schema property: put-cart-item.param.json#/properties/sessionPrefix
 
 ### `sex` ☑︎
 
@@ -4797,24 +4797,24 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 表示順
 - doc: 一覧における並び順
 - usages:
-  - parameter: PUT /admin/category/category {sortNo}
+  - parameter: POST /admin/category/category {sortNo}
   - parameter: POST /admin/category/category-list {sortNo}
-  - parameter: PUT /admin/sort-no-move {sortNo}
+  - parameter: POST /admin/sort-no-move {sortNo}
   - schema property: post-admin-category-category-list.param.json#/properties/sortNo
+  - schema property: post-admin-category-category.param.json#/properties/sortNo
   - schema property: post-admin-csv-config.param.json#/properties/columns/items/properties/sortNo
-  - schema property: put-admin-category-category.param.json#/properties/sortNo
-  - schema property: put-admin-master-data-edit.param.json#/properties/rows/items/properties/sortNo
-  - schema property: put-admin-sort-no-move.param.json#/properties/sortNo
+  - schema property: post-admin-master-data-edit.param.json#/properties/rows/items/properties/sortNo
+  - schema property: post-admin-sort-no-move.param.json#/properties/sortNo
   - schema property: get-admin-category-category-list.json#/properties/categories/items/properties/sortNo
   - schema property: get-admin-category-category.json#/properties/sortNo
   - schema property: get-admin-category-edit.json#/properties/categories/items/properties/sortNo
   - schema property: get-admin-member-list.json#/properties/members/items/properties/sortNo
   - schema property: get-admin-member.json#/properties/sortNo
   - schema property: post-admin-category-category-list.json#/properties/sortNo
+  - schema property: post-admin-category-category.json#/properties/sortNo
+  - schema property: post-admin-member-update.json#/properties/sortNo
   - schema property: post-admin-member.json#/properties/sortNo
-  - schema property: put-admin-category-category.json#/properties/sortNo
-  - schema property: put-admin-member.json#/properties/sortNo
-  - schema property: put-admin-sort-no-move.json#/properties/sortNo
+  - schema property: post-admin-sort-no-move.json#/properties/sortNo
 
 ### `staticContent`
 
@@ -4843,7 +4843,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `status`
 
 - usages:
-  - schema property: put-admin-order-tracking-number.json#/properties/status
+  - schema property: post-admin-order-tracking-number.json#/properties/status
 
 ### `stock` ☑︎
 
@@ -4851,19 +4851,19 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - doc: 物理在庫数。stockUnlimited=trueの場合は無視される。注文確定時に引き当てが行われる
 - usages:
   - parameter: POST /admin/product {stock}
-  - parameter: PUT /admin/product {stock}
+  - parameter: POST /admin/product-update {stock}
   - parameter: POST /admin/product/product-class {stock}
   - schema property: post-admin-product-product-class.param.json#/properties/stock
+  - schema property: post-admin-product-update.param.json#/properties/stock
   - schema property: post-admin-product.param.json#/properties/stock
-  - schema property: put-admin-product.param.json#/properties/stock
   - schema property: get-admin-product-list.json#/properties/products/items/properties/stock
   - schema property: get-admin-product-product-class.json#/properties/classes/items/properties/stock
   - schema property: get-admin-product.json#/properties/stock
   - schema property: get-product.json#/properties/stock
   - schema property: get-products.json#/properties/products/items/properties/stock
   - schema property: post-admin-product-copy.json#/properties/stock
+  - schema property: post-admin-product-update.json#/properties/stock
   - schema property: post-admin-product.json#/properties/stock
-  - schema property: put-admin-product.json#/properties/stock
 
 ### `stockFind`
 
@@ -4921,7 +4921,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping-shipping-multiple-edit.json#/properties/submitTo
   - schema property: get-shopping-shipping-multiple.json#/properties/submitTo
   - schema property: get-shopping-shipping.json#/properties/submitTo
-  - schema property: put-admin-master-data.json#/properties/submitTo
+  - schema property: post-admin-master-data.json#/properties/submitTo
 
 ### `subtotal` ☑︎
 
@@ -4932,7 +4932,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage-history.json#/properties/subtotal
   - schema property: get-shopping-confirm.json#/properties/subtotal
   - schema property: post-admin-order-create.json#/properties/subtotal
-  - schema property: put-admin-order.json#/properties/subtotal
+  - schema property: post-admin-order.json#/properties/subtotal
 
 ### `success`
 
@@ -4943,17 +4943,17 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - schema property: get-admin-master-data.json#/properties/masterTypes/items/properties/table
-  - schema property: put-admin-master-data.json#/properties/masterTypes/items/properties/table
+  - schema property: post-admin-master-data.json#/properties/masterTypes/items/properties/table
 
 ### `tagId` ☑︎
 
 - title: タグID
 - doc: dtb_tag.id の不透明な文字列ハンドル。BeMart の TagEntity 層は数値ではなく文字列として保持する。Fake 実装は `tg-` プレフィックス付きの英数字を生成し、SQL 実装は dtb_tag.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlTagStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (TagDeleted) を踏むため、シードハンドル `tg-new` / `tg-sale` は Fake 専用
 - usages:
-  - parameter: DELETE /admin/tag/tag {tagId}
-  - schema property: delete-admin-tag-tag.param.json#/properties/tagId
-  - schema property: delete-admin-tag-tag.json#/properties/tagId
+  - parameter: POST /admin/tag/tag-delete {tagId}
+  - schema property: post-admin-tag-tag-delete.param.json#/properties/tagId
   - schema property: get-admin-tag-tag-list.json#/properties/tags/items/properties/tagId
+  - schema property: post-admin-tag-tag-delete.json#/properties/tagId
   - schema property: post-admin-tag-tag-list.json#/properties/tagId
 
 ### `tagName` ☑︎
@@ -4989,7 +4989,7 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage-history.json#/properties/tax
   - schema property: get-shopping-confirm.json#/properties/tax
   - schema property: post-admin-order-create.json#/properties/tax
-  - schema property: put-admin-order.json#/properties/tax
+  - schema property: post-admin-order.json#/properties/tax
 
 ### `taxRate` ☑︎
 
@@ -5006,10 +5006,10 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 税率ルールID
 - doc: dtb_tax_rule.id の不透明な文字列ハンドル。BeMart の TaxRuleEntity 層は数値ではなく文字列として保持する。Fake 実装は 32桁hex を生成し、SQL 実装は dtb_tax_rule.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。非数値 ID は SqlTaxRuleStorage では miss として扱われ getById / put / remove のいずれも 404 経路 (TaxRuleDeleted) を踏むため、シードハンドル（`nonexistent-zzz` 等）は Fake / SQL 双方で 404 が同形
 - usages:
-  - parameter: DELETE /admin/tax-rule/tax-rule {taxRuleId}
-  - schema property: delete-admin-tax-rule-tax-rule.param.json#/properties/taxRuleId
-  - schema property: delete-admin-tax-rule-tax-rule.json#/properties/taxRuleId
+  - parameter: POST /admin/tax-rule/tax-rule-delete {taxRuleId}
+  - schema property: post-admin-tax-rule-tax-rule-delete.param.json#/properties/taxRuleId
   - schema property: get-admin-tax-rule-tax-rule-list.json#/properties/taxRules/items/properties/taxRuleId
+  - schema property: post-admin-tax-rule-tax-rule-delete.json#/properties/taxRuleId
   - schema property: post-admin-tax-rule-tax-rule-list.json#/properties/taxRuleId
 
 ### `taxRules`
@@ -5030,16 +5030,16 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: テンプレートID
 - doc: dtb_template.id の不透明な文字列ハンドル。BeMart の TemplateEntity 層は数値ではなく文字列として保持する。Fake 実装は `tp-` プレフィックス付きのシードハンドル（tp-default-pc / tp-default-sp）を持ち、SQL 実装は dtb_template.id (int unsigned AUTO_INCREMENT) を文字列化して使用（同インターフェイス・異 ID 形状）。Template には list アフォーダンスのみ（goTemplateList）で作成・更新・削除が無いため ID ジェネレータは存在せず、テンプレートはインストーラ/fixture が seed した行から読み出すのみ。layoutId / blockId / categoryId と同じ Fake↔SQL 二重性。templateCode（一意の install-time コード）とは別物 — TemplateEntity の投影は id ハンドルを用い templateCode は投影外
 - usages:
-  - parameter: PUT /admin/template/template-list {templateId}
-  - parameter: DELETE /admin/template/template-list {templateId}
+  - parameter: POST /admin/template/template-delete {templateId}
   - parameter: POST /admin/template/template-list {templateId}
-  - schema property: delete-admin-template-template-list.param.json#/properties/templateId
+  - parameter: POST /admin/template/template-select {templateId}
+  - schema property: post-admin-template-template-delete.param.json#/properties/templateId
   - schema property: post-admin-template-template-list.param.json#/properties/templateId
-  - schema property: put-admin-template-template-list.param.json#/properties/templateId
-  - schema property: delete-admin-template-template-list.json#/properties/templateId
+  - schema property: post-admin-template-template-select.param.json#/properties/templateId
   - schema property: get-admin-template-template-list.json#/properties/templates/items/properties/templateId
   - schema property: post-admin-template-template-add.json#/properties/templateId
-  - schema property: put-admin-template-template-list.json#/properties/templateId
+  - schema property: post-admin-template-template-delete.json#/properties/templateId
+  - schema property: post-admin-template-template-select.json#/properties/templateId
 
 ### `templateName` ☑︎
 
@@ -5113,8 +5113,8 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-mypage.json#/properties/recentOrders/items/properties/total
   - schema property: get-shopping-confirm.json#/properties/total
   - schema property: post-admin-order-create.json#/properties/total
+  - schema property: post-admin-order.json#/properties/total
   - schema property: post-shopping-checkout.json#/properties/total
-  - schema property: put-admin-order.json#/properties/total
 
 ### `totalItemCount`
 
@@ -5126,15 +5126,15 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: カート合計金額
 - doc: カート内の税込合計金額。PurchaseFlow.calculateTotal()で毎回再計算されるキャッシュ値。受注のtotalとは別プロパティ
 - usages:
-  - schema property: delete-cart-item.json#/properties/totalPrice
   - schema property: get-cart.json#/properties/carts/items/properties/totalPrice
   - schema property: get-cart.json#/properties/totalPrice
   - schema property: get-shopping-confirm.json#/properties/items/items/properties/totalPrice
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/totalPrice
   - schema property: get-shopping.json#/properties/carts/items/properties/totalPrice
   - schema property: get-shopping.json#/properties/totalPrice
+  - schema property: post-cart-item-remove.json#/properties/totalPrice
+  - schema property: post-cart-item-update.json#/properties/totalPrice
   - schema property: post-cart-item.json#/properties/totalPrice
-  - schema property: put-cart-item.json#/properties/totalPrice
 
 ### `totalSpent`
 
@@ -5161,11 +5161,11 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - title: 追跡番号
 - doc: 配送業者の荷物追跡番号。confirmUrlと組み合わせて追跡URLを構成
 - usages:
-  - parameter: PUT /admin/order/tracking-number {trackingNumber}
-  - schema property: put-admin-order-tracking-number.param.json#/properties/trackingNumber
+  - parameter: POST /admin/order/tracking-number {trackingNumber}
+  - schema property: post-admin-order-tracking-number.param.json#/properties/trackingNumber
   - schema property: get-admin-csv-config.json#/properties/notOutputColumns/properties/trackingNumber
   - schema property: post-admin-order-shipping-notify-mail.json#/properties/trackingNumber
-  - schema property: put-admin-order-tracking-number.json#/properties/trackingNumber
+  - schema property: post-admin-order-tracking-number.json#/properties/trackingNumber
 
 ### `tradeLawBody` ☑︎
 
@@ -5275,9 +5275,6 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `transitionId`
 
 - usages:
-  - schema property: delete-admin-calendar.json#/properties/transitionId
-  - schema property: delete-admin-mail-template.json#/properties/transitionId
-  - schema property: delete-admin-template-template-list.json#/properties/transitionId
   - schema property: get-admin-change-password.json#/properties/transitionId
   - schema property: get-admin-login.json#/properties/transitionId
   - schema property: get-admin-two-factor-auth-set.json#/properties/transitionId
@@ -5315,36 +5312,39 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-shopping-shipping-multiple.json#/properties/transitionId
   - schema property: get-shopping-shipping.json#/properties/transitionId
   - schema property: post-admin-authority-role.json#/properties/transitionId
+  - schema property: post-admin-calendar-holiday-delete.json#/properties/transitionId
   - schema property: post-admin-calendar.json#/properties/transitionId
   - schema property: post-admin-category-csv.json#/properties/transitionId
   - schema property: post-admin-change-password.json#/properties/transitionId
+  - schema property: post-admin-content-cache.json#/properties/transitionId
+  - schema property: post-admin-content-css.json#/properties/transitionId
+  - schema property: post-admin-content-js.json#/properties/transitionId
+  - schema property: post-admin-content-maintenance.json#/properties/transitionId
+  - schema property: post-admin-mail-template-delete.json#/properties/transitionId
+  - schema property: post-admin-master-data-edit.json#/properties/transitionId
+  - schema property: post-admin-master-data.json#/properties/transitionId
   - schema property: post-admin-order-import-shipping.json#/properties/transitionId
+  - schema property: post-admin-order-status-list-update.json#/properties/transitionId
   - schema property: post-admin-product-csv-class-category.json#/properties/transitionId
   - schema property: post-admin-product-csv-class-name.json#/properties/transitionId
   - schema property: post-admin-product-csv.json#/properties/transitionId
+  - schema property: post-admin-security.json#/properties/transitionId
   - schema property: post-admin-template-template-add.json#/properties/transitionId
+  - schema property: post-admin-template-template-delete.json#/properties/transitionId
+  - schema property: post-admin-template-template-select.json#/properties/transitionId
+  - schema property: post-admin-two-factor-auth-set.json#/properties/transitionId
   - schema property: post-admin-two-factor-auth.json#/properties/transitionId
   - schema property: post-shopping-shipping-edit.json#/properties/transitionId
   - schema property: post-shopping-shipping-multiple-edit.json#/properties/transitionId
   - schema property: post-shopping-shipping-multiple.json#/properties/transitionId
   - schema property: post-shopping-shipping.json#/properties/transitionId
-  - schema property: put-admin-content-cache.json#/properties/transitionId
-  - schema property: put-admin-content-css.json#/properties/transitionId
-  - schema property: put-admin-content-js.json#/properties/transitionId
-  - schema property: put-admin-content-maintenance.json#/properties/transitionId
-  - schema property: put-admin-master-data-edit.json#/properties/transitionId
-  - schema property: put-admin-master-data.json#/properties/transitionId
-  - schema property: put-admin-order-status.json#/properties/transitionId
-  - schema property: put-admin-security.json#/properties/transitionId
-  - schema property: put-admin-template-template-list.json#/properties/transitionId
-  - schema property: put-admin-two-factor-auth-set.json#/properties/transitionId
 
 ### `trustedHosts`
 
 - usages:
-  - parameter: PUT /admin/security {trustedHosts}
-  - schema property: put-admin-security.param.json#/properties/trustedHosts
-  - schema property: put-admin-security.json#/properties/trustedHosts
+  - parameter: POST /admin/security {trustedHosts}
+  - schema property: post-admin-security.param.json#/properties/trustedHosts
+  - schema property: post-admin-security.json#/properties/trustedHosts
 
 ### `unitPrice` ☑︎
 
@@ -5363,21 +5363,21 @@ This index reports lexical identifier matches only; it does not prove semantic e
   - schema property: get-products.json#/properties/products/items/properties/unitPrice
   - schema property: get-shopping-confirm.json#/properties/items/items/properties/unitPrice
   - schema property: get-shopping-shipping-multiple.json#/properties/cartItems/items/properties/unitPrice
+  - schema property: post-cart-item-update.json#/properties/unitPrice
   - schema property: post-cart-item.json#/properties/unitPrice
   - schema property: post-mypage-favorite.json#/properties/unitPrice
-  - schema property: put-cart-item.json#/properties/unitPrice
 
 ### `usePoint` ☑︎
 
 - title: 使用ポイント
 - doc: 注文で使用するポイント数。実際の値引き額は usePoint x pointConversionRate（切り捨て）で計算され、不課税のポイント値引き明細として受注に追加
 - usages:
-  - parameter: PUT /admin/order {usePoint}
-  - schema property: put-admin-order.param.json#/properties/usePoint
+  - parameter: POST /admin/order {usePoint}
+  - schema property: post-admin-order.param.json#/properties/usePoint
   - schema property: get-admin-order.json#/properties/usePoint
   - schema property: get-mypage-history.json#/properties/usePoint
   - schema property: get-shopping-confirm.json#/properties/usePoint
-  - schema property: put-admin-order.json#/properties/usePoint
+  - schema property: post-admin-order.json#/properties/usePoint
 
 ### `user_policy_check`
 
@@ -5389,12 +5389,12 @@ This index reports lexical identifier matches only; it does not prove semantic e
 
 - usages:
   - schema property: post-admin-csv-config.param.json#/properties/columns/items/properties/value
-  - schema property: put-admin-master-data-edit.param.json#/properties/rows/items/properties/value
+  - schema property: post-admin-master-data-edit.param.json#/properties/rows/items/properties/value
   - schema property: get-admin-master-data.json#/properties/masterTypes/items/properties/value
   - schema property: get-admin-system.json#/properties/info/items/properties/value
   - schema property: post-admin-csv-config.json#/properties/columns/items/properties/value
+  - schema property: post-admin-master-data.json#/properties/masterTypes/items/properties/value
   - schema property: post-admin-template-template-list.json#/properties/value
-  - schema property: put-admin-master-data.json#/properties/masterTypes/items/properties/value
 
 ### `version`
 
@@ -5404,28 +5404,28 @@ This index reports lexical identifier matches only; it does not prove semantic e
 ### `visible`
 
 - usages:
-  - parameter: PUT /admin/delivery/delivery {visible}
+  - parameter: POST /admin/delivery/delivery {visible}
   - parameter: POST /admin/delivery/delivery-list {visible}
-  - parameter: PUT /admin/payment/payment {visible}
+  - parameter: POST /admin/payment/payment {visible}
   - parameter: POST /admin/payment/payment-list {visible}
-  - parameter: PUT /admin/toggle-visible {visible}
+  - parameter: POST /admin/toggle-visible {visible}
   - schema property: post-admin-delivery-delivery-list.param.json#/properties/visible
+  - schema property: post-admin-delivery-delivery.param.json#/properties/visible
   - schema property: post-admin-payment-payment-list.param.json#/properties/visible
-  - schema property: put-admin-delivery-delivery.param.json#/properties/visible
-  - schema property: put-admin-payment-payment.param.json#/properties/visible
-  - schema property: put-admin-toggle-visible.param.json#/properties/visible
+  - schema property: post-admin-payment-payment.param.json#/properties/visible
+  - schema property: post-admin-toggle-visible.param.json#/properties/visible
   - schema property: get-admin-delivery-delivery-list.json#/properties/deliveries/items/properties/visible
   - schema property: get-admin-payment-payment-list.json#/properties/payments/items/properties/visible
   - schema property: post-admin-delivery-delivery-list.json#/properties/visible
+  - schema property: post-admin-delivery-delivery.json#/properties/visible
   - schema property: post-admin-payment-payment-list.json#/properties/visible
-  - schema property: put-admin-delivery-delivery.json#/properties/visible
-  - schema property: put-admin-payment-payment.json#/properties/visible
-  - schema property: put-admin-toggle-visible.json#/properties/visible
+  - schema property: post-admin-payment-payment.json#/properties/visible
+  - schema property: post-admin-toggle-visible.json#/properties/visible
 
 ### `wasInstalled`
 
 - usages:
-  - schema property: delete-admin-plugin.json#/properties/wasInstalled
+  - schema property: post-admin-plugin-uninstall.json#/properties/wasInstalled
 
 ### `wasLoggedIn`
 
@@ -5440,5 +5440,5 @@ This index reports lexical identifier matches only; it does not prove semantic e
 - usages:
   - schema property: get-admin-member-list.json#/properties/members/items/properties/work
   - schema property: get-admin-member.json#/properties/work
+  - schema property: post-admin-member-update.json#/properties/work
   - schema property: post-admin-member.json#/properties/work
-  - schema property: put-admin-member.json#/properties/work

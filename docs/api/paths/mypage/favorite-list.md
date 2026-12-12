@@ -42,6 +42,9 @@ _No parameters required_
 | Relation | URL |
 |----------|-----|
 | doAddFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
-| doRemoveFavorite | [<code>page://self/mypage/favorite</code>](/mypage/favorite.md) |
+| doRemoveFavorite | [<code>page://self/mypage/favorite-remove</code>](/mypage/favorite-remove.md) |
 | goMypage | [<code>page://self/mypage</code>](/mypage.md) |
+| goMypageChange | [<code>page://self/mypage/change</code>](/mypage/change.md) |
+| goCustomerAddressList | [<code>page://self/mypage/address-list</code>](/mypage/address-list.md) |
+| goFavoriteList | [<code>page://self/mypage/favorite-list</code>](/mypage/favorite-list.md) |
 | goMypageWithdraw | [<code>page://self/mypage/withdraw</code>](/mypage/withdraw.md) |

@@ -48,7 +48,7 @@ _No parameters required_
 | doCreateCategory | [<code>page://self/admin/category/category-list</code>](/admin/category/category-list.md) |
 | goCategory | [<code>page://self/admin/category/category{?categoryId}</code>](/admin/category/category.md) |
 | doUpdateCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
-| doDeleteCategory | [<code>page://self/admin/category/category</code>](/admin/category/category.md) |
+| doDeleteCategory | [<code>page://self/admin/category/category-delete</code>](/admin/category/category-delete.md) |
 | doImportCategoryCsv | [<code>page://self/admin/category/csv</code>](/admin/category/csv.md) |
 | goExportCategory | [<code>page://self/admin/category/csv</code>](/admin/category/csv.md) |
 | goExportOrder | [<code>page://self/admin/order/export-order</code>](/admin/order/export-order.md) |

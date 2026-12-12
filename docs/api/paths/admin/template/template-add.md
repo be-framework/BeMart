@@ -77,4 +77,4 @@ marks it `unsafe` → POST.
 | Relation | URL |
 |----------|-----|
 | goTemplateList | [<code>page://self/admin/template/template-list</code>](/admin/template/template-list.md) |
-| doSelectTemplate | [<code>page://self/admin/template/template-list</code>](/admin/template/template-list.md) |
+| doSelectTemplate | [<code>page://self/admin/template/template-select</code>](/admin/template/template-select.md) |
