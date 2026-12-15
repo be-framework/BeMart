@@ -149,7 +149,7 @@ final readonly class CategoryCsvImported
             $csv = substr($csv, strlen(self::UTF8_BOM));
         }
 
-        $stream = fopen('php://temp', 'rb+');
+        $stream = fopen('php://memory', 'rb+');
         assert($stream !== false);
         fwrite($stream, $csv);
         rewind($stream);
