@@ -79,7 +79,7 @@ final class HttpSqlAdminCsvUploadFormTest extends TestCase
         $this->assertStringContainsString('name="import_file"', $form['body']);
 
         $categoryName = 'CSV Upload Category ' . bin2hex(random_bytes(4));
-        $csv = "category_id,category_name,parent_category_id\n,{$categoryName},\n";
+        $csv = "カテゴリID,カテゴリ名,親カテゴリID\n,{$categoryName},\n";
         $uploaded = $this->multipart('/admin/category/csv?csv=', 'categories.csv', $csv);
 
         $this->assertSame(303, $uploaded['status'], $uploaded['body']);
