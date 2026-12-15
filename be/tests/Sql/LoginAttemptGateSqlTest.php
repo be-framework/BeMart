@@ -64,16 +64,17 @@ final class LoginAttemptGateSqlTest extends TestCase
         $this->pdo = $bootstrap['pdo'];
         $this->pdo->beginTransaction();
 
-        $module = new TestModule(new Meta('MyVendor\\BeMart', 'test'));
-        $module->override(new class ($this->pdo) extends AbstractModule {
-            public function __construct(private readonly PDO $pdo)
+        $meta = new Meta('MyVendor\\BeMart', 'test');
+        $module = new TestModule($meta);
+        $module->override(new class ($this->pdo, $meta->appDir) extends AbstractModule {
+            public function __construct(private readonly PDO $pdo, private readonly string $appDir)
             {
                 parent::__construct();
             }
 
             protected function configure(): void
             {
-                $this->install(new MediaQueryRuntimeModule(new DecoratedPdo($this->pdo)));
+                $this->install(new MediaQueryRuntimeModule($this->appDir, new DecoratedPdo($this->pdo)));
             }
         });
         // Own tmp dir: this injector overrides the PDO binding, so its

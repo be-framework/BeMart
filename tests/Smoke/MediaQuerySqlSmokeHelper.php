@@ -7,6 +7,7 @@ namespace MyVendor\BeMart\Tests\Smoke;
 use Aura\Sql\ExtendedPdoInterface;
 use DateTimeImmutable;
 use DateTimeInterface;
+use BEAR\AppMeta\Meta;
 use MyVendor\BeMart\Module\MediaQueryQueries;
 use MyVendor\BeMart\Module\MediaQueryRuntimeModule;
 use PDOException;
@@ -52,7 +53,7 @@ final class MediaQuerySqlSmokeHelper
     public static function cases(): array
     {
         $cases = [];
-        foreach (MediaQueryQueries::classes() as $class) {
+        foreach (MediaQueryQueries::classes((new Meta('MyVendor\\BeMart', 'test'))->appDir) as $class) {
             $reflection = new ReflectionClass($class);
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                 $attributes = $method->getAttributes(DbQuery::class);
@@ -156,7 +157,7 @@ final class MediaQuerySqlSmokeHelper
         }
 
         self::$injector = new Injector(
-            new MediaQueryRuntimeModule(),
+            new MediaQueryRuntimeModule(dirname(__DIR__, 2)),
             dirname(__DIR__, 2) . '/n/sql-smoke',
         );
 

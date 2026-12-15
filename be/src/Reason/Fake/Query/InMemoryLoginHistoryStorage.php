@@ -14,7 +14,6 @@ use function array_map;
 use function array_reverse;
 use function array_slice;
 use function date;
-use function dirname;
 use function is_array;
 use function is_bool;
 use function is_string;
@@ -59,11 +58,8 @@ final class InMemoryLoginHistoryStorage implements LoginHistoryStorageInterface,
     /** @var list<array{timestamp: string, loginId: string, success: bool, clientIp: string}>|null */
     private array|null $rows = null;
 
-    private readonly string $seedFile;
-
-    public function __construct(string|null $seedFile = null)
+    public function __construct(private readonly string $seedFile)
     {
-        $this->seedFile = $seedFile ?? dirname(__DIR__, 4) . '/var/fake/login_history.json';
     }
 
     /** @return list<LoginHistoryEntity> */
