@@ -92,6 +92,14 @@ final class CategoryCsvImportedTest extends TestCase
         $this->assertEquals([new CategoryEntity('cat-food', 'Food', null, 0)], $this->storage->puts);
     }
 
+    public function testBlankRecordsAreSkipped(): void
+    {
+        $imported = $this->import(" \n\nカテゴリID,カテゴリ名\n,\ncat-food,Food\n");
+
+        $this->assertSame(2, $imported->lineCount);
+        $this->assertEquals([new CategoryEntity('cat-food', 'Food', null, 0)], $this->storage->puts);
+    }
+
     private function import(string $csv): CategoryCsvImported
     {
         $final = ($this->becoming)(new ImportCategoryCsvInput(csv: $csv));

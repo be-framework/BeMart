@@ -20,6 +20,7 @@ use function fclose;
 use function fgetcsv;
 use function fopen;
 use function fwrite;
+use function implode;
 use function rewind;
 use function str_starts_with;
 use function strlen;
@@ -33,7 +34,7 @@ use function trim;
  *
  * Columns are found by header name, as in EC-CUBE. The names
  * {@see CategoryCsvExported} writes are accepted too, so an exported CSV
- * imports back unchanged. Unknown columns are ignored.
+ * can be imported back. Unknown columns are ignored.
  *
  *   - delete-flag `1` + a non-empty id → {@see CategoryStorageInterface::delete}
  *   - otherwise → upsert via {@see CategoryStorageInterface::put}; an empty
@@ -64,7 +65,7 @@ final readonly class CategoryCsvImported
 
     public bool $accepted;
 
-    /** Non-blank CSV records INCLUDING the header row; data rows = lineCount - 1. */
+    /** CSV records INCLUDING the header row; blank records are not counted. */
     public int $lineCount;
 
     public int $imported;
@@ -160,6 +161,10 @@ final readonly class CategoryCsvImported
             }
 
             /** @var list<string> $fields */
+            if (trim(implode('', $fields)) === '') {
+                continue;
+            }
+
             $records[] = $fields;
         }
 
