@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Tests\Smoke;
 
+use BEAR\AppMeta\Meta;
 use MyVendor\BeMart\Module\MediaQueryQueries;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
@@ -40,7 +41,7 @@ final class MediaQueryCoverageTest extends TestCase
     {
         $seen = [];
         $duplicates = [];
-        foreach (MediaQueryQueries::classes() as $class) {
+        foreach (MediaQueryQueries::classes((new Meta('MyVendor\\BeMart', 'test'))->appDir) as $class) {
             $reflection = new ReflectionClass($class);
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                 $attributes = $method->getAttributes(DbQuery::class);
@@ -82,7 +83,7 @@ final class MediaQueryCoverageTest extends TestCase
     private static function dbQueryMethods(): array
     {
         $methods = [];
-        foreach (MediaQueryQueries::classes() as $class) {
+        foreach (MediaQueryQueries::classes((new Meta('MyVendor\\BeMart', 'test'))->appDir) as $class) {
             $reflection = new ReflectionClass($class);
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                 $attributes = $method->getAttributes(DbQuery::class);

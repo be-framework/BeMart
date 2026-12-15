@@ -13,6 +13,7 @@ use Ray\Di\AbstractModule;
 final class MediaQueryRuntimeModule extends AbstractModule
 {
     public function __construct(
+        private readonly string $appDir,
         private readonly ExtendedPdoInterface|null $connection = null,
     ) {
         parent::__construct();
@@ -21,7 +22,7 @@ final class MediaQueryRuntimeModule extends AbstractModule
     #[Override]
     protected function configure(): void
     {
-        $this->install(new MediaQueryProxyModule());
+        $this->install(new MediaQueryProxyModule($this->appDir));
 
         if ($this->connection !== null) {
             $this->bind(ExtendedPdoInterface::class)->toInstance($this->connection);

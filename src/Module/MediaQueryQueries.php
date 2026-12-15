@@ -10,7 +10,6 @@ use ReflectionClass;
 use ReflectionMethod;
 use RuntimeException;
 
-use function dirname;
 use function is_dir;
 use function is_readable;
 use function sort;
@@ -18,16 +17,15 @@ use function sort;
 /** Discovers BeMart MediaQuery interfaces from #[DbQuery] methods. */
 final class MediaQueryQueries
 {
-    public static function fromAppRoot(string|null $appRoot = null): Queries
+    public static function fromAppRoot(string $appRoot): Queries
     {
         return Queries::fromClasses(self::classes($appRoot));
     }
 
     /** @return list<class-string> */
-    public static function classes(string|null $appRoot = null): array
+    public static function classes(string $appRoot): array
     {
-        $root = $appRoot ?? dirname(__DIR__, 2);
-        $queryDir = $root . '/be/src/Reason/Query';
+        $queryDir = $appRoot . '/be/src/Reason/Query';
         if (! is_dir($queryDir) || ! is_readable($queryDir)) {
             throw new RuntimeException('MediaQuery directory is not readable: ' . $queryDir);
         }

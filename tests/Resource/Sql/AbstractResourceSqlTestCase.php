@@ -409,15 +409,15 @@ abstract class AbstractResourceSqlTestCase extends TestCase
     {
         $pdo = $this->pdo;
 
-        return new class ($pdo) extends AbstractModule {
-            public function __construct(private readonly PDO $pdo)
+        return new class ($pdo, (new Meta('MyVendor\\BeMart', 'test'))->appDir) extends AbstractModule {
+            public function __construct(private readonly PDO $pdo, private readonly string $appDir)
             {
                 parent::__construct();
             }
 
             protected function configure(): void
             {
-                $this->install(new MediaQueryRuntimeModule(new DecoratedPdo($this->pdo)));
+                $this->install(new MediaQueryRuntimeModule($this->appDir, new DecoratedPdo($this->pdo)));
             }
         };
     }

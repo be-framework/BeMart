@@ -57,15 +57,13 @@ use Override;
 use Ray\Di\Scope;
 use Ray\FakeQuery\FakeQueryModule;
 
-use function dirname;
-
 /** Fake persistence / external-service modifier. */
 final class FakeModule extends AbstractAppModule
 {
     #[Override]
     protected function configure(): void
     {
-        $root = dirname(__DIR__, 2);
+        $root = $this->appMeta->appDir;
         $this->install(new FakeQueryModule(
             $root . '/be/var/fake/query',
             MediaQueryQueries::fromAppRoot($root),
@@ -139,7 +137,7 @@ final class FakeModule extends AbstractAppModule
         // One instance across the three bindings — Ray.Di scopes
         // singletons per binding, and the reader, the writer and the
         // counter must see the same rows.
-        $loginHistory = new InMemoryLoginHistoryStorage();
+        $loginHistory = new InMemoryLoginHistoryStorage($root . '/be/var/fake/login_history.json');
         $this->bind(InMemoryLoginHistoryStorage::class)->toInstance($loginHistory);
         $this->bind(LoginHistoryStorageInterface::class)->toInstance($loginHistory);
         $this->bind(LoginAttemptGateInterface::class)->toInstance($loginHistory);
