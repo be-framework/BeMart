@@ -29,3 +29,14 @@
 # EC-CUBE source clone for schema extraction and HTML parity tests
 /tools/ec-cube-source/
 
+
+# Browser (PHP WebAssembly) build
+/app.phar
+/autoload.php
+/preload.php
+/var/db/*.sqlite3
+/wasm/node_modules/
+/wasm/dist/
+/wasm/persist/
+/wasm/stage/
+/wasm/build/
