@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Module;
 
 use BEAR\Package\Context\ProdModule as PackageProdModule;
+use BEAR\Package\Module\ReadOnlyAppModule;
 use BEAR\QueryRepository\StoragePdoModule;
 use BEAR\QueryRepository\StorageRedisEnvModule;
 use Override;
@@ -35,6 +36,9 @@ final class ProdModule extends AbstractModule
     public const CACHE_PDO_USER_ENV = 'CACHE_PDO_USER';
     public const CACHE_PDO_PASS_ENV = 'CACHE_PDO_PASS';
 
+    /** Set when compiling app.phar: the archive is read-only, so writes go to the booting machine's temp directory. */
+    public const READ_ONLY_APP_ENV = 'BEMART_READ_ONLY_APP';
+
     /** Env var holding the Redis DSN of the shared cache store. */
     public const REDIS_DSN_ENV = 'REDIS_DSN';
 
@@ -51,6 +55,10 @@ final class ProdModule extends AbstractModule
         $storage = $this->storageModule();
         if ($storage !== null) {
             $this->install($storage);
+        }
+
+        if ($this->hasEnv(self::READ_ONLY_APP_ENV)) {
+            $this->install(new ReadOnlyAppModule());
         }
 
         // Ray.Di: within one configure(), install() is first-wins, not last-wins — so
