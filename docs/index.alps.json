@@ -99,6 +99,13 @@
         "doc": {"value": "Open the pages generated from the story tests: the flow of pages, the ALPS diagram, the Semantic Log and the HTTP log of each story."}
       },
       {
+        "id": "goPlayApp",
+        "type": "safe",
+        "rt": "#documentationResource",
+        "title": "Open the app in the browser",
+        "doc": {"value": "Open BeMart running in the browser on PHP WebAssembly and SQLite."}
+      },
+      {
         "id": "goApiDoc",
         "type": "safe",
         "rt": "#documentationResource",
