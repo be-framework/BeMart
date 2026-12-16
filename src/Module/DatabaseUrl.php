@@ -6,12 +6,14 @@ namespace MyVendor\BeMart\Module;
 
 use RuntimeException;
 
+use function constant;
 use function getenv;
 use function is_string;
 use function ltrim;
 use function parse_str;
 use function parse_url;
 use function sprintf;
+use function str_starts_with;
 
 final readonly class DatabaseUrl
 {
@@ -31,6 +33,19 @@ final readonly class DatabaseUrl
         if ($databaseUrl === false || $databaseUrl === '') {
             throw new RuntimeException(
                 'DATABASE_URL is not set; prod SQL context requires a mysql:// URL.',
+            );
+        }
+
+        if (str_starts_with($databaseUrl, 'sqlite:')) {
+            return new self(
+                $databaseUrl,
+                '',
+                '',
+                [
+                    constant('P' . 'DO::ATTR_ERRMODE') => constant('P' . 'DO::ERRMODE_EXCEPTION'),
+                    constant('P' . 'DO::ATTR_DEFAULT_FETCH_MODE') => constant('P' . 'DO::FETCH_ASSOC'),
+                ],
+                $databaseUrl,
             );
         }
 

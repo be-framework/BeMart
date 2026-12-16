@@ -11,6 +11,13 @@ on:
       - 'composer.lock'
       - 'docs/**'
       - 'tests/Story/**'
+      - '.github/scripts/**'
+      - 'bin/wasm.php'
+      - 'bin/compile-wasm.php'
+      - 'src/Module/**'
+      - 'sql/**'
+      - 'var/sql/**'
+      - 'wasm/**'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +28,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  wasm:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: wasm/package-lock.json
+
+      # SQLite database, queries in SQLite syntax, app.phar, then the smoke flow in PHP WebAssembly
+      - name: Build the app that runs in the browser
+        run: wasm/build.sh
+
+      - name: Upload the browser app
+        uses: actions/upload-artifact@v4
+        with:
+          name: play
+          path: wasm/dist
+          retention-days: 1
+
   build:
+    needs: wasm
     runs-on: ubuntu-latest
 
     steps:
@@ -58,6 +98,15 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+
+      - name: Download the browser app
+        uses: actions/download-artifact@v4
+        with:
+          name: play
+          path: play
+
+      - name: Add the browser app to the site
+        run: sudo mkdir -p _site/play && sudo cp -R play/. _site/play/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -26,6 +26,11 @@ final class MediaQueryQueries
     public static function classes(string $appRoot): array
     {
         $queryDir = $appRoot . '/be/src/Reason/Query';
+        if (! is_dir($queryDir)) {
+            // phar ships vendor/ but not be/
+            $queryDir = $appRoot . '/vendor/my-vendor/be-mart-be/src/Reason/Query';
+        }
+
         if (! is_dir($queryDir) || ! is_readable($queryDir)) {
             throw new RuntimeException('MediaQuery directory is not readable: ' . $queryDir);
         }

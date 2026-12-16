@@ -190,7 +190,7 @@
   var typeSelect = document.getElementById('csv-type-select');
   if (typeSelect) {
     typeSelect.addEventListener('change', function () {
-      location.href = '/admin/csv-config?csvType=' + encodeURIComponent(this.value);
+      this.form.submit();
     });
   }
 
@@ -295,15 +295,15 @@
 {% block main %}
 
 {# ── CSV type selector ──────────────────────────────────────────────────── #}
-<div class="idea-admin-col-type-bar">
+<form class="idea-admin-col-type-bar" method="get" action="/admin/csv-config">
   <label for="csv-type-select">CSV 種別</label>
-  <select id="csv-type-select" aria-label="CSV 種別を選択">
+  <select id="csv-type-select" name="csvType" aria-label="CSV 種別を選択">
     <option value="1"{% if csvType == 1 %} selected{% endif %}>商品 CSV</option>
     <option value="2"{% if csvType == 2 %} selected{% endif %}>会員 CSV</option>
     <option value="3"{% if csvType == 3 %} selected{% endif %}>受注 CSV</option>
     <option value="4"{% if csvType == 4 %} selected{% endif %}>配送 CSV</option>
   </select>
-</div>
+</form>
 
 {# ── Main form ──────────────────────────────────────────────────────────── #}
 <form id="csv-config-form" method="post" action="/admin/csv-config" rel="doUpdateCsv" novalidate>
