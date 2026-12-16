@@ -1,3 +1,5 @@
+BEGIN;
+
 UPDATE
   dtb_product_class
 SET
@@ -26,4 +28,6 @@ WHERE
     WHERE product_code = json_extract(CAST(:product AS CHAR), '$.productCode')
       AND class_category_id1 IS NULL
       AND class_category_id2 IS NULL
-  )
+  );
+
+COMMIT;

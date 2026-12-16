@@ -16,3 +16,4 @@ for f in sorted(Path(sys.argv[1]).glob("*.sql")):
         bad += 1
         print(f.name, "->", e)
 print("failed:", bad)
+sys.exit(1 if bad else 0)

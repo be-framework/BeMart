@@ -44,7 +44,9 @@ def operand_start(s, end):
         depth = 0
         j = end - 1
         while j >= 0:
-            if s[j] == ")":
+            if s[j] == "'":
+                j = s.rfind("'", 0, j)
+            elif s[j] == ")":
                 depth += 1
             elif s[j] == "(":
                 depth -= 1
@@ -111,16 +113,18 @@ def group_concat(s):
 
 
 def conflict_target(table, cols):
-    """MySQL's ON DUPLICATE KEY fires on any unique key; SQLite needs one target: the key the INSERT supplies."""
-    pkcols = [r[1] for r in db.execute(f"pragma table_info({table})") if r[5]]
-    if pkcols and all(c in cols for c in pkcols):
-        return pkcols
+    """MySQL's ON DUPLICATE KEY fires on any unique key; SQLite's ON CONFLICT names one, so the INSERT must supply exactly one."""
+    keys = [[r[1] for r in db.execute(f"pragma table_info({table})") if r[5]]]
     for idx in db.execute(f"pragma index_list({table})").fetchall():
         if idx[2]:
-            icols = [r[2] for r in db.execute(f"pragma index_info({idx[1]})")]
-            if all(c in cols for c in icols):
-                return icols
-    raise SystemExit(f"no usable conflict target for {table} {cols}")
+            keys.append([r[2] for r in db.execute(f"pragma index_info({idx[1]})")])
+    supplied = []
+    for key in keys:
+        if key and key not in supplied and all(c in cols for c in key):
+            supplied.append(key)
+    if len(supplied) != 1:
+        raise SystemExit(f"{table} {cols}: expected one unique key in the INSERT, found {supplied}")
+    return supplied[0]
 
 
 def upsert(s):

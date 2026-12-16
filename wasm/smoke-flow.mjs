@@ -50,7 +50,7 @@ export async function run({ request, post, expect, hidden, step, results }) {
         r = await post('/cart/item', { ...hidden(f), quantity: '2' });
         expect(r.status === 303, `add ${r.status}`);
         r = await follow(r);
-        expect(r.status === 200 && r.html.includes(codeOf) || r.html.includes('doRemoveCartItem'), 'cart does not list the item');
+        expect(r.status === 200 && (r.html.includes(codeOf) || r.html.includes('doRemoveCartItem')), 'cart does not list the item');
     });
     await step('cart update quantity', async () => {
         const f = formOf(r.html, 'doUpdateCartItemQuantity');
