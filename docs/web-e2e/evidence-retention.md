@@ -2,7 +2,7 @@
 
 ## 方針
 
-- リポジトリに保持する画像証跡は、レビュー対象となる最新の全件検証runに限定する。
+- スクリーンショットはリポジトリに保持しない。2026-12-17 にすべて削除した。今の画面は Story Docs で見る。
 - 完成判定の証跡ルールは [`completion-evidence-rules.md`](completion-evidence-rules.md) を正とする。途中run画像を保持するかどうかは、このルールで必要な readback / error UI / boundary evidence を満たすかで判断する。
 - 途中確認run、旧fail可視化run、同一内容PNGは重複証跡として保持しない。
 - 同じ画面へ到達する複数機能は、1枚のスクリーンショットを共有してよい。画像が同一であれば、証拠能力は失われない。
@@ -14,7 +14,6 @@
 - 結果JSON: `docs/web-e2e/results/20260610-web-db-all-routes.json`
 - 結果レポート: `docs/web-e2e/20260610-web-db-all-routes-report.md`
 - 機能表: `docs/web-e2e/feature-implementation-matrix.md`
-- スクリーンショット: `docs/web-e2e/screenshots/20260610-web-db-all-routes/`
 - Follow-up台帳: `docs/web-e2e/20260610-web-db-followups.md`
 
 ## 追加時のルール
@@ -28,7 +27,6 @@
 - 最新の全件run: `20260611-web-db-all-routes`
 - 結果JSON: `docs/web-e2e/results/20260611-web-db-all-routes.json`
 - 結果レポート: `docs/web-e2e/20260611-web-db-all-routes-report.md`
-- スクリーンショット: `docs/web-e2e/screenshots/20260611-web-db-all-routes/`
 - `20260608-canonical-resource-routes-web-e2e` は比較用ベースラインとして参照する。
 
 ## 限定回帰run
