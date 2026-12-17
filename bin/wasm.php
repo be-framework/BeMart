@@ -7,11 +7,25 @@ use MyVendor\BeMart\Bootstrap;
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $database = '/persist/bemart.sqlite3';
-if (! is_file($database)) {
-    copy(dirname(__DIR__) . '/var/db/wasm.sqlite3', $database);
+$seed = dirname(__DIR__) . '/var/db/wasm.sqlite3';
+$sessions = '/persist/sessions';
+
+// Before Bootstrap, so a reset also recovers a broken database.
+if (($_SERVER['REQUEST_URI'] ?? '') === '/?reset') {
+    copy($seed, $database);
+    foreach (glob($sessions . '/*') ?: [] as $session) {
+        unlink($session);
+    }
+
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo "リセットされました\n";
+    exit(0);
 }
 
-$sessions = '/persist/sessions';
+if (! is_file($database)) {
+    copy($seed, $database);
+}
+
 if (! is_dir($sessions)) {
     mkdir($sessions, 0777, true);
 }
