@@ -1,4 +1,4 @@
-const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see docs/demo-operation.md)'); })();
+const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see "起動（Docker）" in README.md)'); })();
 const puppeteer = require('puppeteer-core');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const B = 'http://127.0.0.1:8081';

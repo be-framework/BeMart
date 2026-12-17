@@ -8,7 +8,7 @@
 # clearing any partial state) instead of skipping forever on a stray dtb_product
 # row left by a half-completed seed.
 #
-# The seed itself lives in docker/seed.sh, shared with docker/demo-reset.sh.
+# The seed itself lives in docker/seed.sh.
 set -euo pipefail
 cd /app
 

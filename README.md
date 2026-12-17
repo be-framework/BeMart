@@ -15,12 +15,9 @@ EC-CUBE source → ALPS contract → Be / Resource / SQL / HTML / Test
 
 ## ライブデモ
 
-<https://131.186.41.241.sslip.io/> — Oracle Cloud Always Free 上で常時稼働中です。
-
-ストアフロントは <https://131.186.41.241.sslip.io/>、管理画面は <https://131.186.41.241.sslip.io/admin/login>。
-デモ用のログイン資格情報は公開していません。ログインを伴う動作確認は下の Docker 手順でローカルに立ち上げてください。
-誰でも書き込めるデモなので、定期的に seed 状態へリセットしています。
-運用手順は [`docs/demo-operation.md`](docs/demo-operation.md)。
+<https://be-framework.github.io/BeMart/play/> — ブラウザの中の PHP WebAssembly で動く BeMart です。
+SQLite で購入から管理画面まで試せます。データはそのブラウザに保存され、
+<https://be-framework.github.io/BeMart/play/?reset> で最初のデータに戻ります。
 
 ## 起動（Docker）
 
