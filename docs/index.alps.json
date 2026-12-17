@@ -106,6 +106,12 @@
         "doc": {"value": "Open BeMart running in the browser on PHP WebAssembly and SQLite."}
       },
       {
+        "id": "doResetPlayApp",
+        "type": "idempotent",
+        "title": "Reset the app in the browser",
+        "doc": {"value": "Put the sample data back in the browser's database and sign the visitor out."}
+      },
+      {
         "id": "goApiDoc",
         "type": "safe",
         "rt": "#documentationResource",

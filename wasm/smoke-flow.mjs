@@ -1,3 +1,5 @@
+import { writeFileSync } from 'node:fs';
+
 export async function run({ request, post, expect, hidden, step, results }) {
     const formOf = (html, marker) => { const i = html.indexOf(marker); expect(i >= 0, 'no form ' + marker); return html.slice(html.lastIndexOf('<form', i), html.indexOf('</form>', i)); };
     const follow = async (r) => { while (r.status === 303 || r.status === 302) r = await request('GET', r.location); return r; };
@@ -113,7 +115,7 @@ export async function run({ request, post, expect, hidden, step, results }) {
 
     // ---- admin ----
     const { totp } = await import('./totp.mjs');
-    await step('admin login -> 2FA setup -> dashboard', async () => {
+    const signInAdmin = async () => {
         r = await request('GET', '/admin/login');
         r = await post('/admin/login', { ...hidden(r.html), loginId: 'test-admin', password: 'wasm-demo-admin-password' });
         expect(r.status === 303 && r.location === '/admin/two-factor-auth-set', `admin login ${r.status} ${r.location}`);
@@ -124,7 +126,8 @@ export async function run({ request, post, expect, hidden, step, results }) {
         expect(r.status === 303 && r.location === '/admin/index', `2fa set ${r.status} ${r.location}`);
         r = await request('GET', '/admin/index');
         expect(r.status === 200 && r.html.includes('ダッシュボード'), `dashboard ${r.status}`);
-    });
+    };
+    await step('admin login -> 2FA setup -> dashboard', signInAdmin);
     const pages = (process.env.ADMIN_PAGES ?? '').split(' ').filter(Boolean);
     for (const p of pages) {
         await step('admin GET ' + p, async () => { r = await request('GET', p); expect(r.status < 500 && r.status !== 403, `${p} ${r.status}`); });
@@ -187,6 +190,26 @@ export async function run({ request, post, expect, hidden, step, results }) {
         expect(f > 0, 'no logout form');
         r = await submit(r.html, '/admin/logout');
         expect(r.status === 303, `admin logout ${r.status}`);
+    });
+    await step('reset', async () => {
+        r = await request('GET', '/login');
+        r = await post('/login', { ...hidden(r.html), email: 'login-test@example.com', password: 'local-dev-member-password' });
+        expect(r.status === 303, `login ${r.status}`);
+        r = await request('GET', '/?reset');
+        expect(r.status === 200 && r.html.includes('リセットされました'), `reset ${r.status}`);
+        r = await request('GET', '/mypage');
+        expect(r.status !== 200, 'a reset does not sign the customer out');
+        await signInAdmin();
+        r = await request('GET', '/admin/news/news-list');
+        expect(r.status === 200 && !r.html.includes('Wasm news'), 'the news is still there after a reset');
+    });
+    await step('reset a broken database', async () => {
+        writeFileSync('persist/bemart.sqlite3', '');
+        r = await request('GET', '/products');
+        expect(r.status >= 500, `an empty database does not fail ${r.status}`);
+        await request('GET', '/?reset');
+        r = await request('GET', '/products');
+        expect(r.status === 200, `products after a reset ${r.status}`);
     });
     console.log(JSON.stringify(results, null, 1));
     if (results.some(x => x[1] !== 'OK')) process.exitCode = 1;
