@@ -147,34 +147,6 @@
       color: var(--muted);
     }
 
-    .shotGrid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin: 16px 0 8px;
-    }
-
-    .shot {
-      border: 1px solid var(--line);
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .shot img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: top;
-    }
-
-    .shot span {
-      display: block;
-      padding: 8px 10px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
     footer {
       border-top: 1px solid var(--line);
       margin-top: 32px;
@@ -218,7 +190,6 @@
       <div class="stat"><strong>146</strong><span>Page resources</span></div>
       <div class="stat"><strong>150</strong><span>SQL files / DbQuery methods</span></div>
       <div class="stat"><strong>236</strong><span>OpenAPI operations</span></div>
-      <div class="stat"><strong>140</strong><span>Web E2E screenshots</span></div>
     </section>
 
     <section class="primarySource">
@@ -234,7 +205,7 @@
       <ul>
         <li class="linkItem">
           <a class="goFeatureEvidence documentationResource" href="feature-evidence.html">証拠の全体像</a>
-          <span class="linkDescription">ALPS、Resource、SQL、API、HTML、Web E2E screenshot を一箇所で見る。</span>
+          <span class="linkDescription">ALPS、Resource、SQL、API、HTML、Web E2E を一箇所で見る。</span>
         </li>
         <li class="linkItem">
           <a class="goMigrationGoal documentationResource" href="migration-goal-review.html">プロジェクトのゴール</a>
@@ -266,28 +237,7 @@
     <section class="linkGroup">
       <h2 class="groupTitle">画面証跡</h2>
       <p class="summary">
-        最新の全件 Web E2E run は、実DB/prod context で 186 機能を検証し、
-        140 枚のスクリーンショットを保持しています。
-      </p>
-      <div class="shotGrid">
-        <a class="shot" href="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/001-トップページ表示.png">
-          <img src="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/001-トップページ表示.png" alt="トップページ表示">
-          <span>Storefront top</span>
-        </a>
-        <a class="shot" href="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/012-購入確認.png">
-          <img src="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/012-購入確認.png" alt="購入確認">
-          <span>Checkout confirm</span>
-        </a>
-        <a class="shot" href="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/051-管理ダッシュボード表示.png">
-          <img src="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/051-管理ダッシュボード表示.png" alt="管理ダッシュボード表示">
-          <span>Admin dashboard</span>
-        </a>
-        <a class="shot" href="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/095-受注詳細表示.png">
-          <img src="web-e2e/screenshots/20260608-canonical-resource-routes-web-e2e/095-受注詳細表示.png" alt="受注詳細表示">
-          <span>Order detail</span>
-        </a>
-      </div>
-      <p class="summary">
+        今の画面は <a href="stories/">Story Docs</a> の各ストーリーで見られます。
         全機能表は <a href="web-e2e/feature-implementation-matrix.html">Web機能 実装状態一覧表</a>、
         run summary は <a href="web-e2e/20260608-canonical-resource-routes-web-e2e-report.html">Web E2E結果</a>。
       </p>

@@ -40,3 +40,6 @@
 /wasm/persist/
 /wasm/stage/
 /wasm/build/
+
+# scripts/web-e2e-runner.mjs が書く
+/docs/web-e2e/screenshots/

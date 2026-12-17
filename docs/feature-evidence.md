@@ -25,7 +25,6 @@ Web+DB 全件run `20260610-web-db-all-routes` を反映しています。
 | HTML | `var/templates` | 133 Twig templates |
 | Workflow evidence | `tests/Hypermedia/*WorkflowTest.php` / `tests/Http/*WorkflowTest.php` / `tests/Http/HttpResourceHrefTest.php` | PHP Resource / real HTTP / HTML semantic-link fallback |
 | Web E2E | [`web-e2e/feature-implementation-matrix.md`](web-e2e/feature-implementation-matrix.md) | 186 features, 102 pass / 79 fail / 5 targetOut |
-| 画面証跡 | [`web-e2e/screenshots/20260610-web-db-all-routes/`](web-e2e/screenshots/20260610-web-db-all-routes/) | 213 screenshots |
 
 この表で重要なのは、規模そのものよりも、各レイヤが同じ意味論を別の表現として
 支えている点です。ALPS は語彙と遷移を定義し、Be domain は状態遷移を型にし、
@@ -47,49 +46,9 @@ Fake JSON、Fake context、直接DB seed は使わず、会員・商品・注文
 - レポート: [`web-e2e/20260610-web-db-all-routes-report.md`](web-e2e/20260610-web-db-all-routes-report.md)
 - 機能表: [`web-e2e/feature-implementation-matrix.md`](web-e2e/feature-implementation-matrix.md)
 - JSON結果: [`web-e2e/results/20260610-web-db-all-routes.json`](web-e2e/results/20260610-web-db-all-routes.json)
-- スクリーンショット: [`web-e2e/screenshots/20260610-web-db-all-routes/`](web-e2e/screenshots/20260610-web-db-all-routes/)
 - Follow-up: [`web-e2e/20260610-web-db-followups.md`](web-e2e/20260610-web-db-followups.md)
 
 注文履歴詳細と再注文は、Web購入flow由来の注文で green に戻りました。一方で、Admin の unsafe CRUD/update は画面到達だけでは完成扱いにしていません。実フォーム、`_links`、`Location`、ALPS rel から操作でき、readback で副作用を確認できるまでは fail として残します。
-
-<div class="screenshot-grid">
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/001-トップページ表示.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/001-トップページ表示.png" alt="トップページ表示">
-    </a>
-    <figcaption>Storefront top</figcaption>
-  </figure>
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/005-商品詳細表示.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/005-商品詳細表示.png" alt="商品詳細表示">
-    </a>
-    <figcaption>Product detail</figcaption>
-  </figure>
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/shopping-confirm.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/shopping-confirm.png" alt="購入確認">
-    </a>
-    <figcaption>Checkout confirm</figcaption>
-  </figure>
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/051-管理ダッシュボード表示.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/051-管理ダッシュボード表示.png" alt="管理ダッシュボード表示">
-    </a>
-    <figcaption>Admin dashboard</figcaption>
-  </figure>
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/084-会員一覧表示.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/084-会員一覧表示.png" alt="会員一覧表示">
-    </a>
-    <figcaption>Customer list</figcaption>
-  </figure>
-  <figure>
-    <a href="web-e2e/screenshots/20260610-web-db-all-routes/095-受注詳細表示.png">
-      <img src="web-e2e/screenshots/20260610-web-db-all-routes/095-受注詳細表示.png" alt="受注詳細表示">
-    </a>
-    <figcaption>Order detail</figcaption>
-  </figure>
-</div>
 
 ## What the evidence means
 
@@ -110,31 +69,3 @@ SQL、テストへ分解し、次に続く実装構造として再配置でき�
 | 最新ステータス | [`migration-status.md`](migration-status.md) |
 | 完全代替への残差 | [`complete-replacement-residuals.md`](complete-replacement-residuals.md) |
 | flow / workflow の考え方 | [`flow-ontology.md`](flow-ontology.md) |
-
-<style>
-.screenshot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin: 24px 0;
-}
-.screenshot-grid figure {
-  margin: 0;
-  border: 1px solid #d8dee9;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-}
-.screenshot-grid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-.screenshot-grid figcaption {
-  padding: 8px 10px;
-  color: #52616b;
-  font-size: 14px;
-}
-</style>
