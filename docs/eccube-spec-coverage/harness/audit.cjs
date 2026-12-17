@@ -5,7 +5,7 @@
 //
 //   node audit.cjs   ->  /tmp/admin-audit.jsonl  + a printed summary
 // Prereq: composer db:reset (deterministic fixture) + serve:page:dev on 8081.
-const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see docs/demo-operation.md)'); })();
+const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see "起動（Docker）" in README.md)'); })();
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

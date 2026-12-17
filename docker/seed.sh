@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
-# docker/seed.sh — shared demo seeding used by the container entrypoint and by
-# the periodic demo reset (docker/demo-reset.sh).
+# docker/seed.sh — demo seeding used by the container entrypoint.
 #
 # Sourced, not executed: it defines configuration and three functions
 # (mysql_db / wait_for_mysql / bemart_seed) and performs no work on its own.

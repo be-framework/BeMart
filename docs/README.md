@@ -42,7 +42,6 @@ title: "docs/ — ドキュメント索引"
 | [`tag.md`](tag.md) | タグ分類体系（`actor-*` / `flow-*` / `feature-*` / `src-*` 等の命名規則）。 |
 | [`tags.html`](tags.html) | タグ語彙。`alps.json` が使うタグ 1 つずつの定義（asd の tag vocabulary の形式。`composer doc:alps` がリポジトリ直下から写す）。 |
 | [`event-sourcing-observation.md`](event-sourcing-observation.md) | **event-sourcing 観測ログの credential 契約の正**。`SensitiveParamsFilter`(`[FILTERED]` placeholder、BeMart は `resetKey`/`authKey` を追加)/`ExcludedResponseBodyStore`/`#[SensitiveParameter]` の redaction 範囲と、`replayable:false` の event も `Event::$replayable` 付きで抽出される契約。 |
-| [`demo-operation.md`](demo-operation.md) | 公開デモの運用。資格情報を環境変数で与える方法と、seed 状態へ戻す定期リセット（systemd timer）。 |
 | [`html-link-audit.md`](html-link-audit.md) | HTML Link Audit の reason / classification の定義と、`tests/Html/html-link-audit-ledger.json`（未実装・要修正 affordance の台帳）の読み方。 |
 
 ## Published / Generated Files

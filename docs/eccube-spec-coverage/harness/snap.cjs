@@ -6,7 +6,7 @@
 //
 //   composer db:reset   (deterministic data)   THEN   serve:page:dev on 8081
 //   node snap.cjs       -> admin-sweep/*.png  + /tmp/snap-manifest.json
-const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see docs/demo-operation.md)'); })();
+const ADMIN_PW = process.env.ADMIN_PW || (() => { throw new Error('ADMIN_PW is required (admin demo password; see "起動（Docker）" in README.md)'); })();
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const path = require('path');
