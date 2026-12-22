@@ -12,10 +12,10 @@ cd /app
 . docker/seed.sh
 
 wait_for_mysql demo-reset
-bemart_seed demo-reset
-
 # The rebuilt database hands out the same ids again, so an old session would belong to someone else.
 rm -f /tmp/sess_*
+bemart_seed demo-reset
+
 # What the admin screens write outside the database.
 rm -f var/tmp/maintenance-mode.flag var/tmp/customize-assets-*.json var/tmp/security-config.json
 
