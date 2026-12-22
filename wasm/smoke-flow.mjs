@@ -200,7 +200,7 @@ export async function run({ request, post, expect, hidden, step, results }) {
         r = await request('GET', '/?reset');
         expect(r.status === 200 && r.html.includes('リセットされました'), `reset ${r.status}`);
         r = await request('GET', '/product?productCode=' + code);
-        expect(r.status !== 200, 'the product page is still there after a reset');
+        expect(r.status === 404, `the deleted product page after a reset ${r.status}`);
         r = await request('GET', '/mypage');
         expect(r.status !== 200, 'a reset does not sign the customer out');
         await signInAdmin();
