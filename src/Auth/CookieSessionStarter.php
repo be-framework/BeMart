@@ -63,9 +63,10 @@ final class CookieSessionStarter implements SessionStarterInterface
             'use_strict_mode' => true,
             'cookie_httponly' => true,
             'cookie_samesite' => 'Lax',
-            'cookie_secure' => $this->isHttps(),
             // PHP would add its own Cache-Control; the response's headers are the only ones.
             'cache_limiter' => '',
+            // Over plain HTTP the php.ini value of session.cookie_secure stands.
+            ...($this->isHttps() ? ['cookie_secure' => true] : []),
         ]);
     }
 

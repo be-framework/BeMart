@@ -55,6 +55,20 @@ final class HttpPageSessionTest extends TestCase
         }
     }
 
+    public function testResponseThatReplacesAnExpiredSessionCookieIsPrivate(): void
+    {
+        $context = stream_context_create(['http' => ['header' => 'Cookie: ECCUBE=expiredsessionid']]);
+
+        $stream = fopen(sprintf('http://%s/', LocalServerHost::for(self::class)->host), 'r', false, $context);
+        $this->assertIsResource($stream);
+        $headers = implode("\n", (array) stream_get_meta_data($stream)['wrapper_data']) . "\n";
+        fclose($stream);
+
+        $this->assertStringContainsString('Set-Cookie: ECCUBE=', $headers);
+        $this->assertStringContainsString("Cache-Control: private, no-store\n", $headers);
+        $this->assertStringNotContainsString('CDN-Cache-Control', $headers);
+    }
+
     public function testCartStartsASessionAndIsNotCached(): void
     {
         $ro = $this->resource->get('page://self/cart');
