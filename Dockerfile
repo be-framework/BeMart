@@ -2,6 +2,14 @@
 # Pairs with docker-compose.yml (mysql:8.0) for a one-command storefront.
 #
 #   docker compose up --build   →   http://localhost:8080
+
+# The dev fixture SQL is generated from be/var/fake/*.json, not tracked in git.
+FROM python:3-slim AS fixture
+WORKDIR /src
+COPY sql/seed/build-dev-fixture.py sql/seed/
+COPY be/var/fake be/var/fake
+RUN python3 sql/seed/build-dev-fixture.py
+
 FROM php:8.4-cli AS app
 
 # System libraries for the PHP extensions + the mysql client the seed scripts use.
@@ -31,6 +39,8 @@ RUN composer install --no-interaction --no-progress --prefer-dist
 # Application source. vendor/.git/tools are excluded via .dockerignore so the
 # GPL EC-CUBE reference clone under tools/ never enters the image.
 COPY . .
+# After `COPY . .`, so it replaces any stale copy from the host checkout.
+COPY --from=fixture /src/sql/seed/dev-fixture.sql sql/seed/
 RUN composer dump-autoload --optimize \
     && mkdir -p var/tmp var/log && chmod -R 0770 var
 
