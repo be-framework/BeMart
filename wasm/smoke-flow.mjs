@@ -108,7 +108,7 @@ export async function run({ request, post, expect, hidden, step, results }) {
         r = await request('GET', '/mypage/address-list'); expect(r.status === 200, `address-list ${r.status}`);
     });
     await step('logout', async () => {
-        r = await request('GET', `/product?productCode=${codeOf}`);
+        r = await request('GET', '/mypage/change');
         r = await post('/logout', { csrfToken: hidden(r.html).csrfToken });
         expect(r.status === 303, `logout ${r.status}`);
     });
