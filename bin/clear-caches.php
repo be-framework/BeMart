@@ -7,6 +7,7 @@ declare(strict_types=1);
  * through the application. Run it with the server's environment.
  */
 
+use BEAR\QueryRepository\Cdn\FastlyCachePurger;
 use BEAR\QueryRepository\PurgerInterface;
 use BEAR\RepositoryModule\Annotation\ResourceObjectPool;
 use MyVendor\BeMart\Injector;
@@ -23,6 +24,8 @@ if (! $pool->clear()) {
 }
 
 // The CDN last: a page it refetches before the cache is empty would be stored again for a year.
-($injector->getInstance(PurgerInterface::class))('bemart');
+$purger = $injector->getInstance(PurgerInterface::class);
+$purger('bemart');
 
-echo "clear-caches: done\n";
+$cdn = $purger instanceof FastlyCachePurger ? 'purged' : 'not configured';
+echo "clear-caches: done (CDN {$cdn})\n";

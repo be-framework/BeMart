@@ -46,17 +46,22 @@ docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app php 
 
 ## Fastly
 
-- origin はこの VM の 8080 番。
+- origin はこの VM の 8080 番。VCN のセキュリティリストで、8080 番は
+  [Fastly の IP アドレス](https://api.fastly.com/public-ip-list)からだけ開ける
+  （Docker が公開するポートは ufw では塞げない）。Fastly と origin の間は平文の HTTP になる。
 - Fastly から origin へのリクエストに `X-Forwarded-Proto: https` を付ける。
   付けないと、セッションの Cookie に `Secure` が付かない。
 - キャッシュの可否と期間は、アプリのヘッダー（`Surrogate-Control`、`Cache-Control`）のままにする。
   TTL を上書きすると、カートや会員のページが共有される。
 - 無効化は、アプリが書き込みのたびに surrogate key で行う。全体は `bemart`。
+  purge に失敗した書き込みはエラーになり、CDN に古いページが残る。下の `bin/clear-caches.php` で消す。
+- CSS・画像などの静的ファイルには `bemart` が付かない。コードの更新で変えたときは Fastly の画面で Purge All する。
 
 ## 日次リセット
 
-`docker/demo-reset.sh` はデータベースを seed から作り直し、そのあと Redis を空にして
-CDN の `bemart` を purge する。purge に失敗すると 0 以外で終わる。
+`docker/demo-reset.sh` はデータベースを seed から作り直し、セッションと管理画面が書いたファイルを消し、
+そのあと Redis を空にして CDN の `bemart` を purge する。途中で失敗すると 0 以外で終わり、
+下の設定では 5 分後にやり直す。
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app docker/demo-reset.sh
@@ -75,6 +80,8 @@ User=ubuntu
 WorkingDirectory=/home/ubuntu/BeMart
 ExecStart=/usr/bin/docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app docker/demo-reset.sh
 TimeoutStartSec=900
+Restart=on-failure
+RestartSec=300
 ```
 
 ```ini
