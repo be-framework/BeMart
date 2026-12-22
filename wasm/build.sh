@@ -25,6 +25,8 @@ mkdir -p wasm/stage
 mv public/assets/idea-store wasm/stage/idea-store
 
 composer install --no-dev --no-interaction --prefer-dist --no-progress
+# The demo in the browser has no CDN, and the Fastly API client is 23 MB of every visitor's download.
+rm -rf vendor/fastly
 # bear/devtools 1.9 ships a dangling symlink the phar builder cannot read.
 find vendor -type l ! -exec test -e {} \; -delete
 mkdir -p var/tmp var/log

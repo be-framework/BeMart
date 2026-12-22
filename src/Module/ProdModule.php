@@ -6,6 +6,7 @@ namespace MyVendor\BeMart\Module;
 
 use BEAR\Package\Context\ProdModule as PackageProdModule;
 use BEAR\Package\Module\ReadOnlyAppModule;
+use BEAR\QueryRepository\Cdn\FastlyModule;
 use BEAR\QueryRepository\StoragePdoModule;
 use BEAR\QueryRepository\StorageRedisEnvModule;
 use Override;
@@ -25,6 +26,9 @@ use function getenv;
  *
  * The shared cache store is chosen by which env var is set when the injector is
  * compiled: `CACHE_PDO_DSN` (PDO), else `REDIS_DSN` (Redis), else the per-host local cache.
+ *
+ * With both Fastly env vars set, writes purge the CDN by surrogate key. The API key is compiled into
+ * the injector, so the compiled directories must not leave the host that holds the key.
  */
 final class ProdModule extends AbstractModule
 {
@@ -42,6 +46,9 @@ final class ProdModule extends AbstractModule
     /** Env var holding the Redis DSN of the shared cache store. */
     public const REDIS_DSN_ENV = 'REDIS_DSN';
 
+    public const FASTLY_API_KEY_ENV = 'BEMART_FASTLY_API_KEY';
+    public const FASTLY_SERVICE_ID_ENV = 'BEMART_FASTLY_SERVICE_ID';
+
     #[Override]
     protected function configure(): void
     {
@@ -55,6 +62,11 @@ final class ProdModule extends AbstractModule
         $storage = $this->storageModule();
         if ($storage !== null) {
             $this->install($storage);
+        }
+
+        $cdn = $this->cdnModule();
+        if ($cdn !== null) {
+            $this->install($cdn);
         }
 
         if ($this->hasEnv(self::READ_ONLY_APP_ENV)) {
@@ -83,6 +95,22 @@ final class ProdModule extends AbstractModule
         }
 
         return null;
+    }
+
+    private function cdnModule(): AbstractModule|null
+    {
+        $apiKey = (string) getenv(self::FASTLY_API_KEY_ENV);
+        $serviceId = (string) getenv(self::FASTLY_SERVICE_ID_ENV);
+        if ($apiKey === '' && $serviceId === '') {
+            return null;
+        }
+
+        // With one missing, a CDN would keep pages that no write purges.
+        if ($apiKey === '' || $serviceId === '') {
+            throw new IncompleteFastlyConfigException($apiKey === '' ? self::FASTLY_API_KEY_ENV : self::FASTLY_SERVICE_ID_ENV);
+        }
+
+        return new FastlyModule($apiKey, $serviceId);
     }
 
     private function hasEnv(string $name): bool
