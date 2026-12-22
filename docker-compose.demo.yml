@@ -1,0 +1,32 @@
+# The public demo behind Fastly, sized for a 1 GB VM. See docs/demo-operation.md.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+services:
+  db:
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_bin"
+      - "--performance-schema=OFF"
+      - "--innodb-buffer-pool-size=64M"
+      - "--max-connections=30"
+      - "--skip-log-bin"
+    restart: unless-stopped
+
+  # Each query string of /products is stored as its own page, so the store needs a limit.
+  redis:
+    image: redis:7
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "volatile-lru"]
+    restart: unless-stopped
+
+  app:
+    depends_on:
+      redis:
+        condition: service_started
+    environment:
+      BEMART_ALLOWED_ORIGIN: "${BEMART_ALLOWED_ORIGIN:?set it to the public origin of the demo}"
+      REDIS_DSN: "redis://redis:6379"
+      BEMART_FASTLY_API_KEY: "${BEMART_FASTLY_API_KEY:-}"
+      BEMART_FASTLY_SERVICE_ID: "${BEMART_FASTLY_SERVICE_ID:-}"
+      BEMART_DEMO_MEMBER_PASSWORD: "${BEMART_DEMO_MEMBER_PASSWORD:?set the demo member password}"
+      BEMART_DEMO_ADMIN_PASSWORD: "${BEMART_DEMO_ADMIN_PASSWORD:?set the demo admin password}"
+    restart: unless-stopped

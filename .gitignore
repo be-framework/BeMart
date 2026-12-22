@@ -43,3 +43,6 @@
 
 # scripts/web-e2e-runner.mjs が書く
 /docs/web-e2e/screenshots/
+
+# Deployment secrets read by docker compose
+/.env
