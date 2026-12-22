@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Mypage;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -44,7 +43,6 @@ class Favorite extends ResourceObject
     #[JsonSchema(schema: 'post-mypage-favorite.json', params: 'post-mypage-favorite.param.json')]
     #[Link(rel: 'doRemoveFavorite', href: 'page://self/mypage/favorite-remove', method: 'post')]
     #[Link(rel: 'goProduct', href: 'page://self/product{?productCode}')]
-    #[CsrfToken]
     #[SameOrigin]
     public function onPost(string $productCode): static
     {

@@ -17,6 +17,19 @@ if (($_SERVER['REQUEST_URI'] ?? '') === '/?reset') {
         unlink($session);
     }
 
+    // Stored pages would keep showing what the old database held. The application writes below
+    // the temporary directory, under its own name.
+    $written = sys_get_temp_dir() . '/MyVendor';
+    if (is_dir($written)) {
+        $entries = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($written, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST,
+        );
+        foreach ($entries as $entry) {
+            $entry->isDir() && ! $entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
+        }
+    }
+
     header('Content-Type: text/plain; charset=UTF-8');
     echo "リセットされました\n";
     exit(0);

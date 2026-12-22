@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyVendor\BeMart\Resource\Page;
 
+use BEAR\RepositoryModule\Annotation\CacheableResponse;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\ApiDoc\Annotation\Alps;
 use BEAR\Resource\Annotation\Embed;
 use BEAR\Resource\Annotation\JsonSchema;
@@ -38,6 +40,7 @@ use function usort;
  *
  * @see #ProductList in alps.json
  */
+#[CacheableResponse]
 class Products extends ResourceObject
 {
     /** A product gone by the time its stock is read cannot be bought */
@@ -52,6 +55,8 @@ class Products extends ResourceObject
      * @psalm-taint-source input $name
      * @psalm-taint-source input $nameKeyword
      */
+    #[DependsOn(uri: 'app://self/products')]
+    #[DependsOn(uri: 'app://self/product-master')]
     #[Alps('goProductList')]
     #[JsonSchema(schema: 'get-products.json', params: 'get-products.param.json')]
     #[Embed(rel: 'productSource', src: 'app://self/product/rows{?nameKeyword,name}#link=crawl:stock')]

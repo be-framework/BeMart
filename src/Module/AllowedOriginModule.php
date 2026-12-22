@@ -8,6 +8,8 @@ use BEAR\Csrf\Http\AllowedOrigin;
 use Override;
 use Ray\Di\AbstractModule;
 
+use function getenv;
+
 /**
  * Arms BEAR.Csrf's same-origin gate with a concrete origin.
  *
@@ -22,6 +24,12 @@ final class AllowedOriginModule extends AbstractModule
     public function __construct(private readonly string $origin)
     {
         parent::__construct();
+    }
+
+    /** The origin of `BEMART_ALLOWED_ORIGIN`, else the local web server's. `ProdModule` requires the variable. */
+    public static function fromEnv(): self
+    {
+        return new self(getenv(ProdModule::ALLOWED_ORIGIN_ENV) ?: 'http://127.0.0.1:8080');
     }
 
     #[Override]

@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\RepositoryModule\Annotation\NoHttpCache;
+use BEAR\RepositoryModule\Annotation\CacheableResponse;
+use BEAR\RepositoryModule\Annotation\DependsOn;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
 use BEAR\Resource\ResourceObject;
@@ -43,7 +44,7 @@ use function assert;
  * resource builds the form in every context cheaply; only the `html`
  * context's TwigRenderer actually renders it.
  */
-#[NoHttpCache]
+#[CacheableResponse]
 class Product extends ResourceObject
 {
     public function __construct(
@@ -61,6 +62,8 @@ class Product extends ResourceObject
      *
      * @psalm-taint-source input $productCode
      */
+    #[DependsOn(uri: 'app://self/product?productCode={productCode}')]
+    #[DependsOn(uri: 'app://self/product-master')]
     #[Alps('goProduct')]
     #[JsonSchema(schema: 'get-product.json', params: 'get-product.param.json')]
     #[Link(rel: 'goProductList', href: 'page://self/products')]
