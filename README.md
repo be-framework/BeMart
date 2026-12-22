@@ -13,6 +13,9 @@ Be ドメイン層（`be/src/`）は契約からの独立実装、HTML テンプ
 EC-CUBE source → ALPS contract → Be / Resource / SQL / HTML / Test
 ```
 
+いちど意味（ALPS）に絞ってから広げるこの形を、**蜂の腰**（narrow waist）と呼んでいます。
+なぜ絞るか、何を守るかは [`docs/methodology/narrow-waist.md`](docs/methodology/narrow-waist.md) にあります。
+
 ## ライブデモ
 
 <https://be-framework.github.io/BeMart/play/> — ブラウザの中の PHP WebAssembly で動く BeMart です。
