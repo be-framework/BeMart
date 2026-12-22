@@ -16,7 +16,12 @@ use Ray\Di\AbstractModule;
 use Throwable;
 
 use function assert;
+use function header;
+use function header_register_callback;
+use function headers_list;
 use function http_build_query;
+use function http_response_code;
+use function stripos;
 
 /**
  * @psalm-import-type Globals from RouterInterface
@@ -34,6 +39,8 @@ final class Bootstrap
      */
     public function __invoke(string $context, array $globals, array $server, AbstractModule|null $override = null): int
     {
+        header_register_callback($this->privateByDefault(...));
+
         $injector = $override !== null
             ? Injector::getOverrideInstance($context, $override)
             : Injector::getInstance($context);
@@ -71,5 +78,22 @@ final class Bootstrap
 
             return 1;
         }
+    }
+
+    /** A response is kept out of shared caches unless its resource says otherwise. */
+    private function privateByDefault(): void
+    {
+        // A 304 keeps the headers of the stored response it revalidates.
+        if (http_response_code() === 304) {
+            return;
+        }
+
+        foreach (headers_list() as $header) {
+            if (stripos($header, 'Cache-Control:') === 0) {
+                return;
+            }
+        }
+
+        header('Cache-Control: private, no-store');
     }
 }

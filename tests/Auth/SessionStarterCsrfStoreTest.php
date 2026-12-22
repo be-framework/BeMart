@@ -78,6 +78,11 @@ final class SessionStarterCsrfStoreTest extends TestCase
             {
                 $this->started++;
             }
+
+            #[Override]
+            public function resume(): void
+            {
+            }
         };
         $store = new SessionStarterCsrfStore($starter);
 

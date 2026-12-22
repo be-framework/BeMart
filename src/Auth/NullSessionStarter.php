@@ -22,4 +22,9 @@ final class NullSessionStarter implements SessionStarterInterface
     public function ensureStarted(): void
     {
     }
+
+    #[Override]
+    public function resume(): void
+    {
+    }
 }

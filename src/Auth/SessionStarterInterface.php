@@ -19,4 +19,7 @@ namespace MyVendor\BeMart\Auth;
 interface SessionStarterInterface
 {
     public function ensureStarted(): void;
+
+    /** Opens the session only when the request already carries its cookie, so a visitor without one gets none. */
+    public function resume(): void;
 }

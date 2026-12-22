@@ -16,9 +16,16 @@ final class HtmlCartSessionPrefix implements CartSessionPrefixInterface
 {
     public const CART_SESSION_PREFIX_KEY = 'cart_session_prefix';
 
+    public function __construct(
+        private readonly SessionStarterInterface $sessionStarter,
+    ) {
+    }
+
     #[Override]
     public function prefix(): string|null
     {
+        // Asking for a cart is what gives a visitor a session: without one, every visitor shares a prefix.
+        $this->sessionStarter->ensureStarted();
         if (session_status() !== PHP_SESSION_ACTIVE) {
             return null;
         }

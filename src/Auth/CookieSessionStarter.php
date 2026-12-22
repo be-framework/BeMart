@@ -6,10 +6,13 @@ namespace MyVendor\BeMart\Auth;
 
 use Override;
 
+use function explode;
 use function headers_sent;
 use function session_name;
 use function session_start;
 use function session_status;
+use function strtolower;
+use function trim;
 
 use const PHP_SAPI;
 use const PHP_SESSION_ACTIVE;
@@ -60,6 +63,26 @@ final class CookieSessionStarter implements SessionStarterInterface
             'use_strict_mode' => true,
             'cookie_httponly' => true,
             'cookie_samesite' => 'Lax',
+            'cookie_secure' => $this->isHttps(),
+            // PHP would add its own Cache-Control; the response's headers are the only ones.
+            'cache_limiter' => '',
         ]);
+    }
+
+    #[Override]
+    public function resume(): void
+    {
+        if (isset($_COOKIE[$this->cookieName])) {
+            $this->ensureStarted();
+        }
+    }
+
+    /** A TLS-terminating proxy forwards plain HTTP, so the forwarded scheme counts too. */
+    private function isHttps(): bool
+    {
+        $https = strtolower($_SERVER['HTTPS'] ?? '');
+        $forwardedProto = explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '');
+
+        return ($https !== '' && $https !== 'off') || strtolower(trim($forwardedProto[0])) === 'https';
     }
 }
