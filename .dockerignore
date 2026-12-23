@@ -7,6 +7,9 @@ node_modules
 tools
 var/tmp
 var/log
+# Compiled DI scripts hold the Fastly key, and .env holds the deployment's secrets.
+var/build
+.env
 build
 .phpunit.cache
 .phpcs-cache
