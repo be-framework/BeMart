@@ -77,6 +77,7 @@ CDN の `bemart` を purge する。作り直しの間、CDN にないページ�
 終了コード 1 は作り直しの失敗で、アプリは止まったまま。下の設定では 5 分後にやり直す。
 終了コード 2 はキャッシュ消去の失敗で、アプリは新しい DB で動いている。全体はやり直さず、
 `bin/clear-caches.php` だけを実行する（全体をやり直すと、その間の注文が消える）。
+作り直しの途中で VM が再起動するとアプリは止まったままになるので、`docker/demo-reset.sh` を実行する。
 
 ```ini
 # /etc/systemd/system/bemart-demo-reset.service
@@ -90,7 +91,7 @@ Type=oneshot
 User=ubuntu
 WorkingDirectory=/home/ubuntu/BeMart
 ExecStart=/home/ubuntu/BeMart/docker/demo-reset.sh
-TimeoutStartSec=900
+TimeoutStartSec=1800
 Restart=on-failure
 RestartSec=300
 RestartPreventExitStatus=2

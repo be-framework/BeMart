@@ -28,7 +28,7 @@ for attempt in 1 2 3 4 5; do
     fi
 
     echo "demo-reset: clearing the caches failed (attempt ${attempt})" >&2
-    sleep 60
+    if [ "${attempt}" -lt 5 ]; then sleep 60; fi
 done
 
 exit 2
