@@ -1,24 +1,34 @@
 #!/usr/bin/env bash
 #
-# Rebuilds the demo database from the seed, then drops what was cached from the old one.
+# Resets the public demo. Run on the host:
 #
-#   docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app docker/demo-reset.sh
+#   docker/demo-reset.sh
 #
-# WARNING: destructive. setup-db.sh DROPs the target database.
+# WARNING: destructive. The demo database is rebuilt from the seed.
+#
+# Exit 1: the rebuild failed and the app stays stopped; run it again.
+# Exit 2: the app runs on the new database but old pages may remain; only clear the caches again.
 set -euo pipefail
-cd /app
+cd "$(dirname "$0")/.."
 
-# shellcheck source=docker/seed.sh
-. docker/seed.sh
+compose() { docker compose -f docker-compose.yml -f docker-compose.demo.yml "$@"; }
 
-wait_for_mysql demo-reset
-# The rebuilt database hands out the same ids again, so an old session would belong to someone else.
-rm -f /tmp/sess_*
-bemart_seed demo-reset
+# A reseed left over from an interrupted run would rebuild the database under this one.
+docker rm -f bemart-demo-reseed >/dev/null 2>&1 || true
 
-# What the admin screens write outside the database.
-rm -f var/tmp/maintenance-mode.flag var/tmp/customize-assets-*.json var/tmp/security-config.json
+# No request may see the seed's default admin password, or carry a session into the new database.
+compose stop app
+compose run --rm -T --no-deps --name bemart-demo-reseed --entrypoint /app/docker/demo-reseed.sh app
+# A new container: sessions and the files the admin screens wrote go with the old one.
+compose up -d --no-deps --force-recreate app
 
-php bin/clear-caches.php
+for attempt in 1 2 3 4 5; do
+    if compose exec -T app php bin/clear-caches.php; then
+        exit 0
+    fi
 
-echo "demo-reset: products=$(mysql_db "$DB_NAME" -N -e 'SELECT COUNT(*) FROM dtb_product') customers=$(mysql_db "$DB_NAME" -N -e 'SELECT COUNT(*) FROM dtb_customer') orders=$(mysql_db "$DB_NAME" -N -e 'SELECT COUNT(*) FROM dtb_order')"
+    echo "demo-reset: clearing the caches failed (attempt ${attempt})" >&2
+    sleep 60
+done
+
+exit 2

@@ -1,6 +1,9 @@
 # The public demo behind Fastly, sized for a 1 GB VM. See docs/demo-operation.md.
 #
 #   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+# Its own project, so it never adopts the quickstart's database volume.
+name: bemart-demo
+
 services:
   db:
     command:
