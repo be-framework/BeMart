@@ -110,7 +110,7 @@ final class ProdModule extends AbstractModule
             throw new IncompleteFastlyConfigException($apiKey === '' ? self::FASTLY_API_KEY_ENV : self::FASTLY_SERVICE_ID_ENV);
         }
 
-        return new FastlyModule($apiKey, $serviceId);
+        return new FastlyModule($apiKey, $serviceId, new CdnHttpTimeoutModule());
     }
 
     private function hasEnv(string $name): bool

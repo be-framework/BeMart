@@ -9,6 +9,8 @@ use BEAR\QueryRepository\Cdn\FastlyCacheControlHeaderSetter;
 use BEAR\QueryRepository\Cdn\FastlyCachePurger;
 use BEAR\QueryRepository\CdnCacheControlHeaderSetterInterface;
 use BEAR\QueryRepository\PurgerInterface;
+use Fastly\Api\PurgeApi;
+use GuzzleHttp\Client;
 use MyVendor\BeMart\Module\AppModule;
 use MyVendor\BeMart\Module\IncompleteFastlyConfigException;
 use MyVendor\BeMart\Module\ProdModule;
@@ -17,6 +19,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\Injector;
 use Ray\Di\InjectorInterface;
+use ReflectionProperty;
 
 use function putenv;
 
@@ -34,6 +37,22 @@ final class CdnSelectionTest extends TestCase
 
         self::assertInstanceOf(FastlyCachePurger::class, $injector->getInstance(PurgerInterface::class));
         self::assertInstanceOf(FastlyCacheControlHeaderSetter::class, $injector->getInstance(CdnCacheControlHeaderSetterInterface::class));
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testThePurgeCallHasATimeout(): void
+    {
+        putenv(ProdModule::FASTLY_API_KEY_ENV . '=dummy-key');
+        putenv(ProdModule::FASTLY_SERVICE_ID_ENV . '=dummy-service');
+
+        $api = $this->prodInjector()->getInstance(PurgeApi::class);
+        $client = (new ReflectionProperty($api, 'client'))->getValue($api);
+        self::assertInstanceOf(Client::class, $client);
+        $config = (new ReflectionProperty($client, 'config'))->getValue($client);
+
+        self::assertSame(5, $config['timeout']);
+        self::assertSame(2, $config['connect_timeout']);
     }
 
     #[RunInSeparateProcess]
