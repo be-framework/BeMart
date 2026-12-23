@@ -16,7 +16,13 @@ use Ray\Di\AbstractModule;
 use Throwable;
 
 use function assert;
+use function header;
+use function header_register_callback;
+use function header_remove;
+use function headers_list;
 use function http_build_query;
+use function http_response_code;
+use function stripos;
 
 /**
  * @psalm-import-type Globals from RouterInterface
@@ -34,6 +40,8 @@ final class Bootstrap
      */
     public function __invoke(string $context, array $globals, array $server, AbstractModule|null $override = null): int
     {
+        header_register_callback($this->privateByDefault(...));
+
         $injector = $override !== null
             ? Injector::getOverrideInstance($context, $override)
             : Injector::getInstance($context);
@@ -71,5 +79,38 @@ final class Bootstrap
 
             return 1;
         }
+    }
+
+    /** A response is kept out of shared caches unless its resource says otherwise, and always when it sets a cookie. */
+    private function privateByDefault(): void
+    {
+        // A shared cache would hand one visitor's cookie to the next.
+        if ($this->hasHeader('Set-Cookie')) {
+            header_remove('CDN-Cache-Control');
+            header_remove('Surrogate-Control');
+            header('Cache-Control: private, no-store');
+
+            return;
+        }
+
+        // A 304 keeps the headers of the stored response it revalidates.
+        if (http_response_code() === 304) {
+            return;
+        }
+
+        if (! $this->hasHeader('Cache-Control')) {
+            header('Cache-Control: private, no-store');
+        }
+    }
+
+    private function hasHeader(string $name): bool
+    {
+        foreach (headers_list() as $header) {
+            if (stripos($header, $name . ':') === 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

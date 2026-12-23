@@ -129,7 +129,7 @@ final class HtmlSessionAdapterTest extends TestCase
         $sessionIdBeforeLogin = session_id();
         // Pinned while anonymous: the cart rows keyed by this prefix must stay
         // reachable after the id rotates.
-        $cartPrefix = (new HtmlCartSessionPrefix())->prefix();
+        $cartPrefix = (new HtmlCartSessionPrefix(new NullSessionStarter()))->prefix();
         $csrf = $this->sessionCsrfToken();
         $anonymousToken = $csrf->issue();
 
@@ -143,7 +143,7 @@ final class HtmlSessionAdapterTest extends TestCase
         $this->assertNotSame($sessionIdBeforeLogin, session_id());
         $this->assertFalse($csrf->verify($anonymousToken));
         $this->assertNotSame($anonymousToken, $csrf->issue());
-        $this->assertSame($cartPrefix, (new HtmlCartSessionPrefix())->prefix());
+        $this->assertSame($cartPrefix, (new HtmlCartSessionPrefix(new NullSessionStarter()))->prefix());
     }
 
     #[RunInSeparateProcess]

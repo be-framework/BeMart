@@ -11,8 +11,7 @@ use function is_string;
 /**
  * HTML-context admin session adapter.
  *
- * `public/index.php` starts the cookie-backed PHP session for the HTML context
- * before dispatch. This adapter snapshots the flat admin id written by the html
+ * This adapter resumes the visitor's cookie-backed PHP session and snapshots the flat admin id written by the html
  * admin login/logout resources.
  *
  * Which cookie starts that session is a context/DI decision - see
@@ -36,7 +35,7 @@ final class HtmlAdminSessionAdapter extends AdminSession
     /** @return non-empty-string|null */
     private function readAdminId(): string|null
     {
-        $this->sessionStarter->ensureStarted();
+        $this->sessionStarter->resume();
         $session = isset($_SESSION) ? $_SESSION : [];
         /** @var mixed $raw */
         $raw = $session[self::ADMIN_ID_KEY] ?? null;
