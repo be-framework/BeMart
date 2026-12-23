@@ -16,6 +16,7 @@ title: "docs/ — ドキュメント索引"
 | 目的 | 読むもの |
 |---|---|
 | 最短で全体像を知る | [`../README.md`](../README.md) |
+| 移植の考え方を知る（蜂の腰・意味設計） | [`methodology/narrow-waist.md`](methodology/narrow-waist.md) |
 | 実装規模と証拠を見る | [`feature-evidence.md`](feature-evidence.md) |
 | プロジェクトの意義を知る | [`migration-goal-review.md`](migration-goal-review.md) → [`PROJECT-REPORT.md`](PROJECT-REPORT.md) |
 | 最新の到達点を知る | [`migration-status.md`](migration-status.md) |

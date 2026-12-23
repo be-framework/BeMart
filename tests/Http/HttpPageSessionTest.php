@@ -52,6 +52,7 @@ final class HttpPageSessionTest extends TestCase
             $this->assertSame(Code::OK, $ro->code, $ro->toString());
             $this->assertArrayNotHasKey('Set-Cookie', $ro->headers, $uri);
             $this->assertStringNotContainsString('private', $ro->headers['Cache-Control'] ?? '', $uri);
+            $this->assertStringNotContainsString('no-store', $ro->headers['Cache-Control'] ?? '', $uri);
         }
     }
 

@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 EC-CUBE 4.3 の ALPS プロファイル (`alps.json`) と、それを契約として EC-CUBE を BEAR.Sunday + Be Framework へ移植する実装プロジェクト（**BeMart**）で構成される。
 
+- **蜂の腰（narrow waist）**: EC-CUBE → ALPS → 各層。業務ルールは元のコードから直接書き写さず、いちど意味に絞る。守ることは `docs/methodology/narrow-waist.md`
 - **ALPS プロファイル**: `alps.json` — EC-CUBE 4.3 のセマンティクス（データ語彙 + 状態遷移）を機械可読に定義
 - **BeMart 移植**: Be ドメイン層 (`be/`) + BEAR.Sunday アプリ層 (`src/`) + SQL 永続化 (`sql/`) + HTML 層 (`var/templates/`)
 - **移植ワークフロー**: `.claude/` 以下の `/run` コマンド + JSON workflow + prompts

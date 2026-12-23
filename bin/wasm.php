@@ -31,6 +31,12 @@ if (($_SERVER['REQUEST_URI'] ?? '') === '/?reset') {
     }
 
     header('Content-Type: text/plain; charset=UTF-8');
+    if (is_dir($written) && (new FilesystemIterator($written))->valid()) {
+        http_response_code(500);
+        echo "リセットできませんでした。保存したページが残っています\n";
+        exit(1);
+    }
+
     echo "リセットされました\n";
     exit(0);
 }
@@ -50,7 +56,7 @@ session_start([
     'cookie_samesite' => 'Lax',
 ]);
 
-// php-cgi-wasm does not pass Origin / Sec-Fetch-Site to PHP; the service worker only serves its own origin.
+// php-cgi-wasm does not pass Origin / Sec-Fetch-Site to PHP; the service worker refuses other origins' writes.
 $_SERVER['HTTP_SEC_FETCH_SITE'] ??= 'same-origin';
 
 exit((new Bootstrap())('prod-html-eccube-sql-hal-app', $GLOBALS, $_SERVER));
