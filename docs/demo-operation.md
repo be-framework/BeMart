@@ -22,6 +22,9 @@ API キーはコンパイル済みの DI スクリプト（コンテナ内の `v
 
 ## 起動
 
+このデモの compose プロジェクト名は `bemart-demo`。Quickstart（`bemart-quickstart`）とは
+データベースのボリュームを共有しない。
+
 メモリが 1 GB しかないので、先に 2 GB の swap を作る。
 
 ```bash
@@ -49,6 +52,8 @@ docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app php 
 - origin はこの VM の 8080 番。VCN のセキュリティリストで、8080 番は
   [Fastly の IP アドレス](https://api.fastly.com/public-ip-list)からだけ開ける
   （Docker が公開するポートは ufw では塞げない）。Fastly と origin の間は平文の HTTP になる。
+  パスワードとセッションの Cookie がそのまま流れるので、公開の前に独自ドメインを決め、
+  origin に TLS を置いて Fastly が証明書を検証する接続にする（この構成には含まれていない）。
 - Fastly から origin へのリクエストに `X-Forwarded-Proto: https` を付ける。
   付けないと、セッションの Cookie に `Secure` が付かない。
 - キャッシュの可否と期間は、アプリのヘッダー（`Surrogate-Control`、`Cache-Control`）のままにする。
@@ -59,13 +64,19 @@ docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app php 
 
 ## 日次リセット
 
-`docker/demo-reset.sh` はデータベースを seed から作り直し、セッションと管理画面が書いたファイルを消し、
-そのあと Redis を空にして CDN の `bemart` を purge する。途中で失敗すると 0 以外で終わり、
-下の設定では 5 分後にやり直す。
+VM のシェルから実行する。
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app docker/demo-reset.sh
+docker/demo-reset.sh
 ```
+
+アプリを止め、データベースを seed から作り直し、コンテナを作り直して再開したあと、Redis を空にして
+CDN の `bemart` を purge する。作り直しの間、CDN にないページは表示できない。
+セッションと管理画面が書いたファイルは、古いコンテナと一緒に消える。
+
+終了コード 1 は作り直しの失敗で、アプリは止まったまま。下の設定では 5 分後にやり直す。
+終了コード 2 はキャッシュ消去の失敗で、アプリは新しい DB で動いている。全体はやり直さず、
+`bin/clear-caches.php` だけを実行する（全体をやり直すと、その間の注文が消える）。
 
 ```ini
 # /etc/systemd/system/bemart-demo-reset.service
@@ -78,10 +89,11 @@ Requires=docker.service
 Type=oneshot
 User=ubuntu
 WorkingDirectory=/home/ubuntu/BeMart
-ExecStart=/usr/bin/docker compose -f docker-compose.yml -f docker-compose.demo.yml exec -T app docker/demo-reset.sh
+ExecStart=/home/ubuntu/BeMart/docker/demo-reset.sh
 TimeoutStartSec=900
 Restart=on-failure
 RestartSec=300
+RestartPreventExitStatus=2
 ```
 
 ```ini
