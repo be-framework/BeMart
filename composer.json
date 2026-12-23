@@ -145,8 +145,14 @@
         "prod": "php bin/prod.php",
         "serve": "@serve:api",
         "serve:api": "COMPOSER_PROCESS_TIMEOUT=0 php -S 127.0.0.1:8080 -t public public/index.php",
-        "serve:page": "COMPOSER_PROCESS_TIMEOUT=0 php -S 127.0.0.1:8081 -t public public/page.php",
-        "serve:page:dev": "BEMART_DEV_LOGIN=1 COMPOSER_PROCESS_TIMEOUT=0 php -S 127.0.0.1:8081 -t public public/page.php",
+        "serve:page": [
+            "@putenv BEMART_ALLOWED_ORIGIN=http://127.0.0.1:8081",
+            "COMPOSER_PROCESS_TIMEOUT=0 php -S 127.0.0.1:8081 -t public public/page.php"
+        ],
+        "serve:page:dev": [
+            "@putenv BEMART_ALLOWED_ORIGIN=http://127.0.0.1:8081",
+            "BEMART_DEV_LOGIN=1 COMPOSER_PROCESS_TIMEOUT=0 php -S 127.0.0.1:8081 -t public public/page.php"
+        ],
         "architecture:audit": "python3 scripts/bear_standard_audit.py .",
         "agent": "php bin/agent.php",
         "admin": "php bin/admin.php",
