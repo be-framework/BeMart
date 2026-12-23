@@ -48,6 +48,8 @@ final class HtmlModule extends AbstractModule
     #[Override]
     protected function configure(): void
     {
+        // Product pages are cached and shared, so their forms carry no token: the gate is the origin.
+        $this->install(AllowedOriginModule::fromEnv());
         // Admin firewall UX: Page\Admin 403s reach the browser as a 303 to
         // the login page, not as a template rendered with an empty body.
         // See AdminAuthRedirectRenderer. Resource-level 403s are unchanged.

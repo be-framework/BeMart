@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyVendor\BeMart\Resource\Page\Cart;
 
 use BEAR\ApiDoc\Annotation\Alps;
-use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\Code;
@@ -58,7 +57,6 @@ class Item extends ResourceObject
     #[Link(rel: 'goCart', href: 'page://self/cart')]
     #[Link(rel: 'doRemoveCartItem', href: 'page://self/cart/item-remove', method: 'post')]
     #[Link(rel: 'goCheckoutEntry', href: 'page://self/shopping')]
-    #[CsrfToken]
     #[SameOrigin]
     public function onPost(
         string $productCode,

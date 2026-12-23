@@ -7,6 +7,8 @@ namespace MyVendor\BeMart\Tests\Resource;
 use BEAR\Csrf\Attribute\CsrfToken;
 use BEAR\Csrf\Attribute\SameOrigin;
 use BEAR\Resource\ResourceObject;
+use MyVendor\BeMart\Resource\Page\Cart\Item;
+use MyVendor\BeMart\Resource\Page\Mypage\Favorite;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -16,6 +18,7 @@ use ReflectionMethod;
 use function class_exists;
 use function dirname;
 use function implode;
+use function in_array;
 use function is_subclass_of;
 use function sort;
 use function str_ends_with;
@@ -27,7 +30,8 @@ use function substr;
 use const DIRECTORY_SEPARATOR;
 
 /**
- * Pages are the browser boundary, so every unsafe page verb sits behind both BEAR.Csrf gates;
+ * Pages are the browser boundary, so every unsafe page verb sits behind both BEAR.Csrf gates
+ * (the two posted from a cached page: the same-origin gate only);
  * app:// resources are reached in-process from a page that already passed them and carry none.
  */
 final class CsrfProtectionCoverageTest extends TestCase
@@ -35,11 +39,18 @@ final class CsrfProtectionCoverageTest extends TestCase
     private const UNSAFE_VERBS = ['onPost', 'onPut', 'onPatch', 'onDelete'];
     private const GATES = [CsrfToken::class, SameOrigin::class];
 
+    /** Posted from the cached product page, which cannot carry a token */
+    private const SAME_ORIGIN_ONLY = [
+        Item::class . '::onPost',
+        Favorite::class . '::onPost',
+    ];
+
     public function testEveryUnsafePageVerbSitsBehindBothGates(): void
     {
         $missing = [];
         foreach ($this->unsafeMethods('MyVendor\\BeMart\\Resource\\Page\\') as $name => $method) {
-            foreach (self::GATES as $gate) {
+            $gates = in_array($name, self::SAME_ORIGIN_ONLY, true) ? [SameOrigin::class] : self::GATES;
+            foreach ($gates as $gate) {
                 if ($method->getAttributes($gate) === []) {
                     $missing[] = $name . ' lacks #[' . $gate . ']';
                 }

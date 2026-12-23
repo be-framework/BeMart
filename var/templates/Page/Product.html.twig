@@ -24,7 +24,6 @@
 
   Form fields (src/Form/AddCartForm.php):
     productCode  hidden   商品コード（Resource 側で seeded）
-    csrfToken    hidden   CSRF トークン（csrf_field() が描画）
     quantity     number   購入数量（min=1）
 
   Design language: IdeaStore idea-* CSS vocabulary
@@ -91,10 +90,10 @@
       カート追加フォーム
       action は src/Resource/Page/Product.php #[Link] の href から確定:
         doAddCartItem POST page://self/cart/item -> /cart/item
-      フィールド: productCode（hidden）, csrfToken（hidden）, quantity（number）
+      フィールド: productCode（hidden）, quantity（number）
+      このページは共有キャッシュに載るので CSRF トークンを持たない（同一オリジン検査で守る）
     #}
     <form class="idea-cart-form" action="/cart/item" method="post" rel="doAddCartItem">
-      {{ csrf_field() }}
       {{ form.input('productCode')|raw }}
 
       {% if stockFind %}
@@ -113,7 +112,6 @@
     </form>
 
     <form method="post" action="/mypage/favorite" rel="doAddFavorite">
-      {{ csrf_field() }}
       <input type="hidden" name="productCode" value="{{ productCode }}">
       <button type="submit" class="idea-button idea-button--light">お気に入りに追加</button>
     </form>

@@ -75,8 +75,7 @@ const FLOWS = [
         'mode' => 'per-request',
         'childCached' => false,
     ],
-    // The storefront list: the page is per-request (CSRF, sort, paging), the rows it embeds are the
-    // cached part. A product write purges the product, and the rows fall through `#[DependsOn]`.
+    // The rows the storefront list embeds. A product write purges the product, and the rows fall through `#[DependsOn]`.
     'product-rows' => [
         'read' => 'app://self/product/rows',
         'write' => null,
@@ -126,13 +125,19 @@ const FLOWS = [
         'mode' => 'per-request',
         'childCached' => false,
     ],
-    // A page that carries a CSRF token must NOT be cached; what it must do is hit the child it
-    // embeds. Caching it would hand one shopper's token to the next.
+    // The storefront pages carry no token, so one stored copy serves everyone, and a product write
+    // has to drop it.
     'products-page' => [
         'read' => 'page://self/products',
         'write' => null,
+        'purge' => 'app://self/products',
         'embeds' => false,
-        'mode' => 'per-request',
+    ],
+    'product-page' => [
+        'read' => 'page://self/product?productCode=sample-001',
+        'write' => null,
+        'purge' => 'app://self/product?productCode=sample-001',
+        'embeds' => false,
     ],
     // The store is down - a Redis restart, a network partition - and the shop has to keep selling.
     // The framework's contract is that a cache failure costs latency, not the response: the

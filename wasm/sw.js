@@ -75,6 +75,12 @@ self.addEventListener('fetch', event => {
     if (url.origin !== self.location.origin || !url.pathname.startsWith(base + '/')) {
         return;
     }
+    // PHP gets no Origin or Sec-Fetch-Site here, so a write another origin sent ends here.
+    const write = !['GET', 'HEAD'].includes(event.request.method);
+    if (write && !event.request.referrer.startsWith(self.location.origin + '/')) {
+        event.respondWith(new Response('Forbidden', { status: 403 }));
+        return;
+    }
     const path = url.pathname.slice(base.length);
     // The files the site serves: sw.js, app.phar, the runtime, CSS. The start page
     // index.html is what the server returns for / before the worker controls the page.

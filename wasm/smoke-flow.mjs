@@ -108,7 +108,7 @@ export async function run({ request, post, expect, hidden, step, results }) {
         r = await request('GET', '/mypage/address-list'); expect(r.status === 200, `address-list ${r.status}`);
     });
     await step('logout', async () => {
-        r = await request('GET', `/product?productCode=${codeOf}`);
+        r = await request('GET', '/mypage/change');
         r = await post('/logout', { csrfToken: hidden(r.html).csrfToken });
         expect(r.status === 303, `logout ${r.status}`);
     });
@@ -195,8 +195,12 @@ export async function run({ request, post, expect, hidden, step, results }) {
         r = await request('GET', '/login');
         r = await post('/login', { ...hidden(r.html), email: 'login-test@example.com', password: 'local-dev-member-password' });
         expect(r.status === 303, `login ${r.status}`);
+        r = await request('GET', '/product?productCode=' + code);
+        expect(r.status === 200 && r.html.includes('Wasm smoke'), `created product ${r.status}`);
         r = await request('GET', '/?reset');
         expect(r.status === 200 && r.html.includes('リセットされました'), `reset ${r.status}`);
+        r = await request('GET', '/product?productCode=' + code);
+        expect(r.status === 404, `the deleted product page after a reset ${r.status}`);
         r = await request('GET', '/mypage');
         expect(r.status !== 200, 'a reset does not sign the customer out');
         await signInAdmin();

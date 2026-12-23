@@ -23,6 +23,7 @@ use Ray\Di\AbstractModule;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
+use function array_diff;
 use function array_filter;
 use function array_key_last;
 use function array_values;
@@ -36,7 +37,7 @@ use function in_array;
  * Each case warms the reads, runs one write, then reads them again: `cache_hit` means the entry
  * survived, `cache_miss` means a declaration dropped it. A product read holds its own master row and
  * the names of its categories, tags and classes, the rows hold those of every visible product, and
- * neither holds stock. A product write drops that product's read and every variant of the rows. A write
+ * neither holds stock. The stored product and list pages show stock and depend on those reads. A product write drops that product's read and every variant of the rows. A write
  * to the category, tag or class names drops every product read and the rows through
  * `app://self/product-master`, whether or not the read shows the name. Creating, renaming or deleting a
  * class category changes none of them and leaves the reads alone; so does any other write that changes none.
@@ -45,6 +46,9 @@ final class DeclaredInvalidationTest extends TestCase
 {
     private const INDEX = 'page://self/index';
     private const TRADE_LAW = 'page://self/help/trade-law';
+    private const PRODUCT_PAGE = 'page://self/product?productCode=admin-active-001';
+    private const OTHER_PRODUCT_PAGE = 'page://self/product?productCode=sample-001';
+    private const PRODUCTS_PAGE = 'page://self/products';
     private const ROWS = 'app://self/product/rows';
     private const PRODUCT = 'app://self/product?productCode=admin-active-001';
     private const OTHER_PRODUCT = 'app://self/product?productCode=sample-001';
@@ -160,6 +164,41 @@ final class DeclaredInvalidationTest extends TestCase
         }
     }
 
+    /** @return array<string, array{string, array<string, mixed>, list<string>}> */
+    public static function writesAndThePagesTheyDrop(): array
+    {
+        $all = [self::PRODUCT_PAGE, self::OTHER_PRODUCT_PAGE, self::PRODUCTS_PAGE];
+
+        return [
+            'stock edit' => ['page://self/admin/product/product-class', ['productCode' => 'admin-active-001', 'price02' => 1200, 'stock' => 0], [self::PRODUCT_PAGE, self::PRODUCTS_PAGE]],
+            'product create' => ['page://self/admin/product', ['productCode' => 'admin-new-001', 'productName' => '新商品', 'price02' => 100, 'productStatus' => 1], [self::PRODUCTS_PAGE]],
+            'product delete' => ['page://self/admin/product-delete', ['productCode' => 'admin-active-001'], [self::PRODUCT_PAGE, self::PRODUCTS_PAGE]],
+            'category rename' => ['page://self/admin/category/category', ['categoryId' => 'cat-food', 'categoryName' => '改名'], $all],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @param list<string>         $dropped
+     */
+    #[DataProvider('writesAndThePagesTheyDrop')]
+    public function testAWriteDropsTheStoredPagesThatShowWhatItChanged(string $uri, array $query, array $dropped): void
+    {
+        $pages = [self::PRODUCT_PAGE, self::OTHER_PRODUCT_PAGE, self::PRODUCTS_PAGE, self::INDEX];
+        $this->warm($pages);
+
+        self::assertLessThan(400, $this->resource->post($uri, $query)->code);
+        $this->logger->flush();
+
+        foreach ($dropped as $page) {
+            self::assertFalse($this->isServedFromStore($page), "{$page} survived the write");
+        }
+
+        foreach (array_diff($pages, $dropped) as $page) {
+            self::assertTrue($this->isServedFromStore($page), "{$page} was dropped");
+        }
+    }
+
     public function testPurgingTheProductDropsTheListsThatShowIt(): void
     {
         $this->warm([self::PRODUCT, self::OTHER_PRODUCT, self::ROWS]);
@@ -196,7 +235,6 @@ final class DeclaredInvalidationTest extends TestCase
     {
         return [
             'stock' => ['app://self/product/stock?productCode=sample-001'],
-            'product list page' => ['page://self/products'],
             'agent product' => ['app://self/agent/product?productCode=sample-001'],
             'agent catalog' => ['app://self/agent/catalog?limit=3'],
         ];

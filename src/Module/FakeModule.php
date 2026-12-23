@@ -90,12 +90,11 @@ final class FakeModule extends AbstractAppModule
         $this->bind(FakeAdminSession::class)->toInstance($adminSession);
         $this->bind(AdminSession::class)->toInstance($adminSession);
 
-        // Both CSRF gates stand down: nothing here drives HTTP, so there is no header or
-        // body to script. The token gate still runs, fed the fake's own token, so the
-        // wiring is exercised; a test that is about the gate rebinds FakeRequestToken /
-        // FakeRequestOrigin / AllowedOrigin through its override module.
+        // Nothing here drives HTTP, so both CSRF gates are fed a passing request: the fake's
+        // own token and a same-origin Fetch Metadata value. A test about a gate rebinds
+        // FakeRequestToken / FakeRequestOrigin / AllowedOrigin through its override module.
         $this->bind(AllowedOrigin::class)->toInstance(new AllowedOrigin(null));
-        $this->bind(RequestOriginInterface::class)->to(FakeRequestOrigin::class)->in(Scope::SINGLETON);
+        $this->bind(RequestOriginInterface::class)->toInstance(new FakeRequestOrigin(fetchSite: 'same-origin'));
         $this->bind(CsrfTokenInterface::class)->to(FakeCsrfToken::class)->in(Scope::SINGLETON);
         $this->bind(RequestTokenInterface::class)->to(FakeRequestToken::class)->in(Scope::SINGLETON);
 

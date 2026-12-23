@@ -36,7 +36,7 @@ use function str_starts_with;
 use const PREG_SET_ORDER;
 
 /**
- * Every rendered POST form carries the session token.
+ * Every rendered POST form carries the session token, except those of the cached product page.
  *
  * Templates render the hidden `csrfToken` input with the Twig `csrf_field()` function, which
  * wraps BEAR.Csrf's {@see CsrfHiddenInput} over the bound {@see \BEAR\Csrf\CsrfTokenInterface}.
@@ -48,6 +48,9 @@ final class CsrfTokenRenderedTest extends TestCase
 {
     public const ADMIN_ID = 'ad000000000000000000000000000001';
     public const CUSTOMER_ID = 'customer-001';
+
+    /** Forms of the cached product page: guarded by the same-origin gate, not by a token */
+    private const TOKENLESS_ACTIONS = '~\baction="/(?:cart/item|mypage/favorite)"~';
 
     public function testEveryRenderedPostFormCarriesTheSessionToken(): void
     {
@@ -173,7 +176,7 @@ final class CsrfTokenRenderedTest extends TestCase
 
             preg_match_all('/<form\b([^>]*)>(.*?)<\/form>/is', $html, $forms, PREG_SET_ORDER);
             foreach ($forms as [, $attributes, $inner]) {
-                if (preg_match('/\bmethod="post"/i', $attributes) !== 1) {
+                if (preg_match('/\bmethod="post"/i', $attributes) !== 1 || preg_match(self::TOKENLESS_ACTIONS, $attributes) === 1) {
                     continue;
                 }
 

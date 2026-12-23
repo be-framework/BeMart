@@ -45,7 +45,6 @@ final class NoHttpCacheHeaderTest extends TestCase
             'mypage' => ['page://self/mypage'],
             'login' => ['page://self/login'],
             'shopping' => ['page://self/shopping'],
-            'product detail with its CSRF token' => ['page://self/product?productCode=sample-001'],
             'customer profile' => ['app://self/customer/profile?customerId=0123456789abcdef0123456789abcdef'],
             'order header' => ['app://self/order/header'],
         ];
@@ -66,6 +65,8 @@ final class NoHttpCacheHeaderTest extends TestCase
         return [
             'top' => ['page://self/index'],
             'trade law' => ['page://self/help/trade-law'],
+            'product detail' => ['page://self/product?productCode=sample-001'],
+            'product list' => ['page://self/products'],
             'product corpus' => ['app://self/products'],
             'product rows' => ['app://self/product/rows'],
             'admin top' => ['page://self/admin/index'],

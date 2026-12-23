@@ -24,8 +24,7 @@ use function array_column;
 /**
  * The top page is a stored response: saved once, served from the store, revalidated by ETag, dropped by its tag
  *
- * `Page\Index` is the page that declares `#[CacheableResponse]` and no `#[Embed]`; the pages that
- * embed (`Page\Products`) are not stored as a whole, their embedded corpus is.
+ * `Page\Index` declares no `#[Embed]`; `Page\Products` embeds its corpus and is stored as a whole.
  */
 final class IndexCacheableResponseTest extends TestCase
 {
@@ -92,7 +91,7 @@ final class IndexCacheableResponseTest extends TestCase
         self::assertContains('cache_miss', $this->reader->types($this->logger->flush()));
     }
 
-    public function testThePageThatEmbedsTheCorpusIsServedItFromTheStore(): void
+    public function testThePageThatEmbedsTheCorpusIsServedFromTheStoreAsAWhole(): void
     {
         $this->resource->get('page://self/products');
         $this->logger->flush();
@@ -101,6 +100,6 @@ final class IndexCacheableResponseTest extends TestCase
         $nodes = $this->reader->nodes($this->logger->flush());
 
         self::assertSame(['get', 'cache_hit'], array_column($nodes, 'type'));
-        self::assertSame('app://self/product/rows', $nodes[0]['context']['uri']);
+        self::assertSame('page://self/products', $nodes[0]['context']['uri']);
     }
 }
