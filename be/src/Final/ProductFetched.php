@@ -11,10 +11,10 @@ use Ray\Di\Di\Inject;
 use Ray\InputQuery\Attribute\Input;
 
 /**
- * A product fetched from the catalog.
+ * A product on sale, fetched from the catalog.
  *
  * Existence of this object proves: (1) productCode is well-formed
- * (Semantic\ProductCode passed), (2) a row was found
+ * (Semantic\ProductCode passed), (2) a product on sale was found
  * (ProductNotFoundException otherwise). Resources can read fields
  * directly without re-validation.
  */
@@ -41,7 +41,7 @@ final readonly class ProductFetched
         #[Inject] ProductQueryInterface $productQuery,
     ) {
         $entity = $productQuery->item($productCode);
-        if (! $entity instanceof ProductEntity) {
+        if (! $entity instanceof ProductEntity || $entity->productStatus !== ProductEntity::STATUS_VISIBLE) {
             throw new ProductNotFoundException();
         }
 
