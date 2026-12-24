@@ -45,7 +45,7 @@ final readonly class FavoriteAdded
         }
 
         $product = $productQuery->item($productCode);
-        if (! $product instanceof ProductEntity) {
+        if (! $product instanceof ProductEntity || $product->productStatus !== ProductEntity::STATUS_VISIBLE) {
             throw new ProductNotFoundException();
         }
 
