@@ -12,6 +12,7 @@ use MyVendor\BeMart\Be\Exception\ProductNotFoundException;
 use MyVendor\BeMart\Be\Final\ProductFetched;
 use MyVendor\BeMart\Be\Input\GetProductInput;
 use MyVendor\BeMart\Module\TestModule;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Ray\Di\Injector;
 
@@ -73,5 +74,13 @@ final class ProductFetchedTest extends TestCase
     {
         $this->expectException(ProductNotFoundException::class);
         ($this->becoming)(new GetProductInput('does-not-exist'));
+    }
+
+    #[TestWith(['admin-hidden-001'])]
+    #[TestWith(['admin-withdrawn-001'])]
+    public function testProductNotOnSaleIsNotFound(string $productCode): void
+    {
+        $this->expectException(ProductNotFoundException::class);
+        ($this->becoming)(new GetProductInput($productCode));
     }
 }
